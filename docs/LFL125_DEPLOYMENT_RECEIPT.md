@@ -1,8 +1,7 @@
 # LFL-125 — Listening recovery production deployment
 
 Date: 2026-11-21. Status: deployed; device/classroom acceptance pending.
-The owner explicitly requested deployment after local acceptance. The intervening
-Proxmox/Codex hosting question was withdrawn as a wrong-chat message.
+The owner explicitly requested deployment after local acceptance.
 
 ## Artifact and target
 
