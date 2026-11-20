@@ -1,6 +1,8 @@
 # LFL-125 — Reliable Listening recovery
 
-Status: researched and planned, 2026-11-20. No runtime or deployment change.
+Status: design researched 2026-11-20; implementation completed locally 2026-11-21.
+See `docs/LFL125_LISTENING_RECOVERY_RECEIPT.md` for actual checks and release gaps.
+This page preserves the design rationale; production deployment remains separate.
 Owner report: intermittent connection or reconnect returns Listening to question
 1; old answers remain locked; Android media controls permit seeking. Applies
 to the shared Test Center player, not just Exercise Package 1.
@@ -191,5 +193,6 @@ before enabling response controls. Never ask learners to scrub manually.
 Definition of done: after a failed connection or reload the learner resumes the
 correct audio segment AND question with the correct remaining response state,
 without losing saved answers, gaining a fresh window or using Android scrubbing.
-No implementation, browser reproduction, network-fault tests or deployment were
-performed for this planning slice. Production remains unchanged.
+The original planning slice performed no implementation or production action.
+The implementation receipt supersedes that earlier local-verification status;
+no production deployment is implied by this design or by local checks.

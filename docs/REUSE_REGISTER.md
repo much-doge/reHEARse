@@ -80,3 +80,15 @@ Full visible title/author/source/license/adaptation credit appears beside the
 music controls, with public/audio/CREDITS.txt also shipped. No proprietary
 quiz-platform music is used. Audio is self-hosted, default off, and stopped
 throughout active learner sessions; no external media requests from the UI.
+
+## ProELTS playback and restoration principles (LFL-125)
+
+Read-only references: `/home/miko/Documents/playground/ProELTS_Teleport`
+(player/checkpoint/session-manager source) and
+`/home/miko/Documents/playground/ProELTS Glow` (attempt-scoped restoration).
+Adopted principles: ordered attempt/media-scoped checkpoints, no time-away audio
+skipping, local recovery journal, seeking/rate guards and state isolated from
+answers. This is a fresh TypeScript/React/PostgreSQL implementation; no Moodle
+PHP/JavaScript files, plugin packaging or assets were copied. TOEFL response
+windows, focused sequences, server ownership and admin Play/Pause controls are
+implemented specifically for Test Center. See the LFL-125 design and receipt.

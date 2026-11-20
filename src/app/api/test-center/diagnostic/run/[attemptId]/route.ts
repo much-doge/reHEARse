@@ -10,7 +10,7 @@ const headers = { "Cache-Control": "private, no-store, max-age=0", "Vary": "Cook
 const choice = z.enum(["A", "B", "C", "D"]);
 const schema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("begin_section"), requestId: z.uuid() }),
-  z.object({ type: z.literal("answer"), section: z.enum(["listening", "structure", "reading"]), question: z.number().int(), choice, requestId: z.uuid() }),
+  z.object({ type: z.literal("answer"), section: z.enum(["listening", "structure", "reading"]), question: z.number().int(), choice, requestId: z.uuid(), playbackOwner: z.uuid().optional() }),
   z.object({ type: z.literal("audio_played"), question: z.number().int(), positionMs: z.number().int().nonnegative(), requestId: z.uuid() }),
   z.object({ type: z.literal("finish_section"), requestId: z.uuid() }),
   z.object({ type: z.literal("submit"), requestId: z.uuid() }),

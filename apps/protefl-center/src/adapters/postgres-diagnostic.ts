@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { PoolClient } from "pg";
@@ -8,6 +8,8 @@ import { attemptMatchesAssignmentScope, completesAfterSection, listeningAudioCom
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "../application/diagnostic-effective-result";
 import { convertedSectionRangeFromTable, convertedTotalRange, type ScoreConversionTable } from "../application/diagnostic-scoring";
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "../application/diagnostic-package";
+
+import { advancePlayback, initialPlayback, playbackAnswerAllowed, type PlaybackCommand, type PlaybackConfig, type PlaybackSession } from "../application/listening-session";
 
 const defaultPackageCode = "ets-volume3-practice-test-a";
 export type DiagnosticSection = "listening" | "structure" | "reading";
@@ -586,7 +588,7 @@ export async function restartCandidateDiagnosticSection(
 
 export type DiagnosticAction =
   | { type: "begin_section"; requestId: string }
-  | { type: "answer"; section: Section; question: number; choice: Choice; requestId: string }
+  | { type: "answer"; section: Section; question: number; choice: Choice; requestId: string; playbackOwner?: string }
   | { type: "audio_played"; question: number; positionMs: number; requestId: string }
   | { type: "finish_section"; requestId: string }
   | { type: "submit"; requestId: string };
@@ -596,7 +598,7 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
   try {
     await client.query("BEGIN");
     const attempt = (await client.query(
-      "SELECT d.*,r.code AS resource_code,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.status='in_progress' AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d",
+      "SELECT d.*,r.code AS resource_code,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d",
       [attemptId, actorId],
     )).rows[0];
     if (!attempt) throw new Error("attempt_unavailable");
@@ -606,6 +608,7 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
       await client.query("COMMIT");
       return;
     }
+    if (attempt.status !== "in_progress") throw new Error("attempt_unavailable");
     let eventType = "";
     let section: Section | null = null;
     let question: number | null = null;
@@ -613,7 +616,7 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
     let eventData: Record<string, string | number | boolean> = {};
     if (action.type === "begin_section") {
       if (attempt.current_section === "listening" && !attempt.listening_started_at) {
-        await client.query("UPDATE protefl_diagnostic_attempt SET listening_started_at=now() WHERE id=$1", [attemptId]); section = "listening";
+        await client.query("UPDATE protefl_diagnostic_attempt SET listening_started_at=now(),playback_pause_enabled=(SELECT pause_enabled FROM protefl_playback_settings WHERE singleton=true) WHERE id=$1", [attemptId]); section = "listening";
       } else if (attempt.current_section === "structure" && !attempt.structure_started_at) {
         await client.query("UPDATE protefl_diagnostic_attempt SET structure_started_at=now(),structure_deadline_at=now()+interval '25 minutes' WHERE id=$1", [attemptId]); section = "structure";
       } else if (attempt.current_section === "reading" && !attempt.reading_started_at) {
@@ -623,7 +626,11 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
     } else if (action.type === "answer") {
       if (attempt.current_section !== action.section || !validQuestion(action.section, action.question, descriptor.code)) throw new Error("action_unavailable");
       if (Array.isArray(attempt.selected_questions) && !attempt.selected_questions.map(Number).includes(action.question)) throw new Error("action_unavailable");
-      if (action.section === "listening" && attempt.listening_mode === "autoplay") {
+      if (action.section === "listening" && attempt.listening_recovery_policy === "checkpoint-v1") {
+        const playback = (await client.query("SELECT session_data FROM protefl_diagnostic_playback WHERE attempt_id=$1", [attemptId])).rows[0]?.session_data as PlaybackSession | undefined;
+        if (!playback || playback.owner !== action.playbackOwner || !playbackAnswerAllowed(playback, await playbackConfig(descriptor.code, attempt), action.question, new Date(attempt.server_now).getTime())) throw new Error("action_unavailable");
+      }
+      if (action.section === "listening" && attempt.listening_mode === "autoplay" && attempt.listening_recovery_policy !== "checkpoint-v1") {
         const window = await client.query(
           "SELECT created_at FROM protefl_diagnostic_event WHERE attempt_id=$1 AND event_type='audio_played' AND question_number=$2 AND event_data->>'final' IS DISTINCT FROM 'true' ORDER BY id DESC LIMIT 1",
           [attemptId, action.question],
@@ -639,6 +646,7 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
       if (action.section === "reading" && (!attempt.reading_started_at || new Date(attempt.reading_deadline_at).getTime() < new Date(attempt.server_now).getTime())) throw new Error("action_unavailable");
       eventType = "answer"; section = action.section; question = action.question; choice = action.choice;
     } else if (action.type === "audio_played") {
+      if (attempt.listening_recovery_policy === "checkpoint-v1") throw new Error("action_unavailable");
       const timeline = await packageJson<{ audioDurationMs: number; pauses: Array<{ question: number; answerWindowStartMs: number }> }>(descriptor.code, descriptor.files.listeningPauses);
       if (attempt.current_section !== "listening" || !attempt.listening_started_at || !validQuestion("listening", action.question, descriptor.code) || !listeningAudioPositionAllowed(action.positionMs, timeline.audioDurationMs)) throw new Error("action_unavailable");
       const selectedQuestions = Array.isArray(attempt.selected_questions) ? attempt.selected_questions.map(Number) as number[] : null;
@@ -661,11 +669,16 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
       eventType = "audio_played"; section = "listening"; question = action.question;
     } else if (action.type === "finish_section") {
       if (attempt.current_section === "listening" && attempt.listening_started_at) {
+        if (attempt.listening_recovery_policy === "checkpoint-v1") {
+          const playback = (await client.query("SELECT session_data FROM protefl_diagnostic_playback WHERE attempt_id=$1", [attemptId])).rows[0]?.session_data as PlaybackSession | undefined;
+          const expected = Array.isArray(attempt.selected_questions) ? attempt.selected_questions.length : 50;
+          if (!playback || (attempt.listening_mode === "question_click" ? playback.heard.length < expected : playback.phase !== "completed")) throw new Error("listening_incomplete");
+        }
         const selectedCount = Array.isArray(attempt.selected_questions) ? attempt.selected_questions.length : 50;
         if (attempt.listening_mode === "question_click") {
           const heard = await client.query("SELECT count(DISTINCT question_number)::int AS count FROM protefl_diagnostic_event WHERE attempt_id=$1 AND event_type='audio_played'", [attemptId]);
           if (Number(heard.rows[0].count) < selectedCount) throw new Error("listening_incomplete");
-        } else {
+        } else if (attempt.listening_recovery_policy !== "checkpoint-v1") {
           if (Array.isArray(attempt.selected_questions)) {
             const heard = await client.query("SELECT count(DISTINCT question_number)::int AS count FROM protefl_diagnostic_event WHERE attempt_id=$1 AND event_type='audio_played'", [attemptId]);
             if (Number(heard.rows[0].count) < selectedCount) throw new Error("listening_incomplete");
@@ -784,8 +797,12 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     readingStartedAt: attempt.reading_started_at ? new Date(attempt.reading_started_at).toISOString() : null,
     readingDeadlineAt: attempt.reading_deadline_at ? new Date(attempt.reading_deadline_at).toISOString() : null,
     serverTime: new Date(attempt.server_now ?? Date.now()).toISOString(),
+    listeningRecoveryPolicy: attempt.listening_recovery_policy ?? "legacy", playbackPauseEnabled: attempt.playback_pause_enabled !== false,
     answers: Object.fromEntries(answers), heardListeningQuestions: [...heard].sort((a, b) => a - b), lastListeningPositionMs,
   };
+  if (attempt.status === "in_progress" && attempt.current_section === "listening") {
+    state.playback = (await getPool().query("SELECT session_data FROM protefl_diagnostic_playback WHERE attempt_id=$1", [attemptId])).rows[0]?.session_data ?? null;
+  }
   if (attempt.status === "completed") {
     const result = await getPool().query("SELECT result_data FROM protefl_diagnostic_result WHERE attempt_id=$1", [attemptId]);
     if (result.rows[0]) {
@@ -841,4 +858,70 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     if (teacherResets.length && state.result) state.effectiveResult = effectiveDiagnosticResult(state.result as FullDiagnosticResult, teacherResets);
   }
   return state;
+}
+
+/** LFL-125: the attempt lock is shared with answer/finish actions. */
+async function playbackConfig(code: string, attempt: { listening_mode: "autoplay" | "question_click"; selected_questions: unknown; playback_pause_enabled?: boolean }): Promise<PlaybackConfig> {
+  const descriptor = packageDescriptor(code);
+  const [map, pauses] = await Promise.all([
+    packageJson<{ questions: PlaybackConfig["items"] }>(code, descriptor.files.listeningQuestionMap),
+    packageJson<{ audioDurationMs: number }>(code, descriptor.files.listeningPauses),
+  ]);
+  return { durationMs: pauses.audioDurationMs, pauseEnabled: attempt.playback_pause_enabled !== false, items: map.questions, selected: Array.isArray(attempt.selected_questions) ? attempt.selected_questions.map(Number) : null, mode: attempt.listening_mode };
+}
+
+export async function updateDiagnosticPlayback(actorId: string, attemptId: string, command: PlaybackCommand) {
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    const attempt = (await client.query(
+      `SELECT d.*,r.code AS resource_code,now() AS server_now
+       FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+       JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2
+       AND d.status='in_progress' AND d.current_section='listening' AND d.listening_started_at IS NOT NULL
+       AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now()
+       AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d`, [attemptId, actorId],
+    )).rows[0];
+    if (!attempt) throw new Error("attempt_unavailable");
+    const code = String(attempt.resource_code), hashes = await pinnedPackageHashes(code);
+    if (attempt.content_hash !== hashes.contentHash || attempt.timing_map_hash !== hashes.timingMapHash) throw new Error("playback_package_changed");
+    const config = await playbackConfig(code, attempt), now = new Date(attempt.server_now).getTime();
+    const configurationHash = createHash("sha256").update(JSON.stringify({ mode: config.mode, selected: config.selected, pauseEnabled: config.pauseEnabled, policy: attempt.listening_recovery_policy })).digest("hex");
+    const row = (await client.query("SELECT * FROM protefl_diagnostic_playback WHERE attempt_id=$1 FOR UPDATE", [attemptId])).rows[0];
+    if (row && (row.content_hash !== attempt.content_hash || row.timing_map_hash !== attempt.timing_map_hash || row.configuration_hash !== configurationHash)) throw new Error("playback_package_changed");
+    const acks: Array<{ id: string; fingerprint: string; state: PlaybackSession }> = row?.acknowledgements ?? [];
+    const fingerprint = createHash("sha256").update(JSON.stringify(command)).digest("hex");
+    const duplicate = acks.find(x => x.id === command.requestId);
+    if (duplicate) {
+      if (duplicate.fingerprint !== fingerprint) throw new Error("playback_conflict");
+      await client.query("COMMIT"); return duplicate.state;
+    }
+    const priorEvents = row ? [] : (await client.query("SELECT question_number,event_data FROM protefl_diagnostic_event WHERE attempt_id=$1 AND event_type='audio_played' ORDER BY id", [attemptId])).rows;
+    const seedPosition = Math.max(0, ...priorEvents.map(x => Number(x.event_data?.positionMs ?? 0)));
+    const prior: PlaybackSession = row?.session_data ?? initialPlayback(config, now, seedPosition, priorEvents.map(x => Number(x.question_number)));
+    if (!row && !["claim", "takeover"].includes(command.type)) throw new Error("playback_conflict");
+    const next = advancePlayback(prior, command, config, now);
+    // Compatibility markers only; the checkpoint row is the precise cursor.
+    for (const question of next.heard.filter(x => !prior.heard.includes(x))) {
+      const positionMs = config.items.find(x => x.question === question)!.answerWindowStartMs;
+      await client.query("INSERT INTO protefl_diagnostic_event(attempt_id,event_type,section,question_number,event_data,idempotency_key) VALUES($1,'audio_played','listening',$2,$3,$4)", [attemptId, question, { positionMs }, randomUUID()]);
+    }
+    if (next.phase === "completed" && prior.phase !== "completed" && attempt.listening_recovery_policy === "legacy" && !config.selected?.length && config.mode === "autoplay") {
+      await client.query("INSERT INTO protefl_diagnostic_event(attempt_id,event_type,section,question_number,event_data,idempotency_key) VALUES($1,'audio_played','listening',50,$2,$3)", [attemptId, { positionMs: config.durationMs, final: true }, randomUUID()]);
+    }
+    acks.push({ id: command.requestId, fingerprint, state: next });
+    await client.query(`INSERT INTO protefl_diagnostic_playback(attempt_id,content_hash,timing_map_hash,session_data,acknowledgements,configuration_hash)
+      VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(attempt_id) DO UPDATE SET session_data=$4,acknowledgements=$5,updated_at=now()`,
+      [attemptId, attempt.content_hash, attempt.timing_map_hash, next, JSON.stringify(acks.slice(-16)), configurationHash]);
+    await client.query("COMMIT"); return next;
+  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+}
+
+export async function diagnosticPauseSetting() {
+  return (await getPool().query("SELECT pause_enabled FROM protefl_playback_settings WHERE singleton=true")).rows[0]?.pause_enabled !== false;
+}
+export async function setDiagnosticPauseSetting(actorId: string, enabled: boolean) {
+  const changed = await getPool().query("UPDATE protefl_playback_settings SET pause_enabled=$2,updated_by=$1,updated_at=now() WHERE singleton=true AND EXISTS(SELECT 1 FROM app_user WHERE id=$1 AND role='admin') RETURNING pause_enabled", [actorId, enabled]);
+  if (!changed.rowCount) throw new Error("admin_required");
 }

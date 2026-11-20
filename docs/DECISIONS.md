@@ -847,3 +847,19 @@ verify source reconstruction, decoded-sample playback boundaries, access,
 section progression, retries and resets before publication. Pending independent
 human listening remains explicitly recorded; never call an automated map
 perfectly heard or independently classroom-verified.
+
+## D053 — Test Center playback recovery and pause controls (LFL-125)
+
+Use the versioned playback session as the new-attempt Listening clock and
+recovery authority. Time disconnected does not advance audio. Short checkpoint
+uncertainty is explicit; server-accepted closed windows cannot be reopened.
+Question-click replay permissions and immutable historical window policies
+remain compatible. No browser checkpoint is proof of listening or a basis for
+an automatic penalty.
+
+Per the owner's 2026-11-21 clarification, Play/Pause remains enabled by default.
+An admin may select a single initial Play control instead; pin the preference
+when Listening begins, preserving active attempts. Interrupted sessions always
+have a recovery/resume path. Learning Play/Pause stays enabled by default and
+is not governed by the Test Center setting. Administrative changes and playback
+access remain server-authorized; no source/answer keys are sent in checkpoints.

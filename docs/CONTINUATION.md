@@ -19,10 +19,12 @@ before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
-## Next planned reliability work — LFL-125
+## Implemented reliability work awaiting release — LFL-125
 
 See `docs/LFL125_LISTENING_RECOVERY_PLAN.md` for the shared Listening disconnect/
-resume adaptation. Research and plan only; not implemented or deployed.
+resume design and `docs/LFL125_LISTENING_RECOVERY_RECEIPT.md` for implementation,
+verification, migration047, admin Play/Pause controls and remaining release gates.
+Not deployed; do not confuse local recovery tests with Android/classroom acceptance.
 
 ## Latest release — LFL-124, 2026-11-20
 
