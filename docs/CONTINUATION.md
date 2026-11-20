@@ -19,6 +19,11 @@ before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
+## Next planned reliability work — LFL-125
+
+See `docs/LFL125_LISTENING_RECOVERY_PLAN.md` for the shared Listening disconnect/
+resume adaptation. Research and plan only; not implemented or deployed.
+
 ## Latest release — LFL-124, 2026-11-20
 
 TOEFL Exercise Package 1 (`toefl-exercise-package-1`, v1, 50/40/50) is now
