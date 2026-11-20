@@ -832,8 +832,9 @@ the transcript and accepted correction after the pilot rather than requiring
 an authenticated complete original key before classroom use. This exception
 applies only to TOEFL Exercise Package 1 v1, not to historical diagnostics or
 other import gates. Record every draft key with its original option, source
-cue and rationale; label the key provisional in source/teacher notes and the
-exercise directions. No source-backed score conversion is available: report
+cue and rationale; label the key provisional in source/teacher notes. The owner
+subsequently requested standard candidate directions without a pilot label;
+keep that provenance internal rather than adding it to candidate directions. No source-backed score conversion is available: report
 raw exercise counts only, with no invented TOEFL score or placement.
 
 The owner supplied the LISTENING final Scribd reference to corroborate source
