@@ -19,6 +19,17 @@ before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
+## Latest release — LFL-124, 2026-11-20
+
+TOEFL Exercise Package 1 (`toefl-exercise-package-1`, v1, 50/40/50) is now
+published on PCT128, app image `rehearse-app:aa56e9166719205b36c770320db579c31e2fd68f`.
+Migration 046 applied with a verified pre-migration backup. D052 records the
+internal provisional Listening-key provenance; candidate presentation is standard
+per owner instruction. Human pilot/listening acceptance remains pending. See
+`apps/protefl-center/docs/LFL124_EXERCISE_PACKAGE_1_RECEIPT.md` for exact evidence,
+private staging paths, reusable capture/STT/build recipes and rollback limits.
+The baseline below is historical; recheck runtime before further operations.
+
 ## Recorded implementation and release baseline
 
 At this audit, source HEAD before documentation edits was `12f9453` on `main`.

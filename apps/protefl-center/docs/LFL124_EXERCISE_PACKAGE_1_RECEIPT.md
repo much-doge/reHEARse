@@ -279,3 +279,44 @@ ASR files, credentials and raw source images are excluded from Docker context.
 Deployment outcome will be recorded separately after live verification.
 
 Owner requested standard learner-facing presentation before publication: removed pilot/provisional wording from candidate directions. Internal key provenance, teacher review notes and D052 remain accurate. No live version had been published or attempted before this change. Manifest hashes regenerated.
+
+## Live publication receipt — 2026-11-20 17:12 WIB
+
+Deployed source `aa56e9166719205b36c770320db579c31e2fd68f` in PCT128,
+release `/opt/rehearse/.releases/aa56e9166719205b36c770320db579c31e2fd68f`.
+App image `rehearse-app:aa56e9166719205b36c770320db579c31e2fd68f`,
+image digest `sha256:0123abeddcdb71e9bb9e04c30208a0bed248bd41e8b1e0ce779239b1eae5b09d`.
+Production Compose validation and app/migrator builds passed. All 43 changed
+release files passed transfer checksums. Existing release copied independently;
+no active release files were overwritten. Private staging stayed excluded.
+
+Protected database backup `/opt/rehearse/.backups/lfl124-before-046.dump`
+passed pg_restore list validation. Only migration 046 was pending and applied.
+Resource `toefl-exercise-package-1`, version 1, now published under the normal
+title TOEFL Exercise Package 1. No accounts or assignments were seeded.
+Only the app container was replaced. Before/after container ID comparison
+confirmed unchanged reHEARse PostgreSQL, all Writing Analysis Studio services,
+Consumer gateway/worker/API/database and the other running application.
+No GitHub push or Cloudflare changes were made.
+
+App health is healthy; LAN and public HTTPS `/api/health` returned ok.
+Anonymous candidate access redirects (307) and resources API denies (401).
+All 11 manifest-listed files present in the runner passed their SHA-256 checks;
+required audio, question metadata and teacher transcript are present.
+Additional source audit/README files need not be traced into the runner.
+Authenticated range, progression, resets and retakes were checked locally,
+not repeated using real production learners. The owner will conduct the pilot;
+independent listening and classroom acceptance remain pending.
+
+Teacher entry: https://rehearse.najala.org/test-center . Use the existing teacher
+account and create an assignment/access code for TOEFL Exercise Package 1.
+Candidates use the existing assignment/join workflow. No learner-facing pilot
+label is added, per the owner's subsequent direction; internal D052/key source
+notes remain intact. Audio is served by the authenticated diagnostic route;
+this deployment does not add CDN/offload.
+
+Rollback: retain the backup and both images; never restore the database or
+change other projects to roll back an app. Once this package has live attempts,
+retain a package-compatible build: the previous image lacks this descriptor.
+Corrections must create a new immutable package/code rather than replacing
+the published v1 key/content/timing or historical attempt pins.
