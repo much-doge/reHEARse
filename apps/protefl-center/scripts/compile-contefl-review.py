@@ -53,12 +53,11 @@ def main():
         q = item['number']
         recognized = text(native[f'{q}.json'])
         # Narrator asks the final question; preserve raw text separately for review.
-        matches = list(re.finditer(r'\b(?:what|why|who|which|how|where|when)\b[^?]*\??$', recognized, re.I))
-        cue = matches[-1][0] if matches else ''
-        # Restrict to the last interrogative phrase when a speaker also asked one.
-        starts = list(re.finditer(r'\b(?:what|why|who|which|how|where|when)\b', recognized,re.I))
-        if starts:
-            cue = recognized[starts[-1].start():].strip()
+        cue = recognized if q > 30 else ''
+        if q <= 30:
+            starts = list(re.finditer(r'\b(?:what (?:does|do|did|will|can|is|are|had)|why (?:does|do|did|can|will|is|are)|who (?:is|are)|how (?:does|do|did)|where (?:does|do|is|are)|when (?:will|does|is|are))\b', recognized, re.I))
+            if starts:
+                cue = recognized[starts[-1].start():].strip()
         timing = alignment['questions'][q-1]
         if q <= 30:
             context = recognized[:-len(cue)].strip() if cue else recognized

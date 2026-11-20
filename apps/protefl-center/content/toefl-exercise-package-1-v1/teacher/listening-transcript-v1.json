@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "teacher-listening-transcript.v1",
+  "package": "toefl-exercise-package-1",
+  "source": {
+    "kind": "local-asr-pilot",
+    "label": "ConTEFL 1161 native clip transcript — pilot draft",
+    "note": "Owner-authorized classroom pilot. Listening key is provisional, adjudicated against native local-STT transcript and original options. Source wording/speaker labels may need teacher correction; no publisher-authenticated full key or score conversion is claimed. Future corrections use a new immutable revision.",
+    "url": "https://www.scribd.com/document/740655412/LISTENING-final"
+  },
+  "groups": [
+    {
+      "id": "part-a-1",
+      "type": "question",
+      "questions": [
+        1,
+        1
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Pardon me, miss. Do you have change for a dollar? I'm afraid not. You'll have to ask someone else."
+        }
+      ]
+    },
+    {
+      "id": "part-a-2",
+      "type": "question",
+      "questions": [
+        2,
+        2
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Do you know Jean's phone number? Try calling Kathy."
+        }
+      ]
+    },
+    {
+      "id": "part-a-3",
+      "type": "question",
+      "questions": [
+        3,
+        3
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "How was the weather for your hiking trip last Saturday? It drizzled in the morning, but got sunny in the afternoon."
+        }
+      ]
+    },
+    {
+      "id": "part-a-4",
+      "type": "question",
+      "questions": [
+        4,
+        4
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I've had this cold for two weeks now and I can't seem to get rid of it. Have you tried taking large doses of vitamin C?"
+        }
+      ]
+    },
+    {
+      "id": "part-a-5",
+      "type": "question",
+      "questions": [
+        5,
+        5
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Did you get the tickets for the concert tomorrow? Sorry. They were sold out."
+        }
+      ]
+    },
+    {
+      "id": "part-a-6",
+      "type": "question",
+      "questions": [
+        6,
+        6
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Do you know anybody who might want to buy my typewriter? It's pretty old, but it still works. How much do you want for it?"
+        }
+      ]
+    },
+    {
+      "id": "part-a-7",
+      "type": "question",
+      "questions": [
+        7,
+        7
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "If this snowstorm gets any worse, the police will have to close Route 27. Better keep the radio on."
+        }
+      ]
+    },
+    {
+      "id": "part-a-8",
+      "type": "question",
+      "questions": [
+        8,
+        8
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I need to be in the city by 9 a.m. to get to a 9.30 doctor's appointment. Do you think I should take the bus or the train? Let's see. The bus doesn't arrive till 9.45. Oh, but the train gets in at quarter two nine."
+        }
+      ]
+    },
+    {
+      "id": "part-a-9",
+      "type": "question",
+      "questions": [
+        9,
+        9
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "There were so many people at Kate's party. I can't believe the number of friends she has. It's really no surprise. She was extremely popular even when she was a child."
+        }
+      ]
+    },
+    {
+      "id": "part-a-10",
+      "type": "question",
+      "questions": [
+        10,
+        10
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Jeff's a good roommate, but I'm tired of washing the dishes he leaves in the sink. You really ought to speak up about it."
+        }
+      ]
+    },
+    {
+      "id": "part-a-11",
+      "type": "question",
+      "questions": [
+        11,
+        11
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Are you sure you can't join us for the picnic? It'll be a lot of fun, and everyone from the office will be there. I've got the stick around home, the delivery service called, and my TV should arrive this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "part-a-12",
+      "type": "question",
+      "questions": [
+        12,
+        12
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "We'll be needing more computer paper soon. Could you take care of that right away? I put the order through last week. It should be in any day now."
+        }
+      ]
+    },
+    {
+      "id": "part-a-13",
+      "type": "question",
+      "questions": [
+        13,
+        13
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "The box warned that you need to do some assembly yourself, but I've spent all afternoon trying to put this bookcase together. I know what you mean. The last time I tried to assemble a bookcase, I almost gave up."
+        }
+      ]
+    },
+    {
+      "id": "part-a-14",
+      "type": "question",
+      "questions": [
+        14,
+        14
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I didn't know it got so hot here in summer. Hot? This is nothing compared to summertime in Florida."
+        }
+      ]
+    },
+    {
+      "id": "part-a-15",
+      "type": "question",
+      "questions": [
+        15,
+        15
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Would you like to see a movie with me tonight? I'd like to, but I have to hit the books."
+        }
+      ]
+    },
+    {
+      "id": "part-a-16",
+      "type": "question",
+      "questions": [
+        16,
+        16
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Did you give the cashier five dollars for the hamburgers? No, I had Jack do it."
+        }
+      ]
+    },
+    {
+      "id": "part-a-17",
+      "type": "question",
+      "questions": [
+        17,
+        17
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Professor Jones, would you like to come to dinner at our dorm tomorrow? We're trying to get to know the faculty. If only you'd asked me earlier, I just accepted a speaking engagement."
+        }
+      ]
+    },
+    {
+      "id": "part-a-18",
+      "type": "question",
+      "questions": [
+        18,
+        18
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "We had a great time the other night. You should have come. I just wasn't in the mood for dancing."
+        }
+      ]
+    },
+    {
+      "id": "part-a-19",
+      "type": "question",
+      "questions": [
+        19,
+        19
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "what have you heard about professor smith i'm thinking of taking an advanced engineering course with him you really should one of his articles just won some sort of award and i heard he's always publishing something in the journal"
+        }
+      ]
+    },
+    {
+      "id": "part-a-20",
+      "type": "question",
+      "questions": [
+        20,
+        20
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I can't believe my phone bill. This is the second month in a row. It's been over a hundred dollars. Maybe you should start writing down all your long-distance calls and keep that next to the phone as a reminder."
+        }
+      ]
+    },
+    {
+      "id": "part-a-21",
+      "type": "question",
+      "questions": [
+        21,
+        21
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "All I can turn in today is my chemistry homework. Is everything all right? You usually have everything completed on time."
+        }
+      ]
+    },
+    {
+      "id": "part-a-22",
+      "type": "question",
+      "questions": [
+        22,
+        22
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Professor Cohen, would it be all right if I left class early today? I have a dentist appointment. That's not a problem."
+        }
+      ]
+    },
+    {
+      "id": "part-a-23",
+      "type": "question",
+      "questions": [
+        23,
+        23
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Look what was stuck behind the drawer. What is it?"
+        }
+      ]
+    },
+    {
+      "id": "part-a-24",
+      "type": "question",
+      "questions": [
+        24,
+        24
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I wouldn't want to have gone through this last week without air conditioning. It's been so muggy. Really? I've made do quite well with a window fan."
+        }
+      ]
+    },
+    {
+      "id": "part-a-25",
+      "type": "question",
+      "questions": [
+        25,
+        25
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "How did your interview for the summer internship go? Okay, I guess. It's down to three of us that the other two are seniors and better qualified."
+        }
+      ]
+    },
+    {
+      "id": "part-a-26",
+      "type": "question",
+      "questions": [
+        26,
+        26
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "We'll never get into the movie at this rate.\" The line will start moving in a minute."
+        }
+      ]
+    },
+    {
+      "id": "part-a-27",
+      "type": "question",
+      "questions": [
+        27,
+        27
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Do I have to check in two hours before departure? You do for overseas flights."
+        }
+      ]
+    },
+    {
+      "id": "part-a-28",
+      "type": "question",
+      "questions": [
+        28,
+        28
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "I've heard that the university is changing the number of required credits. When it goes into effect, though, is still a mystery."
+        }
+      ]
+    },
+    {
+      "id": "part-a-29",
+      "type": "question",
+      "questions": [
+        29,
+        29
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "My friend Alice spent her whole weekend helping me prepare for my sociology exam. There aren't many people who would put themselves out like that."
+        }
+      ]
+    },
+    {
+      "id": "part-a-30",
+      "type": "question",
+      "questions": [
+        30,
+        30
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Shall I return this almanac to the reference desk? I want to check a few dates first."
+        }
+      ]
+    },
+    {
+      "id": "group-31-34",
+      "type": "conversation",
+      "questions": [
+        31,
+        34
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Questions 31 through 34. Listen to a conversation between two college students. Cindy, have you heard the news? No, Steve. What do you mean? You know all the classes we missed because of the snow. Uh-oh. Yep. We're going to have to make them up, and the dean says it will have to be during spring break. Steve, we have our vacation all set. What are we going to do? Do the others know? I don't know, but I certainly can't afford to miss five days of classes this semester. But I really don't want to cancel our trip. All of us have already made our plane reservations. I can try to call the travel agency. Maybe they can refund our money. But before we do anything, we need to speak with our professors. You think they'll excuse us from class? Probably not. But I was talking to Kevin this morning, and he said that one of his professors told him that they could make up the class at a different time. Wow! That's great! Which professor was it? I don't know. But we're going to have to speak to all of them anyway. Why didn't they add extra days at the end of the semester before summer classes? Because of the graduation date, which can't be changed. Are other colleges around here doing the same thing? I would imagine so. It's been such a bad winter and we've missed too many classes. We do really need to make them up. I know, I know. I was just really looking forward to this vacation. The idea of the sun and the beach. Oh look, there's Professor Hampton right now. Come on, let's go talk to her."
+        }
+      ]
+    },
+    {
+      "id": "group-35-37",
+      "type": "conversation",
+      "questions": [
+        35,
+        37
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned ASR draft)",
+          "text": "Questions 35 through 37. Listen to two students talking. Hey, Christine. Remember how we were complaining that we wanted to see the drama series but couldn't afford the tickets? I found a solution. Yeah, won the lottery, huh? Uh-uh. But seriously, I did find a way for us to see all the plays and we don't have to pay a cent. Come on, Jim. That's impossible. No, really we can. I called Stanhope Theatre to ask if they had student discounts. They didn't, but they did have another suggestion. What's that? The man there told me they just lost four of their ushers, so they have openings. Really? Yeah! You don't get paid, but you do get to stand in the back and watch the play after you've helped everyone find their seats. No seat, but a good view. Then during intermission, you help sell refreshments. But Jim, each play is performed on six nights. Can we make that big a commitment? We don't have to. That's the best part. They have enough ushers so that each person works only two nights at the same play. I never imagined we'd be able to see the whole series. Let's take a look at the schedule right now."
+        }
+      ]
+    },
+    {
+      "id": "group-38-41",
+      "type": "talk",
+      "questions": [
+        38,
+        41
+      ],
+      "segments": [
+        {
+          "speaker": "Speaker (ASR draft)",
+          "text": "Questions 38-41 Listen to a park ranger talk to a group of campers. I know you're anxious to get your permits and get started, but there are just a few things I'd like to mention that might help you avoid trouble during your stay. First of all, make sure you carry adequate water. You'll need it if you're hiking, especially in this heat. A good rule of thumb is to bring one gallon per person per day this time of year. Don't try to rely on the park's natural springs to supply all your water needs. and please do not use soap in the springs. It's your responsibility to protect the park's natural features. For those of you staying beyond the weekend, make sure that you set up camp well away from dry creek beds. We may get some heavy rainfall, and those creek beds could quickly become filled with water, and you and all your equipment might end up washed downstream. When you pick up your permits, you'll also get a park services booklet. It'll tell you everything you need to know about the hiking trails. miles. They vary in length, of course, but most of them are under five miles, relatively easy day hikes. Remember, if you're hiking solo, make sure you let someone know you're going and when they can expect you back. And for your own safety, we recommend that you not climb rock faces. A lot of the rock throughout the park is very unstable. One final word. Watch out for poisonous snakes. Rattlesnake activity is at its peak this time of year, especially at night. For your own good, we recommend wearing protective clothing and carry a flashlight after dark."
+        }
+      ]
+    },
+    {
+      "id": "group-42-45",
+      "type": "talk",
+      "questions": [
+        42,
+        45
+      ],
+      "segments": [
+        {
+          "speaker": "Speaker (ASR draft)",
+          "text": "Questions 42 through 45. Listen to part of a history lecture. Last week we talked about Ann Bradstreet and the role of women in the Puritan colonies. Today, I want to talk about some other women who have contributed to American history, some famous and some not so famous. The first woman I'd like to talk about is Molly Pitcher. Those of you who are familiar with the name may know her as the hero of the American Revolution. But in fact, there never was a woman named Molly Pitcher. Her real name was actually Mary Ludwig Hayes. She got the nickname Molly Pitcher for her acts of bravery during the Revolutionary War. As the story goes, when Mary's or Molly's husband John Hayes enlisted in the artillery, Mary followed, like many other wives did. She helped out doing washing and cooking for the soldiers. She was known to be a pretty unusual woman. She smoked a pipe and chewed tobacco. Anyway, in the summer of 1778, at the Battle of Monmouth, it was a blistering hot day, maybe over a hundred degrees, and fifty soldiers died of thirst during the battle. Molly wasn't content to stay back at camp. Instead, she ran through gunshots and cannon fire, carrying water in pitchers from a small stream out to the thirsty American soldiers. The relief that she brought with her pitchers of water gave her the legendary nickname Molly Pitcher. The story also says that she continued to load and fire her husband's cannon after he was wounded. They say she was so well-liked by the other soldiers that they called her Sergeant Molly. In fact, legend has it that George Washington himself gave her the special military title."
+        }
+      ]
+    },
+    {
+      "id": "group-46-50",
+      "type": "talk",
+      "questions": [
+        46,
+        50
+      ],
+      "segments": [
+        {
+          "speaker": "Speaker (ASR draft)",
+          "text": "Questions 46 through 50. Listen to part of a lecture on child psychology. Today we're going to talk about shyness and discuss recent research on ways to help children learn to interact socially. Many people consider themselves shy. In fact, 40 percent of the people who took part in our survey said they were shy. That's two out of every five people. And there are studies to indicate that the tendency towards shyness may be inherited. But just because certain children are timid doesn't mean they are doomed to be shy forever. There are things parents, teachers, and the children themselves can do to overcome this tendency and even to prevent it. One researcher found that if parents gently push their shy children to try new things, they can help these children become less afraid and less inhibited. Another way to help shy children is to train them in social skills. For example, there are special training groups where children are taught things like looking at other children while talking to them, talking about other people's interests and even smiling. These groups have been very successful at giving shy children a place to feel safe and accepted and at building up their self-esteem."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": 1,
+      "groupId": "part-a-1",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 2,
+      "groupId": "part-a-2",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 3,
+      "groupId": "part-a-3",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 4,
+      "groupId": "part-a-4",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 5,
+      "groupId": "part-a-5",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 6,
+      "groupId": "part-a-6",
+      "questionCue": "What does the woman want to know?"
+    },
+    {
+      "question": 7,
+      "groupId": "part-a-7",
+      "questionCue": "What does the man suggest they do?"
+    },
+    {
+      "question": 8,
+      "groupId": "part-a-8",
+      "questionCue": "What does the man suggest the woman do?"
+    },
+    {
+      "question": 9,
+      "groupId": "part-a-9",
+      "questionCue": "What does the man say about Kate?"
+    },
+    {
+      "question": 10,
+      "groupId": "part-a-10",
+      "questionCue": "What does the woman suggest the man do?"
+    },
+    {
+      "question": 11,
+      "groupId": "part-a-11",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 12,
+      "groupId": "part-a-12",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 13,
+      "groupId": "part-a-13",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 14,
+      "groupId": "part-a-14",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 15,
+      "groupId": "part-a-15",
+      "questionCue": "What will the woman probably do?"
+    },
+    {
+      "question": 16,
+      "groupId": "part-a-16",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 17,
+      "groupId": "part-a-17",
+      "questionCue": "What will Professor Jones do tomorrow night?"
+    },
+    {
+      "question": 18,
+      "groupId": "part-a-18",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 19,
+      "groupId": "part-a-19",
+      "questionCue": "what does the woman say about the professor"
+    },
+    {
+      "question": 20,
+      "groupId": "part-a-20",
+      "questionCue": "What does the woman suggest the man do?"
+    },
+    {
+      "question": 21,
+      "groupId": "part-a-21",
+      "questionCue": "What does the woman imply about the man?"
+    },
+    {
+      "question": 22,
+      "groupId": "part-a-22",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 23,
+      "groupId": "part-a-23",
+      "questionCue": "What does the man want to know?"
+    },
+    {
+      "question": 24,
+      "groupId": "part-a-24",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 25,
+      "groupId": "part-a-25",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 26,
+      "groupId": "part-a-26",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 27,
+      "groupId": "part-a-27",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 28,
+      "groupId": "part-a-28",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 29,
+      "groupId": "part-a-29",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 30,
+      "groupId": "part-a-30",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 31,
+      "groupId": "group-31-34",
+      "questionCue": "Why are the man and woman upset?"
+    },
+    {
+      "question": 32,
+      "groupId": "group-31-34",
+      "questionCue": "What can be inferred about the man's and woman's vacation?"
+    },
+    {
+      "question": 33,
+      "groupId": "group-31-34",
+      "questionCue": "Why can't the semester be extended?"
+    },
+    {
+      "question": 34,
+      "groupId": "group-31-34",
+      "questionCue": "Why can't the man miss classes?"
+    },
+    {
+      "question": 35,
+      "groupId": "group-35-37",
+      "questionCue": "Why did Christine and Jim think they would not be able to see the drama series?"
+    },
+    {
+      "question": 36,
+      "groupId": "group-35-37",
+      "questionCue": "What did Jim learn when he called the theater?"
+    },
+    {
+      "question": 37,
+      "groupId": "group-35-37",
+      "questionCue": "At the end of their conversation, how does Christine feel about Jim's solution?"
+    },
+    {
+      "question": 38,
+      "groupId": "group-38-41",
+      "questionCue": "What is the main purpose of the talk?"
+    },
+    {
+      "question": 39,
+      "groupId": "group-38-41",
+      "questionCue": "What does the speaker tell hikers about drinking water?"
+    },
+    {
+      "question": 40,
+      "groupId": "group-38-41",
+      "questionCue": "What information does the Park Services Booklet contain?"
+    },
+    {
+      "question": 41,
+      "groupId": "group-38-41",
+      "questionCue": "What does the speaker say about rattlesnakes?"
+    },
+    {
+      "question": 42,
+      "groupId": "group-42-45",
+      "questionCue": "The lecturer is speaking about what subject?"
+    },
+    {
+      "question": 43,
+      "groupId": "group-42-45",
+      "questionCue": "Why was Mary at the Battle of Monmouth?"
+    },
+    {
+      "question": 44,
+      "groupId": "group-42-45",
+      "questionCue": "Why was Mary considered an unusual woman?"
+    },
+    {
+      "question": 45,
+      "groupId": "group-42-45",
+      "questionCue": "How did Mary Hayes earn her nickname?"
+    },
+    {
+      "question": 46,
+      "groupId": "group-46-50",
+      "questionCue": "What is the lecture mostly about?"
+    },
+    {
+      "question": 47,
+      "groupId": "group-46-50",
+      "questionCue": "What does the speaker say about shyness?"
+    },
+    {
+      "question": 48,
+      "groupId": "group-46-50",
+      "questionCue": "According to the speaker, which people are most likely to be shy?"
+    },
+    {
+      "question": 49,
+      "groupId": "group-46-50",
+      "questionCue": "According to the speaker, what should parents of shy children do?"
+    },
+    {
+      "question": 50,
+      "groupId": "group-46-50",
+      "questionCue": "What might the group sessions help shy children do?"
+    }
+  ]
+}

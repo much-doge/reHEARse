@@ -1,0 +1,3232 @@
+{
+  "listening": [
+    {
+      "number": 1,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She didn't understand the man.",
+        "B": "She gave the dollar to someone else.",
+        "C": "She's unable to help the man.",
+        "D": "She's afraid to spend all her money."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 2,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "Kathy probably knows Jean's number.",
+        "B": "Kathy has recently telephoned.",
+        "C": "Kathy and Jean have the same phone number.",
+        "D": "Kathy was trying to call Jean."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 3,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "The weather was miserable all day.",
+        "B": "She got a sunburn.",
+        "C": "The hiking trip was Sunday afternoon.",
+        "D": "The weather improved in the afternoon."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 4,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "The man hasn't gone out for two weeks.",
+        "B": "The vitamin C that the man took wasn't effective.",
+        "C": "The man didn't try to get rid of his cold.",
+        "D": "The man should try vitamin C as a treatment."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 5,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He changed his mind about going to the concert.",
+        "B": "The concert will be held outside.",
+        "C": "There were no more seats left.",
+        "D": "He didn't have enough money to buy tickets."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 6,
+      "prompt": "What does the woman want to know?",
+      "options": {
+        "A": "What kind of typewriter it is.",
+        "B": "Why the man wants to sell the typewriter.",
+        "C": "What price the man is asking.",
+        "D": "How old the typewriter is."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 7,
+      "prompt": "What does the man suggest they do?",
+      "options": {
+        "A": "Listen to the radio report.",
+        "B": "Get off Route 27.",
+        "C": "Change the radio station.",
+        "D": "Stop worrying about the weather."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 8,
+      "prompt": "What does the man suggest the woman do?",
+      "options": {
+        "A": "Reschedule her appointment.",
+        "B": "Travel by bus.",
+        "C": "Meet him at the bus station.",
+        "D": "Take the train to the city."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 9,
+      "prompt": "What does the man say about Kate?",
+      "options": {
+        "A": "Kate enjoys entertaining children.",
+        "B": "Many people have always liked Kate.",
+        "C": "A group of friends arranged a surprise party for Kate.",
+        "D": "Kate wasn't expecting so many people at her party."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 10,
+      "prompt": "What does the woman suggest the man do?",
+      "options": {
+        "A": "Tell Jeff he's a good roommate.",
+        "B": "Talk louder next time.",
+        "C": "Express his annoyance to Jeff.",
+        "D": "Put the dishes away."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 11,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He's unable to go to the picnic.",
+        "B": "He’ll join the woman in the afternoon.",
+        "C": "He needs to deliver a television this afternoon.",
+        "D": "He's going home after the picnic."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 12,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He should have ordered the paper last week.",
+        "B": "The paper supply was used up very quickly.",
+        "C": "The paper will probably arrive soon.",
+        "D": "He ran out of paper last week."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 13,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "Assembling a bookcase can be frustrating.",
+        "B": "She'll give the man her bookcase.",
+        "C": "She'll help the man assemble his bookcase.",
+        "D": "The man should have listened to her warning."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 14,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He thinks the summers are warmer in Florida.",
+        "B": "He doesn't want to do much when it's hot.",
+        "C": "He wishes he were in Florida.",
+        "D": "He's never experienced weather this hot."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 15,
+      "prompt": "What will the woman probably do?",
+      "options": {
+        "A": "Edit a book.",
+        "B": "Go to a movie.",
+        "C": "Study for class.",
+        "D": "Go to bed early."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 16,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She paid for the hamburgers with a check.",
+        "B": "Jack paid for the hamburgers.",
+        "C": "Jack gave her some money.",
+        "D": "The cashier gave her a check for five dollars."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 17,
+      "prompt": "What will Professor Jones do tomorrow night?",
+      "options": {
+        "A": "Take the students to dinner.",
+        "B": "Listen to a lecture.",
+        "C": "Give a speech.",
+        "D": "Meet students in a dormitory."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 18,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He was too busy to go dancing.",
+        "B": "He didn't have a good time at the dance.",
+        "C": "He doesn't know how to dance.",
+        "D": "He didn’t feel like going dancing."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 19,
+      "prompt": "what does the woman say about the professor",
+      "options": {
+        "A": "His classes are very difficult.",
+        "B": "His work is well respected.",
+        "C": "He will publish a book soon.",
+        "D": "He is no longer teaching."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 20,
+      "prompt": "What does the woman suggest the man do?",
+      "options": {
+        "A": "Check his phone bill again.",
+        "B": "Write letters instead of calling.",
+        "C": "Keep the phone bill next to the phone.",
+        "D": "Keep a record of his phone calls."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 21,
+      "prompt": "What does the woman imply about the man?",
+      "options": {
+        "A": "He usually turns in his assignments late.",
+        "B": "He didn’t have time to complete everything.",
+        "C": "He is usually a conscientious student.",
+        "D": "He usually completes only his chemistry work on time."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 22,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She wants the man to stay for the entire class.",
+        "B": "The man has permission to leave early.",
+        "C": "She's concerned about the man's health.",
+        "D": "The man can change his appointment."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 23,
+      "prompt": "What does the man want to know?",
+      "options": {
+        "A": "What the contents of the drawer are.",
+        "B": "What happened next.",
+        "C": "What the woman just said.",
+        "D": "What the woman found."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 24,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He's going to buy a window fan.",
+        "B": "He's surprised by the weather forecast.",
+        "C": "He hasn't been uncomfortable.",
+        "D": "The woman's air conditioning can be repaired."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 25,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "Her interview wasn't successful.",
+        "B": "There are only three internships available.",
+        "C": "She's more qualified than the other candidates.",
+        "D": "There's a lot of competition for the job."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 26,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "They should go to a different movie.",
+        "B": "They should give up trying to see the movie.",
+        "C": "They will be entering the theater soon.",
+        "D": "They're too late to see the movie."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 27,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "Processing for overseas flights requires two hours.",
+        "B": "International flights take a minimum of two hours.",
+        "C": "The man's flight will depart in two hours.",
+        "D": "The man's flight was announced two hours ago."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 28,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "The effect of the change is a mystery.",
+        "B": "The number of credits required has increased.",
+        "C": "The change will not be very effective.",
+        "D": "The timing of the change is unknown."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 29,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "Not many people took the exam with Alice.",
+        "B": "Alice should have spent the weekend with another friend.",
+        "C": "Alice should have gotten help with the sociology exam.",
+        "D": "It was good of Alice to go to that much trouble."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 30,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She needs to check her calendar.",
+        "B": "She hasn't finished with the book.",
+        "C": "The reference material is out-of-date.",
+        "D": "She has already returned the almanac."
+      },
+      "part": "A",
+      "sourcePage": 0
+    },
+    {
+      "number": 31,
+      "prompt": "Why are the man and woman upset?",
+      "options": {
+        "A": "They may not be able to take their vacation.",
+        "B": "It may snow during their vacation.",
+        "C": "They are going to need more money.",
+        "D": "They may miss graduation."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 32,
+      "prompt": "What can be inferred about the man's and woman's vacation?",
+      "options": {
+        "A": "They are going skiing.",
+        "B": "Their plans include other friends.",
+        "C": "They will drive together.",
+        "D": "Their reservations have been canceled."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 33,
+      "prompt": "Why can't the semester be extended?",
+      "options": {
+        "A": "Because of the possibility of bad weather.",
+        "B": "Because of the faculty’s contracts.",
+        "C": "Because of the summer schedule of classes.",
+        "D": "Because of the date for graduation."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 34,
+      "prompt": "Why can't the man miss classes?",
+      "options": {
+        "A": "He might lose his financial aid.",
+        "B": "He doesn’t want to attend summer classes.",
+        "C": "He had already missed too many.",
+        "D": "He’s afraid he might not graduate."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 35,
+      "prompt": "Why did Christine and Jim think they would not be able to see the drama series?",
+      "options": {
+        "A": "They had to work during the performances.",
+        "B": "They couldn’t find time.",
+        "C": "They couldn’t afford to go.",
+        "D": "The tickets were sold out."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 36,
+      "prompt": "What did Jim learn when he called the theater?",
+      "options": {
+        "A": "The performances have been rescheduled.",
+        "B": "Student discount tickets are available.",
+        "C": "Prices for all tickets have been reduced.",
+        "D": "It’s possible to see the plays without charge."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 37,
+      "prompt": "At the end of their conversation, how does Christine feel about Jim's solution?",
+      "options": {
+        "A": "She doubts it will work.",
+        "B": "She thinks they don’t have enough time.",
+        "C": "She’s enthusiastic about it.",
+        "D": "She’s happy to get so much money."
+      },
+      "part": "B",
+      "sourcePage": 0
+    },
+    {
+      "number": 38,
+      "prompt": "What is the main purpose of the talk?",
+      "options": {
+        "A": "To instruct campers how to use their equipment.",
+        "B": "To provide park visitors with safety information.",
+        "C": "To give directions to camping areas.",
+        "D": "To encourage people to visit the park."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 39,
+      "prompt": "What does the speaker tell hikers about drinking water?",
+      "options": {
+        "A": "They should carry plenty of water with them.",
+        "B": "Drinking from the natural springs is prohibited.",
+        "C": "The park service will supply a gallon of water per person.",
+        "D": "The natural springs are polluted with soap."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 40,
+      "prompt": "What information does the Park Services Booklet contain?",
+      "options": {
+        "A": "The types of permits available this time of year.",
+        "B": "A description of the park’s natural features.",
+        "C": "A list of recommended clothing and equipment.",
+        "D": "The location of hiking trails throughout the park."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 41,
+      "prompt": "What does the speaker say about rattlesnakes?",
+      "options": {
+        "A": "They are most often sighted on rock formations.",
+        "B": "They are a protected species.",
+        "C": "They are very active this time of year.",
+        "D": "They are attracted to flashlights."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 42,
+      "prompt": "The lecturer is speaking about what subject?",
+      "options": {
+        "A": "Famous battles of the American Revolution.",
+        "B": "Women in American history.",
+        "C": "Nicknames of famous Americans.",
+        "D": "Military strategies of the American colonists."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 43,
+      "prompt": "Why was Mary at the Battle of Monmouth?",
+      "options": {
+        "A": "She enlisted in the artillery.",
+        "B": "She was hired as a nurse.",
+        "C": "She accompanied her husband.",
+        "D": "She was recruited by George Washington."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 44,
+      "prompt": "Why was Mary considered an unusual woman?",
+      "options": {
+        "A": "She didn’t know how to cook.",
+        "B": "She smoked a pipe.",
+        "C": "She was the first female sergeant.",
+        "D": "She repaired cannons."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 45,
+      "prompt": "How did Mary Hayes earn her nickname?",
+      "options": {
+        "A": "She sketched pictures of battle scenes.",
+        "B": "She fired a cannon during battle.",
+        "C": "She brought pitchers of water to soldiers.",
+        "D": "She did washing for the soldiers."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 46,
+      "prompt": "What is the lecture mostly about?",
+      "options": {
+        "A": "Showing children how to behave.",
+        "B": "Helping children overcome shyness.",
+        "C": "Several causes of childhood shyness.",
+        "D": "How timid children become shy adults."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 47,
+      "prompt": "What does the speaker say about shyness?",
+      "options": {
+        "A": "Few people think that they are shy.",
+        "B": "Hardly anyone overcomes shyness.",
+        "C": "Few psychologists treat shyness.",
+        "D": "Almost half of the people surveyed said they are shy."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 48,
+      "prompt": "According to the speaker, which people are most likely to be shy?",
+      "options": {
+        "A": "Those who have suffered childhood trauma.",
+        "B": "Those with shy parents.",
+        "C": "Those whose parents have pressured them to succeed.",
+        "D": "Those who have been trained in social skills."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 49,
+      "prompt": "According to the speaker, what should parents of shy children do?",
+      "options": {
+        "A": "Protect them from other children.",
+        "B": "Force them to smile.",
+        "C": "Persuade them to try new things.",
+        "D": "Accept them as they are."
+      },
+      "part": "C",
+      "sourcePage": 0
+    },
+    {
+      "number": 50,
+      "prompt": "What might the group sessions help shy children do?",
+      "options": {
+        "A": "Become more sociable.",
+        "B": "Become inhibited.",
+        "C": "Be more introspective.",
+        "D": "Think logically."
+      },
+      "part": "C",
+      "sourcePage": 0
+    }
+  ],
+  "structure": {
+    "completion": [
+      {
+        "number": 1,
+        "prompt": "In 1879, _____, Alice Freeman Palmer became head of the history department at Wellesley College.",
+        "options": {
+          "A": "twenty-four years",
+          "B": "at the age of twenty-four",
+          "C": "age twenty-four",
+          "D": "of twenty-four years"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 2,
+        "prompt": "The United States spends more money on advertising _____ country in the world.",
+        "options": {
+          "A": "other",
+          "B": "other than",
+          "C": "than any other",
+          "D": "while other"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 3,
+        "prompt": "Penicilin, probably _____, came into widespread use after the Second World War.",
+        "options": {
+          "A": "an antibiotic of known",
+          "B": "was known the antibiotic",
+          "C": "the best-known antibiotic",
+          "D": "known best antibiotic"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 4,
+        "prompt": "Although Emily Dickinson is now a well-known American poet, only seven of her poems _____ while she was alive.",
+        "options": {
+          "A": "publishing",
+          "B": "to publish",
+          "C": "have published",
+          "D": "were published"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 5,
+        "prompt": "Thomas Jefferson served as president of the American Philosophical Society, an organization that encouraged _____ of scientific and intellectual research.",
+        "options": {
+          "A": "ranging wide",
+          "B": "a wide range",
+          "C": "which ranged widely",
+          "D": "a widely ranging"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 6,
+        "prompt": "Part of the Great Plains, Kansas is famous for _____ fields of wheat.",
+        "options": {
+          "A": "its seemingly endless",
+          "B": "it seems endless",
+          "C": "it is seemingly endless",
+          "D": "it is endless it seems"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 7,
+        "prompt": "Skimming along the surface of the ocean or rising from its depth like delicate balloons, _____ to their aquatic habitat.",
+        "options": {
+          "A": "the perfect adaptation of jellyfish",
+          "B": "jellyfish are perfectly adapted",
+          "C": "jellyfish are adapted to perfectly",
+          "D": "and the adaptation is perfect for jellyfish"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 8,
+        "prompt": "The sidereal day is the period _____ the Earth completes one rotation on its axis.",
+        "options": {
+          "A": "when does it",
+          "B": "while it",
+          "C": "during which",
+          "D": "in that"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 9,
+        "prompt": "_____ rainfall in the desert is low, it is one of the most important climatic factors in the formation of desert erosion features.",
+        "options": {
+          "A": "Although",
+          "B": "Why",
+          "C": "Despite",
+          "D": "Due to"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 10,
+        "prompt": "A strong swimmer, _____.",
+        "options": {
+          "A": "that fish and seal are eaten chiefly by the polar bear",
+          "B": "the polar bear eats chiefly fish and seal",
+          "C": "the polar bear eating chiefly fish and seal",
+          "D": "eating fish and seal chiefly by the polar bear"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 11,
+        "prompt": "Helicopters can rise or descend vertically, hover, and move forward, backward, _____.",
+        "options": {
+          "A": "they move laterally",
+          "B": "and are lateral",
+          "C": "or lateral motion",
+          "D": "or laterally"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 12,
+        "prompt": "The Dallas Theater Center presents plays in two buildings, _____ was designed by the internationally renowned architect, Frank Lloyd Wright.",
+        "options": {
+          "A": "which",
+          "B": "which one",
+          "C": "that which",
+          "D": "one of which"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 13,
+        "prompt": "_____ stem from the everyday life of common people, the most popular themes are love, jealousy, revenge, disaster, and adventure.",
+        "options": {
+          "A": "Because folk ballads",
+          "B": "There are folk ballads",
+          "C": "With folk ballads",
+          "D": "Folk ballads to"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 14,
+        "prompt": "_____ around us gives us vital information about our environment.",
+        "options": {
+          "A": "The sounds are heard",
+          "B": "That the hearing of sounds",
+          "C": "Hearing the sounds",
+          "D": "Whatever the sounds are heard"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 15,
+        "prompt": "Located in Boston, _____ in the United States was founded in 1852.",
+        "options": {
+          "A": "the first public library was free",
+          "B": "the first free public library",
+          "C": "was the first free public library",
+          "D": "where the first free public library was"
+        },
+        "sourcePage": 0
+      }
+    ],
+    "errorIdentification": [
+      {
+        "number": 16,
+        "prompt": "A goose's neck is a little longer that than of a duck, and not so gracefully curved as a swan's.",
+        "tokens": [
+          {
+            "text": "A goose's neck is "
+          },
+          {
+            "text": "a little",
+            "choice": "A"
+          },
+          {
+            "text": " longer "
+          },
+          {
+            "text": "that than",
+            "choice": "B"
+          },
+          {
+            "text": " of a duck, "
+          },
+          {
+            "text": "and not",
+            "choice": "C"
+          },
+          {
+            "text": " so "
+          },
+          {
+            "text": "gracefully",
+            "choice": "D"
+          },
+          {
+            "text": " curved as a swan's."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "a little",
+          "B": "that than",
+          "C": "and not",
+          "D": "gracefully"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 17,
+        "prompt": "The introduction of new species of plants into the Hawaiian islands offers an opportunity to study the responsively of a natural system to stress.",
+        "tokens": [
+          {
+            "text": "The introduction "
+          },
+          {
+            "text": "of new",
+            "choice": "A"
+          },
+          {
+            "text": " species of plants into the Hawaiian islands "
+          },
+          {
+            "text": "offers",
+            "choice": "B"
+          },
+          {
+            "text": " an opportunity to study the "
+          },
+          {
+            "text": "responsively",
+            "choice": "C"
+          },
+          {
+            "text": " of a natural "
+          },
+          {
+            "text": "system",
+            "choice": "D"
+          },
+          {
+            "text": " to stress."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "of new",
+          "B": "offers",
+          "C": "responsively",
+          "D": "system"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 18,
+        "prompt": "At 1939, television programs were being broadcast in the United States,and the World's Fair of that year featured demonstrations of this advance in technology.",
+        "tokens": [
+          {
+            "text": "At",
+            "choice": "A"
+          },
+          {
+            "text": " 1939, television "
+          },
+          {
+            "text": "programs",
+            "choice": "B"
+          },
+          {
+            "text": " were being broadcast in the United States,"
+          },
+          {
+            "text": "and",
+            "choice": "C"
+          },
+          {
+            "text": " the World's Fair of that year "
+          },
+          {
+            "text": "featured",
+            "choice": "D"
+          },
+          {
+            "text": " demonstrations of this advance in technology."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "At",
+          "B": "programs",
+          "C": "and",
+          "D": "featured"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 19,
+        "prompt": "Nathaniel Hawthorne often complained of how few material his life provided for his fiction.",
+        "tokens": [
+          {
+            "text": "Nathaniel Hawthorne "
+          },
+          {
+            "text": "often",
+            "choice": "A"
+          },
+          {
+            "text": " complained of how "
+          },
+          {
+            "text": "few",
+            "choice": "B"
+          },
+          {
+            "text": " material his life "
+          },
+          {
+            "text": "provided",
+            "choice": "C"
+          },
+          {
+            "text": " for his "
+          },
+          {
+            "text": "fiction",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "often",
+          "B": "few",
+          "C": "provided",
+          "D": "fiction"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 20,
+        "prompt": "The United States capital in Washington, D.C.,developed slow, assuming its present gracious aspect, with wide avenues and many parks, only in the twentieth century.",
+        "tokens": [
+          {
+            "text": "The United States capital in Washington, D.C.,developed "
+          },
+          {
+            "text": "slow",
+            "choice": "A"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "assuming",
+            "choice": "B"
+          },
+          {
+            "text": " its "
+          },
+          {
+            "text": "present",
+            "choice": "C"
+          },
+          {
+            "text": " gracious aspect, with "
+          },
+          {
+            "text": "wide",
+            "choice": "D"
+          },
+          {
+            "text": " avenues and many parks, only in the twentieth century."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "slow",
+          "B": "assuming",
+          "C": "present",
+          "D": "wide"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 21,
+        "prompt": "Soapberry trees and shrubs thrive in tropical regions, and being ornamental plants in California and Florida.",
+        "tokens": [
+          {
+            "text": "Soapberry trees and shrubs "
+          },
+          {
+            "text": "thrive",
+            "choice": "A"
+          },
+          {
+            "text": " in tropical "
+          },
+          {
+            "text": "regions",
+            "choice": "B"
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "being",
+            "choice": "C"
+          },
+          {
+            "text": " ornamental plants in California "
+          },
+          {
+            "text": "and",
+            "choice": "D"
+          },
+          {
+            "text": " Florida."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "thrive",
+          "B": "regions",
+          "C": "being",
+          "D": "and"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 22,
+        "prompt": "Throughout her length career, Grace Paley has been known for her ability to capture the distinct rhythms of New York speech in her short stories.",
+        "tokens": [
+          {
+            "text": "Throughout her "
+          },
+          {
+            "text": "length",
+            "choice": "A"
+          },
+          {
+            "text": " career, Grace Paley has been known for her "
+          },
+          {
+            "text": "ability",
+            "choice": "B"
+          },
+          {
+            "text": " to capture the "
+          },
+          {
+            "text": "distinct",
+            "choice": "C"
+          },
+          {
+            "text": " rhythms of New York "
+          },
+          {
+            "text": "speech",
+            "choice": "D"
+          },
+          {
+            "text": " in her short stories."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "length",
+          "B": "ability",
+          "C": "distinct",
+          "D": "speech"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 23,
+        "prompt": "Scientists usually character the disease leukemia as an overabundance of white blood cells in the bloodstream.",
+        "tokens": [
+          {
+            "text": "Scientists usually "
+          },
+          {
+            "text": "character",
+            "choice": "A"
+          },
+          {
+            "text": " the disease leukemia "
+          },
+          {
+            "text": "as",
+            "choice": "B"
+          },
+          {
+            "text": " an "
+          },
+          {
+            "text": "overabundance",
+            "choice": "C"
+          },
+          {
+            "text": " of white blood cells "
+          },
+          {
+            "text": "in the bloodstream",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "character",
+          "B": "as",
+          "C": "overabundance",
+          "D": "in the bloodstream"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 24,
+        "prompt": "Energy research, medicinal, tourism, and copper and molybdenum mining are important to the economy of Butte, Montana.",
+        "tokens": [
+          {
+            "text": "Energy research, "
+          },
+          {
+            "text": "medicinal",
+            "choice": "A"
+          },
+          {
+            "text": ", tourism, and copper and molybdenum "
+          },
+          {
+            "text": "mining",
+            "choice": "B"
+          },
+          {
+            "text": " are important "
+          },
+          {
+            "text": "to",
+            "choice": "C"
+          },
+          {
+            "text": " the "
+          },
+          {
+            "text": "economy",
+            "choice": "D"
+          },
+          {
+            "text": " of Butte, Montana."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "medicinal",
+          "B": "mining",
+          "C": "to",
+          "D": "economy"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 25,
+        "prompt": "The New Deal was President Franklin D. Roosevelt's program to pull the United States out the Great Depression in the 1930's.",
+        "tokens": [
+          {
+            "text": "The New Deal "
+          },
+          {
+            "text": "was",
+            "choice": "A"
+          },
+          {
+            "text": " President Franklin D. Roosevelt's "
+          },
+          {
+            "text": "program",
+            "choice": "B"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "to pull",
+            "choice": "C"
+          },
+          {
+            "text": " the United States "
+          },
+          {
+            "text": "out the",
+            "choice": "D"
+          },
+          {
+            "text": " Great Depression in the 1930's."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "was",
+          "B": "program",
+          "C": "to pull",
+          "D": "out the"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 26,
+        "prompt": "Anyone rowing a boat in a strong wind knows it is much easy to go with the wind than against it.",
+        "tokens": [
+          {
+            "text": "Anyone",
+            "choice": "A"
+          },
+          {
+            "text": " rowing a boat "
+          },
+          {
+            "text": "in a strong wind",
+            "choice": "B"
+          },
+          {
+            "text": " knows it is much "
+          },
+          {
+            "text": "easy",
+            "choice": "C"
+          },
+          {
+            "text": " to go with the wind than "
+          },
+          {
+            "text": "against it",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Anyone",
+          "B": "in a strong wind",
+          "C": "easy",
+          "D": "against it"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 27,
+        "prompt": "From the monitoring of earthquake waves it is evidence that the Earth's outer core is liquid, whereas the inner core is solid.",
+        "tokens": [
+          {
+            "text": "From",
+            "choice": "A"
+          },
+          {
+            "text": " the monitoring of earthquake waves "
+          },
+          {
+            "text": "it is evidence",
+            "choice": "B"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "that",
+            "choice": "C"
+          },
+          {
+            "text": " the Earth's outer core is liquid, "
+          },
+          {
+            "text": "whereas",
+            "choice": "D"
+          },
+          {
+            "text": " the inner core is solid."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "From",
+          "B": "it is evidence",
+          "C": "that",
+          "D": "whereas"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 28,
+        "prompt": "Dictionaries frequently explain the origin of the defined word, state its part of speech, and indication its correct use.",
+        "tokens": [
+          {
+            "text": "Dictionaries "
+          },
+          {
+            "text": "frequently",
+            "choice": "A"
+          },
+          {
+            "text": " explain "
+          },
+          {
+            "text": "the origin",
+            "choice": "B"
+          },
+          {
+            "text": " of the "
+          },
+          {
+            "text": "defined",
+            "choice": "C"
+          },
+          {
+            "text": " word, state its part of speech, and "
+          },
+          {
+            "text": "indication",
+            "choice": "D"
+          },
+          {
+            "text": " its correct use."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "frequently",
+          "B": "the origin",
+          "C": "defined",
+          "D": "indication"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 29,
+        "prompt": "The Caldecott Medal, awarded annual to the best illustrated children's book, is one award that identifies excellent books.",
+        "tokens": [
+          {
+            "text": "The Caldecott Medal, awarded "
+          },
+          {
+            "text": "annual",
+            "choice": "A"
+          },
+          {
+            "text": " to "
+          },
+          {
+            "text": "the best",
+            "choice": "B"
+          },
+          {
+            "text": " illustrated children's book, "
+          },
+          {
+            "text": "is",
+            "choice": "C"
+          },
+          {
+            "text": " one award that "
+          },
+          {
+            "text": "identifies",
+            "choice": "D"
+          },
+          {
+            "text": " excellent books."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "annual",
+          "B": "the best",
+          "C": "is",
+          "D": "identifies"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 30,
+        "prompt": "In the spring the woodcock builds a simple nest of leaves and grass in a dry, quiet spots and lays four multicolored eggs.",
+        "tokens": [
+          {
+            "text": "In",
+            "choice": "A"
+          },
+          {
+            "text": " the spring the woodcock "
+          },
+          {
+            "text": "builds",
+            "choice": "B"
+          },
+          {
+            "text": " a simple "
+          },
+          {
+            "text": "nest",
+            "choice": "C"
+          },
+          {
+            "text": " of leaves and grass in a dry, quiet "
+          },
+          {
+            "text": "spots",
+            "choice": "D"
+          },
+          {
+            "text": " and lays four multicolored eggs."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "In",
+          "B": "builds",
+          "C": "nest",
+          "D": "spots"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 31,
+        "prompt": "For centuries the aromatic spices of the Far East has been in demand by the people of the East and West.",
+        "tokens": [
+          {
+            "text": "For",
+            "choice": "A"
+          },
+          {
+            "text": " centuries "
+          },
+          {
+            "text": "the aromatic",
+            "choice": "B"
+          },
+          {
+            "text": " spices of the Far East "
+          },
+          {
+            "text": "has been",
+            "choice": "C"
+          },
+          {
+            "text": " in "
+          },
+          {
+            "text": "demand by",
+            "choice": "D"
+          },
+          {
+            "text": " the people of the East and West."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "For",
+          "B": "the aromatic",
+          "C": "has been",
+          "D": "demand by"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 32,
+        "prompt": "Linseed oil is used as a drying oil in paints and varnishes and as making linoleum, oilcloth, and certain inks.",
+        "tokens": [
+          {
+            "text": "Linseed oil is used as a "
+          },
+          {
+            "text": "drying",
+            "choice": "A"
+          },
+          {
+            "text": " oil in "
+          },
+          {
+            "text": "paints",
+            "choice": "B"
+          },
+          {
+            "text": " and varnishes and "
+          },
+          {
+            "text": "as",
+            "choice": "C"
+          },
+          {
+            "text": " making linoleum, oilcloth, and "
+          },
+          {
+            "text": "certain",
+            "choice": "D"
+          },
+          {
+            "text": " inks."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "drying",
+          "B": "paints",
+          "C": "as",
+          "D": "certain"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 33,
+        "prompt": "Phoenix, Arizona, stands where the Hohokam Indians built a canal system and carried on irrigated farming before long the time of Columbus.",
+        "tokens": [
+          {
+            "text": "Phoenix, Arizona, "
+          },
+          {
+            "text": "stands",
+            "choice": "A"
+          },
+          {
+            "text": " where the Hohokam Indians built "
+          },
+          {
+            "text": "a canal system",
+            "choice": "B"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "carried on",
+            "choice": "C"
+          },
+          {
+            "text": " irrigated farming "
+          },
+          {
+            "text": "before long",
+            "choice": "D"
+          },
+          {
+            "text": " the time of Columbus."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "stands",
+          "B": "a canal system",
+          "C": "carried on",
+          "D": "before long"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 34,
+        "prompt": "Knowledge of the rate at which a ship is traveling through the water is important if the navigator need to estimate the time of arrival.",
+        "tokens": [
+          {
+            "text": "Knowledge of",
+            "choice": "A"
+          },
+          {
+            "text": " the rate "
+          },
+          {
+            "text": "at which",
+            "choice": "B"
+          },
+          {
+            "text": " a ship is traveling "
+          },
+          {
+            "text": "through",
+            "choice": "C"
+          },
+          {
+            "text": " the water is important if the navigator "
+          },
+          {
+            "text": "need to",
+            "choice": "D"
+          },
+          {
+            "text": " estimate the time of arrival."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Knowledge of",
+          "B": "at which",
+          "C": "through",
+          "D": "need to"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 35,
+        "prompt": "The wood of the tulip tree, sometimes referred to as American whitewood, is one of the most valuable timber product in the United States.",
+        "tokens": [
+          {
+            "text": "The wood of the tulip tree, "
+          },
+          {
+            "text": "sometimes",
+            "choice": "A"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "referred to as",
+            "choice": "B"
+          },
+          {
+            "text": " American whitewood, is one of "
+          },
+          {
+            "text": "the most",
+            "choice": "C"
+          },
+          {
+            "text": " valuable timber "
+          },
+          {
+            "text": "product",
+            "choice": "D"
+          },
+          {
+            "text": " in the United States."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "sometimes",
+          "B": "referred to as",
+          "C": "the most",
+          "D": "product"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 36,
+        "prompt": "The foot is used primary for locomotion, but some primates, notably the apes, also use their feet for grasping and picking up objects.",
+        "tokens": [
+          {
+            "text": "The foot is used "
+          },
+          {
+            "text": "primary",
+            "choice": "A"
+          },
+          {
+            "text": " for "
+          },
+          {
+            "text": "locomotion",
+            "choice": "B"
+          },
+          {
+            "text": ", but some primates, notably the apes, also "
+          },
+          {
+            "text": "use",
+            "choice": "C"
+          },
+          {
+            "text": " their feet for "
+          },
+          {
+            "text": "grasping",
+            "choice": "D"
+          },
+          {
+            "text": " and picking up objects."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "primary",
+          "B": "locomotion",
+          "C": "use",
+          "D": "grasping"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 37,
+        "prompt": "Although best known for her prose works, Maya Angelou was also published several collections of poetry.",
+        "tokens": [
+          {
+            "text": "Although "
+          },
+          {
+            "text": "best known",
+            "choice": "A"
+          },
+          {
+            "text": " for "
+          },
+          {
+            "text": "her",
+            "choice": "B"
+          },
+          {
+            "text": " prose works, Maya Angelou "
+          },
+          {
+            "text": "was also",
+            "choice": "C"
+          },
+          {
+            "text": " published several collections of "
+          },
+          {
+            "text": "poetry",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "best known",
+          "B": "her",
+          "C": "was also",
+          "D": "poetry"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 38,
+        "prompt": "Founded by the Spanish as Yerba Buena in 1835, what is now San Francisco was taken over by the United States in 1846 and later renamed it.",
+        "tokens": [
+          {
+            "text": "Founded by",
+            "choice": "A"
+          },
+          {
+            "text": " the Spanish "
+          },
+          {
+            "text": "as",
+            "choice": "B"
+          },
+          {
+            "text": " Yerba Buena in 1835, what is now San Francisco "
+          },
+          {
+            "text": "was taken",
+            "choice": "C"
+          },
+          {
+            "text": " over by the United States in 1846 and later "
+          },
+          {
+            "text": "renamed",
+            "choice": "D"
+          },
+          {
+            "text": " it."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Founded by",
+          "B": "as",
+          "C": "was taken",
+          "D": "renamed"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 39,
+        "prompt": "Human hair grows at rate of about one-half to one inch a month.",
+        "tokens": [
+          {
+            "text": "Human hair grows "
+          },
+          {
+            "text": "at rate",
+            "choice": "A"
+          },
+          {
+            "text": " of "
+          },
+          {
+            "text": "about",
+            "choice": "B"
+          },
+          {
+            "text": " one-half "
+          },
+          {
+            "text": "to",
+            "choice": "C"
+          },
+          {
+            "text": " one inch "
+          },
+          {
+            "text": "a",
+            "choice": "D"
+          },
+          {
+            "text": " month."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "at rate",
+          "B": "about",
+          "C": "to",
+          "D": "a"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 40,
+        "prompt": "Composed of heavy-textured clay soil, adobe has great elasticity when moist, but when dry is able of holding its shape.",
+        "tokens": [
+          {
+            "text": "Composed of",
+            "choice": "A"
+          },
+          {
+            "text": " heavy-textured clay "
+          },
+          {
+            "text": "soil",
+            "choice": "B"
+          },
+          {
+            "text": ", adobe "
+          },
+          {
+            "text": "has",
+            "choice": "C"
+          },
+          {
+            "text": " great elasticity when moist, but when dry is "
+          },
+          {
+            "text": "able of",
+            "choice": "D"
+          },
+          {
+            "text": " holding its shape."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Composed of",
+          "B": "soil",
+          "C": "has",
+          "D": "able of"
+        },
+        "sourcePage": 0
+      }
+    ]
+  },
+  "reading": {
+    "passages": [
+      {
+        "id": "reading-1-11",
+        "questions": [
+          1,
+          11
+        ],
+        "sourceImage": "1_11.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "The United States Constitution makes no provision for the nomination of candidates",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "for the presidency. As the framers of the Constitution set up the system, the electors",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "would, out of their own knowledge, select the \"wisest and best\" as President. But the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "rise of political parties altered that system drastically — and with the change came the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "need for nominations.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "The first method that the parties developed to nominate presidential candidates was",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 7,
+            "text": "the congressional caucus, a small group of members of Congress. That method was",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "regularly used in the elections of 1800 to 1824. But its closed character led to its downfall",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "in the mid-1820's. For the election of 1832, both major parties turned to the national",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "convention as their nominating device. It has continued to serve them ever since.",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "With the convention process, the final selection of the President is, for all practical",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "purposes, narrowed to one of two persons: the Republican or the Democratic party",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "nominee. Yet there is almost no legal control of that vital process.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 14,
+            "text": "The Constitution is silent on the subject of presidential nominations. There is, as",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 15,
+            "text": "well, almost no statutory law on the matter. The only provisions in federal law have to",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "do with the financing of conventions. And in each state there is only a small body of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "laws that deal with issues related to the convention, such as the choosing of delegates",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "and the manner in which they may cast their votes. In short, the convention is very",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "largely a creation and a responsibility of the political parties themselves.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "In both the Republican and Democratic parties, the national committee is charged",
+            "line": 20,
+            "paragraphStart": true
+          },
+          {
+            "number": 21,
+            "text": "with making the plans and arrangements for the national convention. As much as a year",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "before it is held, the committee meets (usually in Washington, D.C.) to set the time and",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "place for the convention. July has been the favored month; but each party has met in",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "convention as early as mid-June and also as late as the latter part of August.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "Where the convention is held is a matter of prime importance. There must be an",
+            "line": 25,
+            "paragraphStart": true
+          },
+          {
+            "number": 26,
+            "text": "adequate convention hall, sufficient hotel accommodations, plentiful entertainment",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 27,
+            "text": "outlets, and efficient transportation facilities.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-12-17",
+        "questions": [
+          12,
+          17
+        ],
+        "sourceImage": "12_17.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "Several hundred million years ago, plants similar to modern ferns covered vast",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "stretches of the land. Some were as large as trees, with giant fronds bunched at the top",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "of trunks as straight as pillars. Others were the size of bushes and formed thickets of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "undergrowth. Still others lived in the shade of giant club mosses and horsetails along",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "the edges of swampy lagoons where giant amphibians swam.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "A great number of these plants were true ferns, reproducing themselves without",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 7,
+            "text": "fruits or seeds. Others had only the appearance of ferns. Their leaves had organs of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "sexual reproduction and produced seeds. Although their “flowers” did not have corollas,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "these false ferns (today completely extinct) ushered in an era of flowering plants.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "Traces of these flora of the earliest times have been preserved in the form of fossils.",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "Such traces are most commonly found in shale and sandstone rocks wedged between",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "coal beds.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "Today only tropical forests bear living proof of the ancient greatness of ferns. The",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 14,
+            "text": "species that grow there are no longer those of the Carboniferous period, but their variety",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "and vast numbers, and the great size of some, remind us of the time when ferns ruled",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "the plant kingdom.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-18-28",
+        "questions": [
+          18,
+          28
+        ],
+        "sourceImage": "18_28.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "The economic expansion prompted by the Second World War triggered a spectacular",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "population boom in the West. Of course, the region was no stranger to population",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "booms. Throughout much of its history, western settlement had been characterized by",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "spurts, rather than by a pattern of gradual and steady population growth, beginning",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "with the gold and silver rushes of the 1850's and 1860's. The decade after the First",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "World War --- the 1920's---witnessed another major surge of people pouring into the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "West, particularly into urban areas. But the economic depression of the 1930's brought",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "this expansion to a halt; some of the more sparsely settled parts of the region actually",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "lost population as migrants sought work in more heavily industrialized areas. By 1941,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "when the United States entered the Second World War and began to mobilize, new job",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "opportunities were created in the western part of the nation.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "If the expansion of industries, such as shipbuilding and aircraft manufacturing, was",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 13,
+            "text": "most striking on the pacific coast, it also affected interior cities like Denver, Phoenix,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 14,
+            "text": "and Salt Lake City. Equally dramatic were the effects of the establishment of aluminum",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "plants in Oregon and Washington and the burgeoning steel industry in Utah and",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "California. The flow of people into these areas provided an enormous impetus to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "expansion of the service industries --- banks, health care services, and schools. Although",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "strained to the limit by the influx of newcomers, western communities welcomed the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "vast reservoir of new job opportunities. At the same time, the unprecedented expansion",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "of government installations in the West, such as military bases, created thousands of",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "number": 21,
+            "text": "new civilian openings. As land had served as a magnet for western migrants in the late",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "nineteenth century, so wartime mobilization set in motion another major expansion of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "population. Indeed, it could be said that the entire western United States became a giant",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "boomtown during the Second World War. This was especially true of California. Of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "the more than eight million people who moved into the West in the decade after 1940,",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "almost one-half went to the Pacific coast. In fact, between 1940 and 1950, California's",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 27,
+            "text": "population surged by more than three million people.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-29-39",
+        "questions": [
+          29,
+          39
+        ],
+        "sourceImage": "29_39.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "For 150 years scientists have tried to determine the solar constant, the amount of",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "solar energy that reaches the Earth. Yet, even in the most cloud-free regions of the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "planet, the solar constant cannot be measured precisely. Gas molecules and dust",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "particles in the atmosphere absorb and scatter sunlight and prevent some wavelengths",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "of the light from ever reaching the ground.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "With the advent of satellites, however, scientists have finally been able to measure",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 7,
+            "text": "the Sun's output without being impeded by the Earth's atmosphere. Solar Max, a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "satellite from the National Aeronautics and Space Administration (NASA), has been",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "measuring the Sun's output since February 1980. Although a malfunction in the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "satellite's control system limited its observation for a few years, the satellite was",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "repaired in orbit by astronauts from the space shuttle in 1984. Max's observations",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "indicate that the solar constant is not really constant after all.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "The satellite's instruments have detected frequent, small variations in the Sun's",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 14,
+            "text": "energy output, generally amounting to no more than 0.05 percent of the Sun's mean",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "output and lasting from a few days to a few weeks. Scientists believe these",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "fluctuations coincide with the appearance and disappearance of large groups of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "sunspots on the Sun's disk. Sunspots are relatively dark regions on the Sun's surface",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "that have strong magnetic fields and a temperature about 2,000 degrees Fahrenheit",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "cooler than the rest of the Sun's surface. Particularly large fluctuations in the solar",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "constant have coincided with sightings of large sunspot groups. In 1980, for example,",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "number": 21,
+            "text": "Solar Max's instruments registered a 0.3 percent drop in the solar energy reaching the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "Earth. At that time a sunspot group covered about 0.6 percent of the solar disk, an area",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "20 times larger than the Earth's surface.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "Long-term variations in the solar constant are more difficult to determine. Although",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 25,
+            "text": "Solar Max's data have indicated a slow and steady decline in the Sun's output, some",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "scientists have thought that the satellite's aging detectors might have become less sensitive",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 27,
+            "text": "over the years, thus falsely indicating a drop in the solar constant. This possibility was",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 28,
+            "text": "dismissed, however, by comparing solar Max's observations with data from a similar",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 29,
+            "text": "instrument operating on NASA's Nimbus 7 weather satellite since 1978.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-40-50",
+        "questions": [
+          40,
+          50
+        ],
+        "sourceImage": "40_50.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "Even before the turn of the century, movies began to develop in two major directions:",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "the realistic and the formalistic. Realism and formalism are merely general, rather than",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "absolute, terms. When used to suggest a tendency toward either polarity, such labels",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "can be helpful, but in the end they are still just labels. Few films are exclusively formalist",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "in style, and fewer yet are completely realist. There is also an important difference",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "between realism and reality, although this distinction is often forgotten. Realism is a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "particular style, whereas physical reality is the source of all the raw materials of film,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "both realistic and formalistic. Virtually all movie directors go to the photographable",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "world for their subject matter, but what they do with this material - how they shape",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "and manipulate it - determines their stylistic emphasis.",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "Generally speaking, realistic films attempt to reproduce the surface of concrete reality",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 12,
+            "text": "with a minimum of distortion. In photographing objects and events, the filmmakers tries",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "to suggest the copiousness of life itself. Both realist and formalist film directors must",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 14,
+            "text": "select (and hence emphasize) certain details from the chaotic sprawl of reality. But the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "element of selectivity in realistic films is less obvious. Realists, in short, try to preserve",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "the illusion that their film world is unmanipulated, an objective mirror of the actual",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "world. Formalists, on the other hand, make no such pretense. They deliberately stylize",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "and distort their raw materials so that only the very naive would mistake a manipulated",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "image of an object or event for the real thing.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "We rarely notice the style in a realistic movie; the artist tends to be self-effacing.",
+            "line": 20,
+            "paragraphStart": true
+          },
+          {
+            "number": 21,
+            "text": "Some filmmakers are more concerned with what is being shown than how it is",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "manipulated. The camera is used conservatively. It is essentially a recording mechanism",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "that reproduces the surface of tangible objects with as little commentary as possible. A",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "high premium is placed on simplicity, spontaneity, and directness. This is not to suggest",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "that these moviemakers lack artistry, however, for at its best the realistic cinema specializes",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "in art that conceals art.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "prompt": "Which of the following motivated a change in the original method of selecting a President of the United States?",
+        "options": {
+          "A": "The framers of the Constitution",
+          "B": "The rise of the congressional caucus",
+          "C": "The emergence of the party system",
+          "D": "The establishment of national conventions"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 2,
+        "prompt": "When was the congressional caucus used?",
+        "options": {
+          "A": "In the early 1800's",
+          "B": "During the election of 1832",
+          "C": "Throughout the nineteenth century",
+          "D": "In several recent elections"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 3,
+        "prompt": "What can be inferred about why the congressional caucus system was terminated?",
+        "options": {
+          "A": "It was too expensive.",
+          "B": "It took too much time.",
+          "C": "It did not conform to the Constitution.",
+          "D": "It did not include enough citizens."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 4,
+        "prompt": "The word \"them\" in line 10 refers to",
+        "options": {
+          "A": "conventions",
+          "B": "parties",
+          "C": "elections",
+          "D": "candidates"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 5,
+        "prompt": "The word \"Yet\" in line 13 indicates that what follows is",
+        "options": {
+          "A": "an unexpected fact",
+          "B": "a personal observation",
+          "C": "a list",
+          "D": "an example"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 6,
+        "prompt": "The word \"vital\" in line 13 is closest in meaning to",
+        "options": {
+          "A": "extremely important",
+          "B": "always accessible",
+          "C": "political",
+          "D": "optional"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 7,
+        "prompt": "According to the passage, the only aspect of political conventions addressed by federal law involves",
+        "options": {
+          "A": "organizations",
+          "B": "choosing delegates",
+          "C": "voting procedures",
+          "D": "funding"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 8,
+        "prompt": "In paragraph 4, the author compares",
+        "options": {
+          "A": "nominations and conventions",
+          "B": "finances and the Constitution",
+          "C": "delegates and candidates",
+          "D": "federal and state laws"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 9,
+        "prompt": "The words \"charged with\" in lines 20-21 are closest in meaning to",
+        "options": {
+          "A": "responsible for",
+          "B": "excited about",
+          "C": "blamed for",
+          "D": "in favor of"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 10,
+        "prompt": "The passage refers to all of the following as necessary in the city where the convention is held EXCEPT",
+        "options": {
+          "A": "an acceptable meeting place",
+          "B": "politically aware citizens",
+          "C": "an easy way of traveling around the city",
+          "D": "sufficient amusement opportunities"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 11,
+        "prompt": "Where in the passage does the author refer to the original method of selecting a president?",
+        "options": {
+          "A": "Lines 2-3",
+          "B": "Lines 11-13",
+          "C": "Lines 18-19",
+          "D": "Lines 20-21"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 12,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "Plant reproduction",
+          "B": "How to locate fossils",
+          "C": "An ancient form of plant life",
+          "D": "Tropical plant life"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 13,
+        "prompt": "The word “others” in line 3 refers to",
+        "options": {
+          "A": "plants",
+          "B": "pillars",
+          "C": "trees",
+          "D": "fronds"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 14,
+        "prompt": "Which of the following is NOT mentioned as a characteristic of the plants described in the passage?",
+        "options": {
+          "A": "They once spread over large areas of land.",
+          "B": "They varied greatly in size.",
+          "C": "They coexisted with amphibians, mosses, and horsetails.",
+          "D": "They clung to tree trunks and bushes for support."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 15,
+        "prompt": "The word “true” in line 6 is closest in meaning to which of the following?",
+        "options": {
+          "A": "accurate",
+          "B": "genuine",
+          "C": "straight",
+          "D": "dependable"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 16,
+        "prompt": "The author states that fossils of early plant life are usually found in rocks located between deposits of",
+        "options": {
+          "A": "coal",
+          "B": "shale",
+          "C": "sandstone",
+          "D": "corollas"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 17,
+        "prompt": "The word “bear” in line 13 could best be replaced by which of the following?",
+        "options": {
+          "A": "call for",
+          "B": "provide",
+          "C": "tolerate",
+          "D": "suffer"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 18,
+        "prompt": "What is the main point of the passage?",
+        "options": {
+          "A": "California dominated the economic growth of the West during the Second World War.",
+          "B": "Industrial growth during the 1940's attracted large numbers of people to the West.",
+          "C": "The military drew people away from civilian jobs during the 1940's.",
+          "D": "The West experienced gradual and steady economic growth from 1900 to 1940."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 19,
+        "prompt": "The word \"triggered\" in line 1 is closest in meaning to",
+        "options": {
+          "A": "was connected to",
+          "B": "generated",
+          "C": "interfered with",
+          "D": "illuminated"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 20,
+        "prompt": "Why does the author mention \"the gold and silver rushes of the 1850's and 1860's” in the first paragraph?",
+        "options": {
+          "A": "As causes of gradual population growth",
+          "B": "As contrasts to later patterns of population growth",
+          "C": "As illustrations of a market economy",
+          "D": "As examples of western population booms"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 21,
+        "prompt": "Which of the following occurred in the West during the 1920’s?",
+        "options": {
+          "A": "Gold and silver deposits were discovered.",
+          "B": "The population density gradually increased.",
+          "C": "The population of the cities increased significantly.",
+          "D": "Many military bases were established."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 22,
+        "prompt": "According to the passage, the depression of the 1930's caused which of the following?",
+        "options": {
+          "A": "A lack of population growth in the West",
+          "B": "The building of new suburbs",
+          "C": "A creation of more job opportunities",
+          "D": "A growth in immigration from abroad"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 23,
+        "prompt": "Which of the following statements about the shipbuilding industry is suggested by the passage?",
+        "options": {
+          "A": "It came into being during the First World War.",
+          "B": "Many new shipbuilding yards were established on the Pacific coast during the 1940's.",
+          "C": "Denver was considered to be a poor location for shipbuilding factories.",
+          "D": "Shipbuilding was the dominant industry in Oregon and Washington."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 24,
+        "prompt": "The word “it” in line 13 refers to",
+        "options": {
+          "A": "expansion",
+          "B": "Denver",
+          "C": "manufacturing",
+          "D": "the Pacific coast"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 25,
+        "prompt": "The word “enormous” in line 16 is closest in meaning to",
+        "options": {
+          "A": "unexpected",
+          "B": "immense",
+          "C": "adequate",
+          "D": "important"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 26,
+        "prompt": "The passage suggests that industrialization in the West led to all of the following EXCEPT",
+        "options": {
+          "A": "A reduction in the price of land",
+          "B": "An increase in school construction",
+          "C": "Improved access to doctors",
+          "D": "An increase in the number of banks"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 27,
+        "prompt": "According to the passage, what was one result of the building of new military bases in the West in the 1940’s?",
+        "options": {
+          "A": "Military bases in other parts of the United States were closed.",
+          "B": "Many settlers were forced off their land.",
+          "C": "Many civilian jobs were created.",
+          "D": "The cost of living rose sharply in California and other western states."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 28,
+        "prompt": "It can be inferred from the passage that the principal cause of California’s population surge between 1940 and 1950 was",
+        "options": {
+          "A": "the increased availability of land",
+          "B": "people’s desire to live in a warm, coastal climate",
+          "C": "the industrial mobilization necessitated by the Second World War",
+          "D": "overcrowding in urban areas in other region of the United States"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 29,
+        "prompt": "What does this passage mainly discuss?",
+        "options": {
+          "A": "The launching of a weather satellite",
+          "B": "The components of the Earth's atmosphere",
+          "C": "The measurement of variations in the solar constant",
+          "D": "The interaction of sunlight and air pollution"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 30,
+        "prompt": "Why does the author mention \"gas\" and \"dust\" in line 3?",
+        "options": {
+          "A": "They magnify the solar constant.",
+          "B": "They are found in varying concentrations.",
+          "C": "Scientific equipment is ruined by gas and dust.",
+          "D": "They interfere with accurate measurement of the solar constant."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 31,
+        "prompt": "Why is it not possible to measure the solar constant accurately without a satellite?",
+        "options": {
+          "A": "The Earth is too far from the Sun.",
+          "B": "Some areas on Earth receive more solar energy than others.",
+          "C": "There is not enough sunlight during the day.",
+          "D": "The Earth’s atmosphere interferes with the sunlight."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 32,
+        "prompt": "The word “scatter” in line 4 is closest in meaning to",
+        "options": {
+          "A": "emit",
+          "B": "capture",
+          "C": "transform",
+          "D": "disperse"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 33,
+        "prompt": "The word “its” in line 10 refers to the",
+        "options": {
+          "A": "orbit",
+          "B": "atmosphere",
+          "C": "satellite",
+          "D": "malfunction"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 34,
+        "prompt": "The word “detected” in line 13 is closest in meaning to",
+        "options": {
+          "A": "estimated",
+          "B": "disregarded",
+          "C": "registered",
+          "D": "predicted"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 35,
+        "prompt": "According to the passage, scientists believe variations in the solar constant are related to",
+        "options": {
+          "A": "sunspot activity",
+          "B": "unusual weather patterns",
+          "C": "increased levels of dust",
+          "D": "fluctuations in the Earth's temperature"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 36,
+        "prompt": "The word “decline” in line 25 is closest in meaning to",
+        "options": {
+          "A": "fall",
+          "B": "reversal",
+          "C": "release",
+          "D": "fluctuation"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 37,
+        "prompt": "Why did scientists think that Solar Max might be giving unreliable information?",
+        "options": {
+          "A": "Solar Max did not work for the first few years.",
+          "B": "The space shuttle could not fix Solar Max's instruments.",
+          "C": "Solar Max's instruments were getting old.",
+          "D": "Nimbus 7 interfered with Solar Max's detectors."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 38,
+        "prompt": "The phrase “This possibility” in line 27 refers to the likelihood that the",
+        "options": {
+          "A": "solar constant has declined",
+          "B": "Nimbus 7 satellite is older than Solar Max",
+          "C": "solar constant cannot be measured",
+          "D": "instruments are providing inaccurate data"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 39,
+        "prompt": "The attempt to describe the solar constant can best be described as",
+        "options": {
+          "A": "an ongoing research effort",
+          "B": "an issue that has been resolved",
+          "C": "a question that can never be answered",
+          "D": "historically interesting, but irrelevant to contemporary concerns"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 40,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "Acting styles",
+          "B": "Film plots",
+          "C": "Styles of filmmaking",
+          "D": "Filmmaking 100 years ago"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 41,
+        "prompt": "With which of the following statements would the author be most likely to agree?",
+        "options": {
+          "A": "Realism and formalism are outdated terms.",
+          "B": "Most films are neither exclusively realistic nor formalistic.",
+          "C": "Realistic films are more popular than formalistic ones.",
+          "D": "Formalistic films are less artistic than realistic ones."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 42,
+        "prompt": "The phrase “this distinction” in line 6 refers to the difference between",
+        "options": {
+          "A": "formalists and realists",
+          "B": "realism and reality",
+          "C": "general and absolute",
+          "D": "physical reality and raw materials"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 43,
+        "prompt": "Whom does the author say is primarily responsible for the style of a film?",
+        "options": {
+          "A": "The director",
+          "B": "The actors",
+          "C": "The producer",
+          "D": "The camera operator"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 44,
+        "prompt": "The word \"shape\" in line 9 is closest in meaning to",
+        "options": {
+          "A": "specify",
+          "B": "form",
+          "C": "understand",
+          "D": "achieve"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 45,
+        "prompt": "The word \"preserve\" in line 15 is closest in meaning to",
+        "options": {
+          "A": "encourage",
+          "B": "maintain",
+          "C": "reflect",
+          "D": "attain"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 46,
+        "prompt": "The word \"They\" in line 17 refers to",
+        "options": {
+          "A": "films",
+          "B": "realists",
+          "C": "formalists",
+          "D": "raw materials"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 47,
+        "prompt": "How can one recognize the formalist style?",
+        "options": {
+          "A": "It uses familiar images.",
+          "B": "It is very impersonal.",
+          "C": "It obviously manipulates images.",
+          "D": "It mirrors the actual world."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 48,
+        "prompt": "The word \"tangible\" in line 23 is closest in meaning to",
+        "options": {
+          "A": "concrete",
+          "B": "complex",
+          "C": "various",
+          "D": "comprehensible"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 49,
+        "prompt": "Which of the following terms is NOT used to describe realism in filmmaking?",
+        "options": {
+          "A": "Simple",
+          "B": "Spontaneous",
+          "C": "Self-effacing",
+          "D": "Exaggerated"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 50,
+        "prompt": "Which of the following films would most likely use a realist style?",
+        "options": {
+          "A": "A travel documentary",
+          "B": "A science fiction film",
+          "C": "A musical drama",
+          "D": "An animated cartoon"
+        },
+        "sourcePage": 0
+      }
+    ]
+  }
+}

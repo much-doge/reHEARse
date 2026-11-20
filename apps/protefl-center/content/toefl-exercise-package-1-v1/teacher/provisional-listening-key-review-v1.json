@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "contefl-pilot-key.v1",
+  "authorization": "Owner explicitly requested draft keys matched to transcript and accepted pilot revisions on 2026-11-20.",
+  "officialKey": false,
+  "status": "provisional-pilot",
+  "items": [
+    {
+      "question": 1,
+      "key": "C",
+      "selectedText": "She's unable to help the man.",
+      "reason": "She says she cannot provide change.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-1",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 2,
+      "key": "A",
+      "selectedText": "Kathy probably knows Jean's number.",
+      "reason": "Calling Kathy is suggested as a way to obtain Jean's number.",
+      "questionCue": "What does the man imply?",
+      "groupId": "part-a-2",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 3,
+      "key": "D",
+      "selectedText": "The weather improved in the afternoon.",
+      "reason": "Drizzle changes to sunshine in the afternoon.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-3",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 4,
+      "key": "D",
+      "selectedText": "The man should try vitamin C as a treatment.",
+      "reason": "Vitamin C is suggested as a treatment.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-4",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 5,
+      "key": "C",
+      "selectedText": "There were no more seats left.",
+      "reason": "Sold out means no tickets remain.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-5",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 6,
+      "key": "C",
+      "selectedText": "What price the man is asking.",
+      "reason": "She asks how much the typewriter costs.",
+      "questionCue": "What does the woman want to know?",
+      "groupId": "part-a-6",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 7,
+      "key": "A",
+      "selectedText": "Listen to the radio report.",
+      "reason": "Keep the radio on for updates.",
+      "questionCue": "What does the man suggest they do?",
+      "groupId": "part-a-7",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 8,
+      "key": "D",
+      "selectedText": "Take the train to the city.",
+      "reason": "The train arrives before the appointment; the bus arrives too late.",
+      "questionCue": "What does the man suggest the woman do?",
+      "groupId": "part-a-8",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 9,
+      "key": "B",
+      "selectedText": "Many people have always liked Kate.",
+      "reason": "Kate was popular even as a child.",
+      "questionCue": "What does the man say about Kate?",
+      "groupId": "part-a-9",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 10,
+      "key": "C",
+      "selectedText": "Express his annoyance to Jeff.",
+      "reason": "Speak up means express the complaint to Jeff.",
+      "questionCue": "What does the woman suggest the man do?",
+      "groupId": "part-a-10",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 11,
+      "key": "A",
+      "selectedText": "He's unable to go to the picnic.",
+      "reason": "He must remain home for the television delivery.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-11",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 12,
+      "key": "C",
+      "selectedText": "The paper will probably arrive soon.",
+      "reason": "The ordered paper is expected any day now.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-12",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 13,
+      "key": "A",
+      "selectedText": "Assembling a bookcase can be frustrating.",
+      "reason": "The woman recalls almost giving up on assembling a bookcase.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-13",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 14,
+      "key": "A",
+      "selectedText": "He thinks the summers are warmer in Florida.",
+      "reason": "Florida is hotter than the current location.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-14",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 15,
+      "key": "C",
+      "selectedText": "Study for class.",
+      "reason": "Hit the books means study.",
+      "questionCue": "What will the woman probably do?",
+      "groupId": "part-a-15",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 16,
+      "key": "B",
+      "selectedText": "Jack paid for the hamburgers.",
+      "reason": "She arranged for Jack to pay.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-16",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 17,
+      "key": "C",
+      "selectedText": "Give a speech.",
+      "reason": "He has already accepted a speaking engagement.",
+      "questionCue": "What will Professor Jones do tomorrow night?",
+      "groupId": "part-a-17",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 18,
+      "key": "D",
+      "selectedText": "He didn’t feel like going dancing.",
+      "reason": "He was not in the mood to dance.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-18",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 19,
+      "key": "B",
+      "selectedText": "His work is well respected.",
+      "reason": "His award and publications indicate respected work.",
+      "questionCue": "what does the woman say about the professor",
+      "groupId": "part-a-19",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 20,
+      "key": "D",
+      "selectedText": "Keep a record of his phone calls.",
+      "reason": "A written log of long-distance calls is suggested.",
+      "questionCue": "What does the woman suggest the man do?",
+      "groupId": "part-a-20",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 21,
+      "key": "C",
+      "selectedText": "He is usually a conscientious student.",
+      "reason": "Usually completing everything on time characterizes a conscientious student.",
+      "questionCue": "What does the woman imply about the man?",
+      "groupId": "part-a-21",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 22,
+      "key": "B",
+      "selectedText": "The man has permission to leave early.",
+      "reason": "The professor grants permission to leave early.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-22",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 23,
+      "key": "D",
+      "selectedText": "What the woman found.",
+      "reason": "What is it asks the identity of the found object.",
+      "questionCue": "What does the man want to know?",
+      "groupId": "part-a-23",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 24,
+      "key": "C",
+      "selectedText": "He hasn't been uncomfortable.",
+      "reason": "A window fan has been adequate for him.",
+      "questionCue": "What does the man imply?",
+      "groupId": "part-a-24",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 25,
+      "key": "D",
+      "selectedText": "There's a lot of competition for the job.",
+      "reason": "Two senior candidates are better qualified competitors.",
+      "questionCue": "What does the woman imply?",
+      "groupId": "part-a-25",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 26,
+      "key": "C",
+      "selectedText": "They will be entering the theater soon.",
+      "reason": "The line will move shortly.",
+      "questionCue": "What does the man imply?",
+      "groupId": "part-a-26",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 27,
+      "key": "A",
+      "selectedText": "Processing for overseas flights requires two hours.",
+      "reason": "An overseas departure requires the earlier check-in.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-27",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 28,
+      "key": "D",
+      "selectedText": "The timing of the change is unknown.",
+      "reason": "The effective date is still unknown.",
+      "questionCue": "What does the man mean?",
+      "groupId": "part-a-28",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 29,
+      "key": "D",
+      "selectedText": "It was good of Alice to go to that much trouble.",
+      "reason": "Putting oneself out means making an effort to help.",
+      "questionCue": "What does the man imply?",
+      "groupId": "part-a-29",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 30,
+      "key": "B",
+      "selectedText": "She hasn't finished with the book.",
+      "reason": "She wants to check dates before returning the almanac.",
+      "questionCue": "What does the woman mean?",
+      "groupId": "part-a-30",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 31,
+      "key": "A",
+      "selectedText": "They may not be able to take their vacation.",
+      "reason": "Makeup classes threaten the vacation.",
+      "questionCue": "Why are the man and woman upset?",
+      "groupId": "group-31-34",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 32,
+      "key": "B",
+      "selectedText": "Their plans include other friends.",
+      "reason": "All of us already made reservations indicates other friends.",
+      "questionCue": "What can be inferred about the man's and woman's vacation?",
+      "groupId": "group-31-34",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 33,
+      "key": "D",
+      "selectedText": "Because of the date for graduation.",
+      "reason": "The graduation date cannot change.",
+      "questionCue": "Why can't the semester be extended?",
+      "groupId": "group-31-34",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 34,
+      "key": "C",
+      "selectedText": "He had already missed too many.",
+      "reason": "The source exchange mentions prior missed classes and illness.",
+      "questionCue": "Why can't the man miss classes?",
+      "groupId": "group-31-34",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 35,
+      "key": "C",
+      "selectedText": "They couldn’t afford to go.",
+      "reason": "They could not afford the tickets.",
+      "questionCue": "Why did Christine and Jim think they would not be able to see the drama series?",
+      "groupId": "group-35-37",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 36,
+      "key": "D",
+      "selectedText": "It’s possible to see the plays without charge.",
+      "reason": "Ushering allows them to watch without paying.",
+      "questionCue": "What did Jim learn when he called the theater?",
+      "groupId": "group-35-37",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 37,
+      "key": "C",
+      "selectedText": "She’s enthusiastic about it.",
+      "reason": "She wants to inspect the schedule immediately.",
+      "questionCue": "At the end of their conversation, how does Christine feel about Jim's solution?",
+      "groupId": "group-35-37",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 38,
+      "key": "B",
+      "selectedText": "To provide park visitors with safety information.",
+      "reason": "The ranger gives safety precautions.",
+      "questionCue": "What is the main purpose of the talk?",
+      "groupId": "group-38-41",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 39,
+      "key": "A",
+      "selectedText": "They should carry plenty of water with them.",
+      "reason": "Campers should carry adequate water.",
+      "questionCue": "What does the speaker tell hikers about drinking water?",
+      "groupId": "group-38-41",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 40,
+      "key": "D",
+      "selectedText": "The location of hiking trails throughout the park.",
+      "reason": "The booklet describes the hiking trails.",
+      "questionCue": "What information does the Park Services Booklet contain?",
+      "groupId": "group-38-41",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 41,
+      "key": "C",
+      "selectedText": "They are very active this time of year.",
+      "reason": "Rattlesnake activity is at its peak.",
+      "questionCue": "What does the speaker say about rattlesnakes?",
+      "groupId": "group-38-41",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 42,
+      "key": "B",
+      "selectedText": "Women in American history.",
+      "reason": "The lecture introduces women who contributed to American history.",
+      "questionCue": "This talk is part of a series on what subject.",
+      "groupId": "group-42-45",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 43,
+      "key": "C",
+      "selectedText": "She accompanied her husband.",
+      "reason": "Mary followed her enlisted husband.",
+      "questionCue": "Why was Mary at the Battle of Monmouth?",
+      "groupId": "group-42-45",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 44,
+      "key": "B",
+      "selectedText": "She smoked a pipe.",
+      "reason": "Her pipe smoking is described as unusual.",
+      "questionCue": "Why was Mary considered an unusual woman?",
+      "groupId": "group-42-45",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 45,
+      "key": "C",
+      "selectedText": "She brought pitchers of water to soldiers.",
+      "reason": "She carried pitchers of water to thirsty soldiers.",
+      "questionCue": "How did Mary Hayes earn her nickname?",
+      "groupId": "group-42-45",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 46,
+      "key": "B",
+      "selectedText": "Helping children overcome shyness.",
+      "reason": "The lecture discusses helping children overcome shyness.",
+      "questionCue": "What is the lecture mostly about?",
+      "groupId": "group-46-50",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 47,
+      "key": "D",
+      "selectedText": "Almost half of the people surveyed said they are shy.",
+      "reason": "Forty percent of respondents identified themselves as shy.",
+      "questionCue": "What does the speaker say about shyness?",
+      "groupId": "group-46-50",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 48,
+      "key": "B",
+      "selectedText": "Those with shy parents.",
+      "reason": "An inherited tendency points to shy parents.",
+      "questionCue": "According to the speaker, which people are most likely to be shy?",
+      "groupId": "group-46-50",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 49,
+      "key": "C",
+      "selectedText": "Persuade them to try new things.",
+      "reason": "Gently encourage children to try new things.",
+      "questionCue": "According to the speaker, what should parents of shy children do?",
+      "groupId": "group-46-50",
+      "status": "provisional-audio-transcript-adjudication"
+    },
+    {
+      "question": 50,
+      "key": "A",
+      "selectedText": "Become more sociable.",
+      "reason": "Training builds interaction skills and self-esteem.",
+      "questionCue": "What might the group sessions help shy children do?",
+      "groupId": "group-46-50",
+      "status": "provisional-audio-transcript-adjudication"
+    }
+  ]
+}

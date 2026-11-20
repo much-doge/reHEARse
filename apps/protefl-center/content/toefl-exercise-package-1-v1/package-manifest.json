@@ -1,0 +1,76 @@
+{
+  "package": "toefl-exercise-package-1",
+  "version": 1,
+  "form": "TOEFL Exercise Package 1",
+  "scope": "full",
+  "pilot": true,
+  "sourceOwnerAuthorization": "Owner requested full 1161 import and explicitly accepted provisional transcript-adjudicated Listening keys for the pilot on 2026-11-20 (D052).",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "bytes": 406,
+      "sha256": "b9c5e59603f1ac63efeb9de906030ef611e2a6a3837eac711f850af48b6479ab"
+    },
+    {
+      "path": "metadata/answer-key-exercise-v1.json",
+      "bytes": 1872,
+      "sha256": "26f536d3f9b2aa8b0a350176cc9f4cf76e6e0c7a80ab003fa653e0ac52ee1696"
+    },
+    {
+      "path": "metadata/instructions-exercise-v1.json",
+      "bytes": 1388,
+      "sha256": "9c84cf3393719f9960cef8f26a07cd289391d5d196951172bfe6551cf47abdfc"
+    },
+    {
+      "path": "metadata/listening-alignment-audit-v1.json",
+      "bytes": 45675,
+      "sha256": "acb6e599eb9c2d904f17f6e929b0f1157592dd3dd1a45a1ad8d6a2f56dd6687a"
+    },
+    {
+      "path": "metadata/listening-pauses-v1.json",
+      "bytes": 6911,
+      "sha256": "16d8e3234521ad0b22885b09f037f8011ed6e7643f79070c215d8264266d5319"
+    },
+    {
+      "path": "metadata/listening-question-map-v1.json",
+      "bytes": 16064,
+      "sha256": "14f1a3232d1ba82c71da2dbcfb0b2e1271aa52ed3a02560a8b9b2f4138db4f97"
+    },
+    {
+      "path": "metadata/questions-exercise-v1.json",
+      "bytes": 96185,
+      "sha256": "2f384a592f0d980b4beaeb76c6b5b6a880540b57b9940752b4f83cbb4350c7ce"
+    },
+    {
+      "path": "metadata/score-conversion-exercise-v1.json",
+      "bytes": 178,
+      "sha256": "58cfbb08b0302f7e3ec735aeb96bd98dc684e7c07c69cd9c6df64ea434d24e08"
+    },
+    {
+      "path": "source/listening.mp3",
+      "bytes": 30885136,
+      "sha256": "754457d2a11e78def8b9a44ac8f2d327d1ffd4f144bdc70e3ce0e912f9d9a51c"
+    },
+    {
+      "path": "teacher/listening-transcript-v1.json",
+      "bytes": 26218,
+      "sha256": "4c53d6ecf4b773b13b35ff73305eba2db37900dd086be73af17dfed25050c95e"
+    },
+    {
+      "path": "teacher/provisional-listening-key-review-v1.json",
+      "bytes": 16771,
+      "sha256": "df8878277c72cbcd02c09ebca3f31baacb01940b58508b865714e7c60e2b794e"
+    }
+  ],
+  "audio": {
+    "path": "source/listening.mp3",
+    "durationMs": 1930246,
+    "sha256": "754457d2a11e78def8b9a44ac8f2d327d1ffd4f144bdc70e3ce0e912f9d9a51c"
+  },
+  "integrity": {
+    "contentHash": "2f7489734b82933e7893bc525c5eb7dafca92d4fe4aaaa22c74f8ed85b224a4b",
+    "answerKeyHash": "26f536d3f9b2aa8b0a350176cc9f4cf76e6e0c7a80ab003fa653e0ac52ee1696",
+    "scoreTableHash": "58cfbb08b0302f7e3ec735aeb96bd98dc684e7c07c69cd9c6df64ea434d24e08",
+    "timingMapHash": "407d2cbadd5e52629459fdafd2044ad93657b98218f153d7d806afae1601cb64"
+  }
+}

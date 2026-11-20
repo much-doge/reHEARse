@@ -28,6 +28,8 @@ describe("diagnostic section retake assignment boundaries", () => {
     expect(isStandaloneSectionAttempt({ scope: "reading", delivery_scope: "full", parent_attempt_id: null })).toBe(false);
     expect(isStandaloneSectionAttempt({ scope: "reading", delivery_scope: "reading", parent_attempt_id: source })).toBe(false);
     expect(isStandaloneSectionAttempt({ scope: "full", delivery_scope: "full", parent_attempt_id: null })).toBe(false);
+    expect(isStandaloneSectionAttempt({ scope: "full", delivery_scope: "listening", parent_attempt_id: null })).toBe(true);
+    expect(isStandaloneSectionAttempt({ scope: "full", delivery_scope: "reading", parent_attempt_id: source })).toBe(false);
   });
 
   it("does not resume an active retake from a different section", async () => {

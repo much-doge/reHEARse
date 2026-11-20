@@ -58,6 +58,7 @@ describe("diagnostic package catalogue", () => {
 
   it("keeps the catalogue enumerable for future package registration", () => {
     expect(diagnosticPackageCodes()).toEqual([
+      "toefl-exercise-package-1",
       "ets-volume1-practice-test-a",
       "ets-volume3-practice-test-a",
       "ets-toefl-pbt-2005-05-listening",

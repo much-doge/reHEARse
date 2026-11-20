@@ -1,0 +1,1620 @@
+{
+  "version": 1,
+  "status": "sample-aligned-pilot-human-listening-pending",
+  "quietWindowCount": 50,
+  "sampleRate": 44100,
+  "sampleCount": 85123864,
+  "sourceManifestSha256": "748020b08bca85b1955500f60f59ec8e7c8dbe140c51c4a06403f0f7da1d1ffd",
+  "segments": [
+    {
+      "kind": "direction",
+      "question": null,
+      "source": "system-audio/Direction Part A.mp3",
+      "sourceSha256": "94df72e703ab468953dbef1091ded73927cdba1285524a14b6a438f54405096f",
+      "startSample": 0,
+      "endSample": 5310518,
+      "startMs": 0,
+      "endMs": 120420
+    },
+    {
+      "kind": "number-cue",
+      "question": 1,
+      "source": "system-audio/number-cues/1.mp3",
+      "sourceSha256": "124b0c9665a37e80ecf75f7d3891d05ef7fd5401bf3b447473044788501bed99",
+      "startSample": 5310518,
+      "endSample": 5381431,
+      "startMs": 120420,
+      "endMs": 122028
+    },
+    {
+      "kind": "question-prompt",
+      "question": 1,
+      "source": "package-audio/1.mp3",
+      "sourceSha256": "fb99173c598ddbbe07e6ddc51e6479ec11cf9605f548e0221084982afc903deb",
+      "startSample": 5381431,
+      "endSample": 5765047,
+      "startMs": 122028,
+      "endMs": 130727
+    },
+    {
+      "kind": "answer-pause",
+      "question": 1,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 5765047,
+      "endSample": 6294247,
+      "startMs": 130727,
+      "endMs": 142727
+    },
+    {
+      "kind": "number-cue",
+      "question": 2,
+      "source": "system-audio/number-cues/2.mp3",
+      "sourceSha256": "ddf17375abff383e1f6cfea47211589fde3b2ee7429a7af5c7ec8d6ac2fec7ef",
+      "startSample": 6294247,
+      "endSample": 6360927,
+      "startMs": 142727,
+      "endMs": 144239
+    },
+    {
+      "kind": "question-prompt",
+      "question": 2,
+      "source": "package-audio/2.mp3",
+      "sourceSha256": "11e8f1e2b01a7b463d6e32e102e7bf2536daff3084413a02d4bba1afd2a8c55c",
+      "startSample": 6360927,
+      "endSample": 6642015,
+      "startMs": 144239,
+      "endMs": 150613
+    },
+    {
+      "kind": "answer-pause",
+      "question": 2,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 6642015,
+      "endSample": 7171215,
+      "startMs": 150613,
+      "endMs": 162613
+    },
+    {
+      "kind": "number-cue",
+      "question": 3,
+      "source": "system-audio/number-cues/3.mp3",
+      "sourceSha256": "ec6bf731ff7f98ade3f7494079bcf8426296a1642d4720d554d60b8b8eb6b052",
+      "startSample": 7171215,
+      "endSample": 7242128,
+      "startMs": 162613,
+      "endMs": 164221
+    },
+    {
+      "kind": "question-prompt",
+      "question": 3,
+      "source": "package-audio/3.mp3",
+      "sourceSha256": "152833462091f16a375c24415e265b32ce6f277f222cbffbbb7a2f3cd869346e",
+      "startSample": 7242128,
+      "endSample": 7647632,
+      "startMs": 164221,
+      "endMs": 173416
+    },
+    {
+      "kind": "answer-pause",
+      "question": 3,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 7647632,
+      "endSample": 8176832,
+      "startMs": 173416,
+      "endMs": 185416
+    },
+    {
+      "kind": "number-cue",
+      "question": 4,
+      "source": "system-audio/number-cues/4.mp3",
+      "sourceSha256": "4c6cc45038c49756e0ce17917d29be821a1f144ba4a919ff82148160aa7ce51b",
+      "startSample": 8176832,
+      "endSample": 8247745,
+      "startMs": 185416,
+      "endMs": 187024
+    },
+    {
+      "kind": "question-prompt",
+      "question": 4,
+      "source": "package-audio/4.mp3",
+      "sourceSha256": "3351fa76e3fc71811571015640f4d08561ed50c77c2de2d908d1fdae3750e19a",
+      "startSample": 8247745,
+      "endSample": 8693569,
+      "startMs": 187024,
+      "endMs": 197133
+    },
+    {
+      "kind": "answer-pause",
+      "question": 4,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 8693569,
+      "endSample": 9222769,
+      "startMs": 197133,
+      "endMs": 209133
+    },
+    {
+      "kind": "number-cue",
+      "question": 5,
+      "source": "system-audio/number-cues/5.mp3",
+      "sourceSha256": "8a21897f6eceafe9a9e85c6b82b8fd539f8c91cc91ad8e0ab6892b1885f8e2ca",
+      "startSample": 9222769,
+      "endSample": 9296857,
+      "startMs": 209133,
+      "endMs": 210813
+    },
+    {
+      "kind": "question-prompt",
+      "question": 5,
+      "source": "package-audio/5.mp3",
+      "sourceSha256": "50b7d367269549f937972610373329c4377d8a1eaa0adea0da5078f463374c78",
+      "startSample": 9296857,
+      "endSample": 9609049,
+      "startMs": 210813,
+      "endMs": 217892
+    },
+    {
+      "kind": "answer-pause",
+      "question": 5,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 9609049,
+      "endSample": 10138249,
+      "startMs": 217892,
+      "endMs": 229892
+    },
+    {
+      "kind": "number-cue",
+      "question": 6,
+      "source": "system-audio/number-cues/6.mp3",
+      "sourceSha256": "c13afc241b6ad41fd52349050d9cda3b6178408a88c79ce613907c1775268994",
+      "startSample": 10138249,
+      "endSample": 10214454,
+      "startMs": 229892,
+      "endMs": 231620
+    },
+    {
+      "kind": "question-prompt",
+      "question": 6,
+      "source": "package-audio/6.mp3",
+      "sourceSha256": "014cc4460a1d39e55ced05dcc57882c47bb8df564524da91c9300d223b60d2cc",
+      "startSample": 10214454,
+      "endSample": 10649910,
+      "startMs": 231620,
+      "endMs": 241495
+    },
+    {
+      "kind": "answer-pause",
+      "question": 6,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 10649910,
+      "endSample": 11179110,
+      "startMs": 241495,
+      "endMs": 253495
+    },
+    {
+      "kind": "number-cue",
+      "question": 7,
+      "source": "system-audio/number-cues/7.mp3",
+      "sourceSha256": "f79dabba65f647068ab602419b2491b3978d6e5e5c11c13aff0cefffce4ce104",
+      "startSample": 11179110,
+      "endSample": 11255315,
+      "startMs": 253495,
+      "endMs": 255223
+    },
+    {
+      "kind": "question-prompt",
+      "question": 7,
+      "source": "package-audio/7.mp3",
+      "sourceSha256": "5b388ab0a6eb071b6a6ad86e4e75e2edd65d58eec380e71bd5cf506938b7635e",
+      "startSample": 11255315,
+      "endSample": 11679251,
+      "startMs": 255223,
+      "endMs": 264836
+    },
+    {
+      "kind": "answer-pause",
+      "question": 7,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 11679251,
+      "endSample": 12208451,
+      "startMs": 264836,
+      "endMs": 276836
+    },
+    {
+      "kind": "number-cue",
+      "question": 8,
+      "source": "system-audio/number-cues/8.mp3",
+      "sourceSha256": "f58b953647d7d9a05c0e4393cac7f819265d8c899b8c7b34678f6b6f85d5ada8",
+      "startSample": 12208451,
+      "endSample": 12276188,
+      "startMs": 276836,
+      "endMs": 278372
+    },
+    {
+      "kind": "question-prompt",
+      "question": 8,
+      "source": "package-audio/8.mp3",
+      "sourceSha256": "a0405ddd73d4c5166885dc64be33d04ad36d078a595e20332d23c456fb9d7bfd",
+      "startSample": 12276188,
+      "endSample": 13045724,
+      "startMs": 278372,
+      "endMs": 295821
+    },
+    {
+      "kind": "answer-pause",
+      "question": 8,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 13045724,
+      "endSample": 13574924,
+      "startMs": 295821,
+      "endMs": 307821
+    },
+    {
+      "kind": "number-cue",
+      "question": 9,
+      "source": "system-audio/number-cues/9.mp3",
+      "sourceSha256": "a00007daf5ae5627ce6d967fa59cf440c33bac80040581d6116d3dd72dbcd334",
+      "startSample": 13574924,
+      "endSample": 13646896,
+      "startMs": 307821,
+      "endMs": 309453
+    },
+    {
+      "kind": "question-prompt",
+      "question": 9,
+      "source": "package-audio/9.mp3",
+      "sourceSha256": "c06ec37680c8fcc841e60cec0ecaa704bf341df3d3c7987291f59b404fd9a7d6",
+      "startSample": 13646896,
+      "endSample": 14204464,
+      "startMs": 309453,
+      "endMs": 322097
+    },
+    {
+      "kind": "answer-pause",
+      "question": 9,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 14204464,
+      "endSample": 14733664,
+      "startMs": 322097,
+      "endMs": 334097
+    },
+    {
+      "kind": "number-cue",
+      "question": 10,
+      "source": "system-audio/number-cues/10.mp3",
+      "sourceSha256": "4f2691875386fa270c4b1bb7ba9012cf4b549f8ba9751224b377f667151fd783",
+      "startSample": 14733664,
+      "endSample": 14805636,
+      "startMs": 334097,
+      "endMs": 335729
+    },
+    {
+      "kind": "question-prompt",
+      "question": 10,
+      "source": "package-audio/10.mp3",
+      "sourceSha256": "f6f92097237f81eb6e78319c8afd0e1fd5f774674ab5e6fa4655cf7741afe5e6",
+      "startSample": 14805636,
+      "endSample": 15249156,
+      "startMs": 335729,
+      "endMs": 345786
+    },
+    {
+      "kind": "answer-pause",
+      "question": 10,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 15249156,
+      "endSample": 15778356,
+      "startMs": 345786,
+      "endMs": 357786
+    },
+    {
+      "kind": "number-cue",
+      "question": 11,
+      "source": "system-audio/number-cues/11.mp3",
+      "sourceSha256": "25c446d207aa5ee8f1ffadb7b7af8fabeaf16407339ff4a92206432f6f5d3a41",
+      "startSample": 15778356,
+      "endSample": 15855620,
+      "startMs": 357786,
+      "endMs": 359538
+    },
+    {
+      "kind": "question-prompt",
+      "question": 11,
+      "source": "package-audio/11.mp3",
+      "sourceSha256": "84b5598188371545ce88aecdb1fdbb3007e4a1c9ec75f59f4c6bd9b5dadeb2c5",
+      "startSample": 15855620,
+      "endSample": 16491524,
+      "startMs": 359538,
+      "endMs": 373957
+    },
+    {
+      "kind": "answer-pause",
+      "question": 11,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 16491524,
+      "endSample": 17020724,
+      "startMs": 373957,
+      "endMs": 385957
+    },
+    {
+      "kind": "number-cue",
+      "question": 12,
+      "source": "system-audio/number-cues/12.mp3",
+      "sourceSha256": "e169edffd64fc36fcd07b0da9fa7943c82b63635df2a6da11eb95db932ac3e97",
+      "startSample": 17020724,
+      "endSample": 17097988,
+      "startMs": 385957,
+      "endMs": 387709
+    },
+    {
+      "kind": "question-prompt",
+      "question": 12,
+      "source": "package-audio/12.mp3",
+      "sourceSha256": "a07965617674d9ca1f9ca06ac7e6ad371d3bbc2c06f7d43f8fc19ef2945dd89a",
+      "startSample": 17097988,
+      "endSample": 17564548,
+      "startMs": 387709,
+      "endMs": 398289
+    },
+    {
+      "kind": "answer-pause",
+      "question": 12,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 17564548,
+      "endSample": 18093748,
+      "startMs": 398289,
+      "endMs": 410289
+    },
+    {
+      "kind": "number-cue",
+      "question": 13,
+      "source": "system-audio/number-cues/13.mp3",
+      "sourceSha256": "165858e80daa268be54fd3d0714beeb24aab26784f28aa7f662e79784e24d620",
+      "startSample": 18093748,
+      "endSample": 18172069,
+      "startMs": 410289,
+      "endMs": 412065
+    },
+    {
+      "kind": "question-prompt",
+      "question": 13,
+      "source": "package-audio/13.mp3",
+      "sourceSha256": "23b306668eb3bfdd795c109c69e3a4fe24df8fb854317a8453e264000814cecf",
+      "startSample": 18172069,
+      "endSample": 18858661,
+      "startMs": 412065,
+      "endMs": 427634
+    },
+    {
+      "kind": "answer-pause",
+      "question": 13,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 18858661,
+      "endSample": 19387861,
+      "startMs": 427634,
+      "endMs": 439634
+    },
+    {
+      "kind": "number-cue",
+      "question": 14,
+      "source": "system-audio/number-cues/14.mp3",
+      "sourceSha256": "9aafa4d0ed1ed72e3a28cf4694e0cc93f97d2e8a3150dcb4495168413fd91ca7",
+      "startSample": 19387861,
+      "endSample": 19469358,
+      "startMs": 439634,
+      "endMs": 441482
+    },
+    {
+      "kind": "question-prompt",
+      "question": 14,
+      "source": "package-audio/14.mp3",
+      "sourceSha256": "0b13d1a5a56683af3864114199f0a08d9f05d3a4032c516f710bfb2e85584815",
+      "startSample": 19469358,
+      "endSample": 19843758,
+      "startMs": 441482,
+      "endMs": 449972
+    },
+    {
+      "kind": "answer-pause",
+      "question": 14,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 19843758,
+      "endSample": 20372958,
+      "startMs": 449972,
+      "endMs": 461972
+    },
+    {
+      "kind": "number-cue",
+      "question": 15,
+      "source": "system-audio/number-cues/15.mp3",
+      "sourceSha256": "e24c5f91b38a6fb1a8451d03008a9f4b65d7763d717982b3ee73d19bce13919f",
+      "startSample": 20372958,
+      "endSample": 20452338,
+      "startMs": 461972,
+      "endMs": 463772
+    },
+    {
+      "kind": "question-prompt",
+      "question": 15,
+      "source": "package-audio/15.mp3",
+      "sourceSha256": "461f569fea4a66d8827b02fa29fdb25738bf42e162bbf0c3fcdc401e5dbe9994",
+      "startSample": 20452338,
+      "endSample": 20799090,
+      "startMs": 463772,
+      "endMs": 471635
+    },
+    {
+      "kind": "answer-pause",
+      "question": 15,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 20799090,
+      "endSample": 21328290,
+      "startMs": 471635,
+      "endMs": 483635
+    },
+    {
+      "kind": "number-cue",
+      "question": 16,
+      "source": "system-audio/number-cues/16.mp3",
+      "sourceSha256": "ec26c452766a8b97e79090d0f21ca553193ad86fa1122fa85d9f2b12b2a13381",
+      "startSample": 21328290,
+      "endSample": 21411903,
+      "startMs": 483635,
+      "endMs": 485531
+    },
+    {
+      "kind": "question-prompt",
+      "question": 16,
+      "source": "package-audio/16.mp3",
+      "sourceSha256": "2ac7fd9c6c71c23fa493aebad5e2abc6e22a9b7880f99f2e844e459fa8ec1609",
+      "startSample": 21411903,
+      "endSample": 21739071,
+      "startMs": 485531,
+      "endMs": 492949
+    },
+    {
+      "kind": "answer-pause",
+      "question": 16,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 21739071,
+      "endSample": 22268271,
+      "startMs": 492949,
+      "endMs": 504949
+    },
+    {
+      "kind": "number-cue",
+      "question": 17,
+      "source": "system-audio/number-cues/17.mp3",
+      "sourceSha256": "cabd11fc5e3e21295c648fb67a2cc494186d5525fada058598ff1f97ae864024",
+      "startSample": 22268271,
+      "endSample": 22356119,
+      "startMs": 504949,
+      "endMs": 506941
+    },
+    {
+      "kind": "question-prompt",
+      "question": 17,
+      "source": "package-audio/17.mp3",
+      "sourceSha256": "9b906a15ca866f8ed052ed54356706f02e52663da2af9f0b43380d2c87e41a2d",
+      "startSample": 22356119,
+      "endSample": 22954007,
+      "startMs": 506941,
+      "endMs": 520499
+    },
+    {
+      "kind": "answer-pause",
+      "question": 17,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 22954007,
+      "endSample": 23483207,
+      "startMs": 520499,
+      "endMs": 532499
+    },
+    {
+      "kind": "number-cue",
+      "question": 18,
+      "source": "system-audio/number-cues/18.mp3",
+      "sourceSha256": "a7106d87bff0f2051d2ce100804cd1b1bb513c65508dd0ccf972bc71eb761397",
+      "startSample": 23483207,
+      "endSample": 23558354,
+      "startMs": 532499,
+      "endMs": 534203
+    },
+    {
+      "kind": "question-prompt",
+      "question": 18,
+      "source": "package-audio/18.mp3",
+      "sourceSha256": "f0ca2bc4a345c79e57f92f1a05cd58ac8b2e97b438918551c99931080372e456",
+      "startSample": 23558354,
+      "endSample": 23903954,
+      "startMs": 534203,
+      "endMs": 542040
+    },
+    {
+      "kind": "answer-pause",
+      "question": 18,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 23903954,
+      "endSample": 24433154,
+      "startMs": 542040,
+      "endMs": 554040
+    },
+    {
+      "kind": "number-cue",
+      "question": 19,
+      "source": "system-audio/number-cues/19.mp3",
+      "sourceSha256": "c3a01280360f0d8469505b1b26f5a8087e3477a89977eda02f3c8b6669bc554a",
+      "startSample": 24433154,
+      "endSample": 24515710,
+      "startMs": 554040,
+      "endMs": 555912
+    },
+    {
+      "kind": "question-prompt",
+      "question": 19,
+      "source": "package-audio/19.mp3",
+      "sourceSha256": "bb6802e564659ea9385bef1705d30f2475d796c8f557b670de92fb6428b88df6",
+      "startSample": 24515710,
+      "endSample": 25233406,
+      "startMs": 555912,
+      "endMs": 572186
+    },
+    {
+      "kind": "answer-pause",
+      "question": 19,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 25233406,
+      "endSample": 25762606,
+      "startMs": 572186,
+      "endMs": 584186
+    },
+    {
+      "kind": "number-cue",
+      "question": 20,
+      "source": "system-audio/number-cues/20.mp3",
+      "sourceSha256": "7e99f6e96b06510f48e548e5d14c20cce9f5ba0b60b73fc7a4bb05dd93168050",
+      "startSample": 25762606,
+      "endSample": 25840927,
+      "startMs": 584186,
+      "endMs": 585962
+    },
+    {
+      "kind": "question-prompt",
+      "question": 20,
+      "source": "package-audio/20.mp3",
+      "sourceSha256": "2bf9b313ff7adfa2f27285ebbdd75d4749550c339b5959b33816b3401e7f7780",
+      "startSample": 25840927,
+      "endSample": 26560927,
+      "startMs": 585962,
+      "endMs": 602289
+    },
+    {
+      "kind": "answer-pause",
+      "question": 20,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 26560927,
+      "endSample": 27090127,
+      "startMs": 602289,
+      "endMs": 614289
+    },
+    {
+      "kind": "number-cue",
+      "question": 21,
+      "source": "system-audio/number-cues/21.mp3",
+      "sourceSha256": "6ee90f6e96e26054a95f37213ec5da1521f916b36627a7859f291340208983db",
+      "startSample": 27090127,
+      "endSample": 27180091,
+      "startMs": 614289,
+      "endMs": 616329
+    },
+    {
+      "kind": "question-prompt",
+      "question": 21,
+      "source": "package-audio/21.mp3",
+      "sourceSha256": "d4c50790ae400a39ae3ff6e16ee3d2843828a78c911e6a6d428228a32ee69066",
+      "startSample": 27180091,
+      "endSample": 27638587,
+      "startMs": 616329,
+      "endMs": 626725
+    },
+    {
+      "kind": "answer-pause",
+      "question": 21,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 27638587,
+      "endSample": 28167787,
+      "startMs": 626725,
+      "endMs": 638725
+    },
+    {
+      "kind": "number-cue",
+      "question": 22,
+      "source": "system-audio/number-cues/22.mp3",
+      "sourceSha256": "bddee823288a35482b7858fbeef81440fb5d0f6c5b314f75a861efd40405e597",
+      "startSample": 28167787,
+      "endSample": 28254576,
+      "startMs": 638725,
+      "endMs": 640693
+    },
+    {
+      "kind": "question-prompt",
+      "question": 22,
+      "source": "package-audio/22.mp3",
+      "sourceSha256": "6dc985ca1b631e327d13546655835ce038b92058e19662dc1d4949b5deb7fd27",
+      "startSample": 28254576,
+      "endSample": 28669296,
+      "startMs": 640693,
+      "endMs": 650097
+    },
+    {
+      "kind": "answer-pause",
+      "question": 22,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 28669296,
+      "endSample": 29198496,
+      "startMs": 650097,
+      "endMs": 662097
+    },
+    {
+      "kind": "number-cue",
+      "question": 23,
+      "source": "system-audio/number-cues/23.mp3",
+      "sourceSha256": "923f3649552a2fee4801a69cb7a628e1ec0a29a1cd28d46bf33a35505245d1f6",
+      "startSample": 29198496,
+      "endSample": 29288460,
+      "startMs": 662097,
+      "endMs": 664137
+    },
+    {
+      "kind": "question-prompt",
+      "question": 23,
+      "source": "package-audio/23.mp3",
+      "sourceSha256": "80a69449b3c4c39bf21c9b54e82c0527681f4b1a57dbdfd2c4636c2f49172a9d",
+      "startSample": 29288460,
+      "endSample": 29555724,
+      "startMs": 664137,
+      "endMs": 670198
+    },
+    {
+      "kind": "answer-pause",
+      "question": 23,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 29555724,
+      "endSample": 30084924,
+      "startMs": 670198,
+      "endMs": 682198
+    },
+    {
+      "kind": "number-cue",
+      "question": 24,
+      "source": "system-audio/number-cues/24.mp3",
+      "sourceSha256": "773fbd016741e430f949fc8d8d78fdd1f9c21f6eb36494558ebae4ff7f527607",
+      "startSample": 30084924,
+      "endSample": 30175947,
+      "startMs": 682198,
+      "endMs": 684262
+    },
+    {
+      "kind": "question-prompt",
+      "question": 24,
+      "source": "package-audio/24.mp3",
+      "sourceSha256": "d5e2326c492544de6d3964a63a5076804a93dfe5ed3ed2b6a0a7cb866742751f",
+      "startSample": 30175947,
+      "endSample": 30704715,
+      "startMs": 684262,
+      "endMs": 696252
+    },
+    {
+      "kind": "answer-pause",
+      "question": 24,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 30704715,
+      "endSample": 31233915,
+      "startMs": 696252,
+      "endMs": 708252
+    },
+    {
+      "kind": "number-cue",
+      "question": 25,
+      "source": "system-audio/number-cues/25.mp3",
+      "sourceSha256": "ae252a21448df5ffa474ea5905de946f172415ae00bc217b090cbe87dc220089",
+      "startSample": 31233915,
+      "endSample": 31327055,
+      "startMs": 708252,
+      "endMs": 710364
+    },
+    {
+      "kind": "question-prompt",
+      "question": 25,
+      "source": "package-audio/25.mp3",
+      "sourceSha256": "11011640e56855a8e1e309cfcb4ce9c419d54c5ae2ff98eda2ba88a0879a1552",
+      "startSample": 31327055,
+      "endSample": 31836239,
+      "startMs": 710364,
+      "endMs": 721910
+    },
+    {
+      "kind": "answer-pause",
+      "question": 25,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 31836239,
+      "endSample": 32365439,
+      "startMs": 721910,
+      "endMs": 733910
+    },
+    {
+      "kind": "number-cue",
+      "question": 26,
+      "source": "system-audio/number-cues/26.mp3",
+      "sourceSha256": "1c7a276d8708219e8d4b4da73b27a580af784bab7e02f0ad7cb2357d2af30a90",
+      "startSample": 32365439,
+      "endSample": 32461754,
+      "startMs": 733910,
+      "endMs": 736094
+    },
+    {
+      "kind": "question-prompt",
+      "question": 26,
+      "source": "package-audio/26.mp3",
+      "sourceSha256": "71e8254fd319b3b1a36c4f14900c58d22deb0290835f6de3495633614e3b9b5c",
+      "startSample": 32461754,
+      "endSample": 32823482,
+      "startMs": 736094,
+      "endMs": 744297
+    },
+    {
+      "kind": "answer-pause",
+      "question": 26,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 32823482,
+      "endSample": 33352682,
+      "startMs": 744297,
+      "endMs": 756297
+    },
+    {
+      "kind": "number-cue",
+      "question": 27,
+      "source": "system-audio/number-cues/27.mp3",
+      "sourceSha256": "eba90a8dc940bc55ac95e9e1b523643f031de83eb3ff866a7d7b7135646dfded",
+      "startSample": 33352682,
+      "endSample": 33447938,
+      "startMs": 756297,
+      "endMs": 758457
+    },
+    {
+      "kind": "question-prompt",
+      "question": 27,
+      "source": "package-audio/27.mp3",
+      "sourceSha256": "005cc8eef9113b8e4606d4048dfcc3fba81e77da86d9eef9ad972c4dd2ceb38b",
+      "startSample": 33447938,
+      "endSample": 33808514,
+      "startMs": 758457,
+      "endMs": 766633
+    },
+    {
+      "kind": "answer-pause",
+      "question": 27,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 33808514,
+      "endSample": 34337714,
+      "startMs": 766633,
+      "endMs": 778633
+    },
+    {
+      "kind": "number-cue",
+      "question": 28,
+      "source": "system-audio/number-cues/28.mp3",
+      "sourceSha256": "3e926f2e5833d4b04d0d1c72a9b186ac2618e95b3c088c4b8714157ed1aaed9c",
+      "startSample": 34337714,
+      "endSample": 34425562,
+      "startMs": 778633,
+      "endMs": 780625
+    },
+    {
+      "kind": "question-prompt",
+      "question": 28,
+      "source": "package-audio/28.mp3",
+      "sourceSha256": "a7a0c8349d01dcb0ea61a9e686080e265f688dc260b4e77b7ac4aaaf3cf98e4e",
+      "startSample": 34425562,
+      "endSample": 34870234,
+      "startMs": 780625,
+      "endMs": 790708
+    },
+    {
+      "kind": "answer-pause",
+      "question": 28,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 34870234,
+      "endSample": 35399434,
+      "startMs": 790708,
+      "endMs": 802708
+    },
+    {
+      "kind": "number-cue",
+      "question": 29,
+      "source": "system-audio/number-cues/29.mp3",
+      "sourceSha256": "3a4e590e7faefe75cdbbc1590f377e089d2e26114d1ffb998459f6dee1387ba0",
+      "startSample": 35399434,
+      "endSample": 35491515,
+      "startMs": 802708,
+      "endMs": 804796
+    },
+    {
+      "kind": "question-prompt",
+      "question": 29,
+      "source": "package-audio/29.mp3",
+      "sourceSha256": "0b64380bb42829288ed0e01708673a81c80dfb37d109be19dd1f5013465533c6",
+      "startSample": 35491515,
+      "endSample": 35948859,
+      "startMs": 804796,
+      "endMs": 815167
+    },
+    {
+      "kind": "answer-pause",
+      "question": 29,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 35948859,
+      "endSample": 36478059,
+      "startMs": 815167,
+      "endMs": 827167
+    },
+    {
+      "kind": "number-cue",
+      "question": 30,
+      "source": "system-audio/number-cues/30.mp3",
+      "sourceSha256": "dfd412cc8b5e44ea8763e9cf3fcdd6c5dae2389fd3f3919aceae2174eadf3f7e",
+      "startSample": 36478059,
+      "endSample": 36550031,
+      "startMs": 827167,
+      "endMs": 828799
+    },
+    {
+      "kind": "question-prompt",
+      "question": 30,
+      "source": "package-audio/30.mp3",
+      "sourceSha256": "5dfb9f5a773ca5430e98f48a2b9b173292ab52ac3100358688e0447d7f90aa71",
+      "startSample": 36550031,
+      "endSample": 36893327,
+      "startMs": 828799,
+      "endMs": 836583
+    },
+    {
+      "kind": "answer-pause",
+      "question": 30,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 36893327,
+      "endSample": 37422527,
+      "startMs": 836583,
+      "endMs": 848583
+    },
+    {
+      "kind": "transition",
+      "question": null,
+      "source": "system-audio/Part A to Part B.mp3",
+      "sourceSha256": "42534f3cf1ef3729bc4301fde0150563408fb4fa9fa24cfd6d3608607ae41c4b",
+      "startSample": 37422527,
+      "endSample": 38001983,
+      "startMs": 848583,
+      "endMs": 861723
+    },
+    {
+      "kind": "direction",
+      "question": null,
+      "source": "system-audio/Direction Part B.mp3",
+      "sourceSha256": "b7cf0e7833f1d0ef64c8a42777ad1a0ee1533c91f8df8d11fc7c7365f5bd8848",
+      "startSample": 38001983,
+      "endSample": 40521347,
+      "startMs": 861723,
+      "endMs": 918851
+    },
+    {
+      "kind": "shared-passage",
+      "question": null,
+      "source": "package-audio/31_34_Dialog.mp3",
+      "sourceSha256": "133dc947851d207e2276ce8f38516bc7391a30e3d69cf99277e54b3f3413d74e",
+      "startSample": 40521347,
+      "endSample": 44358659,
+      "startMs": 918851,
+      "endMs": 1005865
+    },
+    {
+      "kind": "number-cue",
+      "question": 31,
+      "source": "system-audio/number-cues/31.mp3",
+      "sourceSha256": "d4ed45b28655e28a28156d59c665a3918e484517e8a04e83ce75163330c5db77",
+      "startSample": 44358659,
+      "endSample": 44444390,
+      "startMs": 1005865,
+      "endMs": 1007809
+    },
+    {
+      "kind": "question-prompt",
+      "question": 31,
+      "source": "package-audio/31.mp3",
+      "sourceSha256": "f4ee5073d8819f026685e35e6a932f5346ec132c50290ae7e92dec579bafb79a",
+      "startSample": 44444390,
+      "endSample": 44540006,
+      "startMs": 1007809,
+      "endMs": 1009977
+    },
+    {
+      "kind": "answer-pause",
+      "question": 31,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 44540006,
+      "endSample": 45069206,
+      "startMs": 1009977,
+      "endMs": 1021977
+    },
+    {
+      "kind": "number-cue",
+      "question": 32,
+      "source": "system-audio/number-cues/32.mp3",
+      "sourceSha256": "668cdac28f59204bd4e97fe369849ec7da822171e5cc5a0a2fda35d3526d5145",
+      "startSample": 45069206,
+      "endSample": 45152819,
+      "startMs": 1021977,
+      "endMs": 1023873
+    },
+    {
+      "kind": "question-prompt",
+      "question": 32,
+      "source": "package-audio/32.mp3",
+      "sourceSha256": "fcbcf8e5a084b8fd9c4c5a78957147be71a124c5c30c82c332a02d1f19814a6e",
+      "startSample": 45152819,
+      "endSample": 45293363,
+      "startMs": 1023873,
+      "endMs": 1027060
+    },
+    {
+      "kind": "answer-pause",
+      "question": 32,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 45293363,
+      "endSample": 45822563,
+      "startMs": 1027060,
+      "endMs": 1039060
+    },
+    {
+      "kind": "number-cue",
+      "question": 33,
+      "source": "system-audio/number-cues/33.mp3",
+      "sourceSha256": "a67f1d4ecc1912491f83d5df8a5d10b0973612beabbb485f95aee03c6b52514d",
+      "startSample": 45822563,
+      "endSample": 45909352,
+      "startMs": 1039060,
+      "endMs": 1041028
+    },
+    {
+      "kind": "question-prompt",
+      "question": 33,
+      "source": "package-audio/33.mp3",
+      "sourceSha256": "14c64a4962853a88e20c748a94f0b6e72f422d0667f403788acb2529f3122951",
+      "startSample": 45909352,
+      "endSample": 45994600,
+      "startMs": 1041028,
+      "endMs": 1042961
+    },
+    {
+      "kind": "answer-pause",
+      "question": 33,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 45994600,
+      "endSample": 46523800,
+      "startMs": 1042961,
+      "endMs": 1054961
+    },
+    {
+      "kind": "number-cue",
+      "question": 34,
+      "source": "system-audio/number-cues/34.mp3",
+      "sourceSha256": "00e5df9ebdce343aa4f4d365c5ff8f66e6756c92c22609053b5e3193360528f8",
+      "startSample": 46523800,
+      "endSample": 46611648,
+      "startMs": 1054961,
+      "endMs": 1056953
+    },
+    {
+      "kind": "question-prompt",
+      "question": 34,
+      "source": "package-audio/34.mp3",
+      "sourceSha256": "0ac6cc8f13f5a149e356e24ef1835f52c7f62a07cbb809375864931b98b5f754",
+      "startSample": 46611648,
+      "endSample": 46701504,
+      "startMs": 1056953,
+      "endMs": 1058991
+    },
+    {
+      "kind": "answer-pause",
+      "question": 34,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 46701504,
+      "endSample": 47230704,
+      "startMs": 1058991,
+      "endMs": 1070991
+    },
+    {
+      "kind": "shared-passage",
+      "question": null,
+      "source": "package-audio/35_37_Dialog.mp3",
+      "sourceSha256": "8d1038106d49f06d79528f5258bb5fe83d83a3a7bb90464db4e42f4a7fe88be5",
+      "startSample": 47230704,
+      "endSample": 50312304,
+      "startMs": 1070991,
+      "endMs": 1140869
+    },
+    {
+      "kind": "number-cue",
+      "question": 35,
+      "source": "system-audio/number-cues/35.mp3",
+      "sourceSha256": "20032d67326140f54797a38a766fcad3a77358ddcc2ef72a83d962ab3c3f030c",
+      "startSample": 50312304,
+      "endSample": 50402268,
+      "startMs": 1140869,
+      "endMs": 1142909
+    },
+    {
+      "kind": "question-prompt",
+      "question": 35,
+      "source": "package-audio/35.mp3",
+      "sourceSha256": "8fcfec914a0854a13cf6ff41d9106cc9fc4defb815a3320a28f7baa0c0a29406",
+      "startSample": 50402268,
+      "endSample": 50593500,
+      "startMs": 1142909,
+      "endMs": 1147245
+    },
+    {
+      "kind": "answer-pause",
+      "question": 35,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 50593500,
+      "endSample": 51122700,
+      "startMs": 1147245,
+      "endMs": 1159245
+    },
+    {
+      "kind": "number-cue",
+      "question": 36,
+      "source": "system-audio/number-cues/36.mp3",
+      "sourceSha256": "3fcd40193820022d2bea6e9f6a0c2e981c8e011a0b83ff3fce0f85a6b2a59476",
+      "startSample": 51122700,
+      "endSample": 51215840,
+      "startMs": 1159245,
+      "endMs": 1161357
+    },
+    {
+      "kind": "question-prompt",
+      "question": 36,
+      "source": "package-audio/36.mp3",
+      "sourceSha256": "f33a5c73877901a06c98dfcaa06ea79e24fd9bfc38c5418725dd3915a43be73f",
+      "startSample": 51215840,
+      "endSample": 51321824,
+      "startMs": 1161357,
+      "endMs": 1163760
+    },
+    {
+      "kind": "answer-pause",
+      "question": 36,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 51321824,
+      "endSample": 51851024,
+      "startMs": 1163760,
+      "endMs": 1175760
+    },
+    {
+      "kind": "number-cue",
+      "question": 37,
+      "source": "system-audio/number-cues/37.mp3",
+      "sourceSha256": "9cdd6226d185f53bf2418e01fd4d66a852a000da3b51481728489d14831d8309",
+      "startSample": 51851024,
+      "endSample": 51943105,
+      "startMs": 1175760,
+      "endMs": 1177848
+    },
+    {
+      "kind": "question-prompt",
+      "question": 37,
+      "source": "package-audio/37.mp3",
+      "sourceSha256": "54acbb57b297b3923b92d6dd16d03d55d52f704011cb806117a0a9e6fc5a6f85",
+      "startSample": 51943105,
+      "endSample": 52149313,
+      "startMs": 1177848,
+      "endMs": 1182524
+    },
+    {
+      "kind": "answer-pause",
+      "question": 37,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 52149313,
+      "endSample": 52678513,
+      "startMs": 1182524,
+      "endMs": 1194524
+    },
+    {
+      "kind": "transition",
+      "question": null,
+      "source": "system-audio/Part B to Part C.mp3",
+      "sourceSha256": "7fa9c03456699e270d268b64fb8a3928d4b23c5c3bb37d6d4af68a3bd8672c7e",
+      "startSample": 52678513,
+      "endSample": 53282161,
+      "startMs": 1194524,
+      "endMs": 1208212
+    },
+    {
+      "kind": "direction",
+      "question": null,
+      "source": "system-audio/Direction Part C.mp3",
+      "sourceSha256": "5751dbe458ca351f5f77e72228c78d6a7a5f87610cdd305b790269222c75844f",
+      "startSample": 53282161,
+      "endSample": 62336017,
+      "startMs": 1208212,
+      "endMs": 1413515
+    },
+    {
+      "kind": "shared-passage",
+      "question": null,
+      "source": "package-audio/38_41_Talk.mp3",
+      "sourceSha256": "d563f74d203c1e4d516adaeeb0c06ff8969407c39fd144d68237377d2b9cd412",
+      "startSample": 62336017,
+      "endSample": 66723985,
+      "startMs": 1413515,
+      "endMs": 1513016
+    },
+    {
+      "kind": "number-cue",
+      "question": 38,
+      "source": "system-audio/number-cues/38.mp3",
+      "sourceSha256": "157ddf9d393c52ca4b7299acbf18b7409b1f36c70a6a9c3bc5c288b132af7b67",
+      "startSample": 66723985,
+      "endSample": 66808657,
+      "startMs": 1513016,
+      "endMs": 1514936
+    },
+    {
+      "kind": "question-prompt",
+      "question": 38,
+      "source": "package-audio/38.mp3",
+      "sourceSha256": "b406762c3a580302238ba6e859121ccdb4a4f9fb0cae7f82c28815f5fec05fad",
+      "startSample": 66808657,
+      "endSample": 66903121,
+      "startMs": 1514936,
+      "endMs": 1517078
+    },
+    {
+      "kind": "answer-pause",
+      "question": 38,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 66903121,
+      "endSample": 67432321,
+      "startMs": 1517078,
+      "endMs": 1529078
+    },
+    {
+      "kind": "number-cue",
+      "question": 39,
+      "source": "system-audio/number-cues/39.mp3",
+      "sourceSha256": "d0a027fb25431da8accf0b1526a1766bfbf5b6e5bf168c941537772ee8a89db3",
+      "startSample": 67432321,
+      "endSample": 67521226,
+      "startMs": 1529078,
+      "endMs": 1531094
+    },
+    {
+      "kind": "question-prompt",
+      "question": 39,
+      "source": "package-audio/39.mp3",
+      "sourceSha256": "abdc342a8b21b230ebabf90344d17d4fd22d546660d72b27c07278ae6289ac6c",
+      "startSample": 67521226,
+      "endSample": 67654858,
+      "startMs": 1531094,
+      "endMs": 1534124
+    },
+    {
+      "kind": "answer-pause",
+      "question": 39,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 67654858,
+      "endSample": 68184058,
+      "startMs": 1534124,
+      "endMs": 1546124
+    },
+    {
+      "kind": "number-cue",
+      "question": 40,
+      "source": "system-audio/number-cues/40.mp3",
+      "sourceSha256": "1cdab61ef0a3cd5b015f905a04bac948c7ffa83e474f009da4a8ac06b4a6cb81",
+      "startSample": 68184058,
+      "endSample": 68259205,
+      "startMs": 1546124,
+      "endMs": 1547828
+    },
+    {
+      "kind": "question-prompt",
+      "question": 40,
+      "source": "package-audio/40.mp3",
+      "sourceSha256": "5499f036217ffe76b371ee284679d2861e22e9169b34cc62da99b1d3784372b7",
+      "startSample": 68259205,
+      "endSample": 68398597,
+      "startMs": 1547828,
+      "endMs": 1550989
+    },
+    {
+      "kind": "answer-pause",
+      "question": 40,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 68398597,
+      "endSample": 68927797,
+      "startMs": 1550989,
+      "endMs": 1562989
+    },
+    {
+      "kind": "number-cue",
+      "question": 41,
+      "source": "system-audio/number-cues/41.mp3",
+      "sourceSha256": "9fa906b827cc21764105536c89f8b32dfc7ab4f2948d51b31fbaa0c4f23aaad3",
+      "startSample": 68927797,
+      "endSample": 69015645,
+      "startMs": 1562989,
+      "endMs": 1564981
+    },
+    {
+      "kind": "question-prompt",
+      "question": 41,
+      "source": "package-audio/41.mp3",
+      "sourceSha256": "9401aef24e96c75bd30e7f0d34d0360ba20c0887d1f300f093402ad271766cba",
+      "startSample": 69015645,
+      "endSample": 69131997,
+      "startMs": 1564981,
+      "endMs": 1567619
+    },
+    {
+      "kind": "answer-pause",
+      "question": 41,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 69131997,
+      "endSample": 69661197,
+      "startMs": 1567619,
+      "endMs": 1579619
+    },
+    {
+      "kind": "shared-passage",
+      "question": null,
+      "source": "package-audio/42_45_Talk.mp3",
+      "sourceSha256": "59347bbb0246f5854a11aa710a5e7b0f37020d4d2861cc15f093fb9a7da97885",
+      "startSample": 69661197,
+      "endSample": 74394765,
+      "startMs": 1579619,
+      "endMs": 1686956
+    },
+    {
+      "kind": "number-cue",
+      "question": 42,
+      "source": "system-audio/number-cues/42.mp3",
+      "sourceSha256": "498985ec284c418388a7458b18952a92319181e706a89ef60f9377a1032f7e08",
+      "startSample": 74394765,
+      "endSample": 74480496,
+      "startMs": 1686956,
+      "endMs": 1688900
+    },
+    {
+      "kind": "question-prompt",
+      "question": 42,
+      "source": "package-audio/42.mp3",
+      "sourceSha256": "74175505c51511f278ed27acac3f4fbeb276c03cdd718db740eb2037e32697e9",
+      "startSample": 74480496,
+      "endSample": 74603760,
+      "startMs": 1688900,
+      "endMs": 1691695
+    },
+    {
+      "kind": "answer-pause",
+      "question": 42,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 74603760,
+      "endSample": 75132960,
+      "startMs": 1691695,
+      "endMs": 1703695
+    },
+    {
+      "kind": "number-cue",
+      "question": 43,
+      "source": "system-audio/number-cues/43.mp3",
+      "sourceSha256": "d5716266a55de2b9b400258c5288777bfb913c5781f82666d5ccc46e948c960e",
+      "startSample": 75132960,
+      "endSample": 75221865,
+      "startMs": 1703695,
+      "endMs": 1705711
+    },
+    {
+      "kind": "question-prompt",
+      "question": 43,
+      "source": "package-audio/43.mp3",
+      "sourceSha256": "c628eed483ccf89d415d00cdb0381fecbf6c853997a3a1aae8395318b007f46d",
+      "startSample": 75221865,
+      "endSample": 75326697,
+      "startMs": 1705711,
+      "endMs": 1708088
+    },
+    {
+      "kind": "answer-pause",
+      "question": 43,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 75326697,
+      "endSample": 75855897,
+      "startMs": 1708088,
+      "endMs": 1720088
+    },
+    {
+      "kind": "number-cue",
+      "question": 44,
+      "source": "system-audio/number-cues/44.mp3",
+      "sourceSha256": "e47bba8e5e2e90b79274fb164fe3842e697496e6196ddbf5c1928b185d0abb7f",
+      "startSample": 75855897,
+      "endSample": 75944802,
+      "startMs": 1720088,
+      "endMs": 1722104
+    },
+    {
+      "kind": "question-prompt",
+      "question": 44,
+      "source": "package-audio/44.mp3",
+      "sourceSha256": "574b7eab6aae940372e342b37938a16aec80e6221002acb40a61b718e5553983",
+      "startSample": 75944802,
+      "endSample": 76072674,
+      "startMs": 1722104,
+      "endMs": 1725004
+    },
+    {
+      "kind": "answer-pause",
+      "question": 44,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 76072674,
+      "endSample": 76601874,
+      "startMs": 1725004,
+      "endMs": 1737004
+    },
+    {
+      "kind": "number-cue",
+      "question": 45,
+      "source": "system-audio/number-cues/45.mp3",
+      "sourceSha256": "c536e2bd5f27e519cda2be1aa595a639b85c50cf5153b07f4c715d5337851c31",
+      "startSample": 76601874,
+      "endSample": 76692897,
+      "startMs": 1737004,
+      "endMs": 1739068
+    },
+    {
+      "kind": "question-prompt",
+      "question": 45,
+      "source": "package-audio/45.mp3",
+      "sourceSha256": "84be70190a87cd8b3a66549e5b4eb42a09c491e0254cf3739e80a431cbcad6f1",
+      "startSample": 76692897,
+      "endSample": 76800033,
+      "startMs": 1739068,
+      "endMs": 1741497
+    },
+    {
+      "kind": "answer-pause",
+      "question": 45,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 76800033,
+      "endSample": 77329233,
+      "startMs": 1741497,
+      "endMs": 1753497
+    },
+    {
+      "kind": "shared-passage",
+      "question": null,
+      "source": "package-audio/46_50_Talk.mp3",
+      "sourceSha256": "4834733c42c72429f24328beb5c739b678330eb835ab0eac74fdac709b1e06d5",
+      "startSample": 77329233,
+      "endSample": 80744913,
+      "startMs": 1753497,
+      "endMs": 1830950
+    },
+    {
+      "kind": "number-cue",
+      "question": 46,
+      "source": "system-audio/number-cues/46.mp3",
+      "sourceSha256": "ee57fd272ac8467f03e0aaffa55dba3c04cc9d6615414b384d4c35819840e5d5",
+      "startSample": 80744913,
+      "endSample": 80839110,
+      "startMs": 1830950,
+      "endMs": 1833086
+    },
+    {
+      "kind": "question-prompt",
+      "question": 46,
+      "source": "package-audio/46.mp3",
+      "sourceSha256": "303825f21069ce6dbdfd01e27605af8373d76e749e496b2f6f0a0d1038a46500",
+      "startSample": 80839110,
+      "endSample": 80946246,
+      "startMs": 1833086,
+      "endMs": 1835516
+    },
+    {
+      "kind": "answer-pause",
+      "question": 46,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 80946246,
+      "endSample": 81475446,
+      "startMs": 1835516,
+      "endMs": 1847516
+    },
+    {
+      "kind": "number-cue",
+      "question": 47,
+      "source": "system-audio/number-cues/47.mp3",
+      "sourceSha256": "f88689138847358ebc15713588183c5b03d33fb269bd2b214aadf1cbcdbe26b3",
+      "startSample": 81475446,
+      "endSample": 81569643,
+      "startMs": 1847516,
+      "endMs": 1849652
+    },
+    {
+      "kind": "question-prompt",
+      "question": 47,
+      "source": "package-audio/47.mp3",
+      "sourceSha256": "5fa884f465c67b3b09aa16c102ea43726be351781e008987cbce053b753ae883",
+      "startSample": 81569643,
+      "endSample": 81690603,
+      "startMs": 1849652,
+      "endMs": 1852395
+    },
+    {
+      "kind": "answer-pause",
+      "question": 47,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 81690603,
+      "endSample": 82219803,
+      "startMs": 1852395,
+      "endMs": 1864395
+    },
+    {
+      "kind": "number-cue",
+      "question": 48,
+      "source": "system-audio/number-cues/48.mp3",
+      "sourceSha256": "1735819db822035bef8f05510ac277b314e713e28c0a3c630f889014be18165e",
+      "startSample": 82219803,
+      "endSample": 82305534,
+      "startMs": 1864395,
+      "endMs": 1866339
+    },
+    {
+      "kind": "question-prompt",
+      "question": 48,
+      "source": "package-audio/48.mp3",
+      "sourceSha256": "02e97fca7454fc140b3525daa66f78670cf3262bc65819186ce25e4c36cc6f81",
+      "startSample": 82305534,
+      "endSample": 82485246,
+      "startMs": 1866339,
+      "endMs": 1870414
+    },
+    {
+      "kind": "answer-pause",
+      "question": 48,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 82485246,
+      "endSample": 83014446,
+      "startMs": 1870414,
+      "endMs": 1882414
+    },
+    {
+      "kind": "number-cue",
+      "question": 49,
+      "source": "system-audio/number-cues/49.mp3",
+      "sourceSha256": "ecd8634ba03963d074608c55a2eb6addbd1f1ce29d50259da12e1f35d3c88a2e",
+      "startSample": 83014446,
+      "endSample": 83104410,
+      "startMs": 1882414,
+      "endMs": 1884454
+    },
+    {
+      "kind": "question-prompt",
+      "question": 49,
+      "source": "package-audio/49.mp3",
+      "sourceSha256": "943ffd68d602aec9f84ac18f82997ca8d2fc4f127d3cef880e744088b555748e",
+      "startSample": 83104410,
+      "endSample": 83284122,
+      "startMs": 1884454,
+      "endMs": 1888529
+    },
+    {
+      "kind": "answer-pause",
+      "question": 49,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 83284122,
+      "endSample": 83813322,
+      "startMs": 1888529,
+      "endMs": 1900529
+    },
+    {
+      "kind": "number-cue",
+      "question": 50,
+      "source": "system-audio/number-cues/50.mp3",
+      "sourceSha256": "ed3494501ed9b876f7c98b3cbc3addbf355b6c8f63a8fa12d8d0cd24bba09d1c",
+      "startSample": 83813322,
+      "endSample": 83888469,
+      "startMs": 1900529,
+      "endMs": 1902233
+    },
+    {
+      "kind": "question-prompt",
+      "question": 50,
+      "source": "package-audio/50.mp3",
+      "sourceSha256": "ffc2d67e69f4aa55725aa1b0a91bd24d306ffee044662b3e872c6c4f490910d9",
+      "startSample": 83888469,
+      "endSample": 84043989,
+      "startMs": 1902233,
+      "endMs": 1905759
+    },
+    {
+      "kind": "answer-pause",
+      "question": 50,
+      "source": null,
+      "sourceSha256": null,
+      "startSample": 84043989,
+      "endSample": 84573189,
+      "startMs": 1905759,
+      "endMs": 1917759
+    },
+    {
+      "kind": "closing",
+      "question": null,
+      "source": "system-audio/End of Listening.mp3",
+      "sourceSha256": "ab17a84f84187a6fbd46d7af1aab292b7c0fd97662f606ae515f2b419c99cd41",
+      "startSample": 84573189,
+      "endSample": 85123864,
+      "startMs": 1917759,
+      "endMs": 1930246
+    }
+  ]
+}

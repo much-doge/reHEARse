@@ -232,3 +232,48 @@ is private and unregistered. New-form progression/retake/reset/browser tests,
 publication and deployment remain pending. Existing production is untouched.
 The original request remains in progress; this is an evidence checkpoint, not
 a completion or release receipt.
+
+## Owner-authorized provisional pilot key and supplied source
+
+The owner explicitly authorized transcript/options-based draft Listening keys
+and revision after the pilot. D052 records the bounded exception. A private
+`listening-provisional-key-r001.json` now contains all 50 provisional letters,
+the exact selected captured option, a transcript-grounded rationale, question
+cue and group ID. It is not presented as a recovered publisher answer key.
+
+The owner supplied https://www.scribd.com/document/740655412/LISTENING-final .
+The search fetch returned a JavaScript challenge; normal browser viewing
+succeeded. The six-page document's visible text layer corroborates Part A
+Q1–30 choices, including Q16 hamburgers, Q21 conscientious work and Q30 almanac.
+Its last page ends at Q30; no complete B/C or full-key coverage is claimed.
+Use it only for matching content. A related “TOEFL Listening Test Answers” link
+(315428643/Listening-2) was inspected and rejected: its Q1 and B/C topics are
+different. Do not import that unrelated key based on its title.
+
+Earlier missing-key publication blocks above describe the state before this
+explicit authorization and are superseded for this pilot by D052. Remaining
+technical gates still apply. No deployment has yet occurred.
+
+## Pilot release candidate — 2026-11-20
+
+Owner explicitly requested immediate live publication and will perform the pilot.
+D052 authorizes the provisional Listening key; independent human listening and
+classroom acceptance remain pending. Registered 50/40/50 items, five line-stable
+Reading passages, exact Grammar B underline spans and 35 native audio contexts.
+No fabricated scaled-score conversion: raw counts only. Native sample assembly
+contains 50 exact 12-second response windows; duration 1930.246349 seconds.
+
+Actual verification: full pnpm check passed (59 files, 242 tests, lint, types,
+production build); package manifest verification passed; isolated PostgreSQL
+journey passed full and all three standalone scopes, focused retries, immutable
+results, whole retakes, reset idempotency and section reset result projections.
+Fifteen HTTP checks passed including auth/scope denial, hidden Listening stems,
+exact Grammar B chunks, Reading lines, pre-start media denial and authenticated
+206 range delivery. Desktop browser checks verified original options, underlines,
+all five passage line counts and native audio duration/playback. Browser group
+checks were interrupted; mobile acceptance is not claimed.
+
+A real section-only reset eligibility defect was fixed with a regression test;
+historical root attempts retain compatibility. Private captures, keys staging,
+ASR files, credentials and raw source images are excluded from Docker context.
+Deployment outcome will be recorded separately after live verification.

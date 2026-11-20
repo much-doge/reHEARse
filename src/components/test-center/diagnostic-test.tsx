@@ -56,7 +56,7 @@ type Props = {
   history: Array<{ id: string; attemptNumber: number; status: string; scope: string; deliveryScope: DeliveryScope; createdAt: string; completedAt: string | null; result: { total?: { correct: number; questions: number }; summary?: { correct: number; total: number } } | null }>;
 };
 type StandardItem = { number: number; prompt: string; options: Record<"A" | "B" | "C" | "D", string>; part?: "A" | "B" | "C" };
-type ErrorItem = { number: number; tokens: Array<{ text: string; choice?: "A" | "B" | "C" | "D" }>; options: Record<"A" | "B" | "C" | "D", string> };
+type ErrorItem = { number: number; exactTokenSpacing?: boolean; tokens: Array<{ text: string; choice?: "A" | "B" | "C" | "D" }>; options: Record<"A" | "B" | "C" | "D", string> };
 type Passage = { id: string; questions: [number, number]; lines: Array<{ text: string; line: number | null; paragraphStart: boolean }> };
 type StructuredPayload = { section: Section; part?: "completion" | "errorIdentification"; item: StandardItem | ErrorItem; passage?: Passage };
 
@@ -648,22 +648,22 @@ function StructuredQuestionCard({ attemptId, section, question, selected, disabl
   if (!content) return <div className="ptd-question-card ptd-question-loading">Loading question {question}…</div>;
   const errorItem = content.part === "errorIdentification" ? content.item as ErrorItem : null;
   const standardItem = !errorItem ? content.item as StandardItem : null;
-  const errorTokens = errorItem ? groupErrorTokens(errorItem.tokens) : [];
+  const errorTokens = errorItem ? groupErrorTokens(errorItem.tokens, errorItem.exactTokenSpacing) : [];
   return <div className={"ptd-question-stage" + (content.passage ? " has-passage" : "")}>
     {content.passage && <ReadingPassage passage={content.passage} />}
     <article className="ptd-question-card">
       <header><span>{section === "structure" ? content.part === "completion" ? "PART A · SENTENCE COMPLETION" : "PART B · ERROR IDENTIFICATION" : section === "listening" ? `PART ${standardItem?.part ?? ""} · LISTENING` : "READING COMPREHENSION"}</span><strong>Question {question}</strong></header>
-      {errorItem ? <p className="ptd-error-sentence">{errorTokens.map((token, index) => <span className={token.choice ? "ptd-underlined" : undefined} data-choice={token.choice} key={index}>{token.text}{index < errorTokens.length - 1 ? " " : ""}</span>)}</p> : <h2 className={section === "structure" ? "ptd-completion-prompt" : ""}>{renderQuestionPrompt(standardItem!.prompt)}</h2>}
+      {errorItem ? <p className="ptd-error-sentence">{errorTokens.map((token, index) => <span className={token.choice ? "ptd-underlined" : undefined} data-choice={token.choice} key={index}>{token.text}{index < errorTokens.length - 1 && !errorItem.exactTokenSpacing ? " " : ""}</span>)}</p> : <h2 className={section === "structure" ? "ptd-completion-prompt" : ""}>{renderQuestionPrompt(standardItem!.prompt)}</h2>}
       <p className="ptd-select-prompt">{errorItem ? "Choose the underlined word or phrase that must be changed." : "Choose the best answer."}</p>
       <div className="ptd-option-cards">{(["A", "B", "C", "D"] as const).map((choice) => <button key={choice} aria-pressed={selected === choice} disabled={disabled} onClick={() => onChoose(choice)}><span>{choice}</span><strong>{content.item.options[choice]}</strong></button>)}</div>
     </article>
   </div>;
 }
 
-function groupErrorTokens(tokens: ErrorItem["tokens"]) {
+function groupErrorTokens(tokens: ErrorItem["tokens"], exactSpacing = false) {
   return tokens.reduce<Array<{ text: string; choice?: "A" | "B" | "C" | "D" }>>((groups, token) => {
     const previous = groups.at(-1);
-    if (previous && previous.choice === token.choice) previous.text += " " + token.text;
+    if (previous && previous.choice === token.choice) previous.text += (exactSpacing ? "" : " ") + token.text;
     else groups.push({ text: token.text, choice: token.choice });
     return groups;
   }, []);

@@ -126,7 +126,7 @@ type TeacherQuestionPayload = {
   section: string;
   part?: string;
   question: ReviewItem;
-  item: { prompt?: string; options: Record<string, string>; part?: string; tokens?: Array<{ text: string; choice?: string }> };
+  item: { prompt?: string; exactTokenSpacing?: boolean; options: Record<string, string>; part?: string; tokens?: Array<{ text: string; choice?: string }> };
   passage?: { questions: [number, number]; lines: Array<{ text: string; line: number | null; paragraphStart: boolean }> };
   audio?: { groupId: string; groupType: "question" | "conversation" | "talk"; contextStartMs: number; contextEndMs: number; questionStartMs: number; questionEndMs: number };
   transcript?: {
@@ -341,7 +341,7 @@ function TeacherQuestionReveal({ item, resourceId, candidateActorId, attemptId }
   }
   const groupedTokens = payload?.item.tokens?.reduce<Array<{ text: string; choice?: string }>>((groups, token) => {
     const previous = groups.at(-1);
-    if (previous && previous.choice === token.choice) previous.text += " " + token.text;
+    if (previous && previous.choice === token.choice) previous.text += (payload?.item.exactTokenSpacing ? "" : " ") + token.text;
     else groups.push({ ...token });
     return groups;
   }, []);
@@ -360,7 +360,7 @@ function TeacherQuestionReveal({ item, resourceId, candidateActorId, attemptId }
       {payload.passage && <TeacherHighlightSurface className="ptc-teacher-passage" heading={<>PASSAGE · Questions {payload.passage.questions[0]}–{payload.passage.questions[1]}</>} segments={payload.passage.lines} />}
       <div className="ptc-teacher-question-card">
         <header><span>{item.section === "structure" ? `PART ${payload.part === "completion" ? "A · SENTENCE COMPLETION" : "B · ERROR IDENTIFICATION"}` : item.section === "listening" ? `PART ${payload.item.part ?? ""} · LISTENING` : "READING COMPREHENSION"}</span><b>Question {item.question}</b></header>
-        {groupedTokens ? <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={groupedTokens.map((token, index) => ({ text: token.text + (index < groupedTokens.length - 1 ? " " : ""), className: token.choice ? "ptc-teacher-underlined-token" : "", block: false }))} /> : <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={[{ text: payload.item.prompt?.replace("_____", "________") ?? "", block: false }]} />}
+        {groupedTokens ? <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={groupedTokens.map((token, index) => ({ text: token.text + (index < groupedTokens.length - 1 && !payload.item.exactTokenSpacing ? " " : ""), className: token.choice ? "ptc-teacher-underlined-token" : "", block: false }))} /> : <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={[{ text: payload.item.prompt?.replace("_____", "________") ?? "", block: false }]} />}
         <div className="ptc-teacher-options">{(["A", "B", "C", "D"] as const).map((choice) => <div className={choice === payload.question.correctAnswer ? "is-key" : choice === payload.question.selected ? "is-response" : ""} key={choice}><b>{choice}</b><span>{payload.item.options[choice]}</span></div>)}</div>
       </div>
       <AskClippy resourceId={resourceId} candidateActorId={candidateActorId} attemptId={attemptId} section={item.section} question={item.question} />
@@ -394,7 +394,7 @@ function CohortQuestionRow({ section, row, resourceId, revealAnswers, onRevealAn
   }
   const groupedTokens = payload?.item.tokens?.reduce<Array<{ text: string; choice?: string }>>((groups, token) => {
     const previous = groups.at(-1);
-    if (previous && previous.choice === token.choice) previous.text += " " + token.text;
+    if (previous && previous.choice === token.choice) previous.text += (payload?.item.exactTokenSpacing ? "" : " ") + token.text;
     else groups.push({ ...token });
     return groups;
   }, []);
@@ -412,7 +412,7 @@ function CohortQuestionRow({ section, row, resourceId, revealAnswers, onRevealAn
           {payload.audio && <div className="ptc-teacher-audio-controls" aria-label="Listening audio review">{payload.audio.groupType === "question" ? <TeacherAudioButton label="question" startMs={payload.audio.questionStartMs} endMs={payload.audio.questionEndMs} resourceId={resourceId} candidateActorId={row.source!.candidateActorId} attemptId={row.source!.attemptId} /> : <><TeacherAudioButton label={payload.audio.groupType === "conversation" ? "dialogue" : "talk"} startMs={payload.audio.contextStartMs} endMs={payload.audio.contextEndMs} resourceId={resourceId} candidateActorId={row.source!.candidateActorId} attemptId={row.source!.attemptId} /><TeacherAudioButton label="question" startMs={payload.audio.questionStartMs} endMs={payload.audio.questionEndMs} resourceId={resourceId} candidateActorId={row.source!.candidateActorId} attemptId={row.source!.attemptId} /></>}</div>}
           {payload.transcript && <TeacherTranscript transcript={payload.transcript} />}
           {payload.passage && <TeacherHighlightSurface className="ptc-teacher-passage" heading={<>PASSAGE · Questions {payload.passage.questions[0]}–{payload.passage.questions[1]}</>} segments={payload.passage.lines} />}
-          <div className="ptc-teacher-question-card"><header><span>{section === "structure" ? `PART ${payload.part === "completion" ? "A · SENTENCE COMPLETION" : "B · ERROR IDENTIFICATION"}` : section === "listening" ? `PART ${payload.item.part ?? ""} · LISTENING` : "READING COMPREHENSION"}</span><b>Question {row.question}</b></header>{groupedTokens ? <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={groupedTokens.map((token, index) => ({ text: token.text + (index < groupedTokens.length - 1 ? " " : ""), className: token.choice ? "ptc-teacher-underlined-token" : "", block: false }))} /> : <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={[{ text: payload.item.prompt?.replace("_____", "________") ?? "", block: false }]} />}<div className="ptc-teacher-options">{(["A", "B", "C", "D"] as const).map((choice) => <div className={revealAnswers && choice === payload.question.correctAnswer ? "is-key" : ""} key={choice}><b>{choice}</b><span>{payload.item.options[choice]}</span></div>)}</div></div>
+          <div className="ptc-teacher-question-card"><header><span>{section === "structure" ? `PART ${payload.part === "completion" ? "A · SENTENCE COMPLETION" : "B · ERROR IDENTIFICATION"}` : section === "listening" ? `PART ${payload.item.part ?? ""} · LISTENING` : "READING COMPREHENSION"}</span><b>Question {row.question}</b></header>{groupedTokens ? <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={groupedTokens.map((token, index) => ({ text: token.text + (index < groupedTokens.length - 1 && !payload.item.exactTokenSpacing ? " " : ""), className: token.choice ? "ptc-teacher-underlined-token" : "", block: false }))} /> : <TeacherHighlightSurface className="ptc-teacher-inline-highlight" segments={[{ text: payload.item.prompt?.replace("_____", "________") ?? "", block: false }]} />}<div className="ptc-teacher-options">{(["A", "B", "C", "D"] as const).map((choice) => <div className={revealAnswers && choice === payload.question.correctAnswer ? "is-key" : ""} key={choice}><b>{choice}</b><span>{payload.item.options[choice]}</span></div>)}</div></div>
           <AskClippy resourceId={resourceId} candidateActorId={row.source!.candidateActorId} attemptId={row.source!.attemptId} section={section} question={row.question} />
         </div>
         <aside className="ptc-question-distribution"><p className="eyebrow">COHORT ANSWERS</p><h5>How learners answered</h5><p className="ptc-question-distribution-note">Percentages use answered responses for this question. Omitted responses are shown separately.</p>{(["A", "B", "C", "D"] as const).map((choice) => { const count = row.choices[choice]; const percentage = answered ? Math.round((count / answered) * 100) : 0; return <div className="ptc-choice-distribution" key={choice}><div><strong>{choice}</strong><span>{percentage}% · {count} response{count === 1 ? "" : "s"}</span></div><div className="ptc-choice-bar"><span style={{ width: `${percentage}%` }} /></div></div>; })}<div className="ptc-omitted-distribution"><strong>{row.omitted}</strong><span>omitted · {row.seen ? Math.round((row.omitted / row.seen) * 100) : 0}% of attempts</span></div>{revealAnswers ? <div className="ptc-question-outcome"><strong>{row.correct} correct · {row.incorrect} wrong</strong><span>{row.seen} recorded attempt{row.seen === 1 ? "" : "s"}</span></div> : <p className="ptc-question-key-hidden">Correctness hidden for explanation mode.</p>}</aside>

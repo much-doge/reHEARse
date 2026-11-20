@@ -13,3 +13,6 @@ data
 .env.production
 
 imports/private/
+
+# Unreviewed package capture/STT staging never enters Docker build context.
+apps/protefl-center/private/

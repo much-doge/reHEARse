@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "ConTEFL 1161 classroom exercise; web-adapted directions.",
+  "listening": {
+    "overview": "This classroom pilot uses a provisional answer key. Responses are retained for teacher review. Listen to the conversations and talks, then choose the best answer to each question.",
+    "partA": "Questions 1–30: listen to each short conversation and the spoken question. Choose the best of the four options during the response interval.",
+    "partB": "Questions 31–37: listen to each complete conversation, then answer its associated questions.",
+    "partC": "Questions 38–50: listen to each complete talk, then answer its associated questions."
+  },
+  "structure": {
+    "overview": "Choose the answer that fits standard written English. The two parts have different tasks.",
+    "time": "25 minutes, including directions.",
+    "partA": "Questions 1–15: choose the word or phrase that completes the blank in each sentence.",
+    "partB": "Questions 16–40: choose the underlined word or phrase that must be changed to make the sentence correct."
+  },
+  "reading": {
+    "overview": "Read each passage and answer its questions. Original passage lines are retained for line-reference questions.",
+    "time": "55 minutes, including directions.",
+    "basis": "Choose the best answer based on what is stated or implied in the passage."
+  }
+}

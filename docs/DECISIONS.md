@@ -824,3 +824,25 @@ The provider does not receive the answer key or unselected options. Candidate
 interfaces and learner records remain unaffected. This is an intentionally
 bounded teacher experiment; teachers remain responsible for judging the note
 before using it with a learner.
+
+## D052 — Provisional key for Exercise Package 1 pilot (LFL-124)
+
+On 2026-11-20 the owner explicitly requested draft Listening keys matched to
+the transcript and accepted correction after the pilot rather than requiring
+an authenticated complete original key before classroom use. This exception
+applies only to TOEFL Exercise Package 1 v1, not to historical diagnostics or
+other import gates. Record every draft key with its original option, source
+cue and rationale; label the key provisional in source/teacher notes and the
+exercise directions. No source-backed score conversion is available: report
+raw exercise counts only, with no invented TOEFL score or placement.
+
+The owner supplied the LISTENING final Scribd reference to corroborate source
+matches. Use its material only where original choices and transcript correlate;
+do not assume a complete key or B/C coverage from a Part A match. Keep the
+captured ConTEFL choices as the option-order authority. Corrections create a
+new immutable package revision/code and new assignments, preserving pilot
+attempts and their original pinned key/timing/content hashes. Continue to
+verify source reconstruction, decoded-sample playback boundaries, access,
+section progression, retries and resets before publication. Pending independent
+human listening remains explicitly recorded; never call an automated map
+perfectly heard or independently classroom-verified.

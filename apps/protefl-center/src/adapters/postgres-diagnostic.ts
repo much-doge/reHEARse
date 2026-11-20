@@ -15,7 +15,7 @@ type Section = DiagnosticSection;
 type Choice = "A" | "B" | "C" | "D";
 type Keys = Record<Section, Choice[]>;
 type StandardItem = { number: number; prompt: string; options: Record<Choice, string>; sourcePage: number; part?: "A" | "B" | "C" };
-type ErrorItem = { number: number; tokens: Array<{ text: string; choice?: Choice }>; options: Record<Choice, string>; sourcePage: number };
+type ErrorItem = { number: number; exactTokenSpacing?: boolean; tokens: Array<{ text: string; choice?: Choice }>; options: Record<Choice, string>; sourcePage: number };
 type Passage = { id: string; questions: [number, number]; sourcePage: number; lines: Array<{ text: string; line: number | null; paragraphStart: boolean }> };
 type ItemPackage = { listening: StandardItem[]; structure: { completion: StandardItem[]; errorIdentification: ErrorItem[] }; reading: { passages: Passage[]; questions: StandardItem[] } };
 type ListeningMapItem = {
@@ -73,7 +73,8 @@ function validQuestion(section: Section, number: number, code = defaultPackageCo
 const answerQuery = "SELECT DISTINCT ON(section,question_number) section,question_number,answer_choice FROM protefl_diagnostic_event WHERE attempt_id=$1 AND event_type='answer' ORDER BY section,question_number,id DESC";
 
 export function isStandaloneSectionAttempt(attempt: Pick<{ scope: string; delivery_scope: string; parent_attempt_id: unknown }, "scope" | "delivery_scope" | "parent_attempt_id">) {
-  return attempt.scope !== "full" && !attempt.parent_attempt_id && attempt.delivery_scope === attempt.scope;
+  return attempt.delivery_scope !== "full" && !attempt.parent_attempt_id
+    && (attempt.scope === "full" || attempt.scope === attempt.delivery_scope);
 }
 
 async function calculateSectionResult(client: PoolClient, attemptId: string, section: Section) {
@@ -506,7 +507,7 @@ export async function restartCandidateDiagnosticSection(
       [parentAttemptId, resourceId, assignmentId, candidateActorId, staffActorId, staffRole],
     )).rows[0];
     if (!parent || !(
-      (parent.scope === "full" && parent.delivery_scope === "full")
+      (parent.scope === "full" && (parent.delivery_scope === "full" || parent.delivery_scope === section))
       || (parent.scope === section && parent.delivery_scope === section)
     )) throw new Error("section_restart_unavailable");
 
@@ -802,7 +803,7 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
         WHERE d.parent_attempt_id=$1 AND d.actor_id=$2 AND d.scope=$3
           AND d.teacher_restarted_by IS NOT NULL AND d.status='completed' AND d.archived_at IS NULL
         ORDER BY d.completed_at DESC,d.attempt_number DESC LIMIT 1`,
-      [attempt.id, actorId, attempt.scope],
+      [attempt.id, actorId, attempt.delivery_scope],
     );
     if (latestSectionReset.rows[0]) state.sectionAssignmentResult = latestSectionReset.rows[0].result_data;
   }
