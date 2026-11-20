@@ -188,3 +188,47 @@ word assignment from the older concatenated-track ASR. Its private directories
 are `native-stt-input-r001/`, `native-stt-output-r001/` and
 `native-stt-manifests-r001/`. Await successful completion and reconcile the
 result before calling it accepted or using it for AI feedback.
+
+## Native transcription complete and full private review bundle
+
+The per-native-clip local-STT run completed successfully for all 55 inputs:
+50 question clips and five shared dialogue/talk clips. None of the native
+outputs carries a configured low-confidence quality flag. This does not make
+ASR ground truth or replace source listening/correction.
+
+`compile-contefl-review.py` validates every native transcript's source hash
+against the sample-alignment register before assembling the complete private
+bundle. The successful actual run produced 140 structured questions (50/40/50),
+35 complete Listening contexts, 50 non-empty spoken-question cues and five
+line-preserving Reading passages. Each Listening item carries original captured
+choices, native clip text, group identity, source capture digest and timing.
+The existing private Structure/Reading reference keys are retained; no missing
+Listening key is generated or silently defaulted. Speaker attribution remains
+unassigned in the draft rather than fabricated.
+
+```sh
+python3 apps/protefl-center/scripts/compile-contefl-review.py \
+  --staging apps/protefl-center/private/contefl-1161-v1 \
+  --output apps/protefl-center/private/contefl-1161-v1/full-review-r001.json
+```
+
+The compiler first rejected an incomplete STT set (17 clips still pending),
+then passed after the local run finished. Python compilation, actual full-bundle
+counts, all non-empty cues and 55 source-digest comparisons passed. Source JSON,
+audio, reference captures, review gallery and transcripts remain ignored.
+
+### Open release gate: Listening key
+
+Online searches found an exact early-dialogue/selected B/C transcript match in
+Master CU-Tep I, but no verified key covering the entire captured 50-item
+Listening form. Its other test numbering/content cannot be assumed to match
+all of 1161. Structure/Reading source/key matching must not be projected onto
+Listening. The owner has been asked for the Listening key or authorization to
+prepare an explicitly provisional audio/options-based teacher-review key.
+No provisional key has been created or used for grading.
+
+Until that decision/source and final source review are resolved, the package
+is private and unregistered. New-form progression/retake/reset/browser tests,
+publication and deployment remain pending. Existing production is untouched.
+The original request remains in progress; this is an evidence checkpoint, not
+a completion or release receipt.
