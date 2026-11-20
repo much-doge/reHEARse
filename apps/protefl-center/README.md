@@ -1,61 +1,49 @@
 # ProTEFL Course Companion and Test Center
 
-Status: active companion boundary under `LFL-027`; assigned-resource access implemented under `LFL-032`
+The Test Center shares reHEARse's Next.js build and authenticated session
+adapter. Its assessment content, assignments, attempts, results and scoring
+remain a separate domain under D027; they do not enter listening-learning
+history or diagnostics. See `AGENTS.md` and `docs/PRODUCT_CHARTER.md`.
 
-This directory is the boundary for a companion web application for the
-small-class/semi-private ProTEFL TOEFL ITP preparation course. It can grow to
-support the course hub, a full diagnostic/placement test, asynchronous course
-activities, Zoom meeting links and public course information.
+## Continue or add a package
 
-It remains in the reHEARse Git repository for now so changes can be reviewed,
-versioned and operated together. It is not a feature folder inside the current
-reHEARse runtime. Product rules, runtime state and deployment remain separate
-under D-027.
+Read [the repository continuation guide](../../docs/CONTINUATION.md),
+[the new-package checklist](docs/NEW_PACKAGE_CHECKLIST.md) and
+[the full bootstrap guide](docs/FULL_TEST_BOOTSTRAP.md). Use
+[the change ledger](../../docs/CHANGE_LEDGER.md) for active Work IDs and dated
+receipts. The checklist maps the descriptor, source content, server loader,
+migrations, asset tracing and deployment gates.
 
-## What exists now
+## Implemented boundary
 
-- a product charter with users, boundaries and safety rules;
-- a phased delivery plan with the first decisions we must make;
-- an ignored private staging location for work in progress; owner-authorized
-  LFL-035 source artifacts are tracked under `content/` by explicit owner
-  instruction;
-- a versioned resource catalogue, one-use candidate access codes, assigned-only learner listing, and teacher/admin visibility controls;
-- the supervised Listening pilot gated by assignment checks at page, API, attempt and media boundaries.
+- Teacher/admin resource catalogue and access codes; separate additive learner
+  assignments with pinned section and playback settings.
+- Structured Listening, Structure/Written Expression and Reading interfaces;
+  full and supported single-section attempts, timers, immutable answers/results.
+- Post-completion review, focused retries, teacher section resets and history.
+- Teacher-only cohort/item review, Listening transcripts and Ask Clippy.
+  Clippy's current free-form Indonesian teacher note is defined by D050/D051
+  and LFL-121; candidate interface text remains English.
+- Server-enforced role, assignment, scope, attempt, media and review boundaries.
 
-LFL-035 is assembling a full ETS TOEFL ITP Level 1 Volume 3 Practice Test A
-diagnostic. Its source book, audio, page-faithful question renders, answer key,
-scoring tables, and provenance are committed under `content/` by explicit owner
-instruction. The runtime still needs a protected delivery and attempt workflow;
-source files in Git do not imply that content is published or accessible to
-candidates.
+Registered forms are Volume 1 Test A and Volume 3 Test A (50/40/50), and May
+2005 Listening only (50/0/0). The explicit catalogue is
+`src/application/diagnostic-package.ts`. Files present under `content/` do not
+by themselves make a form routable, published or assigned.
 
-## Proposed source layout
+## Source and delivery
 
-```text
-apps/protefl-center/
-  docs/                 Product, source and delivery decisions
-  src/                  Application code, when the walking skeleton begins
-  content/              Versioned, owner-authorized diagnostic package assets
-  tests/                Synthetic contract and journey tests
-  private/              Ignored staging for unreviewed source material
-```
+`content/` holds versioned assets authorized for tracking for specific forms.
+`private/` is ignored staging for new/unreviewed source material. Existing
+source permissions do not extend automatically to another test. Candidate
+screens use editable question/option/passage data; source-page renders are
+comparison evidence only. Keys, full source archives and teacher transcripts
+must remain behind the appropriate server/review boundary.
 
-The Test Center currently shares the repository build and authenticated session
-adapter while keeping assessment records and content in its own persistence
-boundary. Future full-package work must preserve the separate product and
-runtime boundary recorded in D-027.
+Diagnostic audio currently uses protected bundled files, separately from
+reHEARse learning activity object storage. Preserve this distinction when
+planning upload size, privacy and bandwidth.
 
-## Diagnostic content and access boundary
-
-The owner authorized this specific source form and requested its artifacts be
-tracked in Git. Candidate access still requires a published Test Center
-resource and a server-enforced assignment. Never serve the complete source PDF,
-answer key, scoring data, or listening scripts to a candidate before submission.
-The remaining policy and implementation gates are recorded in
-[`docs/LFL035_FULL_DIAGNOSTIC.md`](docs/LFL035_FULL_DIAGNOSTIC.md).
-
-Before creating or publishing another full test, follow
-[`docs/FULL_TEST_BOOTSTRAP.md`](docs/FULL_TEST_BOOTSTRAP.md). Candidate tests
-must use editable question/option/directions/passage data. Page screenshots,
-crops, and page-text dumps may be private source-comparison material only; they
-must never become the delivered question interface.
+The latest recorded release and unresolved authenticated browser/classroom
+gates are linked from the continuation guide and ledger. A passing build or
+publication record does not establish classroom acceptance.

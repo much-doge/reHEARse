@@ -6,6 +6,12 @@ Test A process and the Listening Practice Test B importer. Read this before
 creating, importing, publishing, or changing a full test. The active package
 receipt remains the source of truth for that form's exact content and status.
 
+For a concise intake checklist and exact integration paths, start with
+[`NEW_PACKAGE_CHECKLIST.md`](NEW_PACKAGE_CHECKLIST.md). The repository's
+[`CONTINUATION.md`](../../../docs/CONTINUATION.md) records the current source
+baseline and where to find dated deployment evidence. Source-specific builders
+have fixed outputs/content and must not be run against another form unchanged.
+
 ## Non-negotiable delivery rule
 
 The candidate app is a purpose-built test interface, never a PDF or image

@@ -1,5 +1,14 @@
 # Production deployment (LFL-006)
 
+This is the original installation baseline. For an existing production stack,
+read `docs/CONTINUATION.md` and the latest deployment receipt in
+`docs/CHANGE_LEDGER.md` first. Current releases use named app images and release
+trees; discover the active paths read-only. The installation commands below
+include first-time account bootstrap and are not an upgrade recipe. Preserve
+PostgreSQL and active sessions/attempts; deploy only the reviewed app artifact
+and independently reviewed additive migrations. The final LFL-006 classroom
+statement below is historical, not a current repository-wide status.
+
 Target: PCT128, /opt/rehearse, project rehearse. Proxmox is only an SSH
 transport for guest commands. All deployment operations execute in the guest.
 Never operate on Writing Analysis Studio, its port 8000, networks or volumes.

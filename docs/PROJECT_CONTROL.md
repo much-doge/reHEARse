@@ -7,13 +7,16 @@ system it borrows from.
 
 | Subject | Authority |
 |---|---|
+| Agent onboarding, recorded baseline and continuation | `docs/CONTINUATION.md` |
+| New Test Center package intake and publication | `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`; `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md` |
+| Deployment procedure and dated evidence | `docs/DEPLOYMENT.md`; latest relevant deployment receipt in `docs/CHANGE_LEDGER.md` |
 | Product purpose and learning contract | `docs/PRODUCT_SPEC.md` |
 | Architecture and boundaries | `docs/ARCHITECTURE.md` |
 | Product and technical decisions | `docs/DECISIONS.md` |
 | Delivery order and acceptance | `docs/DELIVERY_PLAN.md` |
 | Reuse provenance | `docs/REUSE_REGISTER.md` |
 | Listening-source provenance | `docs/SOURCE_REGISTER.md` |
-| Design language and bilingual UX | `docs/DESIGN_SYSTEM.md` |
+| Design language (language exceptions: D029/D050/D051) | `docs/DESIGN_SYSTEM.md` |
 | Work status and verification | `docs/CHANGE_LEDGER.md` |
 | ProTEFL companion product boundary | `apps/protefl-center/README.md` |
 

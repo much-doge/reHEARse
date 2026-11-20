@@ -3,7 +3,9 @@
 These instructions apply to the entire repository.
 
 Read this file, `docs/PROJECT_CONTROL.md`, and the active work item before
-editing. Keep the application runnable after every milestone and preserve
+editing. For continuation, first follow `docs/CONTINUATION.md`; for a new test
+package, also read `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`.
+Keep the application runnable after every milestone and preserve
 unrelated work. Record durable product and architecture decisions in the
 repository, not only in chat or commit messages.
 

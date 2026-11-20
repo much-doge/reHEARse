@@ -1,6 +1,8 @@
 # LFL-111 — May 2005 TOEFL Listening package receipt
 
-Status: source complete; PCT128 publication and authenticated learner journey pending.
+Status: deployed to PCT128 (final package correction `8745689`); see deployment
+evidence below and LFL-112 for the subsequent retry fix. Full authenticated
+review/retake acceptance and classroom playback remain unverified in this receipt.
 
 ## Package
 

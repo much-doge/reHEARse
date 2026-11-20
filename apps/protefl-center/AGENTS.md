@@ -4,8 +4,10 @@ These instructions supplement the repository-wide `AGENTS.md` for this
 subproject.
 
 Read this file, `README.md`, `docs/PRODUCT_CHARTER.md`, the active Work ID and
-D-027 before editing. Keep the root reHEARse application runnable and do not
-couple this application to reHEARse persistence.
+D-027 before editing. For new forms, also read
+`docs/NEW_PACKAGE_CHECKLIST.md` and `docs/FULL_TEST_BOOTSTRAP.md`; record the
+source, verification, publication and continuation state in a package receipt.
+Keep the root reHEARse application runnable and do not couple this application to reHEARse persistence.
 
 ## Assessment boundary
 

@@ -1,5 +1,11 @@
 # Importing activities
 
+Scope: individual reHEARse listening activities, not formal Test Center test
+packages. For a new test use
+`apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`. Early private-storage and
+feedback descriptions below are adapter/configuration context; production
+uses the public configuration section and the current feedback pipeline docs.
+
 ## Contract
 
 Every import is a `listening-activity-package.v1` JSON document. The required
@@ -98,8 +104,8 @@ is stored or rendered. Failure preserves the attempt, stores only a safe error
 code and provider provenance, and does not silently substitute template
 feedback.
 
-See `docs/AI_FEEDBACK_PIPELINE.md` for the exact request payload, synchronous
-save path, learner-versus-speaker wording contract, content-free timing fields,
+See `docs/AI_FEEDBACK_PIPELINE.md` for the request payload, feedback execution
+path, learner-versus-speaker wording contract, content-free timing fields,
 and the durable asynchronous optimization gate.
 
 ## Public production deployment

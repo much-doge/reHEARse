@@ -12,8 +12,12 @@ The first loop is:
 
 Start with [the product specification](docs/PRODUCT_SPEC.md), then read
 [the delivery plan](docs/DELIVERY_PLAN.md) and [architecture](docs/ARCHITECTURE.md).
-The upcoming assigned-resource and composed diagnostic workflow is documented
-in [LFL-032](apps/protefl-center/docs/LFL032_ASSIGNED_DIAGNOSTIC_WORKFLOW.md).
+For current work, begin with [the continuation guide](docs/CONTINUATION.md)
+and [project control](docs/PROJECT_CONTROL.md). To add a new assessment, use
+[the package checklist](apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md)
+and [the full bootstrap guide](apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md).
+Recorded release evidence and pending acceptance gates live in
+[the change ledger](docs/CHANGE_LEDGER.md), with per-feature receipts.
 
 ## Run the MVP
 
@@ -35,18 +39,15 @@ These credentials are intentionally known and only for the local Compose MVP:
 | Teacher | `teacher@rehearse.local` | `ReHEARse-Teacher-2026!` |
 | Admin | `admin@rehearse.local` | `ReHEARse-Admin-2026!` |
 
-Override every value through the `DEMO_*` environment variables before sharing
-the stack. The seeder refuses to run unless `ALLOW_DEMO_SEED=true`; Compose sets
-that flag only for its local demo service. Teacher authoring and administration
-screens remain a planned slice, so those roles currently open a labeled preview
-of the same activity dashboard.
+The seeder requires `ALLOW_DEMO_SEED=true`; these accounts are local demo
+fixtures, not production credentials. Preserve production users and attempts;
+never run demo seeding or first-install bootstrap on an existing deployment.
 
-Current state: the persistent learner loop is container-verified locally. Its
-immediate feedback uses a clearly identified teacher-authored bilingual
-attention guide by default. A bounded OpenAI Responses adapter is implemented
-and enabled only when `FEEDBACK_PROVIDER=openai`, `OPENAI_API_KEY`, and
-`OPENAI_MODEL` are configured. Nothing is externally deployed or
-classroom-verified.
+The application includes persistent listening practice and a separately bounded
+Test Center with registered diagnostic packages, assignments, timed delivery,
+review, retakes and teacher controls. See [the Test Center overview](apps/protefl-center/README.md)
+for the implemented boundary. Production releases are recorded on PCT128;
+per-feature browser/classroom gaps remain explicit in their receipts.
 
 ## Import activities and move audio off-host
 
@@ -54,8 +55,14 @@ Activity content uses the versioned `listening-activity-package.v1` JSON
 contract. See [the import guide](docs/IMPORTING_ACTIVITIES.md) and the checked-in
 example under `imports/examples/`.
 
+This activity-import route is separate from diagnostic test packages. Test Center
+audio currently uses protected bundled assets. For learning activities,
 Backblaze B2 is supported through its S3-compatible API. With
 `MEDIA_STORAGE_PROVIDER=s3`, imports upload audio to a private bucket and the
 authorized media route redirects learners to a short-lived signed B2 URL. The
 application host therefore authorizes playback but does not relay the audio
 bytes.
+
+Production learning activities use the configured public object prefix rather
+than the optional private signed-URL mode described above; see the import and
+deployment guides for the respective configuration.

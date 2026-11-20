@@ -1,0 +1,119 @@
+# New test package: operator and agent checklist
+
+LFL-122, audited against source `12f9453` on 2026-11-20. Use this checklist
+with `FULL_TEST_BOOTSTRAP.md`; it does not replace source/content acceptance.
+
+## 1. Intake and immutable staging
+
+- Claim an unused Work ID in `docs/CHANGE_LEDGER.md` and create a package
+  receipt using the template below. Check repository/nested instructions.
+- Identify the exact form, requested sections, original recording, transcript,
+  original ordered A–D choices, answer key, and any source-backed conversion.
+  Record source authorization for this form; keep unresolved keys private.
+- Stage in ignored `apps/protefl-center/private/` (confirm with
+  `git check-ignore <file>`). Hash original files, preserve them, and record
+  provenance. Never infer a matching form just from filenames.
+- Choose a new code/directory/version. Preserve all existing attempts and
+  package files. A new directory alone cannot version an existing code: inspect
+  descriptor/loader resolution and pinned hashes before any version switch.
+  Use a distinct registered code for a new form; do not redirect live attempts
+  to replacement content.
+
+## 2. Build and review content
+
+Reference packages live under `apps/protefl-center/content/`. Use Volume 3
+Test A for the full structured model, Volume 1 Test A for MP3/score-table
+compatibility, and May 2005 for Listening-only without a converted score.
+
+- Produce editable questions, directions, key, conversion metadata (explicitly
+  unavailable when unsupported), source/page audit and `package-manifest.json`.
+  Preserve numbering/wording, options, blanks, underlined spans and passage lines.
+- Map the same recording's response windows and Part A/B/C boundaries. Part B/C
+  question maps need both full conversation/talk context and individual cues.
+  Listen to transitions and beginning/middle/end anchors; silence detection is
+  only an alignment aid. Record exceptions to 12-second windows.
+- Include the descriptor's teacher transcript file, with every Listening item
+  and complete shared B/C groups; follow LFL-115 and
+  `scripts/build-teacher-listening-transcripts.py`. Do not expose it to candidates.
+- Source-specific builders are recipes, not generic upload commands:
+  `scripts/bootstrap-volume1-practice-a.py` hardcodes source/output paths;
+  `scripts/bootstrap-toefl-2005-05-listening.mjs` embeds that form's questions,
+  keys and timings. Do not run them on new audio or overwrite old output.
+
+From the repository root:
+
+```sh
+python3 apps/protefl-center/scripts/verify-diagnostic-package.py \
+  apps/protefl-center/content/<new-package-directory>
+```
+
+The verifier checks manifest file digests/lengths, counts against key lengths,
+A–D key order, Structure blanks/underlines, pause/map numbering and selected
+alignment invariants. It does **not** establish source permission, semantic
+key correctness, complete transcript coverage, readable layout, actual audible
+alignment or end-to-end delivery. Document those checks separately.
+
+## 3. Wire and verify the application
+
+| Boundary | Path / required action |
+|---|---|
+| Package registration | `apps/protefl-center/src/application/diagnostic-package.ts`: explicit code, directory, candidate path, supported sections/counts, all file paths, private source exclusions and result versions |
+| Server loading and pinned evidence | `apps/protefl-center/src/adapters/postgres-diagnostic.ts`: validate new metadata/score/transcript shapes; preserve content/key/score/timing hashes and attempt lineage |
+| Delivery/scoring | `apps/protefl-center/src/application/diagnostic-delivery.ts` and relevant package/scoring tests; verify full or section-only completion and unavailable conversion behavior |
+| Catalogue/publication | New additive migration in `migrations/`; follow 042/045 shapes, choose draft/hidden until acceptance. Publication creates a resource, never an assignment |
+| Build asset tracing | `next.config.ts` derives includes/exclusions from descriptors; confirm every required file exists in the built runner and raw private source is excluded |
+| Candidate route/media | `src/app/test-center/diagnostic/[packageCode]/` and `src/app/api/test-center/diagnostic/`; verify role, assignment, scope and review-state checks |
+| Teacher discovery | Published diagnostic resources appear in the authenticated teacher catalogue; verify access-code creation and assignment claims (LFL-089/092/095) |
+
+Run `pnpm check` for implementation changes plus focused meaningful package,
+API/database and browser checks. Verify actual new-form start/resume, playback,
+completion, review, retry and section reset where supported; check signed-out,
+wrong-role, wrong-scope, unassigned and pre-review access denials. Use synthetic
+accounts for destructive/complete journey checks. Do not manipulate real
+student attempts to prove a path works. Record desktop/mobile visual checks
+and any missing human listening acceptance explicitly.
+
+## 4. Publish and deploy within scope
+
+Read `docs/DEPLOYMENT.md` and the latest deployment/package receipts. First
+inspect the active release/image, services and migration state read-only.
+Prepare a clean release from the reviewed commit, preserving unrelated dirty
+work. Keep production credentials outside the release/build context.
+
+For a catalogue migration, take and validate a protected database backup,
+review pending migrations, then apply the intended additive migration through
+the existing migrator. Verify the exact resource/version/status and unchanged
+historical attempt/result evidence. Build the named runner and replace only
+the reHEARse app service using the established deployment procedure. Do not
+re-bootstrap accounts, restart unrelated services, or recreate PostgreSQL.
+
+Check runtime asset hashes, health on the guest and public HTTPS path,
+authentication/authorization and authenticated teacher/candidate journeys.
+Diagnostic bundled audio needs authenticated playback/range checks; if a new
+object-storage adapter is introduced, separately verify its direct-delivery
+and privacy contract. Existing public activity-media canaries do not prove
+Test Center media delivery. Keep the prior image for app rollback and retain
+additive migrations/attempt records. Record any database repair separately.
+
+## Receipt to copy for the new form
+
+```text
+Work ID / owner / date:
+Package code, directory, version, sections and counts:
+Source permission and private source-review location:
+Source audio/transcript/options/key/scoring provenance and hashes:
+Content/key/score/timing hashes and manifest:
+Content discrepancies and their resolution:
+Human source listening/key review: passed / pending, evidence:
+Descriptor, teacher transcript, migration and changed paths:
+Exact checks run with results, including failures/not run:
+Authenticated desktop/mobile journeys and media/range checks:
+Source-complete commit / container verification:
+Production target, release, image digest, backup and migration:
+Runtime/public verification / classroom verification:
+Outstanding gates / next action:
+Rollback:
+```
+
+Update the ledger and source register as appropriate. Commit only owned paths.
+Do not label source-complete work deployed, or deployment classroom-verified.
