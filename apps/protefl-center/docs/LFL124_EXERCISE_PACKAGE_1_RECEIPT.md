@@ -73,3 +73,118 @@ silently substituted with blank or generated items. It cannot publish data.
 Rollback of this extraction checkpoint is removal/revert of its helper/docs;
 no database migration, source replacement or app change exists to roll back.
 Unrelated dirty presentation/PDF outputs remain outside this work.
+
+## Reconstruction and timing follow-up (2026-11-20)
+
+Private inputs now include all 25 Grammar B sentences and their exact A–D
+underline spans, transcribed by visual comparison with the captured images,
+and all five Reading passages as 125 original source lines (27/16/27/29/26).
+These are machine-compared transcriptions, not independent human acceptance.
+Private reconstruction recipes are retained as
+`transcribe-structure-images-r001.py` and `transcribe-reading-images-r001.py`.
+Original deliberate errors remain, including Grammar Q16's “that than”.
+
+`prepare-contefl-text.py` merges these with the 15/50 captured text items,
+checks exact underlined-span/options agreement and complete numbering,
+normalizes the displayed completion blank, and checks quoted Reading line
+anchors. All 21 quoted line-reference questions pass, including Q30's two
+separate quoted anchors. An initial greedy audit expression combined those two
+anchors and falsely flagged Q30; the reusable checker now checks each quote.
+Secondary Structure/Reading key tables (40/50) are parsed from the retained
+matching Practice Test G reference; final key acceptance remains pending.
+
+```sh
+python3 apps/protefl-center/scripts/prepare-contefl-text.py \
+  --staging apps/protefl-center/private/contefl-1161-v1 \
+  --key-reference /absolute/path/to/ConTEFL/artifacts/online-sources-2026-11-20/practice-structure-toefl.html \
+  --output apps/protefl-center/private/contefl-1161-v1/structured-text-r002.json
+```
+
+A private side-by-side comparison gallery is under `review-r001/index.html`.
+Rendered browser inspection confirmed the initial reconstructed underline
+items beside their source images. This is a private review gallery, not the
+candidate UI; full responsive candidate acceptance remains pending.
+
+### Decoded-sample audio map
+
+The older archive manifest's summed file-header duration is 1930.943729s,
+while its combined MP3 duration is 1930.209342s. Do not accumulate those header
+durations into precise cue offsets. The new helper validates source bytes and
+hashes, decodes each native clip into 44,100-Hz mono PCM, inserts exactly 12
+seconds of PCM silence per item, and records sample offsets before encoding.
+No source audio is overwritten and no TTS is used.
+
+```sh
+python3 apps/protefl-center/scripts/assemble-contefl-listening.py \
+  --archive /absolute/path/to/ConTEFL/artifacts/ConTEFL-listening-1161 \
+  --plan /absolute/path/to/ConTEFL/artifacts/ConTEFL-listening-1161/package-audio/ConTEFL-listening-1161-combined.manifest.json \
+  --output-directory apps/protefl-center/private/contefl-1161-v1/sample-aligned-r001
+```
+
+Actual output: 85,123,864 PCM samples, 1930.246349s, all 50 item mappings,
+five complete shared groups and 50 exact silence windows. Final MP3 full decode
+and encoded-duration consistency checks passed. This is a deterministic
+sample-clock map, not all-boundary audible acceptance. The WAV, MP3 and
+`sample-alignment.json` remain private.
+
+An explicitly unreviewed `teacher-transcript-ASR-draft-r001.json` maps the
+cached STT text to 35 groups and 50 questions. It retains unassigned speakers
+and warns about the cached-clock approximation. Fifteen question cues still
+need correction (13–15, 21–25, 35–36, 41–42, 46, 48–49). It is not approved
+for delivery or AI grounding. Do not silently promote it.
+
+### Source-session block and authorized recovery probes
+
+The source account is at internal item 141. Its Listening options page returns
+four empty controls and no question content. The owner authorized the
+SID-clearing method on 2026-11-20. A single empty-SID options request produced
+question 1 but no package; it is not a valid 1161 capture. Fresh login with an
+empty SID resumed the finished attempt and led to the end/logout form. No
+answers were selected/submitted and no successful reset is claimed. The owner
+is locating the previously working method; further SID requests are paused.
+Raw probes remain under ConTEFL's protected takeout directory.
+
+### Verification for this follow-up
+
+- Real merge run: 40 Structure items, 50 Reading items, five passages and 90
+  secondary-reference keys; 21 quoted line-anchor checks passed.
+- Real assembly: 112 source entries hash/size checked, 50 sample-aligned items,
+  full final MP3 decode passed. Python compilation and diff checks passed.
+- Initial `pnpm check` could not find the pnpm executable; Corepack alone still
+  failed the nested script call. A temporary `/tmp/rehearse-tools/pnpm` shim
+  delegates to the existing `/usr/bin/corepack pnpm`, avoiding host installation.
+  Full `pnpm check` passed through that shim: lint, TypeScript, 59 test files /
+  241 tests and Next production build. This verifies the existing runtime plus
+  repository checks; it does not accept the new private package.
+- Database/browser completion/retake/reset tests for the new form and
+  production publication/deployment have not run; missing Listening choices,
+  keys and audible/transcript acceptance block that transition.
+
+## Fresh-account capture unblocks Listening (2026-11-20)
+
+The owner supplied another source account and confirmed the same entry code.
+Its password was assumed to match its exam number, as in the original supplied
+account; login succeeded. The normal login/Begin Test/timer sequence verified
+1161 and captured all 50 original ordered Listening choices in 160 responses,
+without selecting or submitting answers. Stop occurred on Q50's choice page.
+No successful session-ID reset is claimed. The previously exhausted account
+was not reset to obtain these choices.
+
+Reusable source helper and method are now in ConTEFL commit `05e706c`:
+`capture-listening-choices.py`,
+`cabinet/methods/listening-choice-capture/r001.md`, and cabinet 1161 r008.
+Raw evidence: ConTEFL
+`private-evidence/2026-11-20-1161-listening-choices/`.
+The normalized choice-only copy in this repository is private
+`listening-choice-capture-r001.json`. Captured option A included the page's
+question number/letter prefix; normalization removes that presentation prefix
+while preserving choice text and order. Identity, credentials and SID are not
+copied into item metadata.
+
+Per-native-clip STT is now running over 50 original question clips and five
+original shared passages, using the existing local-stt runner, cached small.en
+model, CPU int8 and word timestamps. This avoids relying on approximate
+word assignment from the older concatenated-track ASR. Its private directories
+are `native-stt-input-r001/`, `native-stt-output-r001/` and
+`native-stt-manifests-r001/`. Await successful completion and reconcile the
+result before calling it accepted or using it for AI feedback.
