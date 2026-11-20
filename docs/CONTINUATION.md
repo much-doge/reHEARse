@@ -19,14 +19,17 @@ before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
-## Implemented reliability work awaiting release — LFL-125
+## Latest release — LFL-125, 2026-11-21
 
 See `docs/LFL125_LISTENING_RECOVERY_PLAN.md` for the shared Listening disconnect/
 resume design and `docs/LFL125_LISTENING_RECOVERY_RECEIPT.md` for implementation,
 verification, migration047, admin Play/Pause controls and remaining release gates.
-Not deployed; do not confuse local recovery tests with Android/classroom acceptance.
+Deployed in PCT128 as `rehearse-app:4af3251e1c6f0a4fea1221092c9c772136d5fd0a`,
+with migration047 and Play/Pause enabled by default. Read
+`docs/LFL125_DEPLOYMENT_RECEIPT.md` for preservation, live checks and rollback.
+Android/classroom acceptance remains pending; recheck runtime before operations.
 
-## Latest release — LFL-124, 2026-11-20
+## Previous release — LFL-124, 2026-11-20
 
 TOEFL Exercise Package 1 (`toefl-exercise-package-1`, v1, 50/40/50) is now
 published on PCT128, app image `rehearse-app:aa56e9166719205b36c770320db579c31e2fd68f`.

@@ -1,6 +1,7 @@
 # LFL-125 — Listening recovery implementation
 
-Implementation date: 2026-11-21. Source complete and locally verified. Not deployed.
+Implementation date: 2026-11-21. Source complete and locally verified. Subsequently deployed 2026-11-21; see
+`docs/LFL125_DEPLOYMENT_RECEIPT.md` for the separate live evidence.
 
 ## Implemented boundaries
 
