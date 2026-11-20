@@ -18,8 +18,8 @@
     },
     {
       "path": "metadata/instructions-exercise-v1.json",
-      "bytes": 1388,
-      "sha256": "9c84cf3393719f9960cef8f26a07cd289391d5d196951172bfe6551cf47abdfc"
+      "bytes": 1293,
+      "sha256": "4d6697b64f9d13452b3fc51c34ffcd3d574840e9f614ed03c42f2a2514d648ae"
     },
     {
       "path": "metadata/listening-alignment-audit-v1.json",
@@ -68,7 +68,7 @@
     "sha256": "754457d2a11e78def8b9a44ac8f2d327d1ffd4f144bdc70e3ce0e912f9d9a51c"
   },
   "integrity": {
-    "contentHash": "2f7489734b82933e7893bc525c5eb7dafca92d4fe4aaaa22c74f8ed85b224a4b",
+    "contentHash": "9ea5e3d5098831e6fd030d199246d9c47722b14eba0a3018cac39f9c9f4fdbaa",
     "answerKeyHash": "26f536d3f9b2aa8b0a350176cc9f4cf76e6e0c7a80ab003fa653e0ac52ee1696",
     "scoreTableHash": "58cfbb08b0302f7e3ec735aeb96bd98dc684e7c07c69cd9c6df64ea434d24e08",
     "timingMapHash": "407d2cbadd5e52629459fdafd2044ad93657b98218f153d7d806afae1601cb64"

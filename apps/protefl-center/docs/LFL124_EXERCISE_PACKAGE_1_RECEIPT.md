@@ -277,3 +277,5 @@ A real section-only reset eligibility defect was fixed with a regression test;
 historical root attempts retain compatibility. Private captures, keys staging,
 ASR files, credentials and raw source images are excluded from Docker context.
 Deployment outcome will be recorded separately after live verification.
+
+Owner requested standard learner-facing presentation before publication: removed pilot/provisional wording from candidate directions. Internal key provenance, teacher review notes and D052 remain accurate. No live version had been published or attempted before this change. Manifest hashes regenerated.
