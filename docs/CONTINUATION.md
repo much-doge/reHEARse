@@ -11,7 +11,8 @@ Audit date: 2026-11-20. This is an entry point, not a live health report.
 3. `docs/DECISIONS.md`: D027 separates the assessment domain; D035/D036 govern
    immutable diagnostic delivery; D029 and D050/D051 govern language and Clippy.
 4. For a new test, `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`, then
-   `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md` and the reference receipt.
+   `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`, the mandatory
+   `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` gates, and the reference receipt.
 
 Run `git status --short`, `git branch --show-current`, and `git log -5 --oneline`
 before edits. Preserve existing dirty files and other agents' worktrees. Stage

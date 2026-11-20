@@ -1,7 +1,9 @@
 # New test package: operator and agent checklist
 
 LFL-122, audited against source `12f9453` on 2026-11-20. Use this checklist
-with `FULL_TEST_BOOTSTRAP.md`; it does not replace source/content acceptance.
+with `FULL_TEST_BOOTSTRAP.md` and the mandatory `PACKAGE_ACCEPTANCE.md` gates
+(LFL-123): local STT reconciliation, all-boundary listening review, per-question
+transcripts, exact source-line/underline reconstruction, retakes and resets.
 
 ## 1. Intake and immutable staging
 
@@ -104,6 +106,11 @@ Source permission and private source-review location:
 Source audio/transcript/options/key/scoring provenance and hashes:
 Content/key/score/timing hashes and manifest:
 Content discrepancies and their resolution:
+Private local-STT output/config/provenance and alignment register:
+All item/group/section boundary listening review: passed / pending, evidence:
+Per-question transcript coverage and source uncertainties:
+Source-faithful grammar/blanks/underlines and Reading line audit:
+Retake and per-section reset matrix (including section-only):
 Human source listening/key review: passed / pending, evidence:
 Descriptor, teacher transcript, migration and changed paths:
 Exact checks run with results, including failures/not run:

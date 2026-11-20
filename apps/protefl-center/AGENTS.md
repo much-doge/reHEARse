@@ -5,7 +5,8 @@ subproject.
 
 Read this file, `README.md`, `docs/PRODUCT_CHARTER.md`, the active Work ID and
 D-027 before editing. For new forms, also read
-`docs/NEW_PACKAGE_CHECKLIST.md` and `docs/FULL_TEST_BOOTSTRAP.md`; record the
+`docs/NEW_PACKAGE_CHECKLIST.md`, `docs/FULL_TEST_BOOTSTRAP.md` and
+`docs/PACKAGE_ACCEPTANCE.md`; record the
 source, verification, publication and continuation state in a package receipt.
 Keep the root reHEARse application runnable and do not couple this application to reHEARse persistence.
 

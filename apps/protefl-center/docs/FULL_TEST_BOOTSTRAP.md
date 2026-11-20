@@ -12,6 +12,13 @@ For a concise intake checklist and exact integration paths, start with
 baseline and where to find dated deployment evidence. Source-specific builders
 have fixed outputs/content and must not be run against another form unchanged.
 
+The mandatory detailed content, alignment and journey gates are in
+[`PACKAGE_ACCEPTANCE.md`](PACKAGE_ACCEPTANCE.md) (LFL-123). Use local STT from
+`/home/miko/Documents/playground/local-stt` to reconcile the recording and
+script; verify every item/group boundary audibly, retain per-question reviewed
+transcripts, preserve deliberate grammar errors/exact underlines and original
+Reading lines, and exercise learner retakes and teacher resets per section.
+
 ## Non-negotiable delivery rule
 
 The candidate app is a purpose-built test interface, never a PDF or image

@@ -101,7 +101,11 @@ Never claim deployed or live classroom verification from local tests.
 
 Before importing or publishing a TOEFL-like Test Center assessment, read
 [`apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`](apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md)
-and the active package receipt. Treat a test as a versioned, structured web
+and `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` (LFL-123), plus the active
+package receipt. Local STT reconciliation and all-boundary listening review,
+per-question transcript coverage, exact grammar/underline/Reading-line fidelity,
+and working retake/per-section reset journeys are required acceptance gates.
+Treat a test as a versioned, structured web
 application package, not a PDF viewer: never deliver raw page screenshots,
 cropped book pages, or page-text dumps as candidate questions. Enter the
 directions, complete prompts, every A-D option, passage structure, answer key,
