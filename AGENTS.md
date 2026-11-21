@@ -2,9 +2,26 @@
 
 These instructions apply to the entire repository.
 
-Read this file, `docs/PROJECT_CONTROL.md`, and the active work item before
-editing. For continuation, first follow `docs/CONTINUATION.md`; for a new test
-package, also read `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`.
+At the start of every session in this checkout or a reHEARse worktree, read
+this file, `docs/PROJECT_CONTROL.md`, and the active work item before editing.
+Also read the shared workspace rules at
+`/home/miko/Documents/playground/AGENTS.md`, their linked
+`docs/DEVELOPMENT_WORKFLOW.md`, and `docs/AI_HERO_SKILLS.md` when those files
+are available. This absolute pointer is intentional: a reHEARse worktree may
+live outside the playground tree. If the shared files are unavailable, state
+that limitation and follow this repository's complete local controls. For
+continuation, first follow `docs/CONTINUATION.md`; for a new test package, also
+read `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`.
+
+At session entry, invoke `playground-workflow` (`$playground-workflow` in
+Codex or `@playground-workflow` in ChatGPT Work) when available. Then use the
+other installed workflow skills when applicable: `/grill-with-docs` for
+unclear decisions, `/to-spec` and `/to-tickets` for work that benefits from
+durable planning or coordination, `/implement` for agreed work, then
+`/code-review` and `/pr` for review and evidence-backed handoff. Host syntax
+may use `@skill` in ChatGPT Work or `$skill` in Codex. Skills do not override
+this file, `docs/PROJECT_CONTROL.md`, user authorization, or the active work
+item.
 Keep the application runnable after every milestone and preserve
 unrelated work. Record durable product and architecture decisions in the
 repository, not only in chat or commit messages.

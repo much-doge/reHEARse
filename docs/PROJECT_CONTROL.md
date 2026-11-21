@@ -8,6 +8,7 @@ system it borrows from.
 | Subject | Authority |
 |---|---|
 | Agent onboarding, recorded baseline and continuation | `docs/CONTINUATION.md` |
+| Shared Codex/ChatGPT workflow and installed skills | `/home/miko/Documents/playground/AGENTS.md`; `/home/miko/Documents/playground/docs/DEVELOPMENT_WORKFLOW.md`; `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`; this repository's root `AGENTS.md` routes worktree sessions to them |
 | New Test Center package intake and publication | `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`; `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md` |
 | Deployment procedure and dated evidence | `docs/DEPLOYMENT.md`; latest relevant deployment receipt in `docs/CHANGE_LEDGER.md` |
 | Product purpose and learning contract | `docs/PRODUCT_SPEC.md` |
@@ -26,6 +27,12 @@ Safety, privacy, source integrity, the no-score invariant, and access control
 win conflicts. A newer decision wins only when it explicitly supersedes an
 older one. Code demonstrates current behaviour but does not silently authorize
 a changed product rule.
+
+The shared workflow supplies the cross-project session path and skill
+invocation. This repository's controls remain authoritative for its domain,
+Work IDs, verification, commits, data, deployment, and release. Where the
+shared and project instructions differ, follow the stricter applicable rule
+and resolve real conflicts before the affected mutation.
 
 ## Completion language
 

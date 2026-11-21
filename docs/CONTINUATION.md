@@ -1,11 +1,15 @@
-# Continuing reHEARse work (LFL-122)
+# Continuing reHEARse work
 
-Audit date: 2026-11-20. This is an entry point, not a live health report.
+Audit date: 2026-11-21. This is an entry point, not a live health report.
 
 ## Read first
 
-1. Root `AGENTS.md`, `docs/PROJECT_CONTROL.md`, and the relevant nested
-   `AGENTS.md` (Test Center: `apps/protefl-center/AGENTS.md`).
+1. Shared `/home/miko/Documents/playground/AGENTS.md`,
+   `docs/DEVELOPMENT_WORKFLOW.md`, and `docs/AI_HERO_SKILLS.md` when available;
+   then root `AGENTS.md`, `docs/PROJECT_CONTROL.md`, and the relevant nested
+   `AGENTS.md` (Test Center: `apps/protefl-center/AGENTS.md`). The root agent
+   file repeats this pointer for detached worktrees. In Codex use `/skills`
+   then `$skill-name`; in ChatGPT Work select skills with `@`.
 2. `docs/CHANGE_LEDGER.md`: claim the next unused Work ID; read the receipts
    linked to the affected feature. Earlier receipts describe earlier revisions.
 3. `docs/DECISIONS.md`: D027 separates the assessment domain; D035/D036 govern
@@ -18,6 +22,12 @@ Run `git status --short`, `git branch --show-current`, and `git log -5 --oneline
 before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
+
+The LFL-126 shared skills are installed at `/home/miko/.agents/skills`.
+Their inventory, source commit, local safety adaptations, and invocation
+syntax are recorded in `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`
+and `docs/LFL126_AI_HERO_SKILLS_RECEIPT.md`. A detached reHEARse worktree
+should follow the shared absolute-path pointer in its root `AGENTS.md`.
 
 ## Latest release — LFL-125, 2026-11-21
 
