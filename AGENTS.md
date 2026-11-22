@@ -30,9 +30,11 @@ For feature work, use `GLOSSARY.md` as the source of truth for domain terms.
 When names cross API, persistence, provider, or module boundaries, consult the
 linked naming dictionary and preserve its canonical identifiers and explicit
 legacy mappings. Do not create a dictionary of transient local variables.
-For Ask Miko, that dictionary is
-[`docs/ASK_MIKO_NAMING_DICTIONARY.md`](docs/ASK_MIKO_NAMING_DICTIONARY.md);
-read it before changing a related contract or identifier.
+For any Ask Miko-related task, after reading these repository controls and
+before any further research, planning, discussion, editing, implementation, or
+review, read both `GLOSSARY.md` and
+[`docs/ASK_MIKO_NAMING_DICTIONARY.md`](docs/ASK_MIKO_NAMING_DICTIONARY.md).
+This applies even when the task does not intend to change names or code.
 
 ## Product constitution
 

@@ -45,7 +45,7 @@ are not individually inventoried.
 | Record creation time | `createdAt` | Server-assigned creation time for a conversation or message |
 | Teaser count | `exchangeCount` | Number of used public teaser exchanges for the session |
 | Teaser limit | `teaserExchangeLimit` | Three exchanges per browser session |
-| Teaser retention period | `teaserRetentionPeriod` | One year; proposed clock start is first transcript record creation, pending owner confirmation |
+| Teaser retention period | `teaserRetentionPeriod` | One year from creation of the first transcript record |
 | Anonymous session token digest | `teaserSessionHash` | Server-only hash used to carry the public session cap across refreshes |
 | Retention deadline | `retentionExpiresAt` | Public transcript expiry, calculated from the agreed retention clock start |
 | Prompt contract version | `promptVersion` | Versioned identifier for the context-specific tutor instructions |
@@ -73,9 +73,10 @@ are not individually inventoried.
   also carries `attemptId`, `section`, `questionNumber`, `packageVersion`, and
   `lastLearnerReadAt`; `hasUnreadTeacherReply` is derived, not an independently
   stored flag. A public teaser conversation carries `courseProfileId`,
-  `exchangeCount`, and `retentionExpiresAt`. The proposed one-year
-  `teaserRetentionPeriod` clock begins at `createdAt`; see the plan's open
-  assumption before implementation.
+  `exchangeCount`, and `retentionExpiresAt`. The one-year
+  `teaserRetentionPeriod` clock begins at `createdAt`. Failed provider
+  attempts do not increment `exchangeCount`; retries remain within the same
+  exchange.
 
 Provider-specific role names and envelope fields stay inside the provider
 adapter. The provider request uses `store: false` in both contexts. AI output

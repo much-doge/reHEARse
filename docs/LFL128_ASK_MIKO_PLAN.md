@@ -47,6 +47,10 @@ formal judgment.
   date; provide no export tools. Show a clear notice before the first message
   that the text is sent to the AI provider and stored. Remind visitors not to
   enter personal information. Do not link the transcript to a learner account.
+- Start the one-year retention clock when the first transcript record is
+  created. If the provider fails after a visitor prompt, let the visitor retry
+  within that exchange; a failed provider attempt does not consume one of the
+  three exchanges.
 - Disable provider-side storage for teaser requests; the one-year archive is
   stored by reHEARse under the admin-only archive policy.
 
@@ -149,15 +153,7 @@ The proposed vertical implementation slices are recorded in
 `docs/LFL128_ASK_MIKO_TICKETS.md`. Implementation remains gated on owner review
 of this plan, the vocabulary/naming baseline, and the ticket boundaries.
 
-## Open implementation assumptions
-
-- The one-year public retention clock begins when the first transcript record
-  is created, as represented by `retentionExpiresAt`.
-- If the provider fails after a visitor submits a prompt, decide whether that
-  failed exchange consumes one of the three exchanges or may be retried within
-  the same exchange. AM-04 is blocked on this rule.
-
 No application changes have been made. Review this plan, its vocabulary and
-identifier records, the decision cabinet, and the proposed tickets; resolve the
-two assumptions above and confirm the recorded understanding before beginning
-implementation under the repository workflow.
+identifier records, the decision cabinet, and the proposed tickets, then
+confirm the recorded understanding before beginning implementation under the
+repository workflow.

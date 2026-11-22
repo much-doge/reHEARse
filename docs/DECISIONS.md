@@ -908,7 +908,10 @@ Store each anonymous visible transcript for one year and restrict raw-content
 review to authorized operator/admin users. Provide a simple admin-only archive
 list and transcript detail view with the expiry date; provide no export tools.
 The reHEARse archive is the sole transcript store; disable provider-side storage
-for teaser requests.
+for teaser requests. Start the one-year retention clock when the first
+transcript record is created. If a provider request fails after a visitor
+prompt, allow retry within the same exchange; that failure does not consume one
+of the three exchanges.
 Before the first prompt, tell the visitor that their text is sent to the AI
 provider and retained, and remind them not to include personal information. Do
 not attach teaser transcripts to learner accounts. The public tutor remains

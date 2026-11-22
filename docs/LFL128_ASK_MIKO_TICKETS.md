@@ -121,12 +121,14 @@ profiles, external issue tracking, transcript export, and learner analytics.
 - Show the provider/storage notice and personal-information reminder before
   the first prompt. Keep each anonymous transcript separate from learner
   accounts and disable provider-side storage.
-- Store the full visible transcript for one year from conversation creation.
+- Store the full visible transcript for one year starting when the first
+  transcript record is created.
   Add an admin-only archive list and transcript detail view with the expiry
   date and no export controls. Deny learner and teacher access to this archive.
-- Bound request size and provider work, preserve a safe retry path, and verify
-  the server limit, refresh behavior, expiry, admin access boundary, and
-  provider `store: false` behavior.
+- A provider failure does not consume one of the three exchanges; allow retry
+  within the same exchange. Bound request size and provider work, and verify
+  the server limit, refresh behavior, expiry, retry path, admin access
+  boundary, and provider `store: false` behavior.
 
 ## Proposed dependency order
 
@@ -140,13 +142,12 @@ saved learner conversation from AM-02. Each ticket must use the naming
 dictionary and add or amend its own Work ID and verification receipt when
 implementation begins.
 
-## Open implementation assumptions for owner review
+## Settled owner decisions
 
 - The one-year public retention clock begins when the first transcript record
   is created, as represented by `retentionExpiresAt`.
 - The owner-facing expiry field is a timestamp/date derived from
   `retentionExpiresAt`; it is informational and does not add export or deletion
   controls.
-- If the provider fails after the visitor submits a prompt, AM-04 still needs
-  a precise rule for whether that failed exchange consumes one of the three
-  exchanges or may be retried within the same exchange.
+- A provider failure does not consume a teaser exchange. The visitor can retry
+  within that same exchange.
