@@ -1,17 +1,72 @@
-# reHEARse
+# reHEARse and ProTEFL Test Center
 
-This glossary defines product language used across reHEARse and its TOEFL-like
-Test Center.
+This glossary defines product and assessment terms shared by the reHEARse
+learning environment and the separately bounded ProTEFL Test Center.
 
 ## Ask Miko
 
-**Ask Miko**: The learner-facing AI tutor for course questions and item-level
-learning guidance. It speaks to the learner directly; it does not score,
-place, or make formal judgments about the learner.
+**Ask Miko**: The learner-facing AI tutor for course questions and Test Center
+question review. It speaks directly to the learner and does not score, place,
+or make formal judgments about the learner.
+_Avoid_: Ask Clippy (the existing teacher-only pilot)
 
-**Course profile**: The course-specific scope and learning references that
-guide Ask Miko's explanations. A profile identifies what the tutor supports
-and which approved further-reading resources it may offer.
+**Course profile**: A named course scope with its supported content and
+approved learning resources.
 
-**Teaser exchange**: One visitor prompt and the corresponding Ask Miko reply
-in the public homepage experience.
+**Approved learning resource**: A reviewed source that Ask Miko may recommend
+as further reading for a course profile.
+
+**Further reading**: A suggested concept or link that extends an Ask Miko
+explanation; links must come from approved learning resources.
+
+**Teaser exchange**: One visitor prompt paired with the corresponding Ask Miko
+reply in the public homepage experience.
+
+**Ask Miko conversation**: An ordered, saved interaction associated with one
+homepage teaser session or one completed Test Center question.
+_Avoid_: thread
+
+**Test Center question conversation**: An Ask Miko conversation associated
+with one question in a completed attempt and shared by that learner and their
+assigned teacher.
+
+**Conversation message**: One visitor, learner, teacher, or Ask Miko turn in
+an Ask Miko conversation.
+
+**Teacher reply**: A teacher-authored message in a learner-visible Test Center
+Ask Miko conversation.
+
+**Teaser limit**: The maximum number of visitor prompts allowed in one public
+Ask Miko browser session.
+
+## Test Center assessment
+
+**Learner**: A person using reHEARse or the course companion to learn.
+_Avoid_: student in product and code terms
+
+**Candidate**: A learner acting as the test taker in a formal Test Center
+assessment.
+
+**Assignment**: A teacher-issued grant that lets a candidate access a Test
+Center resource.
+
+**Attempt**: One immutable run of an assigned Test Center assessment, including
+its submitted responses and result.
+
+**Question**: One numbered prompt in a Test Center assessment, including its
+associated answer options and any required passage or listening context.
+_Avoid_: item when referring to a numbered Test Center question
+
+**Section**: One of the assessment's named parts: Listening, Structure, or
+Reading.
+
+**Answer key**: The versioned mapping from each question to its keyed option.
+
+**Selected option**: The lettered answer option chosen by a candidate for a
+question.
+
+**Omitted question**: A question with no selected option when the attempt is
+completed.
+
+**Source context**: The original English transcript or passage that grounds a
+question and its explanation.

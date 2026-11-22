@@ -26,6 +26,14 @@ Keep the application runnable after every milestone and preserve
 unrelated work. Record durable product and architecture decisions in the
 repository, not only in chat or commit messages.
 
+For feature work, use `GLOSSARY.md` as the source of truth for domain terms.
+When names cross API, persistence, provider, or module boundaries, consult the
+linked naming dictionary and preserve its canonical identifiers and explicit
+legacy mappings. Do not create a dictionary of transient local variables.
+For Ask Miko, that dictionary is
+[`docs/ASK_MIKO_NAMING_DICTIONARY.md`](docs/ASK_MIKO_NAMING_DICTIONARY.md);
+read it before changing a related contract or identifier.
+
 ## Product constitution
 
 The main reHEARse application is a listening-learning environment, not an

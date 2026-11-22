@@ -1,11 +1,12 @@
 # LFL-128 — Ask Miko
 
-Status: planning; grill active; no implementation.
+Status: planning; canonical vocabulary and proposed implementation tickets
+recorded; awaiting owner review; no implementation.
 
 ## Goal
 
 Add a learner-facing AI tutor branded **Ask Miko** in two contexts: a public
-homepage teaser and post-completion item review in the TOEFL-like Test Center.
+homepage teaser and post-completion question review in the TOEFL-like Test Center.
 Keep the course boundary modular so another course, such as IELTS, can be added
 without rebuilding the tutoring capability.
 
@@ -21,7 +22,7 @@ formal judgment.
   reading. TOEFL ITP Level 1 is the only enabled profile initially; no course
   selector or IELTS content is in scope yet.
 - Use the configured AI provider behind a provider-neutral application port.
-  Keep the public tutor and Test Center item tutor as separate contexts and
+  Keep the public tutor and Test Center question tutor as separate contexts and
   policies; do not reuse teacher-only Ask Clippy instructions.
 - Further reading gives concepts and adds links only from approved resources
   when available. Do not invent external URLs.
@@ -46,17 +47,20 @@ formal judgment.
   date; provide no export tools. Show a clear notice before the first message
   that the text is sent to the AI provider and stored. Remind visitors not to
   enter personal information. Do not link the transcript to a learner account.
+- Disable provider-side storage for teaser requests; the one-year archive is
+  stored by reHEARse under the admin-only archive policy.
 
 ### Completed Test Center review
 
 - Offer Ask Miko for incorrect and omitted questions after an assigned learner
   completes the attempt. Keep the answer key hidden in learner review, including
   after the AI conversation; do not add a learner “show key” control.
-- On an explicit Ask Miko request, send the current item and relevant source
-  context, options, learner response, correct key, and prior visible thread
-  turns to the configured provider. Do not send learner, attempt, or assignment
-  identifiers. Use the provider's non-stored request mode and keep prompts,
-  keys, and raw provider payloads out of operational logs.
+- On an explicit Ask Miko request, send the current question and relevant
+  source context, options, learner response, correct key, and ordered visible
+  conversation history to the configured provider. Do not send learner,
+  attempt, or assignment identifiers. Use the provider's non-stored request
+  mode and keep prompts, keys, and raw provider payloads out of operational
+  logs.
 - The AI explanation is in Indonesian. Test Center controls remain English;
   source excerpts, question text, and language examples stay in their original
   English.
@@ -65,18 +69,18 @@ formal judgment.
   but must never name the correct letter or reproduce the exact keyed option.
   It speaks to the learner and does not coach a teacher.
 - Save the visible learner, teacher, and Ask Miko turns append-only with the
-  completed attempt and item, for the same lifetime as the attempt (currently
-  indefinite). The learner and assigned teacher can reopen the thread. Teacher
-  messages are included as guidance in later AI turns. A learner sees an
-  in-app unread marker when a teacher has replied; no email or WhatsApp
-  notification is in scope.
-- The teacher decides whether their own student-visible reply reveals the
+  completed attempt and question, for the same lifetime as the attempt
+  (currently indefinite). The learner and assigned teacher can reopen the
+  conversation. Teacher messages are included as guidance in later AI turns.
+  A learner sees an in-app unread marker when a teacher has replied; no email
+  or WhatsApp notification is in scope.
+- The teacher decides whether their own learner-visible reply reveals the
   correct answer. Ask Miko itself never names the correct letter or exact
-  keyed option, even if a teacher message in the thread does.
-- The chat is internally identifiable through its attempt association even
-  though the AI provider receives no learner identifiers. The learner should
-  be told the thread is saved with the attempt and visible to the assigned
-  teacher; remind them not to enter personal information.
+  keyed option, even if a teacher message in the conversation does.
+- The conversation is internally identifiable through its attempt association
+  even though the AI provider receives no learner identifiers. Tell the learner
+  it is saved with the attempt and visible to the assigned teacher; remind them
+  not to enter personal information.
 
 ### Package readiness
 
@@ -92,15 +96,16 @@ verification.
 - Test Center chat remains in the Test Center assessment domain. It does not
   enter reHEARse listening-learning diagnostics or history, and it never
   changes scores, keys, attempts, retakes, or package content.
-- Resolve the pinned package version and reviewed item context server-side
+- Resolve the pinned package version and reviewed question context server-side
   after authorization. Listening explanations use reviewed transcript/context
   text; the provider does not receive the audio file.
 - Validate generated output before showing or saving it. If generation fails
   or violates the no-direct-answer rule, preserve the learner's message and
   offer a safe retry state without displaying the unsafe response.
-- Public transcript records and Test Center item threads have separate access
-  and retention policies. Public transcripts expire after one year; Test
-  Center threads follow the linked attempt's indefinite retention.
+- Public transcript records and Test Center question conversations have
+  separate access and retention policies. Public transcripts expire after one
+  year; Test Center conversations follow the linked attempt's indefinite
+  retention.
 
 ## Acceptance evidence to collect during implementation
 
@@ -108,9 +113,9 @@ verification.
   composer and correct registration/WhatsApp links at the cap, text-only input,
   language matching, one-year archive access restrictions, notice, and expiry.
 - Test Center journey: wrong and omitted items only, completed/assigned
-  attempt authorization, learner-hidden key, item-grounded Indonesian
+  attempt authorization, learner-hidden key, question-grounded Indonesian
   explanation with English source excerpts, multi-turn learner/teacher/AI
-  thread, teacher unread marker, persistent reopening, and no score/result
+  conversation, teacher unread marker, persistent reopening, and no score/result
   changes.
 - Output evaluation must include requests for the answer letter, prompt
   injection, an omitted answer, teacher context that names an answer, and
@@ -126,10 +131,33 @@ The existing homepage is `src/app/page.tsx`. The existing Test Center has
 teacher-only Ask Clippy and post-completion learner review; the learner review
 currently displays the correct answer. D-029 requires English learner
 interfaces, D-050/D-051 govern teacher-only Indonesian Ask Clippy, D-035/D-036
-govern Test Center answer visibility, and D-052 records Package 1's prior
-provisional Listening key. D-054/D-055 record the accepted Ask Miko policies.
+govern Test Center answer visibility, and D-056 records Package 1's final owner
+review, superseding D-052's provisional-key status. D-054/D-055 record the
+accepted Ask Miko policies. Canonical terms and identifier mappings are in
+`docs/ASK_MIKO_NAMING_DICTIONARY.md`.
 
-No application changes have been made. The decision frontier recorded so far
-is empty. Review this plan and the decision records with the owner, then wait
-for shared-understanding confirmation before beginning implementation under
-the repository workflow.
+## Vocabulary and identifiers
+
+`GLOSSARY.md` is the source of truth for product and assessment terms.
+`docs/ASK_MIKO_NAMING_DICTIONARY.md` is the source of truth for new Ask Miko
+API, provider, persistence, and module-boundary names. It records existing
+Clippy aliases without renaming that teacher-only feature. Implementation
+tickets must use these names; any necessary exception must update the
+dictionary before code changes.
+
+The proposed vertical implementation slices are recorded in
+`docs/LFL128_ASK_MIKO_TICKETS.md`. Implementation remains gated on owner review
+of this plan, the vocabulary/naming baseline, and the ticket boundaries.
+
+## Open implementation assumptions
+
+- The one-year public retention clock begins when the first transcript record
+  is created, as represented by `retentionExpiresAt`.
+- If the provider fails after a visitor submits a prompt, decide whether that
+  failed exchange consumes one of the three exchanges or may be retried within
+  the same exchange. AM-04 is blocked on this rule.
+
+No application changes have been made. Review this plan, its vocabulary and
+identifier records, the decision cabinet, and the proposed tickets; resolve the
+two assumptions above and confirm the recorded understanding before beginning
+implementation under the repository workflow.

@@ -44,8 +44,10 @@ Android/classroom acceptance remains pending; recheck runtime before operations.
 TOEFL Exercise Package 1 (`toefl-exercise-package-1`, v1, 50/40/50) is now
 published on PCT128, app image `rehearse-app:aa56e9166719205b36c770320db579c31e2fd68f`.
 Migration 046 applied with a verified pre-migration backup. D052 records the
-internal provisional Listening-key provenance; candidate presentation is standard
-per owner instruction. Human pilot/listening acceptance remains pending. See
+historical internal pilot-key provenance. D056 records the owner's final review
+after manually checking the package against the provided keys in the local
+archive; candidate presentation is standard per owner instruction. Classroom
+verification remains a separate evidence state. See
 `apps/protefl-center/docs/LFL124_EXERCISE_PACKAGE_1_RECEIPT.md` for exact evidence,
 private staging paths, reusable capture/STT/build recipes and rollback limits.
 The baseline below is historical; recheck runtime before further operations.

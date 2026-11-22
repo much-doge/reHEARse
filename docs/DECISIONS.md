@@ -864,7 +864,7 @@ have a recovery/resume path. Learning Play/Pause stays enabled by default and
 is not governed by the Test Center setting. Administrative changes and playback
 access remain server-authorized; no source/answer keys are sent in checkpoints.
 
-## D054 — Learner-facing Ask Miko item tutoring (LFL-128)
+## D054 — Learner-facing Ask Miko question tutoring (LFL-128)
 
 Ask Miko is a learner-facing tutor in completed Test Center review. It is
 available for incorrect and omitted questions on the learner's assigned,
@@ -878,16 +878,16 @@ This creates a narrow D029 exception for the explanatory body: instruction is
 in Bahasa Indonesia, while Test Center controls remain English and source
 excerpts, question text, and language examples remain verbatim in English.
 Persist the visible learner, teacher, and Ask Miko turns append-only with the
-attempt and item for the attempt's lifetime. The learner and assigned teacher
-can read and reply in the shared thread; teacher replies may inform later AI
-turns. Show an in-app unread marker for teacher replies. The teacher's own
-student-visible reply may reveal the key at the teacher's discretion. The
-no-direct-answer rule applies to Ask Miko: it must not name the correct
-letter or reproduce the exact keyed option, including when a teacher has
-already stated it in the shared thread.
+attempt and question for the attempt's lifetime. The learner and assigned
+teacher can read and reply in the shared conversation; teacher replies may
+inform later AI turns. Show an in-app unread marker for teacher replies. The
+teacher's own learner-visible reply may reveal the key at the teacher's
+discretion. The no-direct-answer rule applies to Ask Miko: it must not name the
+correct letter or reproduce the exact keyed option, including when a teacher
+has already stated it in the shared conversation.
 
-The provider receives only the current item's necessary context and visible
-thread, without learner, attempt, or assignment identifiers, using the
+The provider receives only the current question's necessary context and visible
+conversation, without learner, attempt, or assignment identifiers, using the
 configured non-stored request mode. Keep provider prompts, answer keys, and
 raw provider payloads out of operational logs. This capability remains inside
 the Test Center assessment boundary and does not alter scores, attempts,
@@ -907,6 +907,8 @@ requires the manually issued code.
 Store each anonymous visible transcript for one year and restrict raw-content
 review to authorized operator/admin users. Provide a simple admin-only archive
 list and transcript detail view with the expiry date; provide no export tools.
+The reHEARse archive is the sole transcript store; disable provider-side storage
+for teaser requests.
 Before the first prompt, tell the visitor that their text is sent to the AI
 provider and retained, and remind them not to include personal information. Do
 not attach teaser transcripts to learner accounts. The public tutor remains
