@@ -1,7 +1,7 @@
 export type AskMikoContextKind = "homepage_teaser" | "test_center_question_review";
 export type CourseProfileId = "toefl_itp_level_1";
 export type AskMikoMessageRole = "visitor" | "learner" | "teacher" | "ask_miko";
-export type AskMikoProviderTurn = { messageRole: Exclude<AskMikoMessageRole, "visitor">; messageText: string };
+export type AskMikoProviderTurn = { messageRole: AskMikoMessageRole; messageText: string };
 export type AskMikoQuestionContext = {
   section: "listening" | "structure" | "reading";
   questionNumber: number;
@@ -15,18 +15,28 @@ export type AskMikoQuestionContext = {
   correctOptionLetter: "A" | "B" | "C" | "D";
   correctOptionText: string;
 };
-export type AskMikoProviderRequest = {
+type AskMikoProviderRequestBase = {
   contractVersion: "ask-miko-provider-request.v1";
-  contextKind: "test_center_question_review";
   courseProfileId: CourseProfileId;
-  promptVersion: "ask-miko-test-center.2026-11-22.v2";
   messageText: string;
   conversationHistory: AskMikoProviderTurn[];
-  questionContext: AskMikoQuestionContext;
 };
+export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
+  contextKind: "test_center_question_review";
+  promptVersion: "ask-miko-test-center.2026-11-22.v2";
+  questionContext: AskMikoQuestionContext;
+} | {
+  contextKind: "homepage_teaser";
+  promptVersion: "ask-miko-homepage.2026-11-22.v1";
+});
 export type AskMikoProviderReply = {
   contractVersion: "ask-miko-provider-reply.v1";
   replyText: string;
+};
+export type AskMikoTeaserRequest = {
+  contractVersion: "ask-miko-teaser-request.v1";
+  messageText: string;
+  retryMessageId?: string;
 };
 export interface AskMikoProvider {
   answer(request: AskMikoProviderRequest): Promise<AskMikoProviderReply>;

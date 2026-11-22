@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { currentUser } from "@/lib/session";
 import { BrandMark } from "@/components/brand-mark";
+import { AskMikoHomepageTeaser } from "@/components/ask-miko-homepage-teaser";
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +91,8 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        <AskMikoHomepageTeaser />
 
         <div className="marketing-skills" aria-label="Tiga bagian tes">
           <div className="marketing-skill">

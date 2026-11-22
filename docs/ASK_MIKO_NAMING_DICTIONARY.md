@@ -65,7 +65,7 @@ contract mappings and intentional legacy aliases.
 | Conversation read operation | `readAskMikoConversation` | Owner-authorized read of a missed item thread on a completed attempt |
 | Provider adapter | `OpenAIAskMikoProvider` | OpenAI Responses implementation of the provider-neutral `AskMikoProvider` port |
 | Provider factory | `createAskMikoProvider` | Reads existing `FEEDBACK_PROVIDER` and `OPENAI_*` configuration; adds no Ask Miko-specific provider settings |
-| Reply safety check | `replyGivesKey` | Rejects replies that name the keyed letter or reproduce keyed option text |
+| Test Center reply safety check | `replyGivesKey` | Rejects Test Center replies that name the keyed letter or reproduce keyed option text; it does not define homepage teaser policy |
 | Effective review source | `reviewAttemptIdForQuestion` | Uses the completed teacher-reset attempt that supplied a displayed effective result; otherwise uses the current attempt |
 
 ## Contract names
@@ -114,18 +114,22 @@ contract mappings and intentional legacy aliases.
 
 AM-02 teacher collaboration uses `AskMikoTeacherConversationView`,
 `readTeacherAskMikoConversation`, `appendTeacherAskMikoMessage`,
-`teacherActorId`, and learner-state `unreadAskMikoQuestions` keyed by
-`section:questionNumber`. Persist `teacher_actor_id` only on teacher-authored
-turns. `last_learner_read_at` is the per-conversation read marker; derive
+`staffActorId` at the teacher authorization boundary, and learner-state
+`unreadAskMikoQuestions` keyed by `section:questionNumber`. Persist
+`teacher_actor_id` only on teacher-authored turns. `last_learner_read_at` is
+the per-conversation read marker; derive
 unread status from teacher-message timestamps rather than storing a boolean.
 
-AM-03 public teaser contracts use `AskMikoTeaserSession`,
-`AskMikoTeaserConversation`, `AskMikoTeaserRequest`, `AskMikoTeaserView`,
-`askMikoTeaserTurn`, `readAskMikoTeaserArchive`,
-`readAskMikoTeaserTranscript`, and `teaserSessionHash`. Persist anonymous
-records in `ask_miko_teaser_session`, `ask_miko_teaser_conversation`, and
-`ask_miko_teaser_message`. Use `ask_miko_teaser_session` as the HTTP-only
-browser cookie name, `teaserExchangeLimit` as the successful exchange cap, and
+AM-03 public teaser contracts use `AskMikoTeaserRequest` with
+`ask-miko-teaser-request.v1`, and `AskMikoTeaserView` with
+`ask-miko-teaser-view.v1`; visible transcript records use
+`AskMikoTeaserMessage`. `AskMikoTeaserArchiveEntry`, `askMikoTeaserTurn`,
+`readAskMikoTeaserArchive`,
+`readAskMikoTeaserTranscript`, and server-only `teaserSessionHash`. Persist
+anonymous records in `ask_miko_teaser_session`,
+`ask_miko_teaser_conversation`, and `ask_miko_teaser_message`. Use
+`ask_miko_teaser_session` as the HTTP-only browser cookie name,
+`teaserExchangeLimit` as the successful exchange cap, and
 `teaserRetentionPeriod` / `retentionExpiresAt` for one-year expiry. Never send
 the cookie value or `teaserSessionHash` to the provider.
 

@@ -198,6 +198,29 @@
 .marketing-final h2 { max-width: 730px; margin: 0 auto; font-family: var(--font-display), Georgia, serif; font-size: clamp(40px, 5vw, 64px); font-weight: 520; letter-spacing: -0.05em; line-height: 1.02; }
 .marketing-final p { max-width: 570px; margin: 18px auto 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
 .marketing-final .marketing-actions { justify-content: center; }
+
+.marketing-ask-miko { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; gap:clamp(24px,5vw,64px); margin:24px 0 48px; padding:clamp(22px,4vw,42px); border:1px solid #dce7df; border-radius:24px; background:linear-gradient(135deg,#f4f8f4,#fbf8ef); }
+.marketing-ask-miko-intro { padding-top:12px; }
+.marketing-ask-miko-intro h2 { margin:0; color:#223d30; font-family:var(--font-display),Georgia,serif; font-size:clamp(34px,4vw,54px); font-weight:520; letter-spacing:-.045em; line-height:1.05; }
+.marketing-ask-miko-intro>p:last-child { max-width:430px; color:var(--muted); font-size:14px; line-height:1.7; }
+.marketing-ask-miko-card { display:grid; gap:12px; padding:18px; border:1px solid #e4eae3; border-radius:16px; background:white; box-shadow:0 16px 40px #253b2810; }
+.marketing-ask-miko-notice { padding:11px 13px; border-left:3px solid #b8a353; border-radius:7px; background:#fbf8eb; color:#61572f; font-size:12px; line-height:1.55; }
+.marketing-ask-miko-notice p { margin:3px 0 0; }
+.marketing-ask-miko-count { justify-self:end; color:#5b7062; font-size:11px; font-weight:750; }
+.marketing-ask-miko-messages { display:grid; gap:9px; max-height:340px; overflow:auto; }
+.marketing-ask-miko-message { max-width:92%; padding:11px 13px; border:1px solid #e5ece6; border-radius:12px; background:#f7faf7; }
+.marketing-ask-miko-message.visitor { justify-self:end; background:#edf5ef; }
+.marketing-ask-miko-message strong { color:#315943; font-size:11px; }
+.marketing-ask-miko-message p { margin:5px 0 0; color:#31463a; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+.marketing-ask-miko-thinking,.marketing-ask-miko-status { margin:0; color:#735d27; font-size:12px; }
+.marketing-ask-miko-label { display:grid; gap:5px; color:#344d3d; font-size:12px; font-weight:750; }
+.marketing-ask-miko-label textarea { width:100%; resize:vertical; border:1px solid #ccd9ce; border-radius:9px; padding:11px; color:#273c2e; font:inherit; font-weight:400; line-height:1.5; }
+.marketing-ask-miko-label textarea:focus-visible { outline:3px solid #8dbda0; outline-offset:2px; }
+.marketing-ask-miko-text-only { color:#748277; font-size:10px; }
+.marketing-ask-miko-card>.button { justify-self:start; }
+.marketing-ask-miko-limit { padding:15px; border-radius:11px; background:#f5f8f3; color:#344d3d; }
+.marketing-ask-miko-limit>p { font-size:12px; line-height:1.6; }
+.marketing-ask-miko-limit>div { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .marketing-footer { padding: 30px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.6; }
 .marketing-footer-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-bottom: 25px; }
 .marketing-footer-brands { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
@@ -248,6 +271,8 @@
   .marketing-access { grid-template-columns: 1fr; gap: 20px; padding: 25px; }
   .marketing-access-points { grid-template-columns: 1fr; }
   .marketing-final { padding: 65px 0 72px; }
+  .marketing-ask-miko { grid-template-columns:1fr; gap:20px; margin:14px 0 32px; padding:18px; border-radius:17px; }
+  .marketing-ask-miko-card { padding:13px; }
   .marketing-footer-top { display: block; }
   .marketing-footer-brands { gap: 10px; }
   .marketing-footer-divider { height: 22px; }

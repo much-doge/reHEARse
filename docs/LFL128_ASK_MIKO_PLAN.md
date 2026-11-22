@@ -2,8 +2,9 @@
 
 Status: product behavior is recorded in D054/D055 and reconciled against the
 current codebase. The naming baseline was confirmed by the owner on 2026-11-22.
-AM-01 implementation is authorized and tracked as LFL-136; AM-02 and AM-03
-remain separate, unstarted tickets.
+AM-01 is tracked as LFL-136 with acceptance verification pending. AM-02 and
+AM-03 are authorized as separate implementation slices under LFL-138 and
+LFL-139; AM-04 remains proposed and unauthorized.
 
 ## Goal
 
@@ -33,8 +34,10 @@ formal judgment.
 
 - Public, unauthenticated, and text-only. Visitors may paste a TOEFL-style
   question or passage. No audio, image, or file upload in this version.
-- Keep the topic to TOEFL ITP Level 1. For multiple-choice practice, Miko gives
-  clear hints about where to look and how to reason, without naming the option.
+- Keep the topic to TOEFL ITP Level 1. For a pasted multiple-choice exercise,
+  Miko may identify the answer and gives clear hints about where to look for
+  supporting evidence. This public teaser rule is separate from the Test Center
+  no-answer rule in D054.
 - Reply in the visitor's language. The homepage remains Indonesian marketing
   copy; a visitor may ask in English or Indonesian.
 - Allow three teaser exchanges per browser session. A refresh does not reset

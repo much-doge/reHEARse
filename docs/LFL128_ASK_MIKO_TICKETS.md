@@ -112,7 +112,7 @@ anonymous transcript until its one-year expiry.
 
 **Blocked by:** AM-01's provider-neutral tutor contract.
 
-**Status:** Proposed for owner review.
+**Status:** Implementation written; acceptance verification pending (LFL-139).
 
 **Out of scope:** Accounts, class enrollment, other course profiles including
 IELTS, audio/image/file uploads, transcript export, teacher access, and learner
@@ -122,8 +122,9 @@ analytics.
 
 - Add a text-only homepage chat scoped to `toefl_itp_level_1`. It may accept
   pasted questions/passages and reply in the visitor's language. Keep the tutor
-  focused on TOEFL ITP Level 1 and give clue-finding guidance without naming
-  multiple-choice options.
+  focused on TOEFL ITP Level 1. For pasted multiple-choice exercises it may
+  identify the answer and must give clear hints about where to find the
+  supporting evidence. This is separate from the Test Center no-answer rule.
 - Show the provider/storage notice and reminder not to enter personal
   information before the first prompt. A prompt and Ask Miko reply form one
   `teaser exchange`; only a successfully completed exchange consumes the

@@ -903,9 +903,11 @@ keys, or reHEARse learning diagnostics.
 
 The homepage offers a text-only, unauthenticated Ask Miko teaser for TOEFL ITP
 Level 1. It supports three visitor prompts and replies per browser session,
-persists that limit across refreshes, and matches the visitor's language.
-Multiple-choice tutoring points to useful clues and reasoning without naming
-the correct option. At the limit, disable further prompts and invite the
+persists that limit across refreshes, and matches the visitor's language. When
+a visitor pastes a multiple-choice exercise, Ask Miko may identify the answer
+and must give clear hints about where to find the supporting evidence. This is
+separate from D054's Test Center rule that the AI never names the correct
+option. At the limit, disable further prompts and invite the
 visitor to register and contact sales at the configured WhatsApp link; copy
 must explain that registration is not class enrollment and class access
 requires the manually issued code.
