@@ -149,11 +149,13 @@ and prompt versions are recorded separately from conversation identifiers.
 Use `ask-miko-homepage.2026-11-22.v1` for the initial homepage prompt. D058
 supersedes its visitor-language matching behavior and establishes
 `ask-miko-homepage.2026-11-22.v2`: Bahasa Indonesia instruction with source
-English preserved verbatim. Continue using
-`ask-miko-test-center.2026-11-22.v2` for the Test Center `promptVersion`. The
-Test Center prompt moved to v2 when explicit underline-to-option grounding was
-added before its first provider use. Increment `vN` when prompt behavior changes
-materially.
+English preserved verbatim. D059 establishes
+`ask-miko-homepage.2026-11-22.v3` for the context-first, scaffolded teaching
+flow and scope redirect, and
+`ask-miko-test-center.2026-11-22.v3` for its context-first, scaffolded
+teaching flow. The Test Center prompt moved to v2 when explicit
+underline-to-option grounding was added before its first provider use.
+Increment `vN` when prompt behavior changes materially.
 
 ## Existing names and compatibility mappings
 

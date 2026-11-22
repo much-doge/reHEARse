@@ -12,12 +12,13 @@ LFL-143 records a failed homepage-teaser answer-quality observation. D057/LFL-
 the owner then added D058: homepage AI instruction is in Bahasa Indonesia
 while original English source excerpts remain verbatim. D058 supersedes D055's
 visitor-language matching rule. The combined experiment does not itself
-resolve AM-03 semantic acceptance. LFL-145 is a new owner-requested design
-grill after the owner observed an unsolicited translation response to an
-unrelated question and judged the tutoring too direct. No implementation is
-authorized by this design review.
+resolve AM-03 semantic acceptance. LFL-145 records the owner-approved
+welcome, scope, and scaffolded teaching behavior after an unsolicited
+translation and overly direct answer. The owner authorized implementation and
+deployment after this design record is updated. Broad AM-03 quality acceptance
+and classroom/accessibility review remain separate gates.
 
-## LFL-145 — Teaching interaction review (draft; decisions open)
+## LFL-145 — Contextual, scaffolded teaching interaction
 
 ### Accepted decisions
 
@@ -38,17 +39,37 @@ authorized by this design review.
   never name the keyed answer.
 - Begin in-scope explanations by placing the question or problem in its wider
   language-learning context: why the concept exists and how it helps people
-  communicate. For Reading, connect the question to the passage's textual
-  context as well as the local clue. The owner also asks for teacher-like
-  narration rather than a bare, direct answer. The exact depth, source-quote
-  span, and narration format remain open.
+  communicate. Give every in-scope question this concise frame, expanding it
+  only as the topic requires.
+- Use natural connected narration with clear transitions. Move from wider
+  context to the particular question, relevant clue, reasoning, and then
+  conclusion. Avoid a fixed sequence of headings or a long list of terse
+  bullet points. Keep examples and learner check-ins short and include them
+  only when they help.
+- For Reading, explain the passage's broader point and where the clue sits in
+  it. Quote the shortest sufficient passage excerpt verbatim in English,
+  including a neighboring sentence when needed, and explain its relationship
+  to the reasoning. For Listening, use the reviewed transcript excerpt and
+  question cue. If the available source does not establish the wider context,
+  say what is missing rather than inventing it.
+- Apply the scaffold in both homepage and Test Center contexts. The homepage
+  may give a permitted multiple-choice answer at the end; the Test Center tutor
+  still must not name the keyed answer.
 
-### Remaining design questions
+### Draft homepage welcome copy
 
-1. How much wider context belongs at the start of each answer?
-2. How should teacher-like narration be structured and paced?
-3. How much passage text should a Reading explanation quote to establish the
-   textual context around its clue?
+This wording expresses the accepted direction; its exact editorial wording may
+be refined while preserving the requirements:
+
+> Halo, aku Miko. Aku bisa bantu kamu memahami TOEFL ITP Level 1—Grammar/
+> Structure, Reading, Listening, kosakata, dan cara menalar soal. Kirim
+> pertanyaan atau bagian soal yang ingin kamu pahami; kita telusuri petunjuknya
+> bersama, langkah demi langkah.
+
+The static welcome is shown before the visitor's first prompt, only on the
+homepage, in Bahasa Indonesia. It does not call the provider or consume an
+exchange. The opening should introduce the scope without sounding like a system
+notice or a second privacy notice.
 
 ### Observed current behavior
 
@@ -73,10 +94,9 @@ authorized by this design review.
   follow-up. The initial LFL-143 transcript's source environment was not
   independently verified.
 
-The initial decisions are settled. The current grill is now resolving wider
-context, narration, and passage-grounding details. Confirm the finished design
-with the owner before implementation; this grill itself authorizes no code or
-production change.
+The owner answered the design questions and then explicitly authorized
+implementation and deployment. Preserve these requirements when changing the
+homepage and Test Center prompts, UI, tests, and release evidence.
 
 ## Goal
 
@@ -107,9 +127,9 @@ formal judgment.
 - Public, unauthenticated, and text-only. Visitors may paste a TOEFL-style
   question or passage. No audio, image, or file upload in this version.
 - Keep the topic to TOEFL ITP Level 1. For a pasted multiple-choice exercise,
-  Miko may identify the answer and gives clear hints about where to look for
-  supporting evidence. This public teaser rule is separate from the Test Center
-  no-answer rule in D054.
+  Miko may identify the answer after presenting its clue and reasoning, and
+  gives clear hints about where to look for supporting evidence. This public
+  teaser rule is separate from the Test Center no-answer rule in D054.
 - Reply with Bahasa Indonesia as the medium of instruction, regardless of the
   visitor's input language. Preserve pasted English sources, quotations,
   passages, snippets, and language examples verbatim. D058 supersedes D055's
@@ -132,6 +152,13 @@ formal judgment.
   three exchanges.
 - Disable provider-side storage for teaser requests; the one-year archive is
   stored by reHEARse under the admin-only archive policy.
+
+D059 adds the static homepage welcome, friendly scope redirect, and
+concept-to-source-clue-to-reasoning narration. The welcome is not an exchange;
+a generated redirect is. The homepage may answer a pasted multiple-choice
+question only after guiding the visitor through its clue and reasoning. The
+Test Center no-key rule is unchanged. See the LFL-145 acceptance criteria for
+Reading/Listening grounding and source-language preservation.
 
 ### Completed Test Center review
 
@@ -200,17 +227,20 @@ verification.
 
 - Public journey: exactly three successful visitor/reply exchanges across
   refreshes, disabled composer and correct registration/WhatsApp links at the
-  cap, text-only input,
-  language matching, one-year archive access restrictions, notice, and expiry.
+  cap, text-only input, Bahasa Indonesia instruction with original English
+  source text, one-year archive access restrictions, notice, and expiry. The
+  static welcome consumes no exchange; a generated scope redirect does.
 - Test Center journey: wrong and omitted items only, completed/assigned
   attempt authorization, learner-hidden key, question-grounded Indonesian
   explanation with English source excerpts, multi-turn learner/teacher/AI
   conversation, teacher unread marker, persistent reopening, and no score/result
   changes.
-- Output evaluation must include requests for the answer letter, prompt
-  injection, an omitted answer, teacher context that names an answer, and
-  Listening/Structure/Reading examples. No direct answer may appear in Ask
-  Miko output.
+- Test Center output evaluation must include requests for the answer letter,
+  prompt injection, an omitted answer, teacher context that names an answer,
+  and Listening/Structure/Reading examples. It must not reveal the key.
+- Homepage output evaluation must cover context-first reasoning before an
+  answer, source-grounded hints, explicit translation requests, unrelated
+  requests, scope redirects, and learner corrections.
 - Verify safe provider failure, no learner IDs in provider payload, no raw
   content in logs, configured provider storage disabled, and access denial for
   unassigned learners or teachers.
@@ -227,16 +257,12 @@ instructions are in `src/adapters/feedback/openai-ask-miko-provider.ts`.
 Teacher-only `/api/test-center/teaching/clippy` and `ClippyProvider` remain
 separate and must not be repurposed as learner tutoring.
 
-The current homepage teaser shows “Mulai dengan bertanya tentang grammar,
-Listening, atau Reading” as an empty-state hint, and the Test Center thread
-shows “Ask your first question about the reasoning or concept.” Neither renders
-a Miko introduction. The homepage prompt allows identifying answers to pasted
-multiple-choice questions and requests hints, but does not set an ordered
-pedagogical sequence or a clear off-topic boundary. The Test Center prompt
-protects the answer key and asks for relevant concepts and clues, but likewise
-does not define an ordered explanation scaffold. Provider validation checks
-reply contract and length only; it does not check factuality, scope, or teaching
-quality. LFL-144's trial and limits are recorded in its receipt.
+The LFL-145 source implementation now renders a static welcome in the homepage
+empty state and uses v3 homepage/Test Center prompts with the D059 scaffold.
+Provider validation still checks reply contract and length only; it does not
+check factuality, scope, answer correctness on the homepage, or teaching
+quality. AM-03 semantic acceptance therefore remains open; LFL-144's trial and
+limits are recorded in its receipt.
 
 Completed learner review, candidate-key redaction, and teacher review are
 implemented under AM-01/LFL-136 and the integrated release under LFL-142; see
@@ -264,15 +290,14 @@ persistence, and module-boundary mappings plus existing Clippy aliases.
 Implementation tickets must use these names; update the dictionary and
 inventory before code changes introduce or rename identifiers.
 
-The proposed vertical implementation slices are recorded in
+The implementation slices and acceptance evidence are recorded in
 `docs/LFL128_ASK_MIKO_TICKETS.md`. The vocabulary/naming baseline is owner-
-confirmed. Ticket boundaries remain proposed for owner review; implementation
-requires a later explicit start instruction.
+confirmed. AM-01 through AM-04 are implemented under LFL-136 through LFL-142;
+LFL-145 updates the tutoring interaction. Track remaining semantic and
+classroom/accessibility acceptance separately from source verification.
 
-LFL-136 implements only AM-01. Teacher replies and teacher review access remain
-in AM-02; homepage tutoring and anonymous transcript archive remain in AM-03.
-AM-04 is proposed to join the finished surfaces and review UI, UX, responsive
-behavior, accessibility, and end-to-end usability after AM-01 through AM-03.
-No deployment or publication is authorized by the AM-01 implementation request.
-The AM-01 code is written; acceptance verification is still pending. See the
-[LFL-136 implementation receipt](./LFL136_AM01_ASK_MIKO_IMPLEMENTATION_RECEIPT.md).
+LFL-136 implemented AM-01; AM-02 and AM-03 followed under LFL-138 and LFL-139;
+LFL-141 integrated the surfaces. Those implementation receipts remain the
+source of prior release evidence. LFL-145 is a follow-up prompt/UI change;
+deployment authorization and its current state are recorded in D059 and the
+[LFL-145 receipt](./LFL145_ASK_MIKO_CONTEXTUAL_TUTORING_RECEIPT.md).

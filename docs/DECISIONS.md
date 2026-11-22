@@ -978,3 +978,46 @@ does not change D054: Test Center controls remain English and its explanatory
 body remains in Bahasa Indonesia with English source text preserved. Version
 the homepage prompt as `ask-miko-homepage.2026-11-22.v2` so saved teaser turns
 identify the new prompt contract.
+
+## D059 — Ask Miko's contextual, scaffolded teaching flow (LFL-145)
+
+Status: accepted; implementation and deployment authorized by the owner.
+
+Ask Miko introduces itself in a static Bahasa Indonesia welcome on the public
+homepage preview before the visitor's first prompt. The welcome is homepage-
+only, does not call the provider, and does not consume a teaser exchange. The
+Test Center retains its question-specific empty state without a generic Miko
+welcome.
+
+For a request unrelated to TOEFL ITP Level 1, Ask Miko gives a friendly scope
+redirect instead of translating or teaching unrelated content. It may explain
+or translate language when the visitor explicitly asks for that. A generated
+redirect is a normal completed reply and consumes one of the three teaser
+exchanges.
+
+For in-scope questions in both contexts, begin with a concise wider frame about
+the concept's role in communication, then connect the learner's question to the
+relevant source clue and narrate the reasoning in natural connected prose. Keep
+the depth proportional to the question: use short examples or learner
+check-ins only when they help, rather than forcing every reply into one fixed
+lesson template. On the homepage, a permitted multiple-choice answer comes at
+the end of the reasoning. In Test Center, Ask Miko must continue to withhold the
+keyed answer.
+
+For Reading, relate the clue to the passage's broader point and quote the
+shortest sufficient original-English excerpt, including neighboring text when
+needed to establish its role. For Listening, use the reviewed transcript
+excerpt and question cue. Do not invent context absent from the source; explain
+what is missing or ask for relevant source material when needed. Preserve the
+English source wording while teaching in Bahasa Indonesia.
+
+This favors explanation that builds a learner's understanding over answer-first
+output, while keeping replies proportional so the teaser stays usable and the
+4,000-token ceiling is not treated as a target length. Natural narration is
+preferred over long bullet lists or rigid headings; selective structure remains
+available when it makes complex reasoning easier to follow.
+
+The provider contracts are versioned as
+`ask-miko-homepage.2026-11-22.v3` and
+`ask-miko-test-center.2026-11-22.v3` so persisted replies identify this prompt
+behavior.

@@ -7,7 +7,11 @@ AM-03 semantic acceptance failed on an owner-provided live homepage transcript
 is deployed and its three synthetic provider observations are recorded; broad
 quality acceptance remains open. D058 changes homepage AI instructions to
 Bahasa Indonesia while preserving English source excerpts, superseding
-visitor-language matching.
+visitor-language matching. D059 records the accepted welcome, scope redirect,
+contextual framing, and natural scaffolded narration; the owner authorized
+implementation and deployment under LFL-145. The implementation passes local
+checks; its receipt records the PCT128 pre-deploy state while app-only release
+and post-deploy canary verification are pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
@@ -71,6 +75,14 @@ provider.
   English and preserve quoted question, passage, transcript, and language
   examples verbatim in English. Address the learner directly; give clues,
   reasoning, a parallel example, and concepts or approved further reading.
+- Start with a concise frame about the concept's role in communication, then
+  connect the question to the source clue and narrate the reasoning in natural,
+  connected prose. Adapt depth to complexity. For Reading, relate the clue to
+  the passage's broader point and quote the shortest sufficient original
+  English excerpt, adding neighboring text when needed. For Listening, ground
+  the explanation in the reviewed transcript excerpt and question cue. If the
+  available source cannot establish the context, say what is missing rather
+  than inventing it.
 - Ask Miko must not name the correct letter or reproduce the exact keyed
   option, including under direct-answer requests or prompt injection. Validate
   output before display or persistence. Unsafe output is discarded; a provider
@@ -146,6 +158,21 @@ analytics.
   1. For pasted multiple-choice exercises it may
   identify the answer and must give clear hints about where to find the
   supporting evidence. This is separate from the Test Center no-answer rule.
+- Show a static Bahasa Indonesia welcome before the first visitor prompt,
+  introducing Miko and its TOEFL ITP Level 1 support. This is homepage-only,
+  makes no provider call, and consumes no teaser exchange. The Test Center
+  keeps its question-specific empty state without a generic welcome.
+- For an unrelated request, return a friendly TOEFL-scope redirect; do not
+  spontaneously translate or teach unrelated content. Provide translation or
+  language explanation when explicitly requested. A generated redirect is a
+  completed reply and consumes one of the three teaser exchanges.
+- Use the shared context-first, clue-grounded, natural prose scaffold. The
+  homepage may reveal an answer only after the reasoning and clue. Include a
+  short example or check-in only when useful; avoid a fixed template and scale
+  the explanation to the question. Verify a simple concept question, a
+  source-grounded multiple-choice prompt, a Reading clue in its passage
+  context, a Listening transcript cue, an explicit translation request, an
+  unrelated request, and a learner correction.
 - Show the provider/storage notice and reminder not to enter personal
   information before the first prompt. A prompt and Ask Miko reply form one
   `teaser exchange`; only a successfully completed exchange consumes the

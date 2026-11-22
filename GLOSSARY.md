@@ -20,18 +20,18 @@ as further reading for a course profile.
 explanation; links must come from approved learning resources.
 
 **Teaser exchange**: One visitor prompt paired with the corresponding Ask Miko
-reply in the public homepage experience.
+reply in the public homepage experience, including a generated scope redirect.
 
 **Homepage welcome**: A static introductory message shown in the public Ask
 Miko teaser before the visitor's first prompt, introducing Miko and its TOEFL
 ITP Level 1 help.
 
-**Scope redirect**: A brief Ask Miko response that restates its supported
-learning scope and invites a related question.
+**Scope redirect**: A brief Ask Miko response to an unrelated request that
+restates its supported learning scope and invites a related question.
 
-**Scaffolded explanation**: An explanation that guides a learner through a
-concept and relevant evidence in manageable steps, with depth matched to the
-concept's complexity.
+**Scaffolded explanation**: A learner-facing explanation that begins with the
+concept's wider role, then connects it to relevant source evidence and
+reasoning in manageable steps, with depth matched to the topic's complexity.
 
 **Ask Miko conversation**: An ordered, saved interaction associated with one
 homepage teaser session or one completed Test Center question.

@@ -62,14 +62,14 @@ export function AskMikoHomepageTeaser() {
     <div className="marketing-ask-miko-intro">
       <p className="marketing-eyebrow">Coba langsung · TOEFL ITP Level 1</p>
       <h2 id="ask-miko-title">Punya pertanyaan? Tanya Miko.</h2>
-      <p>Tanyakan grammar, Reading, Listening, atau cara memahami sebuah soal. Miko akan membantu menunjukkan petunjuk yang perlu kamu periksa.</p>
+      <p>Tanyakan grammar, Reading, Listening, atau cara memahami sebuah soal. Miko akan mengajakmu memahami konteks, menemukan petunjuk, lalu menalar jawabannya langkah demi langkah.</p>
     </div>
     <div className="marketing-ask-miko-card">
       <div className="marketing-ask-miko-notice"><strong>Sebelum mulai</strong><p>Pesanmu akan dikirim ke penyedia AI dan disimpan selama satu tahun untuk peninjauan kualitas. Jangan masukkan nama, alamat, nomor telepon, atau informasi pribadi lainnya.</p></div>
       <div className="marketing-ask-miko-count" aria-label={`Sudah memakai ${teaser.exchangeCount} dari ${teaser.teaserExchangeLimit} kesempatan`} aria-live="polite">Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit}</div>
       {loading && <p className="marketing-ask-miko-status" role="status">Memuat percakapan Ask Miko…</p>}
       <div className="marketing-ask-miko-messages" role="log" aria-label="Percakapan Ask Miko" aria-live="polite" aria-relevant="additions text">
-        {!loading && teaser.messages.length === 0 && <p className="marketing-ask-miko-empty">Mulai dengan bertanya tentang grammar, Listening, atau Reading.</p>}
+        {!loading && teaser.messages.length === 0 && <article className="marketing-ask-miko-message ask_miko"><strong>Ask Miko</strong><p>Halo, aku Miko. Aku bisa bantu kamu memahami TOEFL ITP Level 1—Grammar/Structure, Reading, Listening, kosakata, dan cara menalar soal. Kirim pertanyaan atau bagian soal yang ingin kamu pahami; kita telusuri petunjuknya bersama, langkah demi langkah.</p></article>}
         {teaser.messages.map((message) => <article key={message.messageId} className={`marketing-ask-miko-message ${message.messageRole}`}><strong>{message.messageRole === "visitor" ? "Kamu" : "Ask Miko"}</strong><p>{message.messageText}</p></article>)}
       </div>
       {busy && <p className="marketing-ask-miko-thinking" role="status">Ask Miko sedang menyiapkan penjelasan…</p>}
