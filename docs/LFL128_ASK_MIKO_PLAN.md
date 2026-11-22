@@ -19,15 +19,30 @@ authorized by this design review.
 
 ## LFL-145 — Teaching interaction review (draft; decisions open)
 
-### Owner-set criteria
+### Accepted decisions
 
-- Miko should introduce itself and explain what TOEFL ITP help it can provide.
-- Explanations should be pedagogically scaffolded, easy to follow, and keep
-  their depth proportional to the complexity of the topic.
+- Show a static homepage welcome before the visitor types. It introduces Miko
+  and the TOEFL ITP Level 1 help it can offer. It is homepage-only; it does not
+  call the provider or consume one of the three teaser exchanges. The Test
+  Center keeps its question-specific empty-state helper and gets no welcome.
+- For an unrelated request, give a friendly TOEFL-scope redirect instead of
+  spontaneously translating or turning it into an English lesson. Translate
+  or explain language when the visitor explicitly asks for that help. Whether
+  the redirect consumes a teaser exchange remains open.
+- Use a scaffolded explanation: orient the learner to the relevant concept and
+  clue, walk through the reasoning in manageable steps, then place a permitted
+  homepage multiple-choice answer at the end. Add one short example or
+  check-in when useful. Adjust detail to the topic's complexity rather than
+  forcing all answers into one template. Test Center keeps its existing rule:
+  never name the keyed answer.
 
-These criteria are accepted direction. Their exact UI placement, topic boundary
-behavior, and teaching sequence remain undecided. Recommendations below are
-proposals, not accepted product behavior.
+### Remaining decision
+
+For a scope redirect, the current `teaser exchange` definition is one visitor
+prompt plus one Ask Miko reply, and successful provider replies consume the
+three-exchange cap. Proposal: keep this consistent and count a generated
+redirect as an exchange. A non-counting redirect would need separate treatment
+in the cap and transcript behavior. Owner decision is pending.
 
 ### Observed current behavior
 
@@ -48,27 +63,10 @@ proposals, not accepted product behavior.
   follow-up. The initial LFL-143 transcript's source environment was not
   independently verified.
 
-### Open decisions for the current grill
-
-1. **Welcome placement and scope.** Proposal: show a short static introduction
-   in the homepage chat before the visitor types; do not spend an AI exchange on
-   it. Decide whether the Test Center thread also needs a question-specific
-   welcome or should begin with its current helper text.
-2. **Unrelated questions.** Proposal: gently state the TOEFL ITP scope and
-   invite a relevant question; do not translate unrelated text unless the
-   visitor explicitly asks for translation or language help. If accepted, later
-   settle whether a scope redirect uses one of the three teaser exchanges.
-3. **Teaching sequence.** Proposal: orient the learner to the concept, point to
-   the clue, explain the reasoning in manageable steps, then give one short
-   example or check-in when useful. For homepage multiple-choice questions,
-   decide whether the answer remains permitted but appears after the reasoning;
-   keep the Test Center no-key rule unchanged unless the owner explicitly
-   revises it. Depth should adapt to question complexity rather than force every
-   reply into the same lesson template.
-
-The owner has been asked to choose these independent first-round directions.
-Update this section as answers arrive, then record settled policy and
-acceptance evidence before implementation.
+The initial design frontier is settled except for the teaser-cap treatment of
+scope redirects. After that choice, confirm the recorded design with the owner
+before implementation; this grill itself authorizes no code or production
+change.
 
 ## Goal
 
