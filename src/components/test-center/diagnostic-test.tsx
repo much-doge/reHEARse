@@ -34,6 +34,7 @@ type DiagnosticState = {
   teacherIssuedRestart?: boolean; listeningRecoveryPolicy?: string; playbackPauseEnabled?: boolean; playback?: PlaybackSession | null;
   pendingSectionResets?: Array<{ id: string; attemptNumber: number; section: Section; sectionRetakeNumber: number; currentSection: Section; createdAt: string }>;
   result?: Result; effectiveResult?: Result; primaryResult?: Result; sectionAssignmentResult?: SectionRetakeResult; sectionRetakeResult?: SectionRetakeResult; sectionRetakes?: SectionRetakeHistory[];
+  unreadAskMikoQuestions?: Array<{ attemptId: string; section: Section; questionNumber: number }>;
 };
 type Directions = {
   listening: { overview: string; partA: string; partB: string; partC: string };
@@ -863,9 +864,9 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
       <div className="ptd-review-toolbar"><div><h2>Answer review</h2><p>Work through missed questions with Ask Miko while keeping the answer key hidden.</p></div>
         <label>Show <select value={reviewFilter} onChange={(event) => setReviewFilter(event.target.value as "incorrect" | "all")}><option value="incorrect">Incorrect and omitted</option><option value="all">All questions</option></select></label>
       </div>
-      <div className="ptd-review-list">{review.map((item) => <button key={item.section + ":" + item.question} className={selected?.section === item.section && selected.question === item.question ? "active" : ""} onClick={() => setSelected(item)}>
-        <span>{labels[item.section]} · {item.question}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong>
-      </button>)}</div>
+      <div className="ptd-review-list">{review.map((item) => { const threadAttemptId = reviewAttemptIdForQuestion(state, item.section); const hasUnread = state.unreadAskMikoQuestions?.some((entry) => entry.attemptId === threadAttemptId && entry.section === item.section && entry.questionNumber === item.question); return <button key={item.section + ":" + item.question} className={selected?.section === item.section && selected.question === item.question ? "active" : ""} onClick={() => setSelected(item)}>
+        <span>{labels[item.section]} · {item.question}{hasUnread && <em className="ptd-unread-marker">New teacher reply</em>}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong>
+      </button>; })}</div>
       {selected && <article className="ptd-review-detail">
         <StructuredQuestionCard attemptId={state.id} section={selected.section} question={selected.question} selected={selected.selected ?? undefined} disabled={true} onChoose={() => undefined} />
         <p>Your answer: <strong>{selected.selected ?? "No answer"}</strong></p>
@@ -893,7 +894,7 @@ function SectionRetakeResults({ state, result, standalone = false, busy, onAgain
     {!!state.sectionRetakes?.length && <div className="ptd-retake-history" aria-label="Retake history">{state.sectionRetakes.map((retake) => <article key={retake.id}><span>{labels[retake.section]} · {retake.teacherIssuedRestart ? "Teacher reset" : "Retake"} {retake.number}</span><strong>{retake.result.summary.correct}/{retake.result.summary.total}</strong><small>{retake.result.summary.incorrect} incorrect · {retake.result.summary.omitted} omitted</small></article>)}</div>}
     <div className="ptd-review">
       <div className="ptd-review-toolbar"><div><h2>Answer review</h2><p>Use Ask Miko to work through missed questions without revealing the answer key.</p></div><label>Show <select value={filter} onChange={(event) => setFilter(event.target.value as "incorrect" | "all")}><option value="incorrect">Incorrect and omitted</option><option value="all">All questions</option></select></label></div>
-      <div className="ptd-review-list">{review.map((item) => <button key={item.question} className={selected?.question === item.question ? "active" : ""} onClick={() => setSelected(item)}><span>Question {item.question}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong></button>)}</div>
+      <div className="ptd-review-list">{review.map((item) => { const threadAttemptId = reviewAttemptIdForQuestion(state, result.section); const hasUnread = state.unreadAskMikoQuestions?.some((entry) => entry.attemptId === threadAttemptId && entry.section === result.section && entry.questionNumber === item.question); return <button key={item.question} className={selected?.question === item.question ? "active" : ""} onClick={() => setSelected(item)}><span>Question {item.question}{hasUnread && <em className="ptd-unread-marker">New teacher reply</em>}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong></button>; })}</div>
       {selected && <article className="ptd-review-detail"><StructuredQuestionCard attemptId={state.id} section={result.section} question={selected.question} selected={selected.selected ?? undefined} disabled={true} onChoose={() => undefined} /><p>Your answer: <strong>{selected.selected ?? "No answer"}</strong></p>{!selected.correct && <AskMikoThread key={result.section + ":" + selected.question} attemptId={reviewAttemptIdForQuestion(state, result.section)} section={result.section} questionNumber={selected.question} />}</article>}
     </div>
   </section>;

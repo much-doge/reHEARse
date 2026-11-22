@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { TestCenterResource } from "@protefl/adapters/postgres-resources";
 import { assignmentTitleDraft, hasValidAssignmentTitleDraft, trimmedAssignmentTitleDraft, updateAssignmentTitleDraft } from "./assignment-title-drafts";
+import { TeacherAskMikoThread } from "./teacher-ask-miko-thread";
 
 export function ResourceClaim({ onClaimed }: { onClaimed: () => void | Promise<void> }) {
   const [code, setCode] = useState("");
@@ -364,6 +365,7 @@ function TeacherQuestionReveal({ item, resourceId, candidateActorId, attemptId }
         <div className="ptc-teacher-options">{(["A", "B", "C", "D"] as const).map((choice) => <div className={choice === payload.question.correctAnswer ? "is-key" : choice === payload.question.selected ? "is-response" : ""} key={choice}><b>{choice}</b><span>{payload.item.options[choice]}</span></div>)}</div>
       </div>
       <AskClippy resourceId={resourceId} candidateActorId={candidateActorId} attemptId={attemptId} section={item.section} question={item.question} />
+      {!item.correct && <TeacherAskMikoThread resourceId={resourceId} candidateActorId={candidateActorId} attemptId={attemptId} section={item.section as "listening" | "structure" | "reading"} questionNumber={item.question} />}
     </div>}
   </article>;
 }

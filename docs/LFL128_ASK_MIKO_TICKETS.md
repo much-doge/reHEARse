@@ -1,7 +1,8 @@
 # LFL-128 — Ask Miko implementation tickets
 
-Status: AM-01 in progress by explicit owner authorization on 2026-11-22.
-AM-02 and AM-03 remain proposed and are not included in this implementation.
+Status: AM-01 implementation is committed with acceptance verification pending.
+The owner authorized AM-02 and AM-03 implementation on 2026-11-22. They are
+tracked separately as LFL-138 and LFL-139, with separate receipts and commits.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
@@ -79,7 +80,7 @@ and sees an in-app unread marker.
 
 **Blocked by:** AM-01.
 
-**Status:** Proposed for owner review.
+**Status:** Implementation written; acceptance verification pending (LFL-138).
 
 **Out of scope:** Teacher editing/deleting prior turns, cohort analytics,
 email/WhatsApp notices, separate teacher-only notes, and changes to Ask Miko's
@@ -202,5 +203,5 @@ The learner Test Center slice establishes the course-profile tutor contract;
 teacher collaboration and the public teaser can then use it as separate
 contexts with independent persistence and access policies. AM-04 joins and
 reviews those completed surfaces without collapsing their separate policies.
-The tickets remain proposed until the owner reviews their order and scope.
-This ticket record does not authorize implementation.
+AM-02 and AM-03 are authorized for implementation by the owner's instruction on
+2026-11-22. AM-04 remains proposed and unauthorized.

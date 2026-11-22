@@ -112,6 +112,23 @@ contract mappings and intentional legacy aliases.
   attempts do not increment `exchangeCount`; retries remain within the same
   exchange.
 
+AM-02 teacher collaboration uses `AskMikoTeacherConversationView`,
+`readTeacherAskMikoConversation`, `appendTeacherAskMikoMessage`,
+`teacherActorId`, and learner-state `unreadAskMikoQuestions` keyed by
+`section:questionNumber`. Persist `teacher_actor_id` only on teacher-authored
+turns. `last_learner_read_at` is the per-conversation read marker; derive
+unread status from teacher-message timestamps rather than storing a boolean.
+
+AM-03 public teaser contracts use `AskMikoTeaserSession`,
+`AskMikoTeaserConversation`, `AskMikoTeaserRequest`, `AskMikoTeaserView`,
+`askMikoTeaserTurn`, `readAskMikoTeaserArchive`,
+`readAskMikoTeaserTranscript`, and `teaserSessionHash`. Persist anonymous
+records in `ask_miko_teaser_session`, `ask_miko_teaser_conversation`, and
+`ask_miko_teaser_message`. Use `ask_miko_teaser_session` as the HTTP-only
+browser cookie name, `teaserExchangeLimit` as the successful exchange cap, and
+`teaserRetentionPeriod` / `retentionExpiresAt` for one-year expiry. Never send
+the cookie value or `teaserSessionHash` to the provider.
+
 Provider-specific role names and envelope fields stay inside the provider
 adapter. The provider request uses `store: false` in both contexts. AI output
 and prompt versions are recorded separately from conversation identifiers.

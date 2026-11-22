@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type AskMikoVisibleMessage = { messageId: string; messageRole: "learner" | "teacher" | "ask_miko"; messageText: string; createdAt: string };
 type Conversation = { conversationId: string | null; packageVersion: number; messages: AskMikoVisibleMessage[]; retryMessageId?: string; errorCode?: string };
@@ -8,6 +9,7 @@ type Conversation = { conversationId: string | null; packageVersion: number; mes
 const authorLabels = { learner: "You", teacher: "Your teacher", ask_miko: "Ask Miko" } as const;
 
 export function AskMikoThread({ attemptId, section, questionNumber }: { attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number }) {
+  const router = useRouter();
   const [opened, setOpened] = useState(false);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [draft, setDraft] = useState("");
@@ -21,11 +23,12 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
       const data = await response.json() as { conversation?: Conversation };
       if (response.ok && data.conversation) {
         setConversation(data.conversation);
+        router.refresh();
         if (data.conversation.retryMessageId) setDraft(data.conversation.messages.at(-1)?.messageText ?? "");
       }
       else if (response.status !== 404) setNotice("Ask Miko could not load this conversation. Try again.");
     }).catch(() => setNotice("Ask Miko could not load this conversation. Try again."));
-  }, [opened, attemptId, section, questionNumber, conversation]);
+  }, [opened, attemptId, section, questionNumber, conversation, router]);
 
   async function send(retry = false) {
     if (!draft.trim() || busy) return;

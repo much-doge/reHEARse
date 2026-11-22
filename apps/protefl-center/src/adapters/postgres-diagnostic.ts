@@ -39,6 +39,7 @@ type ListeningTranscriptFile = {
 
 export type AskMikoVisibleMessage = { messageId: string; messageRole: Exclude<AskMikoMessageRole, "visitor">; messageText: string; createdAt: string };
 export type AskMikoConversationView = { conversationId: string; packageVersion: number; messages: AskMikoVisibleMessage[] };
+export type AskMikoTeacherConversationView = AskMikoConversationView & { lastLearnerReadAt: string | null };
 
 function visibleAskMikoMessage(row: Record<string, unknown>): AskMikoVisibleMessage {
   return { messageId: String(row.id), messageRole: row.message_role as AskMikoVisibleMessage["messageRole"], messageText: String(row.message_text), createdAt: new Date(String(row.created_at)).toISOString() };
@@ -123,9 +124,77 @@ export async function readAskMikoConversation(actorId: string, attemptId: string
     [attemptId, section, questionNumber, actorId],
   );
   if (!result.rows[0]) return { conversationId: null, packageVersion: Number(attempt.package_version), messages: [] };
+  await getPool().query("UPDATE ask_miko_question_conversation SET last_learner_read_at=now() WHERE id=$1", [result.rows[0].id]);
   const conversation = await loadAskMikoConversation(String(result.rows[0].id), Number(result.rows[0].package_version));
   const last = conversation.messages.at(-1);
   return last?.messageRole === "learner" ? { ...conversation, retryMessageId: last.messageId } : conversation;
+}
+
+async function teacherAskMikoAttempt(staffActorId: string, staffRole: "teacher" | "admin", resourceId: string, candidateActorId: string, attemptId: string, section: string, questionNumber: number) {
+  if (!(section === "listening" || section === "structure" || section === "reading") || !Number.isInteger(questionNumber)) return null;
+  const result = await getPool().query(
+    `SELECT d.package_version,dr.result_data
+       FROM protefl_diagnostic_attempt d
+       JOIN protefl_resource r ON r.id=d.resource_id
+       JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+       JOIN protefl_diagnostic_result dr ON dr.attempt_id=d.id
+      WHERE d.id=$1 AND d.resource_id=$2 AND d.actor_id=$3 AND d.status='completed'
+        AND d.archived_at IS NULL AND r.kind='diagnostic_package'
+        AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
+        AND a.assigned_by=$4 AND ($5 IN ('teacher','admin'))`,
+    [attemptId, resourceId, candidateActorId, staffActorId, staffRole],
+  );
+  const attempt = result.rows[0];
+  const review = attempt?.result_data?.review?.find((item: { section: string; question: number }) => item.section === section && Number(item.question) === questionNumber);
+  return review && !review.correct ? { packageVersion: Number(attempt.package_version) } : null;
+}
+
+export async function readTeacherAskMikoConversation(staffActorId: string, staffRole: "teacher" | "admin", resourceId: string, candidateActorId: string, attemptId: string, section: string, questionNumber: number): Promise<AskMikoTeacherConversationView | null> {
+  const authorized = await teacherAskMikoAttempt(staffActorId, staffRole, resourceId, candidateActorId, attemptId, section, questionNumber);
+  if (!authorized) return null;
+  const result = await getPool().query(
+    `SELECT id,package_version,last_learner_read_at FROM ask_miko_question_conversation
+      WHERE attempt_id=$1 AND section=$2 AND question_number=$3`, [attemptId, section, questionNumber],
+  );
+  if (!result.rows[0]) return { conversationId: "", packageVersion: authorized.packageVersion, messages: [], lastLearnerReadAt: null };
+  const conversation = await loadAskMikoConversation(String(result.rows[0].id), Number(result.rows[0].package_version));
+  return { ...conversation, lastLearnerReadAt: result.rows[0].last_learner_read_at ? new Date(result.rows[0].last_learner_read_at).toISOString() : null };
+}
+
+export async function appendTeacherAskMikoMessage(staffActorId: string, staffRole: "teacher" | "admin", resourceId: string, candidateActorId: string, attemptId: string, section: string, questionNumber: number, messageText: string) {
+  const authorized = await teacherAskMikoAttempt(staffActorId, staffRole, resourceId, candidateActorId, attemptId, section, questionNumber);
+  if (!authorized) throw new Error("question_unavailable");
+  const client = await getPool().connect();
+  let conversationId = "";
+  try {
+    await client.query("BEGIN");
+    const locked = await client.query(
+      `SELECT d.package_version FROM protefl_diagnostic_attempt d
+        JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+       WHERE d.id=$1 AND d.resource_id=$2 AND d.actor_id=$3 AND d.status='completed' AND d.archived_at IS NULL
+         AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) AND a.assigned_by=$4
+       FOR UPDATE OF d`, [attemptId, resourceId, candidateActorId, staffActorId],
+    );
+    if (!locked.rowCount) throw new Error("question_unavailable");
+    await client.query(
+      `INSERT INTO ask_miko_question_conversation(attempt_id,section,question_number,package_version,course_profile_id)
+       VALUES($1,$2,$3,$4,'toefl_itp_level_1') ON CONFLICT(attempt_id,section,question_number) DO NOTHING`,
+      [attemptId, section, questionNumber, Number(locked.rows[0].package_version)],
+    );
+    const conversation = await client.query(
+      "SELECT id FROM ask_miko_question_conversation WHERE attempt_id=$1 AND section=$2 AND question_number=$3 FOR UPDATE",
+      [attemptId, section, questionNumber],
+    );
+    conversationId = String(conversation.rows[0].id);
+    const sequence = Number((await client.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
+    await client.query(
+      `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,teacher_actor_id)
+       VALUES($1,$2,'teacher',$3,'ask-miko-message.v1',$4)`, [conversationId, sequence, messageText, staffActorId],
+    );
+    await client.query("COMMIT");
+  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+  return loadAskMikoConversation(conversationId, authorized.packageVersion);
 }
 
 function candidateSafeResult<T>(value: T): T {
@@ -1055,6 +1124,20 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     }));
     const teacherResets = retakes.rows.filter((row) => row.teacher_restarted_by != null).map((row) => ({ section: row.scope, result: row.result_data })) as CompletedSectionReset[];
     if (teacherResets.length && state.result) state.effectiveResult = effectiveDiagnosticResult(state.result as FullDiagnosticResult, teacherResets);
+  }
+  if (attempt.status === "completed") {
+    const unread = await getPool().query(
+      `SELECT c.attempt_id,c.section,c.question_number
+         FROM ask_miko_question_conversation c
+        WHERE c.attempt_id = ANY($1::uuid[])
+          AND EXISTS (
+            SELECT 1 FROM ask_miko_conversation_message m
+             WHERE m.conversation_id=c.id AND m.message_role='teacher'
+               AND m.created_at>coalesce(c.last_learner_read_at,'-infinity'::timestamptz)
+          )`,
+      [[String(attempt.id), ...(Array.isArray(state.sectionRetakes) ? (state.sectionRetakes as Array<{ id: string }>).map((retake) => retake.id) : [])]],
+    );
+    state.unreadAskMikoQuestions = unread.rows.map((row) => ({ attemptId: String(row.attempt_id), section: row.section as Section, questionNumber: Number(row.question_number) }));
   }
   return candidateSafeResult(state);
 }
