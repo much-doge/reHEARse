@@ -1,7 +1,9 @@
 # LFL-128 — Ask Miko
 
-Status: planning; canonical vocabulary and proposed implementation tickets
-recorded; awaiting owner review; no implementation.
+Status: product behavior is recorded in D054/D055 and reconciled against the
+current codebase; ready for ticket review. The naming baseline was confirmed by
+the owner on 2026-11-22. No application implementation is authorized by this
+spec.
 
 ## Goal
 
@@ -103,6 +105,12 @@ verification.
 - Resolve the pinned package version and reviewed question context server-side
   after authorization. Listening explanations use reviewed transcript/context
   text; the provider does not receive the audio file.
+- “Hidden answer key” applies to the full candidate boundary: do not include
+  `correctOptionLetter` or `correctOptionText` in candidate-facing state, API
+  responses, or server-rendered page props. Preserve the learner's submitted
+  option, completion state, and existing result summary. Resolve the key only
+  inside the authorized server-side tutoring path; retain authorized teacher
+  key review. D054 narrows D036's post-completion learner key availability.
 - Validate generated output before showing or saving it. If generation fails
   or violates the no-direct-answer rule, preserve the learner's message and
   offer a safe retry state without displaying the unsafe response.
@@ -113,8 +121,9 @@ verification.
 
 ## Acceptance evidence to collect during implementation
 
-- Public journey: exactly three visitor prompts across refreshes, disabled
-  composer and correct registration/WhatsApp links at the cap, text-only input,
+- Public journey: exactly three successful visitor/reply exchanges across
+  refreshes, disabled composer and correct registration/WhatsApp links at the
+  cap, text-only input,
   language matching, one-year archive access restrictions, notice, and expiry.
 - Test Center journey: wrong and omitted items only, completed/assigned
   attempt authorization, learner-hidden key, question-grounded Indonesian
@@ -131,16 +140,34 @@ verification.
 
 ## Current implementation notes
 
-The existing homepage is `src/app/page.tsx`. The existing Test Center has
-teacher-only Ask Clippy and post-completion learner review; the learner review
-currently displays the correct answer. D-029 requires English learner
-interfaces, D-050/D-051 govern teacher-only Indonesian Ask Clippy, D-035/D-036
-govern Test Center answer visibility, and D-056 records Package 1's final owner
-review, superseding D-052's provisional-key status. D-054/D-055 record the
-accepted Ask Miko policies. Canonical terms are in `GLOSSARY.md`; the complete
-identifier inventory is in `docs/NAMING_INVENTORY.tsv`; project-wide naming
-rules are in `docs/NAMING_DICTIONARY.md`; Ask Miko field mappings are in its
-domain-specific extension, `docs/ASK_MIKO_NAMING_DICTIONARY.md`.
+The root Next.js application hosts both the public site and Test Center routes;
+ProTEFL assessment persistence and package logic remain under
+`apps/protefl-center/`. The public homepage is `src/app/page.tsx`. No Ask Miko
+application route, conversation store, or UI exists yet. The only AI pilot is
+the teacher-only `/api/test-center/teaching/clippy` route and its separate
+`ClippyProvider` contract; it must not be repurposed as the learner tutor.
+
+Completed learner review is rendered by
+`src/components/test-center/diagnostic-test.tsx`. It currently renders the
+correct answer in full and in section-retake review. The authenticated route at
+`src/app/api/test-center/diagnostic/run/[attemptId]/route.ts` serializes
+`diagnosticAttemptState` from
+`apps/protefl-center/src/adapters/postgres-diagnostic.ts`, whose result data
+includes the key. Implementation must redact keys from candidate DTOs/page props as well as
+remove visible key text; changing markup alone would not satisfy D054. Teacher
+review is separate in `src/components/test-center/resources.tsx` and retains
+server-side key access. The Test Center uses the shared Next.js session
+adapter, but assessment contracts and records stay in the ProTEFL domain.
+
+D-029 requires English learner interfaces; D-050/D-051 govern teacher-only
+Indonesian Ask Clippy; D-035/D-036 govern the existing Test Center; D054 is the
+narrow learner-facing key-visibility exception to D036; D-056 records Package
+1's final owner review and supersedes D-052's provisional-key status. D-054/
+D-055 hold the accepted Ask Miko policies. Canonical terms are in
+`GLOSSARY.md`; the complete identifier inventory is in
+`docs/NAMING_INVENTORY.tsv`; project-wide naming rules are in
+`docs/NAMING_DICTIONARY.md`; Ask Miko field mappings are in its domain-specific
+extension, `docs/ASK_MIKO_NAMING_DICTIONARY.md`.
 
 ## Vocabulary and identifiers
 
@@ -153,10 +180,10 @@ Implementation tickets must use these names; update the dictionary and
 inventory before code changes introduce or rename identifiers.
 
 The proposed vertical implementation slices are recorded in
-`docs/LFL128_ASK_MIKO_TICKETS.md`. Implementation remains gated on owner review
-of this plan, the vocabulary/naming baseline, and the ticket boundaries.
+`docs/LFL128_ASK_MIKO_TICKETS.md`. The vocabulary/naming baseline is owner-
+confirmed. Ticket boundaries remain proposed for owner review; implementation
+requires a later explicit start instruction.
 
-No application changes have been made. Review this plan, its vocabulary and
-identifier records, the decision cabinet, and the proposed tickets, then
-confirm the recorded understanding before beginning implementation under the
-repository workflow.
+No application changes have been made. No unresolved product decisions are
+known from the recorded discussion. Review the ticket order and scope; do not
+start implementation until the owner explicitly authorizes that next stage.

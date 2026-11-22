@@ -39,6 +39,8 @@ No application feature implementation is authorized by this receipt.
 
 - `node scripts/generate-naming-inventory.mjs` generated 29,107 entries.
 - The generated inventory contains no `.secrets/` paths.
-- All eleven updated workflow skill folders passed `quick_validate.py`.
+- Ten adapted workflow skill folders passed `quick_validate.py`. The PR skill
+  contains the host-specific `disable-model-invocation` frontmatter field,
+  which that generic validator does not allow; its frontmatter was left intact.
 - `git diff --check` passed.
 - No application tests, build, or runtime changes were made.

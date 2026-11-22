@@ -1,154 +1,158 @@
 # LFL-128 — Ask Miko implementation tickets
 
-Status: proposed implementation slices; no code changes authorized by this
-ticket record alone. Owner review of the parent plan, vocabulary, identifier
-dictionary, and ticket boundaries is the start gate.
+Status: proposed vertical slices, ready for owner review. No application code
+changes are authorized by this ticket record.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
-Canonical language and names: [root glossary](../GLOSSARY.md), [project naming
-dictionary](./NAMING_DICTIONARY.md), [complete identifier inventory](./NAMING_INVENTORY.tsv),
-and [Ask Miko naming extension](./ASK_MIKO_NAMING_DICTIONARY.md). Use these
-records for terms and every identifier; do not duplicate their definitions in
-the tickets.
+Canonical language and identifiers: [root glossary](../GLOSSARY.md),
+[project naming dictionary](./NAMING_DICTIONARY.md), [complete identifier
+inventory](./NAMING_INVENTORY.tsv), and [Ask Miko naming
+extension](./ASK_MIKO_NAMING_DICTIONARY.md). Update these records before any
+code change introduces, changes, or removes identifiers.
 
-This is the repository-local ticket record; no external issue tracker is
-configured or changed.
+These are repository-local tickets. No external tracker has been configured
+or changed. Each ticket needs its own Work ID and verification receipt when
+implementation begins.
 
-## AM-01 — Add the course-profile Ask Miko tutor contract
+## AM-01: Tutor learners in completed Test Center review
 
-**What this enables:** Both the public teaser and Test Center can call a
-provider-neutral learner-facing tutor with the right course scope and context.
+**What this enables:** A learner can ask Ask Miko about an incorrect or omitted
+question in their completed assigned attempt, keep the key hidden, and reopen
+the saved conversation later.
 
-**Blocked by:** Owner review of the LFL-128 plan, glossary, naming dictionary,
-and ticket boundaries.
+**Blocked by:** None. D054/D055, the naming baseline, and Package 1 readiness
+are recorded. Implementation still requires an explicit owner start instruction.
 
-**Out of scope:** Homepage UI, Test Center UI, conversation persistence, and
-teacher reply controls.
+**Status:** Proposed for owner review.
 
-**Acceptance evidence:**
-
-- Add the `CourseProfileId`, `AskMikoContextKind`, provider request, and
-  provider reply contracts using the names and version strings in the naming
-  dictionary. Enable only `toefl_itp_level_1` initially.
-- Add the narrow application tutor port and configured provider adapter; keep
-  Ask Miko's learner policy separate from teacher-only Clippy.
-- Provider requests use `store: false`, omit all account/session/attempt
-  identifiers, and carry only the active context and ordered visible history.
-- Validate bounded, non-empty `replyText` server-side before callers can
-  display or persist it. A provider failure is retryable and does not mutate an
-  assessment attempt.
-- Verify visitor-language matching for the teaser, Indonesian instruction
-  with verbatim English source text in Test Center review, and the no-direct-
-  answer rule for Ask Miko output. Keep further-reading links empty until an
-  approved resource is configured.
-
-## AM-02 — Tutor a learner in completed Test Center question review
-
-**What this enables:** A learner can open a saved Ask Miko conversation for an
-incorrect or omitted question in their own completed assigned attempt.
-
-**Blocked by:** AM-01 and owner review of the LFL-128 artifacts.
-
-**Out of scope:** Public teaser, teacher replies, score changes, retakes,
-package edits, and learner answer-key reveal.
+**Out of scope:** Homepage teaser and archive, teacher replies, answer-key
+reveal, score/result changes, retakes, package edits, and audio delivery to the
+provider.
 
 **Acceptance evidence:**
 
-- Add an append-only Test Center conversation and message persistence contract
-  using `attemptId`, `section`, and `questionNumber`; preserve indefinite
-  retention with the linked attempt.
-- Server authorization resolves the current learner, assigned attempt,
-  package version, question, response, source context, options, and key. The
-  client cannot supply candidate/resource IDs or answer-key material.
-- Ask Miko is available only after completion and only for incorrect or
-  omitted questions. The learner review keeps the correct key hidden before,
-  during, and after the conversation.
-- Provider context contains the reviewed question, exact relevant transcript or
-  passage, options, selected response (or omission), key, and ordered visible
-  conversation history. It contains no account, candidate, assignment, attempt,
-  resource, or conversation IDs and no audio bytes.
-- Persist the learner message before provider work. Provider failure preserves
-  it and offers retry; invalid or answer-revealing AI output is neither shown
-  nor saved.
-- Verify learner ownership denial, no score/result/attempt mutation, and
-  independent Listening, Structure, and Reading examples.
+- Add the provider-neutral Ask Miko contract and narrow tutor port using the
+  exact names and versions in the Ask Miko naming extension. Enable only
+  `toefl_itp_level_1`; keep learner tutor policies separate from teacher-only
+  `ClippyProvider`. Use the configured provider and `store: false`.
+- Expose Ask Miko only for incorrect or omitted questions in a completed
+  assigned attempt. Do not add it to active attempts or correctly answered
+  questions.
+- Resolve learner, assignment, attempt, package version, question, answer
+  outcome, source context, options, and key on the server after ownership and
+  completion checks. The learner request cannot supply key material, resource
+  identifiers, candidate identifiers, or another learner's attempt.
+- Keep `correctOptionLetter` and `correctOptionText` out of candidate-facing
+  DTOs, attempt-state API responses, and page props. Preserve the learner's
+  selected option and existing result summary. Resolve the key only for the
+  server-side Ask Miko provider context and authorized teacher review.
+- Send the exact relevant English question/passage or reviewed Listening
+  transcript, options, selected response or omission, key, and ordered visible
+  conversation history. Send no learner, account, candidate, assignment,
+  attempt, resource, conversation, or session identifiers; send no audio bytes.
+- Show an append-only conversation associated with the attempt and question.
+  Keep it for the lifetime of the attempt (indefinitely under the current
+  policy). Store only visible learner and Ask Miko turns; provider payloads,
+  prompts, keys, and raw provider responses stay out of operational logs.
+- Write the explanatory body in Bahasa Indonesia. Keep Test Center controls in
+  English and preserve quoted question, passage, transcript, and language
+  examples verbatim in English. Address the learner directly; give clues,
+  reasoning, a parallel example, and concepts or approved further reading.
+- Ask Miko must not name the correct letter or reproduce the exact keyed
+  option, including under direct-answer requests or prompt injection. Validate
+  output before display or persistence. Unsafe output is discarded; a provider
+  or validation failure preserves the learner message and offers retry without
+  changing the attempt, result, or exchange history.
+- Verify Listening, Structure, and Reading; wrong and omitted responses;
+  access denial; key absence from all candidate payloads and rendered views;
+  no score/result/attempt mutation; no provider identifiers/audio; safe failure
+  and retry; and saved conversation reopening.
 
-## AM-03 — Let assigned teachers join the learner conversation
+## AM-02: Let assigned teachers join the learner conversation
 
-**What this enables:** The assigned teacher can read and append a labeled
-learner-visible reply to the same question conversation; the learner can reply
-and sees an in-app unread marker for a new teacher reply.
+**What this enables:** The assigned teacher can append a clearly labeled,
+learner-visible reply in the same question conversation; the learner can reply
+and sees an in-app unread marker.
 
-**Blocked by:** AM-02 and owner review of the LFL-128 artifacts.
+**Blocked by:** AM-01.
 
-**Out of scope:** Email/WhatsApp notifications, teacher edits/deletes, cohort
-analytics, and provider-side transcript storage.
+**Status:** Proposed for owner review.
 
-**Acceptance evidence:**
-
-- Apply the existing assigned-cohort and attempt access checks at every
-  teacher read/write boundary; deny unassigned teachers.
-- Append teacher and learner messages without modifying earlier turns. A
-  teacher may reveal an answer in their own reply.
-- Show the teacher reply in the learner's conversation and the in-app unread
-  marker when the learner returns to the attempt.
-- Include labeled teacher guidance in subsequent Ask Miko context. Ask Miko
-  must still never name the correct letter or exact keyed option, including
-  when the teacher message has done so.
-- Verify shared replies, read access, unread state, and append-only behavior
-  across refresh and a later visit.
-
-## AM-04 — Add the public teaser and admin transcript archive
-
-**What this enables:** Homepage visitors can try Ask Miko for three exchanges
-per browser session, and an authorized operator/admin can review the archived
-transcripts until their one-year expiry.
-
-**Blocked by:** AM-01 and owner review of the LFL-128 artifacts.
-
-**Out of scope:** Accounts, enrollment, audio/image/file uploads, IELTS
-profiles, external issue tracking, transcript export, and learner analytics.
+**Out of scope:** Teacher editing/deleting prior turns, cohort analytics,
+email/WhatsApp notices, separate teacher-only notes, and changes to Ask Miko's
+answer-key rule.
 
 **Acceptance evidence:**
 
-- Add a text-only homepage teaser limited to TOEFL ITP Level 1. It accepts
-  pasted questions/passages, matches the visitor's language, and gives clear
-  clue-finding guidance without naming a multiple-choice option.
-- Enforce the three-exchange browser-session limit server-side across refreshes;
-  show the agreed `/register` and WhatsApp invitation at the cap, with clear
-  copy that registration is not class enrollment and access codes are issued
-  manually.
-- Show the provider/storage notice and personal-information reminder before
-  the first prompt. Keep each anonymous transcript separate from learner
-  accounts and disable provider-side storage.
-- Store the full visible transcript for one year starting when the first
-  transcript record is created.
-  Add an admin-only archive list and transcript detail view with the expiry
-  date and no export controls. Deny learner and teacher access to this archive.
-- A provider failure does not consume one of the three exchanges; allow retry
-  within the same exchange. Bound request size and provider work, and verify
-  the server limit, refresh behavior, expiry, retry path, admin access
-  boundary, and provider `store: false` behavior.
+- Use existing assigned-cohort, attempt, and role authorization at every
+  teacher conversation read/write boundary. Deny unassigned teachers and
+  unrelated learners.
+- Append teacher and learner messages in order without editing or deleting
+  prior turns. Label author roles in the shared view.
+- The teacher decides whether their own visible reply reveals the answer.
+  Include teacher replies as explicitly labeled instructor guidance in later
+  Ask Miko context, while Ask Miko still may not name the keyed letter or exact
+  option text.
+- Show an in-app “New teacher reply” indicator when a teacher message is newer
+  than the learner's last read time. Clear it when the learner opens the
+  conversation. Do not add an email or WhatsApp notification.
+- Verify teacher and learner shared replies across refresh and a later visit,
+  unread state transitions, append-only behavior, access denial, and no cohort
+  analytics or attempt/result mutation.
+
+## AM-03: Add the public teaser and transcript archive
+
+**What this enables:** A homepage visitor can try Ask Miko for three successful
+exchanges in a browser session, and an authorized admin can review each
+anonymous transcript until its one-year expiry.
+
+**Blocked by:** AM-01's provider-neutral tutor contract.
+
+**Status:** Proposed for owner review.
+
+**Out of scope:** Accounts, class enrollment, other course profiles including
+IELTS, audio/image/file uploads, transcript export, teacher access, and learner
+analytics.
+
+**Acceptance evidence:**
+
+- Add a text-only homepage chat scoped to `toefl_itp_level_1`. It may accept
+  pasted questions/passages and reply in the visitor's language. Keep the tutor
+  focused on TOEFL ITP Level 1 and give clue-finding guidance without naming
+  multiple-choice options.
+- Show the provider/storage notice and reminder not to enter personal
+  information before the first prompt. A prompt and Ask Miko reply form one
+  `teaser exchange`; only a successfully completed exchange consumes the
+  session's three-exchange limit.
+- Enforce the limit server-side across refreshes using the server-managed
+  `ask_miko_teaser_session` cookie and `teaserSessionHash` from the naming
+  extension. A provider failure leaves the current exchange retryable and does
+  not consume the cap. At three successful exchanges, disable further prompts
+  and show the `/register` and WhatsApp invitation at
+  `https://wa.me/6281228133278`, explaining that registration is not class
+  enrollment and class access requires the manually issued code.
+- Store each visible anonymous transcript in reHEARse, separate from learner
+  accounts. Start its one-year retention clock when its first transcript
+  record is created; show `retentionExpiresAt` in the admin archive. After
+  expiry, the transcript is no longer readable and its content is removed;
+  do not expose export controls.
+- Restrict raw teaser transcript list/detail access to authorized admin users.
+  Deny learner, teacher, and unauthenticated access. Provider requests contain
+  no browser-session or account identifier and use `store: false`.
+- Verify refresh/cap behavior, unresolved exchange retry, language matching,
+  input type and size bounds, expiry/removal, notice copy, admin access,
+  denied roles, and provider storage configuration.
 
 ## Proposed dependency order
 
 ```text
-AM-01 ──> AM-02 ──> AM-03
-   └──────────────> AM-04
+AM-01 ──> AM-02
+   └────> AM-03
 ```
 
-AM-02 and AM-04 can proceed independently after AM-01. AM-03 depends on the
-saved learner conversation from AM-02. Each ticket must use the naming
-dictionary and add or amend its own Work ID and verification receipt when
-implementation begins.
-
-## Settled owner decisions
-
-- The one-year public retention clock begins when the first transcript record
-  is created, as represented by `retentionExpiresAt`.
-- The owner-facing expiry field is a timestamp/date derived from
-  `retentionExpiresAt`; it is informational and does not add export or deletion
-  controls.
-- A provider failure does not consume a teaser exchange. The visitor can retry
-  within that same exchange.
+The learner Test Center slice establishes the course-profile tutor contract;
+teacher collaboration and the public teaser can then use it as separate
+contexts with independent persistence and access policies. The tickets remain
+proposed until the owner reviews their order and scope. This ticket record does
+not authorize implementation.

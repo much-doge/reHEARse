@@ -886,6 +886,12 @@ discretion. The no-direct-answer rule applies to Ask Miko: it must not name the
 correct letter or reproduce the exact keyed option, including when a teacher
 has already stated it in the shared conversation.
 
+For learner review, “hidden” means the keyed option is absent from candidate-
+facing state, API responses, and page props, not merely omitted from rendered
+markup. The server may resolve the key for Ask Miko's private provider context;
+authorized teacher review retains its existing key access. This narrows and
+supersedes D036's post-completion learner key availability for learner review.
+
 The provider receives only the current question's necessary context and visible
 conversation, without learner, attempt, or assignment identifiers, using the
 configured non-stored request mode. Keep provider prompts, answer keys, and
@@ -911,7 +917,8 @@ The reHEARse archive is the sole transcript store; disable provider-side storage
 for teaser requests. Start the one-year retention clock when the first
 transcript record is created. If a provider request fails after a visitor
 prompt, allow retry within the same exchange; that failure does not consume one
-of the three exchanges.
+of the three exchanges. At the one-year expiry, remove the stored transcript
+content and make it unavailable in the admin archive.
 Before the first prompt, tell the visitor that their text is sent to the AI
 provider and retained, and remind them not to include personal information. Do
 not attach teaser transcripts to learner accounts. The public tutor remains
