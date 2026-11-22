@@ -8,6 +8,7 @@ import { attemptMatchesAssignmentScope, completesAfterSection, listeningAudioCom
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "../application/diagnostic-effective-result";
 import { convertedSectionRangeFromTable, convertedTotalRange, type ScoreConversionTable } from "../application/diagnostic-scoring";
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "../application/diagnostic-package";
+import { replyGivesKey, type AskMikoMessageRole, type AskMikoProvider, type AskMikoProviderTurn, type AskMikoQuestionContext } from "@/application/ask-miko";
 
 import { advancePlayback, initialPlayback, playbackAnswerAllowed, type PlaybackCommand, type PlaybackConfig, type PlaybackSession } from "../application/listening-session";
 
@@ -35,6 +36,191 @@ type ListeningTranscriptFile = {
   groups: Array<{ id: string; type: "question" | "conversation" | "talk"; questions: [number, number]; segments: Array<{ speaker: string; text: string }> }>;
   questions: Array<{ question: number; groupId: string; questionCue: string }>;
 };
+
+export type AskMikoVisibleMessage = { messageId: string; messageRole: Exclude<AskMikoMessageRole, "visitor">; messageText: string; createdAt: string };
+export type AskMikoConversationView = { conversationId: string; packageVersion: number; messages: AskMikoVisibleMessage[] };
+
+function visibleAskMikoMessage(row: Record<string, unknown>): AskMikoVisibleMessage {
+  return { messageId: String(row.id), messageRole: row.message_role as AskMikoVisibleMessage["messageRole"], messageText: String(row.message_text), createdAt: new Date(String(row.created_at)).toISOString() };
+}
+
+async function askMikoQuestionContext(actorId: string, attemptId: string, sectionValue: string, questionValue: number): Promise<AskMikoQuestionContext | null> {
+  if (!(sectionValue === "listening" || sectionValue === "structure" || sectionValue === "reading") || !Number.isInteger(questionValue)) return null;
+  const section = sectionValue as Section;
+  const questionNumber = questionValue;
+  const attempt = await diagnosticAttempt(actorId, attemptId);
+  if (!attempt || attempt.status !== "completed" || !validQuestion(section, questionNumber, String(attempt.resource_code))) return null;
+  const hashes = await pinnedPackageHashes(String(attempt.resource_code));
+  if (hashes.version !== Number(attempt.package_version) || hashes.contentHash !== attempt.content_hash || hashes.answerKeyHash !== attempt.answer_key_hash) return null;
+  if (Array.isArray(attempt.selected_questions) && !attempt.selected_questions.map(Number).includes(questionNumber)) return null;
+  const result = await getPool().query("SELECT result_data FROM protefl_diagnostic_result WHERE attempt_id=$1", [attemptId]);
+  const review = (result.rows[0]?.result_data?.review ?? []).find((item: { section: string; question: number }) => item.section === section && Number(item.question) === questionNumber) as { selected: Choice | null; correct: boolean } | undefined;
+  if (!review || review.correct) return null;
+  const code = String(attempt.resource_code);
+  const descriptor = packageDescriptor(code);
+  const [content, keyFile] = await Promise.all([
+    packageJson<ItemPackage>(code, descriptor.files.questions),
+    packageJson<{ sections: Keys }>(code, descriptor.files.answerKey),
+  ]);
+  let item: StandardItem | ErrorItem;
+  let sourceContext: string | null = null;
+  if (section === "listening") {
+    item = content.listening[questionNumber - 1];
+    const transcriptFile = await packageJson<ListeningTranscriptFile>(code, descriptor.files.teacherTranscript);
+    const transcriptQuestion = transcriptFile.questions.find((entry) => entry.question === questionNumber);
+    const transcriptGroup = transcriptQuestion ? transcriptFile.groups.find((entry) => entry.id === transcriptQuestion.groupId) : null;
+    if (!transcriptQuestion || !transcriptGroup) return null;
+    sourceContext = transcriptGroup.segments.map((segment) => `${segment.speaker}: ${segment.text}`).join("\n") + `\nQuestion cue: ${transcriptQuestion.questionCue}`;
+    if (attempt.show_listening_question_text === false) item = { ...item, prompt: "" };
+  } else if (section === "structure") {
+    item = questionNumber <= 15 ? content.structure.completion[questionNumber - 1] : content.structure.errorIdentification[questionNumber - 16];
+  } else {
+    item = content.reading.questions[questionNumber - 1];
+    const passage = content.reading.passages.find((candidate) => questionNumber >= candidate.questions[0] && questionNumber <= candidate.questions[1]);
+    sourceContext = passage?.lines.map((line) => line.text).join("\n") ?? null;
+  }
+  const correctOptionLetter = keyFile.sections[section][questionNumber - 1];
+  if (!item || !correctOptionLetter) return null;
+  const questionText = "prompt" in item ? item.prompt : item.tokens.map((token) => token.text).join("");
+  return {
+    section, questionNumber, responseOutcome: review.selected ? "incorrect" : "omitted", questionText, sourceContext, options: item.options,
+    selectedOptionLetter: review.selected,
+    selectedOptionText: review.selected ? item.options[review.selected] : null,
+    correctOptionLetter, correctOptionText: item.options[correctOptionLetter],
+  };
+}
+
+async function loadAskMikoConversation(conversationId: string, packageVersion: number): Promise<AskMikoConversationView> {
+  const result = await getPool().query("SELECT id,message_role,message_text,created_at FROM ask_miko_conversation_message WHERE conversation_id=$1 ORDER BY sequence_number", [conversationId]);
+  return { conversationId, packageVersion, messages: result.rows.map(visibleAskMikoMessage) };
+}
+
+export async function readAskMikoConversation(actorId: string, attemptId: string, section: string, questionNumber: number) {
+  const context = await askMikoQuestionContext(actorId, attemptId, section, questionNumber);
+  if (!context) return null;
+  const attempt = await diagnosticAttempt(actorId, attemptId);
+  if (!attempt) return null;
+  const result = await getPool().query(
+    `SELECT c.id,c.package_version FROM ask_miko_question_conversation c
+      JOIN protefl_diagnostic_attempt d ON d.id=c.attempt_id
+      JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+     WHERE c.attempt_id=$1 AND c.section=$2 AND c.question_number=$3 AND d.actor_id=$4
+       AND d.status='completed' AND d.archived_at IS NULL AND a.actor_id=$4 AND a.revoked_at IS NULL
+       AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())`,
+    [attemptId, section, questionNumber, actorId],
+  );
+  if (!result.rows[0]) return { conversationId: null, packageVersion: Number(attempt.package_version), messages: [] };
+  const conversation = await loadAskMikoConversation(String(result.rows[0].id), Number(result.rows[0].package_version));
+  const last = conversation.messages.at(-1);
+  return last?.messageRole === "learner" ? { ...conversation, retryMessageId: last.messageId } : conversation;
+}
+
+function candidateSafeResult<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(candidateSafeResult) as T;
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value as Record<string, unknown>)
+    .filter(([key]) => !["correctAnswer", "correctOptionLetter", "correctOptionText"].includes(key))
+    .map(([key, child]) => [key, candidateSafeResult(child)])) as T;
+}
+
+export async function askMikoLearnerTurn(
+  actorId: string,
+  attemptId: string,
+  section: string,
+  questionNumber: number,
+  messageText: string,
+  provider: AskMikoProvider | (() => AskMikoProvider),
+  providerModel: string,
+  retryMessageId?: string,
+) {
+  const questionContext = await askMikoQuestionContext(actorId, attemptId, section, questionNumber);
+  if (!questionContext) throw new Error("question_unavailable");
+  const db = getPool();
+  const client = await db.connect();
+  let conversationId = "";
+  let learnerMessageId = "";
+  let history: AskMikoProviderTurn[] = [];
+  let packageVersion = 0;
+  try {
+    await client.query("BEGIN");
+    const authorized = await client.query(
+      `SELECT d.package_version FROM protefl_diagnostic_attempt d
+       JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+       WHERE d.id=$1 AND d.actor_id=$2 AND d.status='completed' AND d.archived_at IS NULL
+         AND a.actor_id=$2 AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
+       FOR UPDATE OF d`, [attemptId, actorId],
+    );
+    if (!authorized.rowCount) throw new Error("question_unavailable");
+    packageVersion = Number(authorized.rows[0].package_version);
+    await client.query(
+      `INSERT INTO ask_miko_question_conversation(attempt_id,section,question_number,package_version,course_profile_id)
+       VALUES($1,$2,$3,$4,'toefl_itp_level_1') ON CONFLICT(attempt_id,section,question_number) DO NOTHING`,
+      [attemptId, section, questionNumber, packageVersion],
+    );
+    const conversation = await client.query(
+      "SELECT id,package_version FROM ask_miko_question_conversation WHERE attempt_id=$1 AND section=$2 AND question_number=$3 FOR UPDATE",
+      [attemptId, section, questionNumber],
+    );
+    conversationId = String(conversation.rows[0].id);
+    packageVersion = Number(conversation.rows[0].package_version);
+    const prior = await client.query("SELECT id,message_role,message_text,created_at FROM ask_miko_conversation_message WHERE conversation_id=$1 ORDER BY sequence_number", [conversationId]);
+    const messages = prior.rows;
+    const last = messages.at(-1);
+    if (retryMessageId) {
+      if (!last || String(last.id) !== retryMessageId || last.message_role !== "learner" || String(last.message_text) !== messageText) throw new Error("retry_unavailable");
+      learnerMessageId = retryMessageId;
+      history = messages.slice(0, -1).map((row) => ({ messageRole: row.message_role as AskMikoProviderTurn["messageRole"], messageText: String(row.message_text) }));
+    } else {
+      if (last?.message_role === "learner") throw new Error("retry_required");
+      const sequence = Number((await client.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
+      const inserted = await client.query(
+        `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version)
+         VALUES($1,$2,'learner',$3,'ask-miko-message.v1') RETURNING id`,
+        [conversationId, sequence, messageText],
+      );
+      learnerMessageId = String(inserted.rows[0].id);
+      history = messages.map((row) => ({ messageRole: row.message_role as AskMikoProviderTurn["messageRole"], messageText: String(row.message_text) }));
+    }
+    await client.query("COMMIT");
+  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+
+  const request = {
+    contractVersion: "ask-miko-provider-request.v1" as const,
+    contextKind: "test_center_question_review" as const,
+    courseProfileId: "toefl_itp_level_1" as const,
+    promptVersion: "ask-miko-test-center.2026-11-22.v1" as const,
+    messageText,
+    conversationHistory: history,
+    questionContext,
+  };
+  try {
+    const activeProvider = typeof provider === "function" ? provider() : provider;
+    const reply = await activeProvider.answer(request);
+    if (replyGivesKey(reply.replyText, questionContext)) throw new Error("unsafe_reply");
+    const writer = await db.connect();
+    try {
+      await writer.query("BEGIN");
+      await writer.query("SELECT id FROM ask_miko_question_conversation WHERE id=$1 FOR UPDATE", [conversationId]);
+      const last = await writer.query("SELECT id,message_role FROM ask_miko_conversation_message WHERE conversation_id=$1 ORDER BY sequence_number DESC LIMIT 1", [conversationId]);
+      if (String(last.rows[0]?.id) === learnerMessageId && last.rows[0]?.message_role === "learner") {
+        const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
+        await writer.query(
+          `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-22.v1','openai',$4)`,
+          [conversationId, sequence, reply.replyText, providerModel],
+        );
+      }
+      await writer.query("COMMIT");
+    } catch (error) { await writer.query("ROLLBACK"); throw error; }
+    finally { writer.release(); }
+  } catch (error) {
+    const transcript = await loadAskMikoConversation(conversationId, packageVersion);
+    return { ...transcript, learnerMessageId, retryMessageId: learnerMessageId, errorCode: error instanceof Error && error.message === "unsafe_reply" ? "unsafe_reply" : "provider_unavailable" };
+  }
+  const transcript = await loadAskMikoConversation(conversationId, packageVersion);
+  return { ...transcript, learnerMessageId };
+}
 
 export type DiagnosticInstructions = {
   listening: { overview: string; partA: string; partB: string; partC: string };
@@ -378,7 +564,7 @@ export async function diagnosticAssignmentHistory(actorId: string, assignmentId:
      FROM protefl_diagnostic_attempt d LEFT JOIN protefl_diagnostic_result r ON r.attempt_id=d.id
      WHERE d.assignment_id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL ORDER BY d.attempt_number DESC`, [assignmentId, actorId],
   );
-  return result.rows.map((row) => ({ id: String(row.id), attemptNumber: Number(row.attempt_number), status: row.status as string, scope: row.scope as string, deliveryScope: row.delivery_scope as "full" | Section, createdAt: new Date(row.created_at).toISOString(), completedAt: row.completed_at ? new Date(row.completed_at).toISOString() : null, result: row.result_data ?? null }));
+  return result.rows.map((row) => ({ id: String(row.id), attemptNumber: Number(row.attempt_number), status: row.status as string, scope: row.scope as string, deliveryScope: row.delivery_scope as "full" | Section, createdAt: new Date(row.created_at).toISOString(), completedAt: row.completed_at ? new Date(row.completed_at).toISOString() : null, result: candidateSafeResult(row.result_data ?? null) }));
 }
 
 export async function diagnosticAttempt(actorId: string, id: string) {
@@ -857,7 +1043,7 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     const teacherResets = retakes.rows.filter((row) => row.teacher_restarted_by != null).map((row) => ({ section: row.scope, result: row.result_data })) as CompletedSectionReset[];
     if (teacherResets.length && state.result) state.effectiveResult = effectiveDiagnosticResult(state.result as FullDiagnosticResult, teacherResets);
   }
-  return state;
+  return candidateSafeResult(state);
 }
 
 /** LFL-125: the attempt lock is shared with answer/finish actions. */

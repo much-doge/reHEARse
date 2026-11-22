@@ -1,7 +1,7 @@
 # LFL-128 — Ask Miko implementation tickets
 
-Status: proposed vertical slices, ready for owner review. No application code
-changes are authorized by this ticket record.
+Status: AM-01 in progress by explicit owner authorization on 2026-11-22.
+AM-02 and AM-03 remain proposed and are not included in this implementation.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
@@ -22,9 +22,9 @@ question in their completed assigned attempt, keep the key hidden, and reopen
 the saved conversation later.
 
 **Blocked by:** None. D054/D055, the naming baseline, and Package 1 readiness
-are recorded. Implementation still requires an explicit owner start instruction.
+are recorded. The owner authorized AM-01 implementation on 2026-11-22.
 
-**Status:** Proposed for owner review.
+**Status:** Implementation written; acceptance verification pending (LFL-136).
 
 **Out of scope:** Homepage teaser and archive, teacher replies, answer-key
 reveal, score/result changes, retakes, package edits, and audio delivery to the

@@ -1,9 +1,9 @@
 # LFL-128 — Ask Miko
 
 Status: product behavior is recorded in D054/D055 and reconciled against the
-current codebase; ready for ticket review. The naming baseline was confirmed by
-the owner on 2026-11-22. No application implementation is authorized by this
-spec.
+current codebase. The naming baseline was confirmed by the owner on 2026-11-22.
+AM-01 implementation is authorized and tracked as LFL-136; AM-02 and AM-03
+remain separate, unstarted tickets.
 
 ## Goal
 
@@ -184,6 +184,8 @@ The proposed vertical implementation slices are recorded in
 confirmed. Ticket boundaries remain proposed for owner review; implementation
 requires a later explicit start instruction.
 
-No application changes have been made. No unresolved product decisions are
-known from the recorded discussion. Review the ticket order and scope; do not
-start implementation until the owner explicitly authorizes that next stage.
+LFL-136 implements only AM-01. Teacher replies and teacher review access remain
+in AM-02; homepage tutoring and anonymous transcript archive remain in AM-03.
+No deployment or publication is authorized by the AM-01 implementation request.
+The AM-01 code is written; acceptance verification is still pending. See the
+[LFL-136 implementation receipt](./LFL136_AM01_ASK_MIKO_IMPLEMENTATION_RECEIPT.md).

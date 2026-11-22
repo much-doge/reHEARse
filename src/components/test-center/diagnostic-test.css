@@ -236,3 +236,20 @@
   .ptd-option-cards button { grid-template-columns:38px minmax(0,1fr); gap:10px; padding:10px; }
   .ptd-option-cards button>span { width:34px; height:34px; }
 }
+.ptd-ask-miko {
+  border: 1px solid #c9d7df;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: #f7fafb;
+}
+.ptd-ask-miko-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.ptd-ask-miko-heading h3 { margin: .1rem 0; }
+.ptd-ask-miko-heading p, .ptd-ask-miko-notice { font-size: .9rem; color: #46565e; }
+.ptd-ask-miko-messages { display: grid; gap: .7rem; margin: 1rem 0; max-height: 24rem; overflow: auto; }
+.ptd-ask-miko-message { padding: .75rem; border-radius: 10px; background: #fff; border: 1px solid #dce4e8; }
+.ptd-ask-miko-message.ask_miko { background: #edf6f4; }
+.ptd-ask-miko-message.teacher { border-left: 4px solid #8b6b30; }
+.ptd-ask-miko-message p { white-space: pre-wrap; margin: .35rem 0 0; }
+.ptd-ask-miko-label { display: grid; gap: .45rem; margin: .75rem 0; }
+.ptd-ask-miko-label textarea { width: 100%; resize: vertical; border: 1px solid #aab9c1; border-radius: 8px; padding: .7rem; font: inherit; }

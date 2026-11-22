@@ -53,6 +53,19 @@ contract mappings and intentional legacy aliases.
 | Data contract version | `contractVersion` | Versioned identifier for the provider request or reply shape |
 | Teacher reply indicator | `hasUnreadTeacherReply` | Computed learner-view state; true when a teacher reply is newer than the learner's last read time |
 | Learner read time | `lastLearnerReadAt` | Server-assigned time used to compute the unread teacher-reply indicator |
+| Learner retry target | `retryMessageId` | Existing learner message retried after a provider/validation failure; prevents duplicate learner turns |
+| Tutor port | `AskMikoProvider` | Provider-neutral application boundary for learner-facing Ask Miko requests |
+| Private item context | `AskMikoQuestionContext` | Server-resolved item, attempt outcome, key, and source grounding; never returned to the candidate |
+| Test Center conversation row | `ask_miko_question_conversation` | One conversation for a completed attempt and missed question |
+| Visible message row | `ask_miko_conversation_message` | One append-only learner, teacher, or Ask Miko visible turn |
+| Learner-visible message contract | `AskMikoVisibleMessage` | DTO fields: `messageId`, `messageRole`, `messageText`, `createdAt` |
+| Conversation read model | `AskMikoConversationView` | Candidate DTO with `conversationId`, `packageVersion`, and ordered `messages` |
+| Learner-turn operation | `askMikoLearnerTurn` | Saves a learner turn, requests/validates Ask Miko output, and returns only visible turns |
+| Conversation read operation | `readAskMikoConversation` | Owner-authorized read of a missed item thread on a completed attempt |
+| Provider adapter | `OpenAIAskMikoProvider` | OpenAI Responses implementation of the provider-neutral `AskMikoProvider` port |
+| Provider factory | `createAskMikoProvider` | Reads existing `FEEDBACK_PROVIDER` and `OPENAI_*` configuration; adds no Ask Miko-specific provider settings |
+| Reply safety check | `replyGivesKey` | Rejects replies that name the keyed letter or reproduce keyed option text |
+| Effective review source | `reviewAttemptIdForQuestion` | Uses the completed teacher-reset attempt that supplied a displayed effective result; otherwise uses the current attempt |
 
 ## Contract names
 
@@ -69,6 +82,21 @@ contract mappings and intentional legacy aliases.
   attempt, resource, conversation, or teaser-session identifiers.
 - `AskMikoProviderReply`: validated reply with
   `contractVersion: "ask-miko-provider-reply.v1"` and `replyText`.
+- `AskMikoProviderError`: safe provider failure with a non-content error code.
+- `AskMikoProviderTurn`: visible `messageRole` and `messageText` sent as
+  ordered conversation context; no internal identifiers are included.
+- Failed Ask Miko generation leaves the last learner message pending. A retry
+  supplies its `retryMessageId`; the server retries that same turn and does not
+  append a duplicate learner message. A new learner turn is rejected while a
+  prior turn has no saved Ask Miko reply.
+- The learner API is `POST /api/test-center/ask-miko` with `attemptId`,
+  `section`, `questionNumber`, `messageText`, and optional `retryMessageId`;
+  `GET /api/test-center/ask-miko` reads the same attempt/question thread.
+- `ask_miko_question_conversation` stores `attempt_id`, `section`,
+  `question_number`, `package_version`, `course_profile_id`, and `created_at`.
+  `ask_miko_conversation_message` stores `conversation_id`, `sequence_number`,
+  `message_role`, `message_text`, `contract_version`, optional AI-only
+  `prompt_version`, `provider_name`, `model_name`, and `created_at`.
 - `AskMikoMessage`: persisted visible turn with `messageId`, `conversationId`,
   `messageRole`, `messageText`, and `createdAt`. A Test Center conversation
   also carries `attemptId`, `section`, `questionNumber`, `packageVersion`, and
