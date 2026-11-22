@@ -186,6 +186,8 @@ requires a later explicit start instruction.
 
 LFL-136 implements only AM-01. Teacher replies and teacher review access remain
 in AM-02; homepage tutoring and anonymous transcript archive remain in AM-03.
+AM-04 is proposed to join the finished surfaces and review UI, UX, responsive
+behavior, accessibility, and end-to-end usability after AM-01 through AM-03.
 No deployment or publication is authorized by the AM-01 implementation request.
 The AM-01 code is written; acceptance verification is still pending. See the
 [LFL-136 implementation receipt](./LFL136_AM01_ASK_MIKO_IMPLEMENTATION_RECEIPT.md).

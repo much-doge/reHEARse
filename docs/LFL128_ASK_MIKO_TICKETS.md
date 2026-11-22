@@ -146,15 +146,61 @@ analytics.
   input type and size bounds, expiry/removal, notice copy, admin access,
   denied roles, and provider storage configuration.
 
+## AM-04: Integrate Ask Miko and complete the learner usability pass
+
+**What this enables:** The homepage teaser, learner question threads, assigned-
+teacher replies, and admin transcript archive work as a coherent Ask Miko
+experience, with clear and usable flows on desktop and mobile.
+
+**Blocked by:** AM-01 acceptance verification, AM-02, and AM-03. This ticket
+starts only after each underlying surface and its access/data policy is ready.
+
+**Status:** Proposed for owner review; no AM-04 implementation is authorized.
+
+**Out of scope:** New tutoring behavior, new course profiles, changing answer-
+key policy, teaser limits, retention, provider storage, role access, enrollment,
+or adding unrelated Test Center features. Do not merge the distinct homepage,
+learner-attempt, teacher, and admin data/access policies.
+
+**Acceptance evidence:**
+
+- Walk the joined user journeys from homepage teaser to its three-exchange
+  limit and registration/WhatsApp invitation; from a completed learner attempt
+  into an incorrect/omitted question thread and back to the attempt; and from a
+  teacher reply to the learner's unread marker, reply, and read state. Verify
+  the admin archive remains separate and admin-only.
+- Keep the Ask Miko name and visual cues consistent while making context clear:
+  public teaser, learner's saved question conversation, teacher reply, and
+  admin-only anonymous archive. Never display one context's conversation in
+  another context.
+- Review first-use, loading, empty, waiting, provider-failure, unsafe-reply,
+  retry, saved/reopened, unread, and teaser-limit states. Messages must remain
+  understandable and recoverable without duplicate turns or lost input.
+- Review responsive layout at narrow phone and desktop widths; keyboard-only
+  use; visible focus; labeled controls; and screen-reader announcements for new
+  messages, loading, failures, retry state, unread replies, and the disabled
+  teaser composer.
+- Preserve the agreed language behavior: Test Center controls in English,
+  Ask Miko's Test Center explanations in Bahasa Indonesia with English source
+  quotations, and homepage replies in the visitor's language.
+- Recheck that learner keys remain hidden, the teacher retains assigned
+  access only, the teaser limit and expiry remain server-enforced, provider
+  requests contain no identity/session IDs, and no feature changes attempt,
+  score, or result data.
+- Record the observed desktop/mobile and role-based journeys, accessibility
+  findings, unresolved usability issues, and final UI changes in an AM-04
+  receipt. No deployment or classroom verification claim without that evidence.
+
 ## Proposed dependency order
 
 ```text
-AM-01 ──> AM-02
-   └────> AM-03
+AM-01 ──> AM-02 ──┐
+   └────> AM-03 ──┴──> AM-04
 ```
 
 The learner Test Center slice establishes the course-profile tutor contract;
 teacher collaboration and the public teaser can then use it as separate
-contexts with independent persistence and access policies. The tickets remain
-proposed until the owner reviews their order and scope. This ticket record does
-not authorize implementation.
+contexts with independent persistence and access policies. AM-04 joins and
+reviews those completed surfaces without collapsing their separate policies.
+The tickets remain proposed until the owner reviews their order and scope.
+This ticket record does not authorize implementation.
