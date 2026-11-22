@@ -12,7 +12,63 @@ LFL-143 records a failed homepage-teaser answer-quality observation. D057/LFL-
 the owner then added D058: homepage AI instruction is in Bahasa Indonesia
 while original English source excerpts remain verbatim. D058 supersedes D055's
 visitor-language matching rule. The combined experiment does not itself
-resolve AM-03 semantic acceptance.
+resolve AM-03 semantic acceptance. LFL-145 is a new owner-requested design
+grill after the owner observed an unsolicited translation response to an
+unrelated question and judged the tutoring too direct. No implementation is
+authorized by this design review.
+
+## LFL-145 — Teaching interaction review (draft; decisions open)
+
+### Owner-set criteria
+
+- Miko should introduce itself and explain what TOEFL ITP help it can provide.
+- Explanations should be pedagogically scaffolded, easy to follow, and keep
+  their depth proportional to the complexity of the topic.
+
+These criteria are accepted direction. Their exact UI placement, topic boundary
+behavior, and teaching sequence remain undecided. Recommendations below are
+proposals, not accepted product behavior.
+
+### Observed current behavior
+
+- The homepage teaser starts with a generic empty-state hint. It has no Miko
+  welcome. The Test Center thread also has no Miko welcome; it has a short
+  empty-state instruction.
+- The homepage system prompt calls Miko a “direct tutor,” permits direct
+  answers to pasted multiple-choice items, and asks for hints/examples when
+  useful. It does not require a teaching sequence or specify a response to
+  unrelated questions.
+- The Test Center prompt requests concept guidance, clues, and an example, and
+  forbids revealing the keyed answer. It does not define an ordered scaffold.
+- The provider validates reply shape and length, not topic relevance or teaching
+  quality. These qualities currently depend on prompt following and review.
+- LFL-143 records an owner-provided interaction where an unrelated weather
+  question elicited an unsolicited English translation and grammar explanation.
+  LFL-144 records an incomplete first homepage reply and a coherent correction
+  follow-up. The initial LFL-143 transcript's source environment was not
+  independently verified.
+
+### Open decisions for the current grill
+
+1. **Welcome placement and scope.** Proposal: show a short static introduction
+   in the homepage chat before the visitor types; do not spend an AI exchange on
+   it. Decide whether the Test Center thread also needs a question-specific
+   welcome or should begin with its current helper text.
+2. **Unrelated questions.** Proposal: gently state the TOEFL ITP scope and
+   invite a relevant question; do not translate unrelated text unless the
+   visitor explicitly asks for translation or language help. If accepted, later
+   settle whether a scope redirect uses one of the three teaser exchanges.
+3. **Teaching sequence.** Proposal: orient the learner to the concept, point to
+   the clue, explain the reasoning in manageable steps, then give one short
+   example or check-in when useful. For homepage multiple-choice questions,
+   decide whether the answer remains permitted but appears after the reasoning;
+   keep the Test Center no-key rule unchanged unless the owner explicitly
+   revises it. Depth should adapt to question complexity rather than force every
+   reply into the same lesson template.
+
+The owner has been asked to choose these independent first-round directions.
+Update this section as answers arrive, then record settled policy and
+acceptance evidence before implementation.
 
 ## Goal
 
@@ -155,22 +211,30 @@ verification.
 
 The root Next.js application hosts both the public site and Test Center routes;
 ProTEFL assessment persistence and package logic remain under
-`apps/protefl-center/`. The public homepage is `src/app/page.tsx`. No Ask Miko
-application route, conversation store, or UI exists yet. The only AI pilot is
-the teacher-only `/api/test-center/teaching/clippy` route and its separate
-`ClippyProvider` contract; it must not be repurposed as the learner tutor.
+`apps/protefl-center/`. The public homepage is `src/app/page.tsx`. The Ask Miko
+application, provider adapter, transcript store, and UI exist. The homepage
+teaser is `src/components/ask-miko-homepage-teaser.tsx`; the Test Center learner
+thread is `src/components/test-center/ask-miko-thread.tsx`; provider
+instructions are in `src/adapters/feedback/openai-ask-miko-provider.ts`.
+Teacher-only `/api/test-center/teaching/clippy` and `ClippyProvider` remain
+separate and must not be repurposed as learner tutoring.
 
-Completed learner review is rendered by
-`src/components/test-center/diagnostic-test.tsx`. It currently renders the
-correct answer in full and in section-retake review. The authenticated route at
-`src/app/api/test-center/diagnostic/run/[attemptId]/route.ts` serializes
-`diagnosticAttemptState` from
-`apps/protefl-center/src/adapters/postgres-diagnostic.ts`, whose result data
-includes the key. Implementation must redact keys from candidate DTOs/page props as well as
-remove visible key text; changing markup alone would not satisfy D054. Teacher
-review is separate in `src/components/test-center/resources.tsx` and retains
-server-side key access. The Test Center uses the shared Next.js session
-adapter, but assessment contracts and records stay in the ProTEFL domain.
+The current homepage teaser shows “Mulai dengan bertanya tentang grammar,
+Listening, atau Reading” as an empty-state hint, and the Test Center thread
+shows “Ask your first question about the reasoning or concept.” Neither renders
+a Miko introduction. The homepage prompt allows identifying answers to pasted
+multiple-choice questions and requests hints, but does not set an ordered
+pedagogical sequence or a clear off-topic boundary. The Test Center prompt
+protects the answer key and asks for relevant concepts and clues, but likewise
+does not define an ordered explanation scaffold. Provider validation checks
+reply contract and length only; it does not check factuality, scope, or teaching
+quality. LFL-144's trial and limits are recorded in its receipt.
+
+Completed learner review, candidate-key redaction, and teacher review are
+implemented under AM-01/LFL-136 and the integrated release under LFL-142; see
+those receipts for code paths and acceptance boundaries. The Test Center uses
+the shared Next.js session adapter, but assessment contracts and records stay
+in the ProTEFL domain.
 
 D-029 requires English learner interfaces; D-050/D-051 govern teacher-only
 Indonesian Ask Clippy; D-035/D-036 govern the existing Test Center; D054 is the
