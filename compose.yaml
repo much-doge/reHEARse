@@ -50,6 +50,18 @@ services:
         condition: service_healthy
     restart: "no"
 
+  ask-miko-retention-scheduler:
+    build:
+      context: .
+      target: migrator
+    command: ["node", "scripts/ask-miko-retention-scheduler.mjs"]
+    environment:
+      DATABASE_URL: postgresql://listening:listening@db:5432/listening
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
   seed-demo:
     build:
       context: .

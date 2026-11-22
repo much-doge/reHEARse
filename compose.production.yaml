@@ -71,6 +71,16 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
     restart: "no"
+  ask-miko-retention-scheduler:
+    image: rehearse-tools:${REHEARSE_IMAGE_TAG:-lfl006}
+    build: {context: ., target: migrator}
+    command: [node, scripts/ask-miko-retention-scheduler.mjs]
+    environment:
+      DATABASE_URL: postgresql://rehearse:${POSTGRES_PASSWORD:?required}@postgres:5432/rehearse
+    networks: [rehearse]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
   bootstrap-admin:
     profiles: [tools]
     image: rehearse-tools:${REHEARSE_IMAGE_TAG:-lfl006}

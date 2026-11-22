@@ -132,6 +132,11 @@ anonymous records in `ask_miko_teaser_session`,
 `teaserExchangeLimit` as the successful exchange cap, and
 `teaserRetentionPeriod` / `retentionExpiresAt` for one-year expiry. Never send
 the cookie value or `teaserSessionHash` to the provider.
+The `ask-miko-retention-scheduler` Compose service runs
+`scripts/ask-miko-retention-scheduler.mjs`; the
+`ask_miko_teaser_retention_schedule` PostgreSQL notification wakes it when an
+expiry is inserted or changed. The worker deletes with the database clock and
+holds no transcript content in memory.
 
 Provider-specific role names and envelope fields stay inside the provider
 adapter. The provider request uses `store: false` in both contexts. AI output

@@ -18,7 +18,10 @@ Never operate on Writing Analysis Studio, its port 8000, networks or volumes.
 Production secrets live in .env.production (Git-ignored, mode 600), outside
 Docker build context. Do not print resolved Compose config or container env.
 Run pnpm check, development and production Compose config --quiet, and build
-the runner/migrator images before starting services. Production startup checks
+the runner/migrator images before starting services. Keep the
+`ask-miko-retention-scheduler` service running with the app; it schedules
+anonymous Ask Miko transcript deletion against PostgreSQL expiry timestamps.
+Production startup checks
 strong generated database/session secrets, secure cookies, an HTTPS origin,
 and explicit OpenAI provider/key/model. PostgreSQL waits for that gate.
 
@@ -43,7 +46,7 @@ docker compose --env-file .env.production -f compose.production.yaml -p rehearse
 docker compose --env-file .env.production -f compose.production.yaml -p rehearse build
 docker compose --env-file .env.production -f compose.production.yaml -p rehearse up -d postgres migrate
 docker compose --env-file .env.production -f compose.production.yaml -p rehearse --profile tools run --rm bootstrap-admin
-docker compose --env-file .env.production -f compose.production.yaml -p rehearse up -d app
+docker compose --env-file .env.production -f compose.production.yaml -p rehearse up -d app ask-miko-retention-scheduler
 ```
 
 Only public authorized audio uploads to najala-dumpster/rehearse/media. Keep
@@ -58,7 +61,7 @@ The operator removes only the reHEARse Cloudflare route. Then:
 
 ```sh
 cd /opt/rehearse
-docker compose --env-file .env.production -f compose.production.yaml -p rehearse stop app
+docker compose --env-file .env.production -f compose.production.yaml -p rehearse stop app ask-miko-retention-scheduler
 docker compose --env-file .env.production -f compose.production.yaml -p rehearse stop postgres
 ```
 

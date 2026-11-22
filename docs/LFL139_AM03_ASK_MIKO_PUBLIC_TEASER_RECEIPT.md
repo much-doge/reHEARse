@@ -30,11 +30,11 @@ limited to D054's Test Center context.
 - Added an admin-only archive list and transcript detail page with expiry
   dates and no export controls. Learner, teacher, and unauthenticated pages
   cannot read raw teaser content.
-- Expired transcripts are denied by every read path and deleted by the next
-  teaser or admin archive request. The repository has no scheduled database
-  cleanup mechanism, so physical deletion may occur after the exact expiry time
-  if no request runs at that moment. This is a known operational gap against
-  D055's immediate-removal wording; do not claim time-triggered cleanup.
+- Expired transcripts are denied by every read path and request-time cleanup
+  remains a fallback. LFL-140 adds a restartable database-clock scheduler for
+  physical deletion at the recorded expiry; migration/deployment and timed
+  runtime evidence are tracked separately. Do not claim production cleanup
+  until those gates pass.
 - Updated the LFL-128 spec, ticket, D055, naming extension, and identifier
   inventory.
 
