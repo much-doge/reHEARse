@@ -27,22 +27,28 @@ authorized by this design review.
   Center keeps its question-specific empty-state helper and gets no welcome.
 - For an unrelated request, give a friendly TOEFL-scope redirect instead of
   spontaneously translating or turning it into an English lesson. Translate
-  or explain language when the visitor explicitly asks for that help. Whether
-  the redirect consumes a teaser exchange remains open.
+  or explain language when the visitor explicitly asks for that help. A
+  generated redirect is one of the three teaser exchanges, consistent with the
+  existing prompt-plus-reply exchange rule.
 - Use a scaffolded explanation: orient the learner to the relevant concept and
   clue, walk through the reasoning in manageable steps, then place a permitted
   homepage multiple-choice answer at the end. Add one short example or
   check-in when useful. Adjust detail to the topic's complexity rather than
   forcing all answers into one template. Test Center keeps its existing rule:
   never name the keyed answer.
+- Begin in-scope explanations by placing the question or problem in its wider
+  language-learning context: why the concept exists and how it helps people
+  communicate. For Reading, connect the question to the passage's textual
+  context as well as the local clue. The owner also asks for teacher-like
+  narration rather than a bare, direct answer. The exact depth, source-quote
+  span, and narration format remain open.
 
-### Remaining decision
+### Remaining design questions
 
-For a scope redirect, the current `teaser exchange` definition is one visitor
-prompt plus one Ask Miko reply, and successful provider replies consume the
-three-exchange cap. Proposal: keep this consistent and count a generated
-redirect as an exchange. A non-counting redirect would need separate treatment
-in the cap and transcript behavior. Owner decision is pending.
+1. How much wider context belongs at the start of each answer?
+2. How should teacher-like narration be structured and paced?
+3. How much passage text should a Reading explanation quote to establish the
+   textual context around its clue?
 
 ### Observed current behavior
 
@@ -55,6 +61,10 @@ in the cap and transcript behavior. Owner decision is pending.
   unrelated questions.
 - The Test Center prompt requests concept guidance, clues, and an example, and
   forbids revealing the keyed answer. It does not define an ordered scaffold.
+- The server already supplies source grounding: Reading receives the passage
+  text for the question; Listening receives the reviewed speaker transcript
+  excerpt plus the question cue. The gap is how Miko narrates that context and
+  connects it to the local clue, not a missing source field.
 - The provider validates reply shape and length, not topic relevance or teaching
   quality. These qualities currently depend on prompt following and review.
 - LFL-143 records an owner-provided interaction where an unrelated weather
@@ -63,10 +73,10 @@ in the cap and transcript behavior. Owner decision is pending.
   follow-up. The initial LFL-143 transcript's source environment was not
   independently verified.
 
-The initial design frontier is settled except for the teaser-cap treatment of
-scope redirects. After that choice, confirm the recorded design with the owner
-before implementation; this grill itself authorizes no code or production
-change.
+The initial decisions are settled. The current grill is now resolving wider
+context, narration, and passage-grounding details. Confirm the finished design
+with the owner before implementation; this grill itself authorizes no code or
+production change.
 
 ## Goal
 
