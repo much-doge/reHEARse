@@ -41,10 +41,11 @@ formal judgment.
   Copy must explain that registration does not enroll someone; class access
   still requires the code issued manually by the owner.
 - Store every visible anonymous-session transcript for one year. Only an
-  authorized operator/admin can read raw transcripts. Show a clear notice
-  before the first message that the text is sent to the AI provider and stored.
-  Remind visitors not to enter personal information. Do not link the transcript
-  to a learner account.
+  authorized operator/admin can read raw transcripts through a simple admin-
+  only archive list and transcript detail view. Show each transcript's expiry
+  date; provide no export tools. Show a clear notice before the first message
+  that the text is sent to the AI provider and stored. Remind visitors not to
+  enter personal information. Do not link the transcript to a learner account.
 
 ### Completed Test Center review
 

@@ -905,12 +905,13 @@ must explain that registration is not class enrollment and class access
 requires the manually issued code.
 
 Store each anonymous visible transcript for one year and restrict raw-content
-review to authorized operator/admin users. Before the first prompt, tell the
-visitor that their text is sent to the AI provider and retained, and remind
-them not to include personal information. Do not attach teaser transcripts to
-learner accounts. The
-public tutor remains scoped by a course profile, initially TOEFL ITP Level 1,
-so additional courses can be configured later without changing this policy.
+review to authorized operator/admin users. Provide a simple admin-only archive
+list and transcript detail view with the expiry date; provide no export tools.
+Before the first prompt, tell the visitor that their text is sent to the AI
+provider and retained, and remind them not to include personal information. Do
+not attach teaser transcripts to learner accounts. The public tutor remains
+scoped by a course profile, initially TOEFL ITP Level 1, so additional courses
+can be configured later without changing this policy.
 
 ## D056 — Owner-confirmed final review of Exercise Package 1 (LFL-129)
 
