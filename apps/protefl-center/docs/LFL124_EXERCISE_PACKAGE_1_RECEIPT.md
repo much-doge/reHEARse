@@ -1,8 +1,11 @@
 # LFL-124 — TOEFL Exercise Package 1
 
-Status: in progress; private extraction checkpoint only. Not registered,
-published, deployed or accepted. Owner requested full 1161 delivery on
-2026-11-20; use the candidate-facing title TOEFL Exercise Package 1.
+Current status (2026-11-22): TOEFL Exercise Package 1 v1 is published and
+deployed, and the owner reports that its reviews are complete and the package
+is final (D056). The historical checkpoints below describe their state at the
+time they were recorded. Classroom verification remains a separately tracked
+evidence label. Owner requested full 1161 delivery on 2026-11-20; use the
+candidate-facing title TOEFL Exercise Package 1.
 
 ## Durable inputs
 
@@ -320,3 +323,12 @@ change other projects to roll back an app. Once this package has live attempts,
 retain a package-compatible build: the previous image lacks this descriptor.
 Corrections must create a new immutable package/code rather than replacing
 the published v1 key/content/timing or historical attempt pins.
+
+## Owner final review confirmation — 2026-11-21
+
+The owner confirms that TOEFL Exercise Package 1 v1 passed all reviews and is
+final. The reported review evidence is the owner's manual check of the package
+against the provided keys in the local archive. D056 supersedes the earlier
+provisional-key status in D052; retain D052 only as provenance for the earlier
+pilot authorization. This confirmation records the owner's review. It does not
+add a separate classroom-verification event to the deployment receipt above.

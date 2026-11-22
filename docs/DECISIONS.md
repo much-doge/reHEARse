@@ -863,3 +863,60 @@ when Listening begins, preserving active attempts. Interrupted sessions always
 have a recovery/resume path. Learning Play/Pause stays enabled by default and
 is not governed by the Test Center setting. Administrative changes and playback
 access remain server-authorized; no source/answer keys are sent in checkpoints.
+
+## D054 — Learner-facing Ask Miko item tutoring (LFL-128)
+
+Ask Miko is a learner-facing tutor in completed Test Center review. It is
+available for incorrect and omitted questions on the learner's assigned,
+completed attempt. Keep the correct key hidden from the learner, including
+after tutoring. Ask Miko may guide the learner toward evidence and reasoning,
+use parallel examples, and suggest concepts or approved further reading, but
+it never names the correct letter or reproduces the exact keyed option. It
+speaks to the learner rather than coaching a teacher.
+
+This creates a narrow D029 exception for the explanatory body: instruction is
+in Bahasa Indonesia, while Test Center controls remain English and source
+excerpts, question text, and language examples remain verbatim in English.
+Persist the visible learner, teacher, and Ask Miko turns append-only with the
+attempt and item for the attempt's lifetime. The learner and assigned teacher
+can read and reply in the shared thread; teacher replies may inform later AI
+turns. Show an in-app unread marker for teacher replies. The teacher's own
+authority to reveal a key in a reply remains unresolved in this decision and
+must be settled before implementation.
+
+The provider receives only the current item's necessary context and visible
+thread, without learner, attempt, or assignment identifiers, using the
+configured non-stored request mode. Keep provider prompts, answer keys, and
+raw provider payloads out of operational logs. This capability remains inside
+the Test Center assessment boundary and does not alter scores, attempts,
+keys, or reHEARse learning diagnostics.
+
+## D055 — Public Ask Miko homepage teaser (LFL-128)
+
+The homepage offers a text-only, unauthenticated Ask Miko teaser for TOEFL ITP
+Level 1. It supports three visitor prompts and replies per browser session,
+persists that limit across refreshes, and matches the visitor's language.
+Multiple-choice tutoring points to useful clues and reasoning without naming
+the correct option. At the limit, disable further prompts and invite the
+visitor to register and contact sales at the configured WhatsApp link; copy
+must explain that registration is not class enrollment and class access
+requires the manually issued code.
+
+Store each anonymous visible transcript for one year and restrict raw-content
+review to authorized operator/admin users. Before the first prompt, tell the
+visitor that their text is sent to the AI provider and retained, and remind
+them not to include personal information. Do not attach teaser transcripts to
+learner accounts. The
+public tutor remains scoped by a course profile, initially TOEFL ITP Level 1,
+so additional courses can be configured later without changing this policy.
+
+## D056 — Owner-confirmed final review of Exercise Package 1 (LFL-129)
+
+The owner reports that TOEFL Exercise Package 1 v1 has passed all reviews and
+is final. On 2026-11-21 the owner manually checked the package and matched it
+against the provided keys in the local archive. This owner review supersedes
+D052's provisional-key designation for Package 1 v1. Retain D052 as historical
+provenance for the earlier pilot decision, not as the current package status.
+The live publication and deployment remain evidenced by the LFL-124 receipt;
+this owner review does not itself claim a separate classroom-verification
+event.
