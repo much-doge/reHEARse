@@ -14,6 +14,7 @@ system it borrows from.
 | Product purpose and learning contract | `docs/PRODUCT_SPEC.md` |
 | Architecture and boundaries | `docs/ARCHITECTURE.md` |
 | Product and technical decisions | `docs/DECISIONS.md` |
+| Canonical domain terms and all code identifiers | `GLOSSARY.md`; `docs/NAMING_DICTIONARY.md`; `docs/NAMING_INVENTORY.tsv`; linked domain-specific extensions |
 | Delivery order and acceptance | `docs/DELIVERY_PLAN.md` |
 | Reuse provenance | `docs/REUSE_REGISTER.md` |
 | Listening-source provenance | `docs/SOURCE_REGISTER.md` |

@@ -26,15 +26,20 @@ Keep the application runnable after every milestone and preserve
 unrelated work. Record durable product and architecture decisions in the
 repository, not only in chat or commit messages.
 
-For feature work, use `GLOSSARY.md` as the source of truth for domain terms.
-When names cross API, persistence, provider, or module boundaries, consult the
-linked naming dictionary and preserve its canonical identifiers and explicit
-legacy mappings. Do not create a dictionary of transient local variables.
-For any Ask Miko-related task, after reading these repository controls and
-before any further research, planning, discussion, editing, implementation, or
-review, read both `GLOSSARY.md` and
-[`docs/ASK_MIKO_NAMING_DICTIONARY.md`](docs/ASK_MIKO_NAMING_DICTIONARY.md).
-This applies even when the task does not intend to change names or code.
+Before any task-specific action in this repository, after reading the
+mandatory repository and shared controls, read `GLOSSARY.md`,
+[`docs/NAMING_DICTIONARY.md`](docs/NAMING_DICTIONARY.md), and
+[`docs/NAMING_INVENTORY.tsv`](docs/NAMING_INVENTORY.tsv). This applies to new
+and established work, including research, planning, discussion, editing,
+implementation, review, and handoff. If any record is absent, inspect the
+codebase, grill the owner to define and enumerate the project's canonical
+terms and all identifiers, including locals, and create the glossary, naming
+dictionary, and inventory before other feature work.
+For an established repository, discuss the existing inventory and gaps with
+the owner before treating it as canonical or moving on to unrelated feature
+work. Read any linked domain-specific naming extension when the task touches
+that domain. Keep the generated inventory complete and regenerate it after
+identifier changes.
 
 ## Product constitution
 

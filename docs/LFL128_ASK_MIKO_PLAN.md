@@ -137,17 +137,20 @@ currently displays the correct answer. D-029 requires English learner
 interfaces, D-050/D-051 govern teacher-only Indonesian Ask Clippy, D-035/D-036
 govern Test Center answer visibility, and D-056 records Package 1's final owner
 review, superseding D-052's provisional-key status. D-054/D-055 record the
-accepted Ask Miko policies. Canonical terms and identifier mappings are in
-`docs/ASK_MIKO_NAMING_DICTIONARY.md`.
+accepted Ask Miko policies. Canonical terms are in `GLOSSARY.md`; the complete
+identifier inventory is in `docs/NAMING_INVENTORY.tsv`; project-wide naming
+rules are in `docs/NAMING_DICTIONARY.md`; Ask Miko field mappings are in its
+domain-specific extension, `docs/ASK_MIKO_NAMING_DICTIONARY.md`.
 
 ## Vocabulary and identifiers
 
 `GLOSSARY.md` is the source of truth for product and assessment terms.
-`docs/ASK_MIKO_NAMING_DICTIONARY.md` is the source of truth for new Ask Miko
-API, provider, persistence, and module-boundary names. It records existing
-Clippy aliases without renaming that teacher-only feature. Implementation
-tickets must use these names; any necessary exception must update the
-dictionary before code changes.
+`docs/NAMING_DICTIONARY.md` is the project-wide naming entrypoint, with the
+complete current inventory in `docs/NAMING_INVENTORY.tsv`. The Ask Miko
+extension, `docs/ASK_MIKO_NAMING_DICTIONARY.md`, records its API, provider,
+persistence, and module-boundary mappings plus existing Clippy aliases.
+Implementation tickets must use these names; update the dictionary and
+inventory before code changes introduce or rename identifiers.
 
 The proposed vertical implementation slices are recorded in
 `docs/LFL128_ASK_MIKO_TICKETS.md`. Implementation remains gated on owner review

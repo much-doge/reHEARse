@@ -9,6 +9,12 @@ D-027 before editing. For new forms, also read
 `docs/PACKAGE_ACCEPTANCE.md`; record the
 source, verification, publication and continuation state in a package receipt.
 Keep the root reHEARse application runnable and do not couple this application to reHEARse persistence.
+Before any Test Center task-specific work, read the repository `GLOSSARY.md`,
+`docs/NAMING_DICTIONARY.md`, and full `docs/NAMING_INVENTORY.tsv` after these
+mandatory subproject controls. Review and discuss the current inventory with
+the owner before other feature work proceeds. If any of the glossary,
+dictionary, or inventory is absent or incomplete, inspect the codebase, grill
+the owner, and enumerate all identifiers before continuing.
 
 ## Assessment boundary
 

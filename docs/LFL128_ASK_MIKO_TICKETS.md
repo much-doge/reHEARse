@@ -6,9 +6,10 @@ dictionary, and ticket boundaries is the start gate.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
-Canonical language: [root glossary](../GLOSSARY.md) and
-[Ask Miko naming dictionary](./ASK_MIKO_NAMING_DICTIONARY.md). Use these
-records for terms and stable field names. Do not duplicate their definitions in
+Canonical language and names: [root glossary](../GLOSSARY.md), [project naming
+dictionary](./NAMING_DICTIONARY.md), [complete identifier inventory](./NAMING_INVENTORY.tsv),
+and [Ask Miko naming extension](./ASK_MIKO_NAMING_DICTIONARY.md). Use these
+records for terms and every identifier; do not duplicate their definitions in
 the tickets.
 
 This is the repository-local ticket record; no external issue tracker is

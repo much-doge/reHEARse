@@ -5,10 +5,11 @@ must follow this dictionary; an implementation may amend it before changing a
 contract. This is feature-scoped and does not authorize renaming unrelated
 reHEARse or Test Center code.
 
-The root [glossary](../GLOSSARY.md) defines domain meanings. This dictionary
-defines stable code, API, provider, and persistence names. Short-lived local
-variables are named from these concepts and the language's conventions; they
-are not individually inventoried.
+The root [glossary](../GLOSSARY.md) defines domain meanings. The project-wide
+[naming dictionary](./NAMING_DICTIONARY.md) and
+[identifier inventory](./NAMING_INVENTORY.tsv) are authoritative for the full
+codebase, including locals. This extension gives the additional Ask Miko
+contract mappings and intentional legacy aliases.
 
 ## Identifier style
 
