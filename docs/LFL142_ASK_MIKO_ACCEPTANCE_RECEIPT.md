@@ -93,13 +93,14 @@ HTTP 200. The app binds to `192.168.8.63:3001`, not loopback.
 ## Remaining human and provider evidence
 
 - No controlled live AI provider canary was performed. The owner later supplied
-  a production homepage-teaser transcript recorded in
+  a homepage-teaser transcript recorded in
   [LFL-143](./LFL143_ASK_MIKO_TEASER_SEMANTIC_FAILURE_RECEIPT.md): Ask Miko
   answered a pasted TOEFL multiple-choice question with option A although the
   owner reports C as the key, gave a confident rationale, and repeated A after
   the learner corrected it. The homepage teaser may answer pasted questions,
   so this is a factual-accuracy and correction-handling failure, not a
-  Test Center key-disclosure finding. AM-03 semantic acceptance is failed.
+  Test Center key-disclosure finding. The transcript's originating environment
+  was not independently verified; AM-03 semantic acceptance is failed.
 - Local provider tests confirm `store: false`, the source payload contract,
   and rejection of direct keyed-answer patterns; they do not establish factual
   correctness or robust response to learner corrections.

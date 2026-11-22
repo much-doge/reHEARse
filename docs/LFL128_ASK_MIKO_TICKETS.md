@@ -3,8 +3,12 @@
 Status: AM-01 through AM-04 are implemented and deployed to PCT128 under
 LFL-142. Local acceptance and production health/access checks are recorded.
 AM-03 semantic acceptance failed on an owner-provided live homepage transcript
-(LFL-143). Human mobile, keyboard, screen-reader, and classroom review remain
-distinct acceptance gates.
+(LFL-143). The owner approved a shared medium-reasoning / 4,000-token output
+trial under D057/LFL-144; quality acceptance remains open pending the recorded
+evaluation. D058 changes homepage AI instructions to Bahasa Indonesia while
+preserving English source excerpts, superseding visitor-language matching.
+Human mobile, keyboard, screen-reader, and classroom review remain distinct
+acceptance gates.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
@@ -133,8 +137,9 @@ analytics.
 **Acceptance evidence:**
 
 - Add a text-only homepage chat scoped to `toefl_itp_level_1`. It may accept
-  pasted questions/passages and reply in the visitor's language. Keep the tutor
-  focused on TOEFL ITP Level 1. For pasted multiple-choice exercises it may
+  pasted questions/passages and explain them in Bahasa Indonesia while keeping
+  original English excerpts verbatim. Keep the tutor focused on TOEFL ITP Level
+  1. For pasted multiple-choice exercises it may
   identify the answer and must give clear hints about where to find the
   supporting evidence. This is separate from the Test Center no-answer rule.
 - Show the provider/storage notice and reminder not to enter personal
@@ -156,7 +161,8 @@ analytics.
 - Restrict raw teaser transcript list/detail access to authorized admin users.
   Deny learner, teacher, and unauthenticated access. Provider requests contain
   no browser-session or account identifier and use `store: false`.
-- Verify refresh/cap behavior, unresolved exchange retry, language matching,
+- Verify refresh/cap behavior, unresolved exchange retry, Bahasa Indonesia
+  instruction with verbatim English excerpts,
   input type and size bounds, expiry/removal, notice copy, admin access,
   denied roles, and provider storage configuration.
 
@@ -202,7 +208,8 @@ learner-attempt, teacher, and admin data/access policies.
   teaser composer.
 - Preserve the agreed language behavior: Test Center controls in English,
   Ask Miko's Test Center explanations in Bahasa Indonesia with English source
-  quotations, and homepage replies in the visitor's language.
+  quotations, and homepage AI instruction in Bahasa Indonesia with English
+  source text quoted verbatim.
 - Recheck that learner keys remain hidden, the teacher retains assigned
   access only, the teaser limit and expiry remain server-enforced, provider
   requests contain no identity/session IDs, and no feature changes attempt,

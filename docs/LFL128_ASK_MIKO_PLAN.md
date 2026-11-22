@@ -7,6 +7,12 @@ AM-03 are authorized as separate implementation slices under LFL-138 and
 LFL-139. The owner authorized the exact-expiry scheduler follow-up LFL-140 and
 AM-04 integration/usability work LFL-141 on 2026-11-22. LFL-141 is source-
 complete; role-based journey and accessibility acceptance remain pending.
+LFL-143 records a failed homepage-teaser answer-quality observation. D057/LFL-
+144 records the owner-approved medium-reasoning and 4,000-token output trial;
+the owner then added D058: homepage AI instruction is in Bahasa Indonesia
+while original English source excerpts remain verbatim. D058 supersedes D055's
+visitor-language matching rule. The combined experiment does not itself
+resolve AM-03 semantic acceptance.
 
 ## Goal
 
@@ -40,8 +46,10 @@ formal judgment.
   Miko may identify the answer and gives clear hints about where to look for
   supporting evidence. This public teaser rule is separate from the Test Center
   no-answer rule in D054.
-- Reply in the visitor's language. The homepage remains Indonesian marketing
-  copy; a visitor may ask in English or Indonesian.
+- Reply with Bahasa Indonesia as the medium of instruction, regardless of the
+  visitor's input language. Preserve pasted English sources, quotations,
+  passages, snippets, and language examples verbatim. D058 supersedes D055's
+  earlier visitor-language matching rule.
 - Allow three teaser exchanges per browser session. A refresh does not reset
   the count. At the limit, disable the composer and show a friendly invitation
   to create a learner account and contact sales on WhatsApp.

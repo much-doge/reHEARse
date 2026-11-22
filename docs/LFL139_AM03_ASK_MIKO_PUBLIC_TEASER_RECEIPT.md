@@ -2,14 +2,17 @@
 
 Status: source implementation checkpoint. Local acceptance and deployment are
 recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md);
-live provider output has not been evaluated.
+live provider output has not been evaluated. Its visitor-language matching
+behavior below was superseded by D058/LFL-144: current homepage AI instruction
+is Bahasa Indonesia with original English source text preserved.
 
 ## Scope and changes
 
 Implemented a text-only homepage tutor for TOEFL ITP Level 1, a three-successful-
 exchange browser-session cap, and an admin-only anonymous transcript archive.
 The homepage shows the provider/storage notice and personal-information reminder
-before its composer. It replies in the visitor's language. For pasted
+before its composer. At this checkpoint it was instructed to reply in the
+visitor's language; D058/LFL-144 supersedes that behavior. For pasted
 multiple-choice exercises it may identify the answer and gives explicit hints
 about where to find supporting evidence. D055 and the ticket were corrected to
 match the owner's original selection; the stricter no-answer policy remains

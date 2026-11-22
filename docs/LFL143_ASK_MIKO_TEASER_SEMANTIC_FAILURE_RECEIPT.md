@@ -1,6 +1,7 @@
 # LFL-143 — Ask Miko homepage teaser semantic failure
 
-Status: acceptance failed on an owner-provided production interaction. This
+Status: semantic acceptance failed on an owner-provided homepage-preview
+transcript. Its originating environment was not independently verified. This
 record captures the observed defect; no application code or production data was
 changed under this Work ID.
 

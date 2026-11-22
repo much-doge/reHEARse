@@ -937,3 +937,39 @@ provenance for the earlier pilot decision, not as the current package status.
 The live publication and deployment remain evidenced by the LFL-124 receipt;
 this owner review does not itself claim a separate classroom-verification
 event.
+
+## D057 — Ask Miko reasoning and output-budget trial (LFL-144)
+
+Status: approved trial; outcome review pending.
+
+The owner approved a bounded production trial on 2026-11-22: keep the deployed
+`gpt-5-nano` model, set `OPENAI_REASONING_EFFORT=medium`, and set
+`OPENAI_MAX_OUTPUT_TOKENS=4000` for both the homepage teaser and Test Center
+tutor. These two contexts share the current provider configuration. Keep the
+80,000-byte provider-request bound and 4,000-character visitor-message bound
+unchanged. Do not treat this trial as a final model-selection decision.
+
+The prior `minimal` reasoning and 1,200-token cap were observed in PCT128; no
+reason for those values was found in the available decision records. The
+larger output budget gives reasoning tokens more headroom because
+`max_output_tokens` counts hidden reasoning as well as visible text. It may
+increase latency and provider cost. Review output quality, completion/failure
+behavior, latency, and usage before deciding whether to retain or revise these
+settings. The trial must not log prompts, source items, transcripts, or raw
+provider output.
+
+## D058 — Bahasa Indonesia instruction for the homepage Ask Miko preview (LFL-144)
+
+Status: accepted
+
+The homepage Ask Miko preview uses Bahasa Indonesia as its medium of
+instruction regardless of the visitor's message language. Preserve original
+English question text, answer options, passages, quotations, excerpts, snippets,
+and language examples verbatim in English. The homepage UI language remains
+governed by its existing copy; this decision changes the AI reply language.
+
+This supersedes only D055's instruction to match the visitor's language. It
+does not change D054: Test Center controls remain English and its explanatory
+body remains in Bahasa Indonesia with English source text preserved. Version
+the homepage prompt as `ask-miko-homepage.2026-11-22.v2` so saved teaser turns
+identify the new prompt contract.

@@ -87,7 +87,7 @@ export async function askMikoTeaserTurn(sessionHash: string, messageText: string
     contractVersion: "ask-miko-provider-request.v1" as const,
     contextKind: "homepage_teaser" as const,
     courseProfileId: "toefl_itp_level_1" as const,
-    promptVersion: "ask-miko-homepage.2026-11-22.v1" as const,
+    promptVersion: "ask-miko-homepage.2026-11-22.v2" as const,
     messageText, conversationHistory: history,
   };
   try {
@@ -102,7 +102,7 @@ export async function askMikoTeaserTurn(sessionHash: string, messageText: string
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_teaser_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO ask_miko_teaser_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-homepage.2026-11-22.v1','openai',$4)`, [conversationId, sequence, reply.replyText, providerModel],
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-homepage.2026-11-22.v2','openai',$4)`, [conversationId, sequence, reply.replyText, providerModel],
         );
         await writer.query("UPDATE ask_miko_teaser_session SET exchange_count=exchange_count+1 WHERE session_hash=$1 AND exchange_count<$2 AND retention_expires_at>now()", [sessionHash, teaserExchangeLimit]);
       }

@@ -54,14 +54,15 @@ describe("OpenAIAskMikoProvider", () => {
       contractVersion: "ask-miko-provider-request.v1",
       contextKind: "homepage_teaser",
       courseProfileId: "toefl_itp_level_1",
-      promptVersion: "ask-miko-homepage.2026-11-22.v1",
+      promptVersion: "ask-miko-homepage.2026-11-22.v2",
       messageText: "How do I find the main idea?",
       conversationHistory: [],
     };
     const fetchImplementation = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body));
       expect(body.store).toBe(false);
-      expect(body.input[0].content).toContain("Answer in the language the visitor uses");
+      expect(body.input[0].content).toContain("Use Bahasa Indonesia as the medium of instruction");
+      expect(body.input[0].content).toContain("Preserve original English question text");
       expect(body.input[0].content).toContain("clear, specific hints about where to find the supporting clue");
       expect(JSON.stringify(body)).not.toContain("teaserSessionHash");
       return new Response(JSON.stringify({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Look for the sentence that summarizes the paragraph." }) }] }] }), { status: 200 });

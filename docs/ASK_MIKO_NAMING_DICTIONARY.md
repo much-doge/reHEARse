@@ -146,11 +146,14 @@ holds no transcript content in memory.
 Provider-specific role names and envelope fields stay inside the provider
 adapter. The provider request uses `store: false` in both contexts. AI output
 and prompt versions are recorded separately from conversation identifiers.
-Use `ask-miko-homepage.2026-11-22.v1` for the initial homepage `promptVersion`
-and `ask-miko-test-center.2026-11-22.v2` for the Test Center `promptVersion`.
-The Test Center prompt moved to v2 when explicit underline-to-option grounding
-was added before its first provider use. Increment `vN` when prompt behavior
-changes materially.
+Use `ask-miko-homepage.2026-11-22.v1` for the initial homepage prompt. D058
+supersedes its visitor-language matching behavior and establishes
+`ask-miko-homepage.2026-11-22.v2`: Bahasa Indonesia instruction with source
+English preserved verbatim. Continue using
+`ask-miko-test-center.2026-11-22.v2` for the Test Center `promptVersion`. The
+Test Center prompt moved to v2 when explicit underline-to-option grounding was
+added before its first provider use. Increment `vN` when prompt behavior changes
+materially.
 
 ## Existing names and compatibility mappings
 
