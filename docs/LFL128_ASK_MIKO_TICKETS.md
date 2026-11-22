@@ -49,7 +49,9 @@ provider.
   server-side Ask Miko provider context and authorized teacher review.
 - Send the exact relevant English question/passage or reviewed Listening
   transcript, options, selected response or omission, key, and ordered visible
-  conversation history. Send no learner, account, candidate, assignment,
+  conversation history. For Structure error-identification items, preserve the
+  exact sentence and map each A-D option to its exact underlined source phrase.
+  Send no learner, account, candidate, assignment,
   attempt, resource, conversation, or session identifiers; send no audio bytes.
 - Show an append-only conversation associated with the attempt and question.
   Keep it for the lifetime of the attempt (indefinitely under the current

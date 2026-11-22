@@ -40,6 +40,7 @@ contract mappings and intentional legacy aliases.
 | Keyed choice | `correctOptionLetter`, `correctOptionText` | Server-resolved values; never part of learner-facing DTOs |
 | Response classification | `responseOutcome` | `incorrect` or `omitted`; server-derived |
 | Question wording | `questionText` | Original question prompt, preserving source wording |
+| Underlined grammar choices | `underlinedTextByOption` | Structure error-identification source phrase keyed by its printed A-D underline; server/provider context only |
 | Grounding material | `sourceContext` | Relevant English passage or reviewed transcript text; never audio bytes |
 | Answer options | `options` | Option-letter to exact source-text mapping |
 | Prior turns | `conversationHistory` | Ordered visible messages without internal IDs |
@@ -80,6 +81,10 @@ contract mappings and intentional legacy aliases.
   `courseProfileId`, `messageText`, `conversationHistory`, and the applicable
   question context. It contains no learner, candidate, account, assignment,
   attempt, resource, conversation, or teaser-session identifiers.
+- For Structure error-identification questions, `AskMikoQuestionContext`
+  includes the exact `questionText` plus `underlinedTextByOption`, a map from
+  A-D to each exact underlined English phrase. Other question kinds omit this
+  map. Do not flatten away the underline-to-option relationship.
 - `AskMikoProviderReply`: validated reply with
   `contractVersion: "ask-miko-provider-reply.v1"` and `replyText`.
 - `AskMikoProviderError`: safe provider failure with a non-content error code.
@@ -110,9 +115,11 @@ contract mappings and intentional legacy aliases.
 Provider-specific role names and envelope fields stay inside the provider
 adapter. The provider request uses `store: false` in both contexts. AI output
 and prompt versions are recorded separately from conversation identifiers.
-Use `ask-miko-homepage.2026-11-22.v1` and
-`ask-miko-test-center.2026-11-22.v1` as the initial `promptVersion` values;
-increment `vN` when the prompt behavior changes materially.
+Use `ask-miko-homepage.2026-11-22.v1` for the initial homepage `promptVersion`
+and `ask-miko-test-center.2026-11-22.v2` for the Test Center `promptVersion`.
+The Test Center prompt moved to v2 when explicit underline-to-option grounding
+was added before its first provider use. Increment `vN` when prompt behavior
+changes materially.
 
 ## Existing names and compatibility mappings
 

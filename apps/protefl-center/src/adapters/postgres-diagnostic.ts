@@ -18,7 +18,7 @@ type Section = DiagnosticSection;
 type Choice = "A" | "B" | "C" | "D";
 type Keys = Record<Section, Choice[]>;
 type StandardItem = { number: number; prompt: string; options: Record<Choice, string>; sourcePage: number; part?: "A" | "B" | "C" };
-type ErrorItem = { number: number; exactTokenSpacing?: boolean; tokens: Array<{ text: string; choice?: Choice }>; options: Record<Choice, string>; sourcePage: number };
+type ErrorItem = { number: number; prompt?: string; exactTokenSpacing?: boolean; tokens: Array<{ text: string; choice?: Choice }>; options: Record<Choice, string>; sourcePage: number };
 type Passage = { id: string; questions: [number, number]; sourcePage: number; lines: Array<{ text: string; line: number | null; paragraphStart: boolean }> };
 type ItemPackage = { listening: StandardItem[]; structure: { completion: StandardItem[]; errorIdentification: ErrorItem[] }; reading: { passages: Passage[]; questions: StandardItem[] } };
 type ListeningMapItem = {
@@ -64,6 +64,7 @@ async function askMikoQuestionContext(actorId: string, attemptId: string, sectio
   ]);
   let item: StandardItem | ErrorItem;
   let sourceContext: string | null = null;
+  let underlinedTextByOption: Partial<Record<Choice, string>> | undefined;
   if (section === "listening") {
     item = content.listening[questionNumber - 1];
     const transcriptFile = await packageJson<ListeningTranscriptFile>(code, descriptor.files.teacherTranscript);
@@ -74,6 +75,14 @@ async function askMikoQuestionContext(actorId: string, attemptId: string, sectio
     if (attempt.show_listening_question_text === false) item = { ...item, prompt: "" };
   } else if (section === "structure") {
     item = questionNumber <= 15 ? content.structure.completion[questionNumber - 1] : content.structure.errorIdentification[questionNumber - 16];
+    if (questionNumber > 15) {
+      const errorItem = item as ErrorItem;
+      const phrases: Partial<Record<Choice, string>> = {};
+      for (const token of errorItem.tokens) {
+        if (token.choice) phrases[token.choice] = (phrases[token.choice] ?? "") + (errorItem.exactTokenSpacing ? "" : " ") + token.text;
+      }
+      underlinedTextByOption = Object.fromEntries(Object.entries(phrases).map(([choice, text]) => [choice, text?.trim()])) as Partial<Record<Choice, string>>;
+    }
   } else {
     item = content.reading.questions[questionNumber - 1];
     const passage = content.reading.passages.find((candidate) => questionNumber >= candidate.questions[0] && questionNumber <= candidate.questions[1]);
@@ -81,9 +90,13 @@ async function askMikoQuestionContext(actorId: string, attemptId: string, sectio
   }
   const correctOptionLetter = keyFile.sections[section][questionNumber - 1];
   if (!item || !correctOptionLetter) return null;
-  const questionText = "prompt" in item ? item.prompt : item.tokens.map((token) => token.text).join("");
+  const questionText = "prompt" in item && item.prompt
+    ? item.prompt
+    : "tokens" in item
+      ? item.tokens.map((token) => token.text).join(item.exactTokenSpacing ? "" : " ")
+      : item.prompt;
   return {
-    section, questionNumber, responseOutcome: review.selected ? "incorrect" : "omitted", questionText, sourceContext, options: item.options,
+    section, questionNumber, responseOutcome: review.selected ? "incorrect" : "omitted", questionText, sourceContext, options: item.options, underlinedTextByOption,
     selectedOptionLetter: review.selected,
     selectedOptionText: review.selected ? item.options[review.selected] : null,
     correctOptionLetter, correctOptionText: item.options[correctOptionLetter],
@@ -189,7 +202,7 @@ export async function askMikoLearnerTurn(
     contractVersion: "ask-miko-provider-request.v1" as const,
     contextKind: "test_center_question_review" as const,
     courseProfileId: "toefl_itp_level_1" as const,
-    promptVersion: "ask-miko-test-center.2026-11-22.v1" as const,
+    promptVersion: "ask-miko-test-center.2026-11-22.v2" as const,
     messageText,
     conversationHistory: history,
     questionContext,
@@ -207,7 +220,7 @@ export async function askMikoLearnerTurn(
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-22.v1','openai',$4)`,
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-22.v2','openai',$4)`,
           [conversationId, sequence, reply.replyText, providerModel],
         );
       }

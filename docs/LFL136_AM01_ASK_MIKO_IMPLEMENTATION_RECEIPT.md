@@ -19,9 +19,11 @@ or publication was changed.
   conversation retention. The migration has not been applied to a database.
 - Added owner/role/completion/missed-question authorization, server-side pinned
   package and key resolution, Listening transcript grounding, Reading passage
-  grounding, retryable saved learner turns, effective teacher-reset review
-  source selection, and server validation that rejects keyed letters or exact
-  keyed option text before reply persistence.
+  grounding, exact Structure sentence text and an A-D-to-underlined-phrase map,
+  retryable saved learner turns, effective teacher-reset review source
+  selection, and server validation that rejects keyed letters or exact keyed
+  option text before reply persistence. The Test Center prompt is versioned as
+  `ask-miko-test-center.2026-11-22.v2` for the underline-aware context.
 - Removed keyed answer fields from candidate attempt state, attempt-history
   page props, and learner review UI. Learner response/outcome summaries remain.
 - Added the Ask Miko thread control to incorrect/omitted question detail with
@@ -31,7 +33,7 @@ or publication was changed.
 
 ## Checks completed
 
-- `node scripts/generate-naming-inventory.mjs` — wrote 29,607 identifier
+- `node scripts/generate-naming-inventory.mjs` — wrote 29,622 identifier
   entries.
 - `node_modules/.bin/tsc --noEmit` — passed.
 - `node_modules/.bin/eslint apps/protefl-center/src/adapters/postgres-diagnostic.ts src/application/ask-miko.ts src/adapters/feedback/openai-ask-miko-provider.ts src/adapters/feedback/ask-miko-provider-factory.ts src/app/api/test-center/ask-miko/route.ts src/components/test-center/ask-miko-thread.tsx src/components/test-center/diagnostic-test.tsx` — passed.

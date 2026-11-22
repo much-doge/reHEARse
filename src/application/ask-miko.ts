@@ -7,6 +7,7 @@ export type AskMikoQuestionContext = {
   questionNumber: number;
   responseOutcome: "incorrect" | "omitted";
   questionText: string;
+  underlinedTextByOption?: Partial<Record<"A" | "B" | "C" | "D", string>>;
   sourceContext: string | null;
   options: Record<"A" | "B" | "C" | "D", string>;
   selectedOptionLetter: "A" | "B" | "C" | "D" | null;
@@ -18,7 +19,7 @@ export type AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1";
   contextKind: "test_center_question_review";
   courseProfileId: CourseProfileId;
-  promptVersion: "ask-miko-test-center.2026-11-22.v1";
+  promptVersion: "ask-miko-test-center.2026-11-22.v2";
   messageText: string;
   conversationHistory: AskMikoProviderTurn[];
   questionContext: AskMikoQuestionContext;
