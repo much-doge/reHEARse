@@ -42,9 +42,9 @@ formal judgment.
   still requires the code issued manually by the owner.
 - Store every visible anonymous-session transcript for one year. Only an
   authorized operator/admin can read raw transcripts. Show a clear notice
-  before the first message that the text is sent to the AI provider and stored;
-  sending is the visitor's agreement. Remind visitors not to enter personal
-  information. Do not link the transcript to a learner account.
+  before the first message that the text is sent to the AI provider and stored.
+  Remind visitors not to enter personal information. Do not link the transcript
+  to a learner account.
 
 ### Completed Test Center review
 
