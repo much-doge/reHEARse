@@ -188,6 +188,7 @@
 .ptd-review-list button strong { color:#a54e36; white-space:nowrap; }
 .ptd-review-list button:has(strong:first-child) { color:#3b6c4b; }
 .ptd-review-list button.active { border-color:#50936c; background:#eff7ee; }
+.ptd-unread-marker { display:inline-block; margin-left:.45rem; border-radius:999px; padding:.13rem .45rem; background:#e9dc9b; color:#594913; font-size:.67rem; font-style:normal; font-weight:800; white-space:nowrap; }
 .ptd-review-detail { max-width:900px; margin:18px auto 0; }
 .ptd-review-detail img { display:block; width:100%; height:auto; margin:12px 0; border:1px solid #e0e7df; border-radius:12px; }
 .ptd-review-detail p { padding:12px; border-radius:10px; background:#f1f6ef; color:#4c6354; }
@@ -253,3 +254,6 @@
 .ptd-ask-miko-message p { white-space: pre-wrap; margin: .35rem 0 0; }
 .ptd-ask-miko-label { display: grid; gap: .45rem; margin: .75rem 0; }
 .ptd-ask-miko-label textarea { width: 100%; resize: vertical; border: 1px solid #aab9c1; border-radius: 8px; padding: .7rem; font: inherit; }
+.ptd-ask-miko-loading { color:#456254; font-size:.82rem; }
+.ptd-ask-miko-empty { margin:0; color:#65796e; font-size:.85rem; line-height:1.55; }
+@media(max-width:560px) { .ptd-ask-miko-heading { align-items:stretch; flex-direction:column; } .ptd-ask-miko-heading>button { align-self:flex-start; } .ptd-unread-marker { display:block; width:max-content; margin:.25rem 0 0; white-space:normal; } }

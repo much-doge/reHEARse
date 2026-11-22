@@ -59,7 +59,7 @@ contract mappings and intentional legacy aliases.
 | Private item context | `AskMikoQuestionContext` | Server-resolved item, attempt outcome, key, and source grounding; never returned to the candidate |
 | Test Center conversation row | `ask_miko_question_conversation` | One conversation for a completed attempt and missed question |
 | Visible message row | `ask_miko_conversation_message` | One append-only learner, teacher, or Ask Miko visible turn |
-| Learner-visible message contract | `AskMikoVisibleMessage` | DTO fields: `messageId`, `messageRole`, `messageText`, `createdAt` |
+| Learner-visible message contract | `AskMikoVisibleMessage` | DTO fields: `messageId`, optional `clientMessageId` for safe retry recovery, `messageRole`, `messageText`, `createdAt` |
 | Conversation read model | `AskMikoConversationView` | Candidate DTO with `conversationId`, `packageVersion`, and ordered `messages` |
 | Learner-turn operation | `askMikoLearnerTurn` | Saves a learner turn, requests/validates Ask Miko output, and returns only visible turns |
 | Conversation read operation | `readAskMikoConversation` | Owner-authorized read of a missed item thread on a completed attempt |
@@ -119,6 +119,11 @@ AM-02 teacher collaboration uses `AskMikoTeacherConversationView`,
 `teacher_actor_id` only on teacher-authored turns. `last_learner_read_at` is
 the per-conversation read marker; derive
 unread status from teacher-message timestamps rather than storing a boolean.
+Teacher reply requests use `clientMessageId` for idempotency across transport
+retries; it is not sent to Ask Miko and is persisted as `client_message_id`.
+Learner turns use the same identifier to recover an uncertain request without
+duplicating the learner turn or Ask Miko reply. Migration 052 adds the field and
+its conversation/role-scoped uniqueness constraint.
 
 AM-03 public teaser contracts use `AskMikoTeaserRequest` with
 `ask-miko-teaser-request.v1`, and `AskMikoTeaserView` with

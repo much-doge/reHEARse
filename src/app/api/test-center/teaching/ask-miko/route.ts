@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store, max-age=0", "Vary": "Cookie" };
 const identitySchema = z.object({ resourceId: z.uuid(), candidateActorId: z.uuid(), attemptId: z.uuid(), section: z.enum(["listening", "structure", "reading"]), questionNumber: z.number().int().positive() });
-const messageSchema = identitySchema.extend({ messageText: z.string().trim().min(1).max(4000) });
+const messageSchema = identitySchema.extend({ messageText: z.string().trim().min(1).max(4000), clientMessageId: z.uuid() });
 
 export async function GET(request: Request) {
   const user = await currentUser();
@@ -33,8 +33,8 @@ export async function POST(request: Request) {
     try { value = JSON.parse(raw); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
     const parsed = messageSchema.safeParse(value);
     if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
-    const { resourceId, candidateActorId, attemptId, section, questionNumber, messageText } = parsed.data;
-    const conversation = await appendTeacherAskMikoMessage(user.id, user.role, resourceId, candidateActorId, attemptId, section, questionNumber, messageText);
+    const { resourceId, candidateActorId, attemptId, section, questionNumber, messageText, clientMessageId } = parsed.data;
+    const conversation = await appendTeacherAskMikoMessage(user.id, user.role, resourceId, candidateActorId, attemptId, section, questionNumber, messageText, clientMessageId);
     return Response.json({ conversation }, { headers });
   } catch (error) {
     if (error instanceof Error && error.message === "question_unavailable") return Response.json({ error: "not_found" }, { status: 404, headers });

@@ -58,7 +58,7 @@ export function AskMikoHomepageTeaser() {
   }
 
   const limitReached = teaser.exchangeCount >= teaser.teaserExchangeLimit;
-  return <section className="marketing-ask-miko" id="ask-miko" aria-labelledby="ask-miko-title">
+  return <section className="marketing-ask-miko" id="ask-miko" aria-labelledby="ask-miko-title" aria-busy={loading || busy}>
     <div className="marketing-ask-miko-intro">
       <p className="marketing-eyebrow">Coba langsung · TOEFL ITP Level 1</p>
       <h2 id="ask-miko-title">Punya pertanyaan? Tanya Miko.</h2>
@@ -66,11 +66,13 @@ export function AskMikoHomepageTeaser() {
     </div>
     <div className="marketing-ask-miko-card">
       <div className="marketing-ask-miko-notice"><strong>Sebelum mulai</strong><p>Pesanmu akan dikirim ke penyedia AI dan disimpan selama satu tahun untuk peninjauan kualitas. Jangan masukkan nama, alamat, nomor telepon, atau informasi pribadi lainnya.</p></div>
-      <div className="marketing-ask-miko-count" aria-label={`Used ${teaser.exchangeCount} of ${teaser.teaserExchangeLimit} exchanges`}>Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit}</div>
-      <div className="marketing-ask-miko-messages" aria-live="polite" aria-relevant="additions text">
+      <div className="marketing-ask-miko-count" aria-label={`Sudah memakai ${teaser.exchangeCount} dari ${teaser.teaserExchangeLimit} kesempatan`} aria-live="polite">Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit}</div>
+      {loading && <p className="marketing-ask-miko-status" role="status">Memuat percakapan Ask Miko…</p>}
+      <div className="marketing-ask-miko-messages" role="log" aria-label="Percakapan Ask Miko" aria-live="polite" aria-relevant="additions text">
+        {!loading && teaser.messages.length === 0 && <p className="marketing-ask-miko-empty">Mulai dengan bertanya tentang grammar, Listening, atau Reading.</p>}
         {teaser.messages.map((message) => <article key={message.messageId} className={`marketing-ask-miko-message ${message.messageRole}`}><strong>{message.messageRole === "visitor" ? "Kamu" : "Ask Miko"}</strong><p>{message.messageText}</p></article>)}
-        {busy && <p className="marketing-ask-miko-thinking" role="status">Ask Miko sedang menyiapkan penjelasan…</p>}
       </div>
+      {busy && <p className="marketing-ask-miko-thinking" role="status">Ask Miko sedang menyiapkan penjelasan…</p>}
       {!limitReached ? <>
         <label className="marketing-ask-miko-label">Tulis pertanyaan<textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={4000} rows={3} placeholder="Contoh: How do I identify the main idea in a reading passage?" disabled={loading || busy || Boolean(teaser.retryMessageId)} /></label>
         <small className="marketing-ask-miko-text-only">Teks saja · Kamu boleh menempelkan soal atau kutipan</small>

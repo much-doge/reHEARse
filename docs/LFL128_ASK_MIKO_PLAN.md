@@ -4,7 +4,9 @@ Status: product behavior is recorded in D054/D055 and reconciled against the
 current codebase. The naming baseline was confirmed by the owner on 2026-11-22.
 AM-01 is tracked as LFL-136 with acceptance verification pending. AM-02 and
 AM-03 are authorized as separate implementation slices under LFL-138 and
-LFL-139; AM-04 remains proposed and unauthorized.
+LFL-139. The owner authorized the exact-expiry scheduler follow-up LFL-140 and
+AM-04 integration/usability work LFL-141 on 2026-11-22. LFL-141 is source-
+complete; role-based journey and accessibility acceptance remain pending.
 
 ## Goal
 

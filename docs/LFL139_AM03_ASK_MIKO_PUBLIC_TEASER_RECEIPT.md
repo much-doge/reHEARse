@@ -67,5 +67,6 @@ removing the tables would destroy still-retained visitor records. Expired-row
 cleanup is allowed as the D055 retention deletion.
 
 AM-03 is source-complete; its acceptance verification remains pending. AM-01
-and AM-02 acceptance also remain pending. AM-04 remains proposed and
-unauthorized.
+and AM-02 acceptance also remain pending. AM-04 was later authorized under
+LFL-141; see `docs/LFL141_AM04_ASK_MIKO_INTEGRATION_RECEIPT.md` for that
+separate source implementation and its remaining acceptance gates.

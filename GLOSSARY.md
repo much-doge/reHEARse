@@ -33,6 +33,13 @@ assigned teacher.
 **Conversation message**: One visitor, learner, teacher, or Ask Miko turn in
 an Ask Miko conversation.
 
+**Listening transcript**: The English words reviewed from a listening recording
+and used as source context for a Test Center question.
+
+In the homepage archive, use **conversation** or **chat** for saved visitor and
+Ask Miko messages. The legacy internal name “teaser transcript” means this
+text chat; it does not mean a listening transcript or audio recording.
+
 **Teacher reply**: A teacher-authored message in a learner-visible Test Center
 Ask Miko conversation.
 

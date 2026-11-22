@@ -311,6 +311,9 @@
 .ptc-ask-miko-shared-label { display:grid; gap:.3rem; color:#455e51; font-size:.66rem; font-weight:750; }
 .ptc-ask-miko-shared-label textarea { width:100%; resize:vertical; border:1px solid #cadbd0; border-radius:8px; padding:.6rem; color:#26392f; font:inherit; font-weight:400; }
 .ptc-ask-miko-shared-notice { margin:0; color:#8a4f2f; font-size:.68rem; }
+.ptc-ask-miko-shared-status { margin:0; color:#526c5c; font-size:.68rem; }
+.ptc-ask-miko-shared-empty { margin:0; color:#65796e; font-size:.68rem; line-height:1.5; }
+@media(max-width:560px) { .ptc-ask-miko-shared-heading { flex-direction:column; } .ptc-ask-miko-shared-heading>button { align-self:flex-start; } .ptc-ask-miko-shared>.ptc-primary { width:100%; } }
 .ptc-teacher-error-sentence { margin:.5rem 0 .7rem; font-size:.9rem; line-height:1.8; }
 .ptc-teacher-error-sentence .is-underlined { text-decoration:underline; text-decoration-color:#27836e; text-decoration-thickness:2px; text-underline-offset:3px; }
 .ptc-teacher-passage { margin:0 0 .55rem; padding:.75rem; border-left:3px solid #69a98c; border-radius:7px; background:#f7faf8; }

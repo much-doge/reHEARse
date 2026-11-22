@@ -154,10 +154,16 @@ analytics.
 teacher replies, and admin transcript archive work as a coherent Ask Miko
 experience, with clear and usable flows on desktop and mobile.
 
-**Blocked by:** AM-01 acceptance verification, AM-02, and AM-03. This ticket
-starts only after each underlying surface and its access/data policy is ready.
+**Dependencies:** AM-01, AM-02, and AM-03 source implementations and their
+separate access/data policies. AM-01 through AM-03 acceptance verification
+remains a release gate. The owner authorized AM-04 source integration on
+2026-11-22 while those runtime journeys remain pending; this does not mark the
+dependencies accepted.
 
-**Status:** Proposed for owner review; no AM-04 implementation is authorized.
+**Status:** Source implementation complete (LFL-141). The owner authorized
+AM-04 on 2026-11-22 after LFL-140 source completion. Role-based journey,
+browser accessibility, AM-01 through AM-03 acceptance evidence, and deployed /
+runtime verification remain separate release gates.
 
 **Out of scope:** New tutoring behavior, new course profiles, changing answer-
 key policy, teaser limits, retention, provider storage, role access, enrollment,
@@ -204,5 +210,7 @@ The learner Test Center slice establishes the course-profile tutor contract;
 teacher collaboration and the public teaser can then use it as separate
 contexts with independent persistence and access policies. AM-04 joins and
 reviews those completed surfaces without collapsing their separate policies.
-AM-02 and AM-03 are authorized for implementation by the owner's instruction on
-2026-11-22. AM-04 remains proposed and unauthorized.
+AM-02 and AM-03 were authorized on 2026-11-22. The owner authorized AM-04
+implementation under Work ID LFL-141 after requesting exact teaser expiry
+deletion first. Its integrated journey/accessibility acceptance remains pending
+until evidence is available.

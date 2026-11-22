@@ -14,6 +14,7 @@ const schema = z.object({
   questionNumber: z.number().int().positive(),
   messageText: z.string().trim().min(1).max(4000),
   retryMessageId: z.uuid().optional(),
+  clientMessageId: z.uuid(),
 });
 
 export async function GET(request: Request) {
@@ -40,9 +41,9 @@ export async function POST(request: Request) {
     catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
     const parsed = schema.safeParse(value);
     if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
-    const { attemptId, section, questionNumber, messageText, retryMessageId } = parsed.data;
+    const { attemptId, section, questionNumber, messageText, retryMessageId, clientMessageId } = parsed.data;
     const model = process.env.OPENAI_MODEL?.trim() ?? "";
-    const conversation = await askMikoLearnerTurn(user.id, attemptId, section, questionNumber, messageText, createAskMikoProvider, model, retryMessageId);
+    const conversation = await askMikoLearnerTurn(user.id, attemptId, section, questionNumber, messageText, createAskMikoProvider, model, retryMessageId, clientMessageId);
     if ("errorCode" in conversation) return Response.json({ conversation, error: conversation.errorCode }, { status: 503, headers });
     return Response.json({ conversation }, { headers });
   } catch (error) {

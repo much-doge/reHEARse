@@ -33,6 +33,7 @@ export default async function HomePage() {
           <div className="marketing-nav-links">
             <a href="#program">Program</a>
             <a href="#skills">Tiga bagian tes</a>
+            <a href="#ask-miko">Ask Miko</a>
             <a href="#akses">Akses belajar</a>
           </div>
           <div className="marketing-nav-actions">
@@ -66,6 +67,9 @@ export default async function HomePage() {
               </Link>
               <a href="#program" className="marketing-secondary">
                 Lihat program
+              </a>
+              <a href="#ask-miko" className="marketing-secondary">
+                Coba Ask Miko
               </a>
             </div>
             <div className="marketing-trustline" aria-label="Cakupan persiapan">
@@ -269,7 +273,9 @@ export default async function HomePage() {
             <nav aria-label="Navigasi footer">
               <a href="#program">Program latihan</a>
               <a href="#skills">Tiga bagian tes</a>
+              <a href="#ask-miko">Ask Miko</a>
               <Link href={signInHref}>{user ? "Ruang belajarku" : "Masuk"}</Link>
+              {user?.role === "admin" && <Link href="/admin/ask-miko">Arsip percakapan Ask Miko</Link>}
             </nav>
             <p>
               Ketentuan pendaftaran dan pelaksanaan tes resmi mengikuti
