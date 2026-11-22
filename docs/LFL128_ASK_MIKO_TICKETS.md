@@ -3,10 +3,11 @@
 Status: AM-01 through AM-04 are implemented and deployed to PCT128 under
 LFL-142. Local acceptance and production health/access checks are recorded.
 AM-03 semantic acceptance failed on an owner-provided live homepage transcript
-(LFL-143). The owner approved a shared medium-reasoning / 4,000-token output
-trial under D057/LFL-144; quality acceptance remains open pending the recorded
-evaluation. D058 changes homepage AI instructions to Bahasa Indonesia while
-preserving English source excerpts, superseding visitor-language matching.
+(LFL-143). The shared medium-reasoning / 4,000-token trial under D057/LFL-144
+is deployed and its three synthetic provider observations are recorded; broad
+quality acceptance remains open. D058 changes homepage AI instructions to
+Bahasa Indonesia while preserving English source excerpts, superseding
+visitor-language matching.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
@@ -127,8 +128,11 @@ exchange cap, retry after provider failure, one-year expiry, admin archive
 entry, and scheduled deletion. Deployed to PCT128 under LFL-142. Semantic
 quality acceptance failed on the owner-provided production interaction in
 LFL-143: Ask Miko confidently selected and defended the wrong option after the
-learner corrected it. Keep AM-03 open until provider output is evaluated and
-the correction/retry behavior passes the recorded acceptance checks.
+learner corrected it. The one-item medium-reasoning trial (LFL-144) produced
+an incomplete initial homepage reply, followed by a coherent correction
+response; it is diagnostic only. Keep AM-03 open until the bounded reviewed
+evaluation set and correction/retry behavior pass the recorded acceptance
+checks.
 
 **Out of scope:** Accounts, class enrollment, other course profiles including
 IELTS, audio/image/file uploads, transcript export, teacher access, and learner

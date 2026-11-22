@@ -940,7 +940,7 @@ event.
 
 ## D057 — Ask Miko reasoning and output-budget trial (LFL-144)
 
-Status: approved trial; outcome review pending.
+Status: approved trial deployed; owner review pending.
 
 The owner approved a bounded production trial on 2026-11-22: keep the deployed
 `gpt-5-nano` model, set `OPENAI_REASONING_EFFORT=medium`, and set
@@ -955,8 +955,13 @@ larger output budget gives reasoning tokens more headroom because
 `max_output_tokens` counts hidden reasoning as well as visible text. It may
 increase latency and provider cost. Review output quality, completion/failure
 behavior, latency, and usage before deciding whether to retain or revise these
-settings. The trial must not log prompts, source items, transcripts, or raw
-provider output.
+settings. LFL-144 records the first production observations: an incomplete
+homepage reply, a Test Center reply that withheld the keyed choice, and a
+coherent homepage correction after the learner's evidence. These three calls
+are diagnostic, not a benchmark or quality acceptance. D058 changed the
+homepage prompt in the same release, so they cannot isolate the reasoning and
+output-budget changes. The trial must not log prompts, source items,
+transcripts, or raw provider output.
 
 ## D058 — Bahasa Indonesia instruction for the homepage Ask Miko preview (LFL-144)
 
