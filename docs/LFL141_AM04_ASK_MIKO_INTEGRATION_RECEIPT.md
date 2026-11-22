@@ -1,6 +1,8 @@
 # LFL-141 — AM-04 Ask Miko integration and usability pass
 
-Status: source implementation complete; acceptance verification pending.
+Status: source integration checkpoint. Local acceptance and production release
+are recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md).
+Mobile, keyboard, screen-reader, and classroom review remain unverified.
 
 ## Scope and changes
 

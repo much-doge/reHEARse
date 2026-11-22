@@ -1,9 +1,9 @@
 # LFL-128 — Ask Miko implementation tickets
 
-Status: AM-01 through AM-04 source work and local acceptance checks are
-recorded in LFL-136, LFL-138 through LFL-142. Production release is in
-progress. Real provider-output evaluation and human mobile, keyboard,
-screen-reader, and classroom review remain distinct acceptance gates.
+Status: AM-01 through AM-04 are implemented and deployed to PCT128 under
+LFL-142. Local acceptance and production health/access checks are recorded.
+Real provider-output evaluation and human mobile, keyboard, screen-reader, and
+classroom review remain distinct acceptance gates.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
@@ -27,8 +27,8 @@ the saved conversation later.
 are recorded. The owner authorized AM-01 implementation on 2026-11-22.
 
 **Status:** Local application/provider/route and synthetic PostgreSQL checks
-passed under LFL-142. Production release is in progress; semantic AI output
-review and classroom use remain pending.
+passed; deployed to PCT128 under LFL-142. Semantic AI output review and
+classroom use remain pending.
 
 **Out of scope:** Homepage teaser and archive, teacher replies, answer-key
 reveal, score/result changes, retakes, package edits, and audio delivery to the
@@ -83,9 +83,9 @@ and sees an in-app unread marker.
 
 **Blocked by:** AM-01.
 
-**Status:** Local route and synthetic PostgreSQL checks under LFL-142 confirm
-assigned access, append-only/idempotent teacher reply, shared follow-up context,
-and unread marker transitions. Production release is in progress.
+**Status:** Local route and synthetic PostgreSQL checks confirm assigned
+access, append-only/idempotent teacher reply, shared follow-up context, and
+unread marker transitions. Deployed to PCT128 under LFL-142.
 
 **Out of scope:** Teacher editing/deleting prior turns, cohort analytics,
 email/WhatsApp notices, separate teacher-only notes, and changes to Ask Miko's
@@ -117,9 +117,9 @@ anonymous transcript until its one-year expiry.
 
 **Blocked by:** AM-01's provider-neutral tutor contract.
 
-**Status:** Local store/worker acceptance under LFL-142 confirms the three
-successful-exchange cap, retry after provider failure, one-year expiry, admin
-archive entry, and scheduled deletion. Production release is in progress.
+**Status:** Local store/worker acceptance confirms the three successful-
+exchange cap, retry after provider failure, one-year expiry, admin archive
+entry, and scheduled deletion. Deployed to PCT128 under LFL-142.
 
 **Out of scope:** Accounts, class enrollment, other course profiles including
 IELTS, audio/image/file uploads, transcript export, teacher access, and learner
@@ -169,9 +169,8 @@ dependencies accepted.
 
 **Status:** Source integration and the desktop homepage visual are recorded in
 LFL-141/LFL-142; route, storage, and synthetic role behavior are locally
-verified. Production release is in progress. Mobile visual inspection,
-keyboard-only and screen-reader review, and classroom acceptance remain human
-gates.
+verified. Deployed to PCT128. Mobile visual inspection, keyboard-only and
+screen-reader review, and classroom acceptance remain human gates.
 
 **Out of scope:** New tutoring behavior, new course profiles, changing answer-
 key policy, teaser limits, retention, provider storage, role access, enrollment,

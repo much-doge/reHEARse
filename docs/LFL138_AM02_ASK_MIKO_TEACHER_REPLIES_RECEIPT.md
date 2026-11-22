@@ -1,6 +1,8 @@
 # LFL-138 — AM-02 Ask Miko teacher replies
 
-Status: source implementation written; acceptance verification pending.
+Status: source implementation checkpoint. Local acceptance and deployment are
+recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md);
+real teacher/classroom use remains unverified.
 
 ## Scope and changes
 

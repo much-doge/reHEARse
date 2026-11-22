@@ -1,6 +1,8 @@
 # LFL-139 — AM-03 public Ask Miko teaser and transcript archive
 
-Status: source implementation written; acceptance verification pending.
+Status: source implementation checkpoint. Local acceptance and deployment are
+recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md);
+live provider output has not been evaluated.
 
 ## Scope and changes
 

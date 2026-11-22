@@ -1,7 +1,6 @@
 # LFL-142 — Ask Miko acceptance and release receipt
 
-Status: local acceptance and container verification complete; PCT128 release
-pending.
+Status: deployed on PCT128 as `rehearse-app:d0e8f875cea4671fa59012cde84827d99e2d6282`, with the matching Ask Miko retention scheduler image.
 
 ## Scope
 
@@ -57,30 +56,58 @@ of real provider output was performed. Browser checks did not cover a real
 learner/teacher/admin class, narrow-phone layout, keyboard-only operation, or a
 screen reader. These remain explicitly separate acceptance evidence.
 
-## Production preparation
+## Production deployment
 
-Read-only preflight on 2026-11-22 confirmed PCT128 running, the current app
-image at LFL-125 (`4af3251e1c6f0a4fea1221092c9c772136d5fd0a`), PostgreSQL
-healthy on the existing `rehearse_rehearse_postgres` volume, migration 047 as
-the latest applied migration, and aggregate counts of 243 diagnostic attempts,
-17,633 events, and 170 results. The documented LAN binding and public HTTPS
-health checks returned HTTP 200. The loopback health check was not applicable
-because the app binds to `192.168.8.63:3001`.
+Read-only preflight found the prior app image at LFL-125, PostgreSQL healthy on
+the existing `rehearse_rehearse_postgres` volume, migration 047 as latest, and
+20 GB free. The documented LAN binding and public HTTPS health checks returned
+HTTP 200. The app binds to `192.168.8.63:3001`, not loopback.
 
-The production filesystem had 20 GB free. No production data or services have
-been changed at this checkpoint. Before release, create and validate a
-reHEARse-only custom-format PostgreSQL backup; build from a committed source
-archive that excludes `output/`; apply only migrations 048–052; preserve the
-existing PostgreSQL volume and unrelated services; and deploy only the app and
-Ask Miko retention scheduler.
+- Created `/opt/rehearse/.backups/lfl142-pre-migration-20261122.dump` as a
+  reHEARse-only custom-format backup. Its 4,172,681 bytes passed
+  `pg_restore --list` using the PostgreSQL 18 image.
+- Built the app and tools images from the committed archive. The archive
+  excluded the entire `output/` tree, including the user's presentation and
+  PDF artifacts. The new versioned release directory also has no `output/`.
+- Stopped only the reHEARse app during migration. Applied migrations 048–052
+  to the existing database.
+- Aggregate attempts/events/results before and after migrations were exactly
+  243 / 17,732 / 170, with matching row digests. No diagnostic records were
+  changed by the migrations.
+- Started only `rehearse-app:d0e8f875cea4671fa59012cde84827d99e2d6282` and
+  the matching `ask-miko-retention-scheduler`. PostgreSQL retained the same
+  container and volume. Every non-reHEARse running container ID matched its
+  pre-deploy snapshot.
+- The app is healthy; LAN and public HTTPS `/api/health` both return HTTP 200.
+  Signed-out `/admin/ask-miko` returns 404, the learner Ask Miko API returns
+  401, and the public teaser API returns 200.
+- Inserted one content-free synthetic session with a three-second expiry.
+  The deployed scheduler removed it at expiry after receiving the database
+  notification. No transcript/message content was inserted for this canary.
+- During the post-restart audit, live traffic advanced aggregate counts to
+  244 attempts / 17,814 events / 170 results. Compared with the migration
+  snapshot, one attempt and 82 events had been appended. The 17,732 pre-deploy
+  events still match their original digest, and the result count/digest is
+  unchanged. No learner identifiers, answers, or event contents were read.
 
-## Remaining evidence
+## Remaining human and provider evidence
 
-- Production backup, migrations 048–052, app/scheduler deployment, health and
-  access checks, unchanged aggregate attempt/event/result data, and release
-  rollback information.
-- Semantic evaluation of live provider output with a synthetic question.
-- Human review on a narrow phone, keyboard-only and screen-reader checks, and
-  a real learner/assigned-teacher classroom journey.
+- No live AI provider call or semantic output evaluation was performed. Local
+  provider tests confirm `store: false`, the source payload contract, and
+  rejection of direct key leakage patterns; they do not prove every semantic
+  paraphrase is withheld.
+- The homepage teaser was visually reviewed at desktop size. Narrow-phone
+  rendering, keyboard-only use, screen-reader announcements, authenticated
+  learner/teacher/admin browser screens, and a real classroom journey remain
+  human acceptance gates.
+- Production is deployed and healthy; that does not claim a classroom pilot.
 
-No learner, teacher, or classroom acceptance is inferred from automated checks.
+## Rollback and preservation
+
+The previous app image is retained as
+`rehearse-app:4af3251e1c6f0a4fea1221092c9c772136d5fd0a`. To roll back source,
+stop only the new app and scheduler and recreate the prior app from the prior
+release/config. Keep migrations 048–052 and their data in place; do not restore
+the database backup over the live database and do not remove the PostgreSQL
+volume. Cloudflare, Writing Analysis Studio, other containers, networks, and
+volumes were not changed.

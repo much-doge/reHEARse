@@ -1,7 +1,7 @@
 # LFL-140 — Ask Miko teaser expiry scheduler
 
-Status: source implementation written; migration and deployed scheduling remain
-pending.
+Status: source implementation checkpoint. Production migration, scheduler, and
+timed expiry evidence are recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md).
 
 ## Changes
 

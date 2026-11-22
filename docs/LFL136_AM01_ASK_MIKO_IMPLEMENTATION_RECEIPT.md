@@ -1,6 +1,7 @@
 # LFL-136 — AM-01 Ask Miko implementation receipt
 
-Status: implementation written; acceptance verification pending.
+Status: source implementation checkpoint. Local acceptance and deployment are
+recorded in the later [LFL-142 receipt](./LFL142_ASK_MIKO_ACCEPTANCE_RECEIPT.md).
 
 ## Scope
 
