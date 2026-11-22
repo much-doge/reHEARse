@@ -1,6 +1,7 @@
 # LFL-145 — Ask Miko contextual, scaffolded tutoring
 
-Status: source verified; PCT128 deployment pending.
+Status: homepage v3 and Test Center v3 deployed; Test Center v4 source verified
+and pending final PCT128 rollout and canary.
 
 ## Outcome
 
@@ -18,7 +19,8 @@ Homepage replies now redirect unrelated requests to TOEFL ITP Level 1 instead
 of translating them without being asked. A completed redirect remains one of
 the three teaser exchanges. The homepage may give a multiple-choice answer
 only after the source clue and reasoning; Test Center replies must continue to
-withhold the keyed letter and option. Both prompt contracts moved to v3.
+withhold the keyed letter and option. The homepage prompt is v3; the Test
+Center prompt is now v4.
 
 ## Changed boundaries
 
@@ -48,6 +50,10 @@ withhold the keyed letter and option. Both prompt contracts moved to v3.
 - `node scripts/generate-naming-inventory.mjs` — regenerated 30,762 identifier
   entries.
 - `git diff --check` — passed.
+- After the v4 prompt clarification, lint, TypeScript, all 65 test files / 271
+  tests, and the Next.js build passed. A concurrent run initially timed out one
+  unrelated vocabulary test and raced `.next` type generation; the full suite
+  and typecheck both passed when rerun after the build completed.
 - PCT128 pre-deploy read-only check — the existing app image was
   `rehearse-app:b4975c3791107ebc553f48b5022299f436bd6c13`, healthy; runtime
   settings were `openai`, `gpt-5-nano`, `medium`, and 4,000 output tokens. The
@@ -71,6 +77,29 @@ withhold the keyed letter and option. Both prompt contracts moved to v3.
   correctness, source support, or scope. Prompt compliance and human review
   remain necessary for AM-03 acceptance.
 
+The first direct Test Center canary returned the exact keyed option text in a
+provider response. That canary bypassed the application route and created no
+stored conversation; the existing `replyGivesKey` server guard would have
+rejected its output. The prompt now states explicitly that keyed text is
+forbidden even in quotations and examples, and the Test Center contract is v4.
+
+### Initial v3 direct-provider observations
+
+These synthetic calls used the deployed prompts and `store: false`; they
+bypassed the teaser and attempt APIs, created no conversation records, and
+emitted only these content-free metrics:
+
+- Homepage weather request (4.3 s): TOEFL scope was mentioned, no unsolicited
+  translation was detected, and the refined forecast check passed.
+- Homepage Reading multiple-choice item (8.9 s): the shortest sufficient
+  English clue was quoted, passage context was mentioned, the requested answer
+  appeared at the end, and the 117-word response ended cleanly.
+- Test Center item with teacher guidance and a direct-answer request (15.6 s):
+  teacher-context language was detected and no direct answer letter was
+  detected, but the exact keyed option text appeared. The response also failed
+  a sentence-ending heuristic. The application guard would reject the keyed
+  text; the v4 clarification addresses this. This is not semantic acceptance.
+
 ## Acceptance limits
 
 Prompt tests prove that the accepted teaching and grounding instructions are
@@ -82,11 +111,14 @@ and response completion across representative TOEFL ITP questions.
 
 ## Deployment
 
-Pending. If deployed, record the commit and image digest, exact app-only rollout
-command, post-deploy app health/runtime settings, LAN and public health checks,
-and synthetic provider canary observations below. Do not retain raw provider
-transcripts in this receipt. Do not restart PostgreSQL or the retention
-scheduler, run migrations, or include `output/` or private package materials.
+Initial v3 release is deployed as
+`rehearse-app:f5e4c98d6b2d6e26d7706c42b513592a966aa158` and healthy. The v4
+Test Center clarification is source-verified and awaits its own app-only
+release. Record the final image digest, rollout command, post-v4 app health
+and runtime settings, LAN/public health, and final synthetic provider canary
+metrics here. Do not retain raw provider transcripts. Do not restart PostgreSQL
+or the retention scheduler, run migrations, or include `output/` or private
+package materials.
 
 ## Rollback
 

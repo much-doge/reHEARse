@@ -7,7 +7,7 @@ const testCenterRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "test_center_question_review",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-test-center.2026-11-22.v3",
+  promptVersion: "ask-miko-test-center.2026-11-22.v4",
   messageText: "Can you help me reason through this?",
   conversationHistory: [{ messageRole: "teacher", messageText: "Look at the word after were." }],
   questionContext: {
@@ -36,6 +36,7 @@ describe("OpenAIAskMikoProvider", () => {
       expect(body.input[0].content).toContain("speaking directly to one TOEFL ITP Level 1 learner");
       expect(body.input[0].content).toContain("Never give advice to a teacher");
       expect(body.input[0].content).toContain("consider them when helping the learner");
+      expect(body.input[0].content).toContain("Never repeat the exact correct option text anywhere in the reply");
       expect(body.input[0].content).toContain("begin with a concise frame explaining what the relevant language concept does");
       expect(body.input[0].content).toContain("natural, connected Bahasa Indonesia with clear transitions");
       expect(body.input[0].content).toContain("quote only the shortest sufficient original-English excerpt");

@@ -257,8 +257,10 @@ instructions are in `src/adapters/feedback/openai-ask-miko-provider.ts`.
 Teacher-only `/api/test-center/teaching/clippy` and `ClippyProvider` remain
 separate and must not be repurposed as learner tutoring.
 
-The LFL-145 source implementation now renders a static welcome in the homepage
-empty state and uses v3 homepage/Test Center prompts with the D059 scaffold.
+The LFL-145 source implementation renders a static welcome in the homepage
+empty state and uses the v3 homepage and v4 Test Center prompts with the D059
+scaffold. The Test Center v4 prompt explicitly avoids keyed text even inside
+quotations and examples, reinforcing the existing server-side output guard.
 Provider validation still checks reply contract and length only; it does not
 check factuality, scope, answer correctness on the homepage, or teaching
 quality. AM-03 semantic acceptance therefore remains open; LFL-144's trial and

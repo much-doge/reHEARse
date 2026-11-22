@@ -152,9 +152,11 @@ supersedes its visitor-language matching behavior and establishes
 English preserved verbatim. D059 establishes
 `ask-miko-homepage.2026-11-22.v3` for the context-first, scaffolded teaching
 flow and scope redirect, and
-`ask-miko-test-center.2026-11-22.v3` for its context-first, scaffolded
-teaching flow. The Test Center prompt moved to v2 when explicit
-underline-to-option grounding was added before its first provider use.
+`ask-miko-test-center.2026-11-22.v4` for its context-first, scaffolded
+teaching flow and explicit avoidance of keyed answer text in all quotations
+and examples. D059 first established Test Center v3; LFL-145's canary review
+led to v4. The Test Center prompt moved to v2 when explicit underline-to-option
+grounding was added before its first provider use.
 Increment `vN` when prompt behavior changes materially.
 
 ## Existing names and compatibility mappings

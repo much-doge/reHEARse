@@ -1019,5 +1019,8 @@ available when it makes complex reasoning easier to follow.
 
 The provider contracts are versioned as
 `ask-miko-homepage.2026-11-22.v3` and
-`ask-miko-test-center.2026-11-22.v3` so persisted replies identify this prompt
-behavior.
+`ask-miko-test-center.2026-11-22.v4` so persisted replies identify this prompt
+behavior. The Test Center prompt explicitly avoids the exact keyed option text
+even inside source quotations and examples. This reinforces the existing
+server-side output guard after the LFL-145 direct-provider canary produced
+keyed text; the guarded learner path rejects such output.
