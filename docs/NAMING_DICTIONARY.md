@@ -1,7 +1,6 @@
 # reHEARse naming dictionary
 
-Status: full identifier inventory draft; owner review and confirmation are
-required before unrelated feature work. Read this file and the complete
+Status: owner-confirmed on 2026-11-22. Read this file and the complete
 identifier inventory together with the
 [project glossary](../GLOSSARY.md) before project work. Do not use this draft as
 approval for broad renames. Existing names remain compatible until a reviewed

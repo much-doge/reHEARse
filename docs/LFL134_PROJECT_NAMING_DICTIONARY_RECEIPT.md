@@ -1,7 +1,8 @@
 # LFL-134 — Project-wide naming inventory
 
-Status: dictionary and inventory drafted; owner review required before other
-feature work.
+Status: owner confirmed the dictionary and inventory on 2026-11-22. The
+baseline is canonical for future work; this confirmation does not authorize
+broad renames.
 
 ## Result
 
@@ -26,13 +27,13 @@ feature work.
   and `.secrets`. It lists declaration sites and static structured fields, not
   each repeated identifier reference.
 
-## Owner review gate
+## Owner review record
 
-This is a source-derived draft. The owner selected a complete identifier
-inventory and requested review/confirmation before moving to unrelated feature
-work. Review the dictionary and TSV for scope, omissions, misleading names,
-and collisions. No application feature implementation is authorized by this
-receipt.
+The owner reviewed and confirmed the project-wide dictionary and complete
+identifier inventory on 2026-11-22 (“all good”). The inventory records
+declaration sites and structured fields, not repeated textual references.
+Future code changes must update it, and agents must read it before action.
+No application feature implementation is authorized by this receipt.
 
 ## Verification
 
