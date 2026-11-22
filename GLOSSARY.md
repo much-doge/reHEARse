@@ -42,7 +42,8 @@ Ask Miko browser session.
 ## Test Center assessment
 
 **Learner**: A person using reHEARse or the course companion to learn.
-_Avoid_: student in product and code terms
+_Avoid_: “student” in new product copy and Ask Miko contracts; preserve
+established legacy identifiers at compatibility boundaries.
 
 **Candidate**: A learner acting as the test taker in a formal Test Center
 assessment.
