@@ -2,8 +2,9 @@
 
 Status: AM-01 through AM-04 are implemented and deployed to PCT128 under
 LFL-142. Local acceptance and production health/access checks are recorded.
-Real provider-output evaluation and human mobile, keyboard, screen-reader, and
-classroom review remain distinct acceptance gates.
+AM-03 semantic acceptance failed on an owner-provided live homepage transcript
+(LFL-143). Human mobile, keyboard, screen-reader, and classroom review remain
+distinct acceptance gates.
 
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
@@ -119,7 +120,11 @@ anonymous transcript until its one-year expiry.
 
 **Status:** Local store/worker acceptance confirms the three successful-
 exchange cap, retry after provider failure, one-year expiry, admin archive
-entry, and scheduled deletion. Deployed to PCT128 under LFL-142.
+entry, and scheduled deletion. Deployed to PCT128 under LFL-142. Semantic
+quality acceptance failed on the owner-provided production interaction in
+LFL-143: Ask Miko confidently selected and defended the wrong option after the
+learner corrected it. Keep AM-03 open until provider output is evaluated and
+the correction/retry behavior passes the recorded acceptance checks.
 
 **Out of scope:** Accounts, class enrollment, other course profiles including
 IELTS, audio/image/file uploads, transcript export, teacher access, and learner
