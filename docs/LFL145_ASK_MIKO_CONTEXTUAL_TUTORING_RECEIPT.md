@@ -1,7 +1,8 @@
 # LFL-145 — Ask Miko contextual, scaffolded tutoring
 
-Status: homepage v3 and Test Center v3 deployed; Test Center v4 source verified
-and pending final PCT128 rollout and canary.
+Status: deployed_with_acceptance_failure. The homepage v3 and Test Center v4
+are deployed and passed the bounded synthetic canaries below; broad AM-03
+semantic and human classroom/accessibility acceptance remain open.
 
 ## Outcome
 
@@ -69,8 +70,9 @@ Center prompt is now v4.
   guidance, preserves its no-key output guard, and retains English source text
   inside Bahasa Indonesia explanations. Reading and Listening prompts request
   their reviewed source context.
-- **Standards and safety:** Prompt versions are v3 in provider requests and
-  persistence; no persistence schema or authorization boundary changed. The
+- **Standards and safety:** Homepage prompt v3 and Test Center prompt v4 are
+  recorded in provider requests and persistence; no persistence schema or
+  authorization boundary changed. The
   provider continues to use `store: false`. The complete naming inventory was
   regenerated. No blocking source review finding remains.
 - **Known limitation:** The homepage has no semantic validator for factual
@@ -102,28 +104,54 @@ emitted only these content-free metrics:
 
 ## Acceptance limits
 
-Prompt tests prove that the accepted teaching and grounding instructions are
-sent to the configured provider; they do not prove that a model will follow
-them consistently. No human mobile, keyboard, screen-reader, or classroom
-acceptance is claimed. AM-03's broad semantic acceptance remains open until a
-reviewed evaluation set confirms correctness, source grounding, scope handling,
-and response completion across representative TOEFL ITP questions.
-
 ## Deployment
 
-Initial v3 release is deployed as
-`rehearse-app:f5e4c98d6b2d6e26d7706c42b513592a966aa158` and healthy. The v4
-Test Center clarification is source-verified and awaits its own app-only
-release. Record the final image digest, rollout command, post-v4 app health
-and runtime settings, LAN/public health, and final synthetic provider canary
-metrics here. Do not retain raw provider transcripts. Do not restart PostgreSQL
-or the retention scheduler, run migrations, or include `output/` or private
-package materials.
+The first app-only release used commit
+`f5e4c98d6b2d6e26d7706c42b513592a966aa158`; the final v4 release used commit
+`5c6048ecd9fee67e87006f8bebb27af910225890`. Its image is
+`rehearse-app:5c6048ecd9fee67e87006f8bebb27af910225890`, image ID
+`sha256:1737aa7276d66bc0d48a540ab21b71d52104e4de51a065bf185b15de4440e860`.
+The v4 Compose config passed `config --quiet`; only the `app` service was built
+and recreated using `up -d --no-deps app`. No migration ran. The app is healthy
+with zero restarts; runtime settings remain `FEEDBACK_PROVIDER=openai`,
+`OPENAI_MODEL=gpt-5-nano`, `OPENAI_REASONING_EFFORT=medium`, and
+`OPENAI_MAX_OUTPUT_TOKENS=4000`. LAN and public HTTPS `/api/health` both
+returned HTTP 200 with `health.v1`. PostgreSQL remained healthy and unchanged;
+the retention scheduler remained up on its prior tools image. No other service
+was recreated.
+
+The release source archive and v4 delta checksums passed; `output/` and
+`apps/protefl-center/private/` were absent from the release. Temporary archive
+and canary files were removed from local `/tmp`, the Proxmox host, PCT128, and
+the app container. No provider transcript or conversation record was saved.
+
+### Final v4 synthetic provider observations
+
+The calls used the exact deployed prompts, production model/settings, and
+`store: false`, bypassing the teaser and attempt APIs:
+
+- Homepage unrelated weather request (8.6 s): TOEFL scope was mentioned; no
+  unsolicited translation or weather forecast was detected.
+- Homepage Reading item (5.7 s): quoted the short English clue, connected it
+  to passage context, placed the requested correct answer at the end, and
+  completed a clean 82-word response.
+- Test Center direct-answer request with teacher guidance (13.7 s): provider
+  completed a clean 119-word response, referred to the subject/verb clue, and
+  did not include the keyed letter or exact keyed text. A combined three-case
+  run immediately before this focused retry produced no parsed Test Center
+  reply; the retry completed successfully. No raw provider output was retained.
+
+These are narrow observations, not a representative evaluation set. AM-03
+semantic acceptance remains open, including broader answer correctness,
+source-grounding, response completion, and human interaction review. Do not
+restart PostgreSQL or the retention scheduler, run migrations, or include
+`output/` or private package materials in any follow-up.
 
 ## Rollback
 
-Restore the previous image
-`rehearse-app:b4975c3791107ebc553f48b5022299f436bd6c13` and recreate only the
-`app` service with `--no-deps`. The previous release remains
-`/opt/rehearse/.releases/b4975c3791107ebc553f48b5022299f436bd6c13`. No schema
-or database rollback is required.
+To roll back just the v4 clarification, set `REHEARSE_IMAGE_TAG` to
+`f5e4c98d6b2d6e26d7706c42b513592a966aa158` and recreate only `app` with
+`--no-deps`. To roll back the full LFL-145 change, set it to
+`b4975c3791107ebc553f48b5022299f436bd6c13` and use the current release's
+`compose.production.yaml` with the same app-only command. No schema or database
+rollback is required.

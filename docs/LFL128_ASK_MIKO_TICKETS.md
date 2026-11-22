@@ -9,9 +9,10 @@ quality acceptance remains open. D058 changes homepage AI instructions to
 Bahasa Indonesia while preserving English source excerpts, superseding
 visitor-language matching. D059 records the accepted welcome, scope redirect,
 contextual framing, and natural scaffolded narration; the owner authorized
-implementation and deployment under LFL-145. The implementation passes local
-checks; its receipt records the PCT128 pre-deploy state while app-only release
-and post-deploy canary verification are pending.
+implementation and deployment under LFL-145. The homepage v3 and Test Center
+v4 release is deployed; bounded synthetic canaries and health checks passed.
+Broad AM-03 quality acceptance and human mobile, keyboard, screen-reader, and
+classroom review remain open; see the LFL-145 receipt.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
