@@ -69,6 +69,9 @@ formal judgment.
   messages are included as guidance in later AI turns. A learner sees an
   in-app unread marker when a teacher has replied; no email or WhatsApp
   notification is in scope.
+- The teacher decides whether their own student-visible reply reveals the
+  correct answer. Ask Miko itself never names the correct letter or exact
+  keyed option, even if a teacher message in the thread does.
 - The chat is internally identifiable through its attempt association even
   though the AI provider receives no learner identifiers. The learner should
   be told the thread is saved with the attempt and visible to the assigned
@@ -82,14 +85,6 @@ package and matched it against the provided keys in the local archive. D056 and
 the package receipt record this owner review and supersede the provisional-key
 label. Preserve separate evidence labels for deployment and classroom
 verification.
-
-## Open decision
-
-- **Teacher answer disclosure:** May a teacher choose to state the correct
-  answer in their own labeled student-visible reply, while Ask Miko itself
-  never does? Recommendation: yes; preserve human teacher judgment and keep
-  the no-direct-answer rule specific to AI output. The user has not confirmed
-  this recommendation yet.
 
 ## Boundaries and failure behavior
 
@@ -133,6 +128,7 @@ interfaces, D-050/D-051 govern teacher-only Indonesian Ask Clippy, D-035/D-036
 govern Test Center answer visibility, and D-052 records Package 1's prior
 provisional Listening key. D-054/D-055 record the accepted Ask Miko policies.
 
-No application changes have been made. The next step is to close the one open
-teacher-answer decision, review this plan with the owner, and only then begin
-implementation under the repository workflow.
+No application changes have been made. The decision frontier recorded so far
+is empty. Review this plan and the decision records with the owner, then wait
+for shared-understanding confirmation before beginning implementation under
+the repository workflow.

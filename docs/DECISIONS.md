@@ -881,8 +881,10 @@ Persist the visible learner, teacher, and Ask Miko turns append-only with the
 attempt and item for the attempt's lifetime. The learner and assigned teacher
 can read and reply in the shared thread; teacher replies may inform later AI
 turns. Show an in-app unread marker for teacher replies. The teacher's own
-authority to reveal a key in a reply remains unresolved in this decision and
-must be settled before implementation.
+student-visible reply may reveal the key at the teacher's discretion. The
+no-direct-answer rule applies to Ask Miko: it must not name the correct
+letter or reproduce the exact keyed option, including when a teacher has
+already stated it in the shared thread.
 
 The provider receives only the current item's necessary context and visible
 thread, without learner, attempt, or assignment identifiers, using the
