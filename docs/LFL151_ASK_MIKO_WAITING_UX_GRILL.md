@@ -1,6 +1,6 @@
 # LFL-151 — Ask Miko wait time and staged status copy
 
-Status: grilling; no implementation authorization yet.
+Status: approved for implementation; deployment is not authorized by this record.
 
 ## Observed
 
@@ -17,6 +17,12 @@ Status: grilling; no implementation authorization yet.
 - The provider receives the question and available source context in one
   non-streaming request. The app does not expose model-internal progress or a
   live source-retrieval step.
+- At the latest read-only PCT128 inspection, the healthy app container was
+  running `rehearse-app:738765b` with `OPENAI_MODEL=gpt-5-nano` and
+  `OPENAI_TIMEOUT_MS=30000`. The two-hour log scan exposed no
+  `ask_miko_generation_failed` entries; that release predates the safe
+  category logging, so the screenshot's specific provider failure remains
+  unconfirmed.
 - Cloudflare documents a default 125-second Proxy Read Timeout for published
   proxied applications. The specific account/zone setting for this hostname
   has not been inspected. See [Cloudflare Error 524](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/)
@@ -24,51 +30,53 @@ Status: grilling; no implementation authorization yet.
 
 ## Owner direction
 
-- The owner considers a 30-second provider timeout too short.
-- The owner wants an animated wait state and short status phrases that can
-  indicate Miko is thinking, preparing an answer, or reviewing the submitted
-  question/source.
+- Use a 90-second timeout for Ask Miko.
+- Make the progress phrases feel like Miko, not administrative status notices.
+  Use creative, warm copy and lively animation while staying honest about
+  progress the application cannot observe.
+- Make the conversation UI consistent across the homepage teaser, Test Center
+  learner view, and Test Center teacher view.
 
-## Proposal for review
+## Settled design
 
-- Set the Ask Miko provider timeout to 90 seconds. This gives a slower
-  reasoning response more room while leaving headroom below Cloudflare's
-  documented default 125-second edge read timeout. Confirm the account's
-  effective timeout before treating that margin as production-guaranteed.
-- Keep the animated dots visible throughout generation, but advance the
-  accessible status text at elapsed-time milestones rather than claiming
-  access to hidden provider progress:
-  - immediately: “Miko is thinking…” / “Miko sedang memahami pertanyaanmu…”;
-  - around 8 seconds: “Miko is reviewing the question details…” /
-    “Miko sedang meninjau detail pertanyaan…”;
-  - around 20 seconds: “Miko is putting the explanation together…” /
-    “Miko sedang menyusun penjelasan…”;
-  - around 60 seconds: “Miko is taking a little longer…” /
-    “Miko membutuhkan sedikit waktu lagi…”.
-- Do not say Miko is consulting or reading a book unless the product actually
-  supplies a book or retrieval tool for that request. “Reviewing the question
-  and source you shared” is accurate for item-bound Test Center requests.
-- Apply the phrase progression to both homepage and Test Center so waiting
-  feels consistent; localize each surface under its existing language rules.
-
-## Open decisions
-
-1. Provider timeout target: 90 seconds (recommended), 60 seconds, or another
-   value. A value near or above the default Cloudflare edge timeout risks the
-   browser seeing a 524 before the app returns its own retry state.
-2. Scope: both homepage and Test Center (recommended), or Test Center only.
-3. Status behavior: use the proposed elapsed-time sequence and wording
-   (recommended), or adjust the milestones/copy. The sequence is timed UX
-   guidance, not a claim that the provider exposes those internal stages.
+- Set `ASK_MIKO_TIMEOUT_MS` to 90,000 by default, independently of other AI
+  provider timeouts. Keep a configurable upper bound and document it. This
+  gives slower reasoning responses more room while staying below Cloudflare's
+  documented default 125-second edge read timeout; the live account/zone
+  setting is not verified here.
+- Use one reusable chat timeline, message-bubble treatment, and animated
+  progress bubble across homepage, learner, and teacher views. Keep role labels,
+  authorization, language, conversation content, and page-specific controls
+  owned by their current surfaces.
+- While Miko is responding, animate the dots and gently animate the status
+  phrase as it changes. Use elapsed-time stages (start, about 10 seconds, 30
+  seconds, and 60 seconds), not a pretend live report of provider internals.
+  Copy can be playful and characterized, such as “Miko is turning the clues
+  over…” / “Miko lagi membolak-balik petunjuknya…”, then “Miko is connecting
+  the dots…” / “Miko lagi merangkai petunjuknya…”, and later a warm note that
+  he is taking a little more time. Do not claim he opened a book or retrieved
+  a source unless that actually happened.
+- Use Indonesian progress copy on the homepage and English interface copy in
+  Test Center, preserving the existing Indonesian instructional reply and
+  English quoted source text there.
+- For teacher replies, reuse the same visual pending bubble and animation with
+  a truthful teacher-action phrase such as “Your note is joining the
+  conversation…”. The teacher endpoint only saves the reply; it does not ask
+  Miko to generate a response.
+- Respect reduced-motion preferences, keep status accessible, show the
+  learner/visitor message immediately, and end waiting feedback on success or
+  failure. Keep the current inline retry and saved-message recovery behavior.
 
 ## Non-goals and invariants
 
 - No change to D054's no-key rule, provider payload, saved conversation,
-  retry behavior, output limits, model, reasoning effort, or data retention.
-- No deployment, provider retry, Cloudflare configuration change, or runtime
-  account-setting change is authorized by this grill.
+  retry behavior, model, reasoning effort, or data retention. The previously
+  accepted removal of app-defined output ceilings remains in force.
+- Do not change Cloudflare configuration or other provider timeouts.
+- This authorizes source implementation and local verification only. It does
+  not authorize production deployment or live account-setting changes.
 
 ## Handoff
 
-After the owner settles the open decisions, update the Ask Miko decision log
-and AM-07 ticket. Implementation remains a separate authorized step.
+Record the decision in D064 and AM-07, then implement and review the shared
+chat experience and 90-second timeout.

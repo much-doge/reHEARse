@@ -70,6 +70,38 @@ These are repository-local tickets. No external tracker has been configured
 or changed. Each ticket needs its own Work ID and verification receipt when
 implementation begins.
 
+## AM-07: Lively, consistent Ask Miko chat and 90-second response window
+
+**Work ID:** LFL-151. **Decision:** D064. **Status:** Approved for source
+implementation on 2026-11-23; deployment remains separate.
+
+**Outcome:** Use one shared chat timeline and message/progress treatment in
+the homepage teaser, learner item conversation, and teacher item conversation.
+Give Ask Miko a dedicated 90,000 ms default provider timeout. Make waiting
+feel animated and characterful with honest, changing progress phrases.
+
+**Acceptance evidence:**
+
+- All three surfaces use the same reusable timeline, role-aligned bubbles,
+  animated progress bubble, responsive behavior, and reduced-motion rules.
+- Existing language, role labels, endpoints, authorization, retry/recovery,
+  learner-message optimism, privacy copy, and answer-key boundaries remain.
+- Miko progress copy changes at elapsed-time milestones, remains accessible,
+  and does not claim source retrieval or provider-internal progress. Homepage
+  copy is Indonesian; Test Center interface/status copy is English. Teacher
+  reply sending uses the same treatment but accurately describes the teacher
+  action.
+- `ASK_MIKO_TIMEOUT_MS` defaults to `90000`, has a documented upper bound,
+  and does not change generic feedback/Clippy timeout behavior.
+- Unit/component checks cover timeout default/override/validation and progress
+  phrase progression; code review confirms the shared reduced-motion styles
+  and all-surface use. Full project
+  lint, typecheck, tests, build, generated identifier inventory, and diff
+  checks pass.
+- No deployment or Cloudflare changes are included.
+
+Canonical names: [Ask Miko naming extension](./ASK_MIKO_NAMING_DICTIONARY.md).
+
 ## AM-01: Tutor learners in completed Test Center review
 
 **What this enables:** A learner can ask Ask Miko about an incorrect or omitted

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AskMikoChatTimeline } from "@/components/ask-miko-chat-timeline";
 
 type Message = { messageId: string; messageRole: "visitor" | "ask_miko"; messageText: string; createdAt: string };
 type Teaser = { contractVersion: "ask-miko-teaser-view.v1"; conversationId: string | null; messages: Message[]; exchangeCount: number; teaserExchangeLimit: number; retentionExpiresAt: string | null; retryMessageId?: string; errorCode?: string };
@@ -72,12 +73,7 @@ export function AskMikoHomepageTeaser() {
       <div className="marketing-ask-miko-notice"><strong>Sebelum mulai</strong><p>Pesanmu akan dikirim ke penyedia AI dan disimpan selama satu tahun untuk peninjauan kualitas. Jangan masukkan nama, alamat, nomor telepon, atau informasi pribadi lainnya.</p></div>
       <div className="marketing-ask-miko-count" aria-label={`Sudah memakai ${teaser.exchangeCount} dari ${teaser.teaserExchangeLimit} kesempatan`} aria-live="polite">Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit}</div>
       {loading && <p className="marketing-ask-miko-status" role="status">Memuat percakapan Ask Miko…</p>}
-      <div className="marketing-ask-miko-messages" role="log" aria-label="Percakapan Ask Miko" aria-live="polite" aria-relevant="additions text">
-        {!loading && teaser.messages.length === 0 && <article className="marketing-ask-miko-message ask_miko"><strong>Miko</strong><p>Halo, aku Miko. Aku bisa bantu kamu memahami TOEFL ITP Level 1—Grammar/Structure, Reading, Listening, kosakata, dan cara menalar soal. Kirim pertanyaan atau bagian soal yang ingin kamu pahami; kita telusuri bersama.</p></article>}
-        {teaser.messages.map((message) => <article key={message.messageId} className={`marketing-ask-miko-message ${message.messageRole}`}><strong>{message.messageRole === "visitor" ? "Kamu" : "Miko"}</strong><p>{message.messageText}</p>{message.messageRole === "visitor" && teaser.retryMessageId === message.messageId && <button type="button" className="marketing-ask-miko-retry" disabled={busy} onClick={() => void send(true, message.messageText)}>{busy ? "Miko sedang mengetik…" : "Coba Miko lagi"}</button>}</article>)}
-        {optimisticMessage && <article className="marketing-ask-miko-message visitor" aria-label="Pesanmu"><strong>Kamu</strong><p>{optimisticMessage}</p></article>}
-      </div>
-      {busy && <p className="marketing-ask-miko-thinking" role="status"><span aria-hidden="true" className="marketing-ask-miko-typing-dots"><i /><i /><i /></span><span>Miko sedang mengetik…</span></p>}
+      <AskMikoChatTimeline messages={[...(!loading && teaser.messages.length === 0 ? [{ messageId: "homepage-welcome", messageRole: "ask_miko" as const, messageText: "Halo, aku Miko. Aku bisa bantu kamu memahami TOEFL ITP Level 1—Grammar/Structure, Reading, Listening, kosakata, dan cara menalar soal. Kirim pertanyaan atau bagian soal yang ingin kamu pahami; kita telusuri bersama." }] : []), ...teaser.messages.map(({ messageId, messageRole, messageText }) => ({ messageId, messageRole: messageRole as "visitor" | "ask_miko", messageText })), ...(optimisticMessage ? [{ messageId: "optimistic-visitor", messageRole: "visitor" as const, messageText: optimisticMessage }] : [])]} labels={{ visitor: "Kamu", learner: "Kamu", teacher: "Pengajar", ask_miko: "Miko" }} locale="id" pendingKind={busy ? "miko" : undefined} retryMessageId={teaser.retryMessageId} retryLabel="Coba Miko lagi" retryBusyLabel="Miko lagi berpikir…" onRetry={() => void send(true, teaser.messages.find((message) => message.messageId === teaser.retryMessageId)?.messageText)} busy={busy} ariaLabel="Percakapan Ask Miko" className="marketing-ask-miko-messages" />
       {!limitReached ? <>
         <label className="marketing-ask-miko-label">Tulis pertanyaan<textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={4000} rows={3} placeholder="Contoh: How do I identify the main idea in a reading passage?" disabled={loading || busy || Boolean(teaser.retryMessageId)} /></label>
         <small className="marketing-ask-miko-text-only">Teks saja · Kamu boleh menempelkan soal atau kutipan</small>

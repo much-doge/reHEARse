@@ -4,6 +4,7 @@ import { SessionNotice } from "@/components/session-notice";
 
 import "./globals.css";
 import "./marketing.css";
+import "@/components/ask-miko-chat.css";
 
 export const metadata: Metadata = {
   title: "reHEARse",

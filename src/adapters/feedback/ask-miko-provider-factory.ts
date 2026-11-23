@@ -5,7 +5,7 @@ export function createAskMikoProvider(environment: NodeJS.ProcessEnv = process.e
   const apiKey = environment.OPENAI_API_KEY?.trim();
   const model = environment.OPENAI_MODEL?.trim();
   if (!apiKey || !model) throw new Error("OPENAI_API_KEY and OPENAI_MODEL are required when FEEDBACK_PROVIDER=openai");
-  const timeoutMs = positiveInteger(environment.OPENAI_TIMEOUT_MS, 30_000, 300_000);
+  const timeoutMs = positiveInteger(environment.ASK_MIKO_TIMEOUT_MS, 90_000, 300_000);
   const effort = (environment.OPENAI_REASONING_EFFORT ?? "medium").trim().toLowerCase();
   if (effort && !["none", "minimal", "low", "medium", "high"].includes(effort)) throw new Error("Invalid OPENAI_REASONING_EFFORT");
   return new OpenAIAskMikoProvider({ apiKey, model, apiUrl: environment.OPENAI_API_URL?.trim() || undefined, timeoutMs, reasoningEffort: effort as "none" | "minimal" | "low" | "medium" | "high" | undefined });

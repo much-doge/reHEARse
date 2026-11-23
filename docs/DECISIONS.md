@@ -1136,3 +1136,51 @@ The Test Center prompt contract increments to
 eligibility, shared learner/teacher conversation access, teacher reply
 behavior, persistence duration, or the separation from homepage teaser
 retention and exchange limits.
+
+## D064 — Lively shared Ask Miko chat and 90-second response window (LFL-151)
+
+Status: accepted; source implementation authorized. Deployment is separate.
+
+Ask Miko uses a dedicated `ASK_MIKO_TIMEOUT_MS` setting with a default of
+90,000 milliseconds, independently of the general OpenAI timeout. While Miko
+responds, all Ask Miko surfaces show an animated, accessible chat progress
+bubble whose warm, characterful phrase changes at elapsed-time milestones.
+The phrases describe the experience rather than claiming access to provider
+internals or tools. Homepage progress copy is Indonesian; Test Center controls
+and progress copy are English while the existing Miko lesson-language and
+verbatim English source rules remain in force. Teacher reply saves use the
+shared animated bubble treatment with copy that accurately describes sending
+the teacher's note.
+
+Homepage teaser, learner item thread, and teacher item thread use the same
+reusable chat timeline, role-aligned message bubbles, progress treatment,
+responsive behavior, and motion/accessibility rules. Their headers, labels,
+authorization, language, and endpoint-specific retry behavior may differ.
+This does not change provider payloads, conversation storage, answer-key
+protection, roles, eligibility, exchange caps, or retention. Cloudflare and
+other provider timeouts remain unchanged.
+
+## D065 — Labelled score estimates for missing Test Center conversions (LFL-152)
+
+Status: accepted; source implementation authorized. Deployment is separate.
+
+Source-backed Test Center score conversions remain authoritative. When a
+registered package has no conversion for a supported raw score, its descriptor
+may explicitly opt into the Volume 1 Practice Test A crosswalk as a fallback.
+The learner and teacher surfaces must identify fallback values as estimates and
+name the crosswalk; they must not present them as source-backed, official TOEFL
+scores, or placement judgments.
+
+This supersedes only D052's instruction to leave Exercise Package 1 converted
+scores unavailable. It does not change D052's historical key provenance or the
+immutability of package/attempt evidence. Historical stored result JSON and
+pinned package hashes remain unchanged; missing ranges may be projected from
+stored raw counts at read time. New results record whether each conversion is
+source-backed or estimated. A full total is estimated when any contributing
+section is estimated. A section-only form may show its section estimate but
+does not invent a three-section total.
+
+Every future registered package must explicitly declare its fallback policy,
+and automated package acceptance must cover every integer raw score in each
+supported section. A nonstandard package that is incompatible with the
+canonical 50/40/50 crosswalk requires its own reviewed scoring policy.

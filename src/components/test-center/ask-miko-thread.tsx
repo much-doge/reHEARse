@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AskMikoChatTimeline, type AskMikoChatMessage } from "@/components/ask-miko-chat-timeline";
 
 type AskMikoVisibleMessage = { messageId: string; clientMessageId?: string; messageRole: "learner" | "teacher" | "ask_miko"; messageText: string; createdAt: string };
 type Conversation = { conversationId: string | null; packageVersion: number; messages: AskMikoVisibleMessage[]; retryMessageId?: string; errorCode?: string };
 
-const authorLabels = { learner: "You", teacher: "Your teacher", ask_miko: "Miko" } as const;
+const authorLabels = { learner: "You", visitor: "You", teacher: "Your teacher", ask_miko: "Miko" } as const;
 
 function resizeComposer(element: HTMLTextAreaElement | null) {
   if (!element) return;
@@ -113,11 +114,12 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
     }
   }
 
+  const visibleMessages: AskMikoChatMessage[] = [...(conversation?.messages ?? []).map(({ messageId, messageRole, messageText }) => ({ messageId, messageRole, messageText })), ...(optimisticMessage ? [{ messageId: "optimistic-learner", messageRole: "learner" as const, messageText: optimisticMessage }] : [])];
   return <section className="ptd-ask-miko" aria-label="Ask Miko question tutor" aria-busy={busy || loadingConversation}>
     {!opened ? <button className="ptd-secondary" type="button" onClick={() => { setNotice(""); setConversation(null); stickToLatestRef.current = true; setOpened(true); }}>Ask Miko</button> : <>
       <div className="ptd-ask-miko-heading"><div><h3>Ask Miko</h3><p>This conversation is saved with your attempt and visible to your assigned teacher. Please do not include personal information.</p></div><button className="ptd-secondary" type="button" onClick={() => setOpened(false)}>Close</button></div>
       {loadingConversation && <p className="ptd-ask-miko-loading" role="status">Loading your saved conversation…</p>}
-      <div className="ptd-ask-miko-messages" ref={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} role="log" tabIndex={0} aria-label="Conversation messages" aria-live="polite" aria-relevant="additions">{conversation?.messages.map((item) => <article className={`ptd-ask-miko-message ${item.messageRole}`} key={item.messageId}><strong>{authorLabels[item.messageRole]}</strong><p>{item.messageText}</p>{item.messageRole === "learner" && conversation.retryMessageId === item.messageId && <button className="ptd-ask-miko-retry" type="button" disabled={busy} onClick={() => void send(true)}>{busy ? "Retrying…" : "Retry Miko’s reply"}</button>}</article>)}{optimisticMessage && <article className="ptd-ask-miko-message learner" aria-label="Your message"><strong>You</strong><p>{optimisticMessage}</p></article>}{!conversation?.messages.length && !optimisticMessage && conversation && <p className="ptd-ask-miko-empty">Ask your first question about the reasoning or concept. Your teacher can see this conversation.</p>}{busy && <article className="ptd-ask-miko-message ask_miko ptd-ask-miko-typing" role="status" aria-label="Miko is typing"><strong>Miko</strong><p><span className="ptd-ask-miko-typing-dots" aria-hidden="true"><i /><i /><i /></span><span className="ptd-ask-miko-sr-only">Miko is typing…</span></p></article>}</div>
+      <AskMikoChatTimeline messages={visibleMessages} labels={authorLabels} locale="en" pendingKind={busy ? "miko" : undefined} emptyMessage="Ask your first question about the reasoning or concept. Your teacher can see this conversation." retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…" onRetry={() => void send(true)} busy={busy} containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Conversation messages" className="ptd-ask-miko-messages" />
       <div className="ptd-ask-miko-composer"><label className="ptd-ask-miko-label"><span>Ask about the reasoning or concept <small>Enter for a new line · Shift+Enter to send</small></span><textarea ref={composerRef} value={draft} onChange={(event) => { setDraft(event.target.value); resizeComposer(event.currentTarget); }} onKeyDown={handleComposerKeyDown} aria-keyshortcuts="Shift+Enter" maxLength={4000} rows={1} disabled={loadingConversation || busy || Boolean(clientMessageId) || !!conversation?.retryMessageId} /></label>
       {conversation?.retryMessageId ? <span className="ptd-ask-miko-retry-guidance">Use the retry action beneath your saved message.</span> : <button className="ptd-primary" type="button" disabled={loadingConversation || busy || !draft.trim()} onClick={() => void send()}>{busy ? "Miko is thinking…" : clientMessageId ? "Retry same message" : "Send"}</button>}
       </div>

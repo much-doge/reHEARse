@@ -232,3 +232,16 @@ as **Miko**. The current CSS hooks remain surface-scoped:
 `ptd-ask-miko-*` for the learner review surface and
 `ptc-ask-miko-shared-*` for the teacher shared surface. Enter inserts a newline;
 Shift+Enter submits a message.
+
+## Shared chat and waiting presentation (LFL-151)
+
+Use `AskMikoChatTimeline` for the shared cross-surface message list and
+`AskMikoChatMessage` for normalized visible turns. A timeline message uses
+`messageId`, `messageRole` (`learner`, `visitor`, `teacher`, or `ask_miko`),
+and `messageText`; callers retain surface-specific contracts and labels.
+Use `pendingKind` (`miko` or `teacher`) to choose truthful progress language,
+and `locale` (`en` or `id`) for the surface's interface language. The staged
+copy is elapsed-time UX, not provider progress. `ASK_MIKO_TIMEOUT_MS` controls
+only the Ask Miko provider adapter, defaults to `90000`, and is independent of
+`OPENAI_TIMEOUT_MS` used by general feedback and Clippy providers. Set its
+documented maximum to `300000`.

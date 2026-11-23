@@ -12,9 +12,39 @@ const request: AskMikoProviderRequest = {
   conversationHistory: [],
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("createAskMikoProvider runtime defaults", () => {
+  it("defaults Ask Miko to a 90-second request timeout independently of general feedback", async () => {
+    vi.useFakeTimers();
+    const fetchImplementation = vi.fn((_input: string | URL | Request, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+    }));
+    vi.stubGlobal("fetch", fetchImplementation);
+    const provider = createAskMikoProvider({ NODE_ENV: "test", FEEDBACK_PROVIDER: "openai", OPENAI_API_KEY: "test-key", OPENAI_MODEL: "gpt-5-nano", OPENAI_TIMEOUT_MS: "30000" });
+    const pending = expect(provider.answer(request)).rejects.toMatchObject({ safeCode: "provider_timeout" });
+    await vi.advanceTimersByTimeAsync(89_999);
+    expect(fetchImplementation).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(1);
+    await pending;
+    expect(fetchImplementation).toHaveBeenCalledOnce();
+  });
+
+  it("honors the Ask Miko timeout override and rejects values above its bound", async () => {
+    vi.useFakeTimers();
+    const fetchImplementation = vi.fn((_input: string | URL | Request, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+    }));
+    vi.stubGlobal("fetch", fetchImplementation);
+    const provider = createAskMikoProvider({ NODE_ENV: "test", FEEDBACK_PROVIDER: "openai", OPENAI_API_KEY: "test-key", OPENAI_MODEL: "gpt-5-nano", OPENAI_TIMEOUT_MS: "30000", ASK_MIKO_TIMEOUT_MS: "60000" });
+    const pending = expect(provider.answer(request)).rejects.toMatchObject({ safeCode: "provider_timeout" });
+    await vi.advanceTimersByTimeAsync(59_999);
+    expect(fetchImplementation).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(1);
+    await pending;
+    expect(() => createAskMikoProvider({ NODE_ENV: "test", FEEDBACK_PROVIDER: "openai", OPENAI_API_KEY: "test-key", OPENAI_MODEL: "gpt-5-nano", ASK_MIKO_TIMEOUT_MS: "300001" })).toThrow("Invalid Ask Miko provider limit");
+  });
+
   it("sends medium reasoning without an app-defined output-token ceiling", async () => {
     const fetchImplementation = vi.fn(async (_input: string | URL | Request, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body));

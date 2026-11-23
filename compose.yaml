@@ -14,6 +14,7 @@ services:
       OPENAI_API_URL: ${OPENAI_API_URL:-https://api.openai.com/v1/responses}
       OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-medium}
       OPENAI_TIMEOUT_MS: ${OPENAI_TIMEOUT_MS:-60000}
+      ASK_MIKO_TIMEOUT_MS: ${ASK_MIKO_TIMEOUT_MS:-90000}
       OPENAI_MAX_OUTPUT_TOKENS: ${OPENAI_MAX_OUTPUT_TOKENS:-4000}
       SESSION_SECRET: ${SESSION_SECRET:-local-development-secret-change-before-deploying}
       SESSION_COOKIE_SECURE: "false"
