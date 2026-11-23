@@ -133,6 +133,20 @@ Observed source: UI copy currently uses “Ask Miko is preparing an explanation�
 and “Ask Miko sedang menyiapkan penjelasan”. The provider prompt requests
 natural prose but does not explicitly prohibit exposing scaffold names.
 
+The owner further requires the narrative flow itself to be pedagogic, like a
+good teacher. Smooth wording alone does not satisfy that requirement.
+
+Current decision frontier (proposals awaiting owner answers):
+
+1. Develop visible reasoning from a familiar communicative situation through
+   the exact English clue, its significance, and application, allowing enough
+   space to connect the steps instead of only naming a rule.
+2. Make follow-ups cumulative: a short agreement such as “boleh” continues the
+   specific offered example or next step rather than restarting the lesson.
+3. Explain enough to help immediately, then invite one focused noticing or
+   application step when useful, rather than requiring a chain of answers
+   before giving help.
+
 No implementation or deployment is included in this design-record change.
 
 ## Goal
