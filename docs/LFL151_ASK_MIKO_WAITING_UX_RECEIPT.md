@@ -61,7 +61,9 @@ plausible cause, not a proven diagnosis of that individual request.
 - `corepack pnpm run typecheck` — passed.
 - Focused Ask Miko provider factory and chat phrase tests — 6 passed,
   including timeout default/override/maximum-bound rejection and staged copy.
-- `corepack pnpm run test` — 66 files, 283 tests passed.
+- Clean source snapshot for `d8bb81c`: ESLint, TypeScript, and all 66 test
+  files / 277 tests passed. The broader shared-workspace run also passed
+  (283 tests, including a concurrent Test Center score-conversion change).
 - `corepack pnpm run build` — passed with Next.js 16.3.4.
 - Development Compose configuration validation — passed.
 - Production Compose config could not be validated locally because the
