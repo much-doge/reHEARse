@@ -37,9 +37,9 @@ describe("Ask Miko learner reply boundary", () => {
     });
   });
 
-  it("fails closed on malformed or oversized provider output", () => {
+  it("fails closed on malformed provider output and accepts long replies", () => {
     expect(() => validateAskMikoReply({ contractVersion: "other.v1", replyText: "hint" })).toThrowError(AskMikoProviderError);
     expect(() => validateAskMikoReply({ contractVersion: "ask-miko-provider-reply.v1", replyText: "   " })).toThrowError(AskMikoProviderError);
-    expect(() => validateAskMikoReply({ contractVersion: "ask-miko-provider-reply.v1", replyText: "x".repeat(6001) })).toThrowError(AskMikoProviderError);
+    expect(validateAskMikoReply({ contractVersion: "ask-miko-provider-reply.v1", replyText: "x".repeat(6001) }).replyText).toHaveLength(6001);
   });
 });

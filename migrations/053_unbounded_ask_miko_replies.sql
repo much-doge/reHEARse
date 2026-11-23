@@ -1,0 +1,5 @@
+ALTER TABLE ask_miko_conversation_message
+  DROP CONSTRAINT ask_miko_conversation_message_message_text_check;
+
+ALTER TABLE ask_miko_teaser_message
+  DROP CONSTRAINT ask_miko_teaser_message_message_text_check;

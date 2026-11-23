@@ -7,7 +7,7 @@ const testCenterRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "test_center_question_review",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-test-center.2026-11-22.v5",
+  promptVersion: "ask-miko-test-center.2026-11-23.v6",
   messageText: "Can you help me reason through this?",
   conversationHistory: [{ messageRole: "teacher", messageText: "Look at the word after were." }],
   questionContext: {
@@ -33,14 +33,14 @@ describe("OpenAIAskMikoProvider", () => {
       const request = JSON.parse(requestText);
       expect(body.store).toBe(false);
       expect(body.text.format.strict).toBe(true);
-      expect(body.input[0].content).toContain("speaking directly to one TOEFL ITP Level 1 learner");
-      expect(body.input[0].content).toContain("Never give advice to a teacher");
-      expect(body.input[0].content).toContain("consider them when helping the learner");
+      expect(body.input[0].content).toContain("speaking directly to a learner who is reviewing one missed TOEFL ITP Level 1 question");
+      expect(body.input[0].content).toContain("including any teacher guidance");
       expect(body.input[0].content).toContain("context_summary");
-      expect(body.input[0].content).toContain("Never repeat the exact correct option text anywhere in the reply");
-      expect(body.input[0].content).toContain("begin with a concise frame explaining what the relevant language concept does");
-      expect(body.input[0].content).toContain("natural, connected Bahasa Indonesia with clear transitions");
-      expect(body.input[0].content).toContain("quote only the shortest sufficient original-English excerpt");
+      expect(body.input[0].content).toContain("never identify its letter or reproduce the exact keyed option text");
+      expect(body.input[0].content).toContain("there is no required opening, sequence, heading, quotation length, or response length");
+      expect(body.input[0].content).toContain("Speak naturally in Bahasa Indonesia as the medium of instruction");
+      expect(body).not.toHaveProperty("max_output_tokens");
+      expect(body.text).not.toHaveProperty("verbosity");
       expect(request.questionContext.questionText).toBe("The students were please with the result.");
       expect(request.questionContext.underlinedTextByOption).toEqual({ A: "The students", B: "were", C: "please", D: "with the result" });
       expect(request.conversationHistory).toEqual([{ messageRole: "teacher", messageText: "Look at the word after were." }]);

@@ -24,6 +24,40 @@ review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
+## AM-06: Flexible Test Center Miko narration and responsive wait state
+
+**Work ID:** LFL-150. **Decision:** D063. **Status:** Approved for
+implementation by the owner's request on 2026-11-23.
+
+**Outcome:** Let Miko choose a natural teaching approach in Test Center item
+threads, without fixed response order or stylistic formulas. Show the
+submitted learner turn immediately and provide an animated typing state while
+the provider responds. Remove application-defined generated-output token and
+character ceilings from Ask Miko in both homepage and Test Center contexts.
+
+**Must preserve:** D054's no-key invariant and server guard; Bahasa Indonesia
+instruction; verbatim English source text; teacher guidance in conversation
+context; complete saved thread; ownership and assigned-teacher authorization;
+the user's input and provider-context bounds; provider timeout; validated
+reply shape; `store: false`; and content-free operational logs.
+
+**Acceptance evidence:**
+
+- The prompt permits Miko to choose direct explanation, context, examples,
+  clues, questions, or another useful approach without forced headings/order.
+- Existing key-leak canaries still reject the keyed letter and exact option;
+  ordinary explanation remains allowed.
+- Ask Miko provider requests omit `max_output_tokens`, and long replies are not
+  rejected by an app output length ceiling or either persisted message constraint.
+- The learner's turn appears during the request; accessible animated typing
+  ends on success or failure; a saved failed turn can be retried without
+  duplication.
+- Provider error logs contain only a safe category, with no message text,
+  question context, key, attempt or learner identifier.
+- Update prompt version, migration, tests, naming dictionary, and complete
+  identifier inventory together. Deployment and live learner journey remain
+  separate gates unless authorized.
+
 Parent spec: [LFL-128 Ask Miko plan](./LFL128_ASK_MIKO_PLAN.md)
 
 Canonical language and identifiers: [root glossary](../GLOSSARY.md),

@@ -6,10 +6,9 @@ export function createAskMikoProvider(environment: NodeJS.ProcessEnv = process.e
   const model = environment.OPENAI_MODEL?.trim();
   if (!apiKey || !model) throw new Error("OPENAI_API_KEY and OPENAI_MODEL are required when FEEDBACK_PROVIDER=openai");
   const timeoutMs = positiveInteger(environment.OPENAI_TIMEOUT_MS, 30_000, 300_000);
-  const maxOutputTokens = positiveInteger(environment.OPENAI_MAX_OUTPUT_TOKENS, 4_000, 8_000);
   const effort = (environment.OPENAI_REASONING_EFFORT ?? "medium").trim().toLowerCase();
   if (effort && !["none", "minimal", "low", "medium", "high"].includes(effort)) throw new Error("Invalid OPENAI_REASONING_EFFORT");
-  return new OpenAIAskMikoProvider({ apiKey, model, apiUrl: environment.OPENAI_API_URL?.trim() || undefined, timeoutMs, maxOutputTokens: Math.min(maxOutputTokens, 4_000), reasoningEffort: effort as "none" | "minimal" | "low" | "medium" | "high" | undefined });
+  return new OpenAIAskMikoProvider({ apiKey, model, apiUrl: environment.OPENAI_API_URL?.trim() || undefined, timeoutMs, reasoningEffort: effort as "none" | "minimal" | "low" | "medium" | "high" | undefined });
 }
 
 function positiveInteger(value: string | undefined, fallback: number, maximum: number) {

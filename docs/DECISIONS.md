@@ -940,14 +940,16 @@ event.
 
 ## D057 — Ask Miko reasoning and output-budget trial (LFL-144)
 
-Status: approved trial deployed; owner review pending.
+Status: trial deployed; output-budget portion superseded by D063.
 
 The owner approved a bounded production trial on 2026-11-22: keep the deployed
 `gpt-5-nano` model, set `OPENAI_REASONING_EFFORT=medium`, and set
 `OPENAI_MAX_OUTPUT_TOKENS=4000` for both the homepage teaser and Test Center
-tutor. These two contexts share the current provider configuration. Keep the
-80,000-byte provider-request bound and 4,000-character visitor-message bound
-unchanged. Do not treat this trial as a final model-selection decision.
+tutor. D063 removes the application-defined output-token limit from Ask Miko;
+the `OPENAI_MAX_OUTPUT_TOKENS` setting remains available to other provider
+adapters. The 80,000-byte provider-request bound and 4,000-character visitor-
+message bound remain. Do not treat the model trial as a final model-selection
+decision.
 
 The prior `minimal` reasoning and 1,200-token cap were observed in PCT128; no
 reason for those values was found in the available decision records. The
@@ -1102,3 +1104,35 @@ The homepage prompt contract increments to
 `ask-miko-homepage.2026-11-23.v4`. The static welcome, Indonesian instruction,
 English source preservation, privacy notice, three-exchange cap, one-year
 transcript retention, and provider storage setting remain in force.
+
+## D063 — Flexible Test Center Miko and live generation feedback (LFL-150)
+
+Status: accepted by the owner for implementation.
+
+Miko may choose a natural response style and teaching approach for Test Center
+threads. Remove the forced concept-first sequence, required transitions,
+prescribed quotation length, and other stylistic prompt formulas. Keep Bahasa
+Indonesia as the medium of instruction and preserve quoted English source
+material. Miko may answer the learner directly about the concept, but must
+never identify the keyed letter or reproduce the exact keyed option. The
+server-side answer-key guard remains authoritative.
+
+Do not send an app-defined output-token ceiling or output-character ceiling to
+the provider or impose one when validating or storing Miko's reply. Provider
+and model limits still apply. Keep user-input validation, the configured
+provider timeout, bounded provider context and continuity handling, strict
+reply-contract validation, non-stored provider requests, access checks, and
+answer-key protection.
+
+While a Test Center request is pending, show the learner's submitted message
+immediately and show an animated, accessible typing indicator in the
+conversation. Use the homepage's visual language and keep retry guidance next
+to the saved learner turn. Operational failure logs may include a safe error
+category only; never include prompt, item, answer-key, transcript, or chat
+content, learner or attempt identifiers, or provider payloads.
+
+The Test Center prompt contract increments to
+`ask-miko-test-center.2026-11-23.v6`. This decision does not change question
+eligibility, shared learner/teacher conversation access, teacher reply
+behavior, persistence duration, or the separation from homepage teaser
+retention and exchange limits.

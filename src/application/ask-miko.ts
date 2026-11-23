@@ -24,7 +24,7 @@ type AskMikoProviderRequestBase = {
 };
 export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
   contextKind: "test_center_question_review";
-  promptVersion: "ask-miko-test-center.2026-11-22.v5";
+  promptVersion: "ask-miko-test-center.2026-11-23.v6";
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
@@ -56,7 +56,7 @@ export function validateAskMikoReply(value: unknown): AskMikoProviderReply {
   if (object.contractVersion !== "ask-miko-provider-reply.v1" || typeof object.replyText !== "string")
     throw new AskMikoProviderError("Invalid Ask Miko reply", "provider_schema_invalid");
   const replyText = object.replyText.trim();
-  if (!replyText || replyText.length > 6000) throw new AskMikoProviderError("Invalid Ask Miko reply length", "provider_schema_invalid");
+  if (!replyText) throw new AskMikoProviderError("Empty Ask Miko reply", "provider_schema_invalid");
   return { contractVersion: "ask-miko-provider-reply.v1", replyText };
 }
 

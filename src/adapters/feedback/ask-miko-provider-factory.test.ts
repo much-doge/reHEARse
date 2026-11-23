@@ -15,12 +15,12 @@ const request: AskMikoProviderRequest = {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("createAskMikoProvider runtime defaults", () => {
-  it("sends medium reasoning and the 4,000-token cap while retaining the app hard limit", async () => {
+  it("sends medium reasoning without an app-defined output-token ceiling", async () => {
     const fetchImplementation = vi.fn(async (_input: string | URL | Request, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body));
       expect(body.model).toBe("gpt-5-nano");
       expect(body.reasoning).toEqual({ effort: "medium" });
-      expect(body.max_output_tokens).toBe(4_000);
+      expect(body).not.toHaveProperty("max_output_tokens");
       return new Response(JSON.stringify({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Look at how the ideas connect." }) }] }] }), { status: 200 });
     });
     vi.stubGlobal("fetch", fetchImplementation);
@@ -29,10 +29,10 @@ describe("createAskMikoProvider runtime defaults", () => {
     await expect(provider.answer(request)).resolves.toMatchObject({ replyText: "Look at how the ideas connect." });
   });
 
-  it("clamps a larger configured output budget to 4,000 tokens", async () => {
+  it("ignores the legacy output-token setting", async () => {
     const fetchImplementation = vi.fn(async (_input: string | URL | Request, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body));
-      expect(body.max_output_tokens).toBe(4_000);
+      expect(body).not.toHaveProperty("max_output_tokens");
       return new Response(JSON.stringify({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Check the relationship between the clauses." }) }] }] }), { status: 200 });
     });
     vi.stubGlobal("fetch", fetchImplementation);

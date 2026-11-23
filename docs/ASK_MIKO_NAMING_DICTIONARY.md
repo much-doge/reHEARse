@@ -68,6 +68,7 @@ contract mappings and intentional legacy aliases.
 | Provider adapter | `OpenAIAskMikoProvider` | OpenAI Responses implementation of the provider-neutral `AskMikoProvider` port |
 | Provider factory | `createAskMikoProvider` | Reads existing `FEEDBACK_PROVIDER` and `OPENAI_*` configuration; adds no Ask Miko-specific provider settings |
 | Test Center reply safety check | `replyGivesKey` | Rejects Test Center replies that name the keyed letter or reproduce keyed option text; it does not define homepage teaser policy |
+| Ask Miko failure log event | `ask_miko_generation_failed` | Content-free operational event with only context kind and allowlisted failure category |
 | Effective review source | `reviewAttemptIdForQuestion` | Uses the completed teacher-reset attempt that supplied a displayed effective result; otherwise uses the current attempt |
 
 ## Contract names
@@ -162,11 +163,15 @@ and examples. D060 adds provider-only `context_summary` handling, so the Test
 Center prompt becomes `ask-miko-test-center.2026-11-22.v5`. D059 first
 established Test Center v3; LFL-145's canary review led to v4. The Test Center
 prompt moved to v2 when explicit underline-to-option grounding was added before
-its first provider use.
+its first provider use. D063 establishes
+`ask-miko-test-center.2026-11-23.v6` for adaptive, natural Test Center
+narration while retaining the no-key rule and removing app-defined generated
+output token and character ceilings. Previous prompt versions remain valid
+historical provenance for saved messages.
 Increment `vN` when prompt behavior changes materially. D062 supersedes the
 homepage behavior of D059 and establishes
 `ask-miko-homepage.2026-11-23.v4` for TOEFL-first flexible answers and adaptive
-teaching. Test Center remains at its current v5 contract.
+teaching. D063 supersedes Test Center v5 behavior.
 
 ## Existing names and compatibility mappings
 
