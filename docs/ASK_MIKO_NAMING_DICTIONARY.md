@@ -245,6 +245,14 @@ Shift+Enter submits a message.
 
 ## Shared chat and waiting presentation (LFL-151)
 
+### Witty turn rotation (LFL-158)
+
+| Meaning | Canonical identifier | Notes |
+| --- | --- | --- |
+| Zero-based count selecting the current waiting-message set | `progressTurnIndex` | Derived from visible initiating learner/visitor or teacher turns; it is presentation state, not persisted conversation metadata. |
+| Helper argument selecting a waiting-message set | `turnIndex` | Fourth argument of `askMikoProgressPhrase`; defaults to zero for compatibility. |
+| Character-driven Miko wait-message pool | `phrases[locale].miko` | Contains at least fifteen reachable lines in both `en` and `id`; phrases are playful character copy, not provider telemetry. |
+
 Use `AskMikoChatTimeline` for the shared cross-surface message list and
 `AskMikoChatMessage` for normalized visible turns. A timeline message uses
 `messageId`, `messageRole` (`learner`, `visitor`, `teacher`, or `ask_miko`),

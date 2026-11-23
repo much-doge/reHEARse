@@ -24,6 +24,26 @@ review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
+## AM-12: Rotate Miko's witty waiting voice
+
+**Work ID:** LFL-158. **Decision:** D069. **Status:** Source complete; deployment and human timing/voice review remain pending.
+
+**Outcome:** Give Miko at least fifteen distinct waiting messages per interface
+language and rotate the four staged messages across successive generated-reply
+turns on the homepage and in learner review.
+
+**Must preserve:** the shared chat timeline across homepage, learner, and
+teacher views; truthful teacher-save copy; elapsed-time staging; accessibility
+and reduced-motion behavior; optimistic message visibility; retry behavior;
+the 90-second timeout; and all provider, authorization, persistence, and
+retention boundaries.
+
+**Acceptance evidence:** at least fifteen English and fifteen Indonesian Miko
+lines are reachable; consecutive turns begin with different lines; the four
+elapsed-time phases remain deterministic; teacher progress remains teacher
+copy; focused tests, full project checks, naming inventory, diff check, and
+review pass.
+
 ## AM-09: Narrow Test Center Miko's answer-key guard
 
 **Work ID:** LFL-154. **Decision:** D066. **Status:** Superseded by LFL-155

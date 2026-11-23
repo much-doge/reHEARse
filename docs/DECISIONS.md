@@ -1253,3 +1253,22 @@ session. The old transcript remains in the archive, and the fresh chat starts
 empty. The owner confirmed this behavior on 2026-11-24. This decision applies
 only to the public homepage teaser; Test Center Miko limits and policies are
 unchanged.
+
+## D069 — Witty rotating Miko waiting voice (LFL-158)
+
+Status: accepted by the owner for implementation on 2026-11-24.
+
+Miko's generated-reply wait state uses at least fifteen distinct messages in
+each interface language. The lines may be conspicuously playful and fictional:
+Miko may cook, take a tiny vacation, negotiate with punctuation, or doomscroll
+imaginary dictionaries. They are character copy, not a report of provider
+internals. Do not claim a real source retrieval, book review, or other factual
+operation that the application did not perform.
+
+Keep the four elapsed-time stages established by D064, but rotate the starting
+set across successive learner or visitor turns instead of restarting with the
+same four lines. The homepage uses Indonesian and Test Center uses English.
+Teacher-save progress remains actor-accurate teacher copy because that action
+does not invoke Miko. Preserve the shared timeline, polite live-region status,
+visible optimistic message, reduced-motion treatment, 90-second timeout, retry
+behavior, and all provider, access, persistence, and retention boundaries.
