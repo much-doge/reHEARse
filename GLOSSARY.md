@@ -29,9 +29,10 @@ ITP Level 1 help.
 **Scope redirect**: A brief Ask Miko response to an unrelated request that
 restates its supported learning scope and invites a related question.
 
-**Scaffolded explanation**: A learner-facing explanation that begins with the
-concept's wider role, then connects it to relevant source evidence and
-reasoning in manageable steps, with depth matched to the topic's complexity.
+**Scaffolded explanation**: A learner-facing explanation that connects a
+concept to relevant source evidence and reasoning in manageable steps, with
+depth matched to the topic's complexity. It may begin with the concept's wider
+role or with a direct answer, depending on what the learner asks.
 
 **Ask Miko conversation**: An ordered, saved interaction associated with one
 homepage teaser session or one completed Test Center question.

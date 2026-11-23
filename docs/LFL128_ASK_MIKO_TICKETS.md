@@ -26,8 +26,8 @@ acceptance gates.
 
 ## AM-09: Narrow Test Center Miko's answer-key guard
 
-**Work ID:** LFL-154. **Decision:** D066. **Status:** Source complete on
-2026-11-23; deployment is recorded separately in the LFL-154 receipt.
+**Work ID:** LFL-154. **Decision:** D066. **Status:** Superseded by LFL-155
+and D067 on 2026-11-23; see the LFL-155 receipt.
 
 **Outcome:** Let Miko quote and analyze all option language, including words
 from the keyed option, without discarding a pedagogically useful reply. Reject
@@ -53,6 +53,27 @@ and unchanged attempt/result data.
 - Focused tests, full lint/typecheck/tests/build, naming inventory, diff check,
   and code review pass. Deployment and authenticated learner retry are recorded
   as distinct evidence.
+
+## AM-10: Let Test Center Miko answer directly with full teaching
+
+**Work ID:** LFL-155. **Decision:** D067. **Status:** In progress.
+
+**Outcome:** When a learner asks for the answer during completed Test Center
+review, Miko may state the answer and keyed letter plainly, then explain the
+source evidence and reasoning in a substantial, pedagogical, narratively
+engaging way. Miko may also answer directly whenever that is the clearest
+response to the learner.
+
+**Must preserve:** no answer key in candidate-facing DTOs before permitted
+review; server-side authorization; source-grounded content; Bahasa Indonesia
+instruction with English source preserved; structured non-empty provider
+contract; no app-defined output ceiling; append-only saved turns, retry state,
+context bounds, timeout, `store: false`, and content-free logs.
+
+**Acceptance evidence:** explicit direct-answer output is persisted without a
+content censor; the provider prompt asks for an engaging explanation after a
+direct answer; malformed or empty provider envelopes remain rejected; full
+checks, inventory, review, and the authorized app-only release pass.
 
 ## AM-08: Open and align Ask Miko in student answer review
 

@@ -8,7 +8,7 @@ import { attemptMatchesAssignmentScope, completesAfterSection, listeningAudioCom
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "../application/diagnostic-effective-result";
 import { convertedTotalRange, projectMissingScoreConversions, resolvedSectionScore, type ScoreConversionEvidence, type ScoreConversionTable } from "../application/diagnostic-scoring";
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "../application/diagnostic-package";
-import { AskMikoProviderError, replyGivesKey, type AskMikoMessageRole, type AskMikoProvider, type AskMikoProviderTurn, type AskMikoQuestionContext } from "@/application/ask-miko";
+import { AskMikoProviderError, type AskMikoMessageRole, type AskMikoProvider, type AskMikoProviderTurn, type AskMikoQuestionContext } from "@/application/ask-miko";
 
 import { advancePlayback, initialPlayback, playbackAnswerAllowed, type PlaybackCommand, type PlaybackConfig, type PlaybackSession } from "../application/listening-session";
 
@@ -314,7 +314,7 @@ export async function askMikoLearnerTurn(
     contractVersion: "ask-miko-provider-request.v1" as const,
     contextKind: "test_center_question_review" as const,
     courseProfileId: "toefl_itp_level_1" as const,
-    promptVersion: "ask-miko-test-center.2026-11-23.v7" as const,
+    promptVersion: "ask-miko-test-center.2026-11-23.v8" as const,
     messageText,
     conversationHistory: history,
     questionContext,
@@ -322,7 +322,6 @@ export async function askMikoLearnerTurn(
   try {
     const activeProvider = typeof provider === "function" ? provider() : provider;
     const reply = await activeProvider.answer(request);
-    if (replyGivesKey(reply.replyText, questionContext)) throw new Error("unsafe_reply");
     const writer = await db.connect();
     try {
       await writer.query("BEGIN");
@@ -339,7 +338,7 @@ export async function askMikoLearnerTurn(
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-23.v7','openai',$4)`,
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-23.v8','openai',$4)`,
           [conversationId, sequence, reply.replyText, providerModel],
         );
       }
@@ -349,10 +348,10 @@ export async function askMikoLearnerTurn(
   } catch (error) {
     const safeCode = error instanceof AskMikoProviderError
       ? /^[a-z0-9_]+$/.test(error.safeCode) ? error.safeCode : "provider_error"
-      : error instanceof Error && error.message === "unsafe_reply" ? "unsafe_reply" : "ask_miko_internal_error";
+      : "ask_miko_internal_error";
     console.warn(JSON.stringify({ event: "ask_miko_generation_failed", contextKind: "test_center_question_review", code: safeCode }));
     const transcript = await loadAskMikoConversation(conversationId, packageVersion);
-    return { ...transcript, learnerMessageId, retryMessageId: learnerMessageId, errorCode: error instanceof Error && error.message === "unsafe_reply" ? "unsafe_reply" : "provider_unavailable" };
+    return { ...transcript, learnerMessageId, retryMessageId: learnerMessageId, errorCode: "provider_unavailable" };
   }
   const transcript = await loadAskMikoConversation(conversationId, packageVersion);
   return { ...transcript, learnerMessageId };

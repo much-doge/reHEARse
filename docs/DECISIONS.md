@@ -1187,7 +1187,7 @@ canonical 50/40/50 crosswalk requires its own reviewed scoring policy.
 
 ## D066 — Direct-disclosure boundary for Test Center Miko (LFL-154)
 
-Status: accepted by the owner for implementation on 2026-11-23.
+Status: superseded by D067 on 2026-11-23.
 
 Miko may freely quote, compare, transform, and explain every answer option and
 may use the keyed option's words naturally in a pedagogical explanation. This
@@ -1211,3 +1211,29 @@ application-defined output-token or output-character limit.
 
 The Test Center prompt contract increments to
 `ask-miko-test-center.2026-11-23.v7`.
+
+## D067 — Direct, pedagogically explained answers from Test Center Miko (LFL-155)
+
+Status: accepted by the owner for implementation on 2026-11-23.
+
+When a learner asks for the answer to a completed Test Center question, Miko
+may state the keyed letter and answer text directly. Miko should then give a
+substantial, pedagogical, narratively engaging explanation of the source
+evidence and reasoning, including why relevant alternatives do not fit. Do not
+replace a direct answer with a hint, and do not reject a reply because it names
+the key or uses its exact option text. Miko may also answer directly when that
+is the clearest way to address the learner's question.
+
+This supersedes D054, D063, and D066 only on withholding or censoring the keyed
+answer in completed learner review. The answer key remains server-resolved
+grounding and is not added to candidate-facing read DTOs or made available
+before the attempt's permitted review state. The provider reply remains
+versioned, structured, non-empty, and append-only. Preserve source fidelity,
+Bahasa Indonesia instruction, approved-resource link boundaries, access
+checks, `store: false`, bounded provider input, configured timeout, and
+content-free failure logs. Do not add an application-defined output-token or
+reply-length ceiling; ask for substantial explanation in the prompt without a
+fixed word count or required narrative template.
+
+The Test Center prompt contract increments to
+`ask-miko-test-center.2026-11-23.v8`.

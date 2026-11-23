@@ -24,7 +24,7 @@ type AskMikoProviderRequestBase = {
 };
 export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
   contextKind: "test_center_question_review";
-  promptVersion: "ask-miko-test-center.2026-11-23.v7";
+  promptVersion: "ask-miko-test-center.2026-11-23.v8";
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
@@ -58,45 +58,4 @@ export function validateAskMikoReply(value: unknown): AskMikoProviderReply {
   const replyText = object.replyText.trim();
   if (!replyText) throw new AskMikoProviderError("Empty Ask Miko reply", "provider_schema_invalid");
   return { contractVersion: "ask-miko-provider-reply.v1", replyText };
-}
-
-export function replyGivesKey(replyText: string, questionContext: AskMikoQuestionContext) {
-  const normalizedReply = normalizeAnswerText(replyText);
-  const letter = questionContext.correctOptionLetter;
-  const directLetterPatterns = [
-    new RegExp(`(?:jawaban(?: yang benar)?|jawabannya|pilihan|opsi|huruf|correct answer|answer|choice|option)\\s*(?:adalah|is|:)?\\s*${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:pilihan|opsi)\\s+yang\\s+benar\\s+(?:adalah|is)\\s+${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:the\\s+)?correct\\s+(?:choice|option)\\s+(?:is|:)?\\s*${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:choose|select|pick|mark|go with|pilih|tandai)\\s+(?:(?:option|choice|opsi|pilihan)\\s+)?${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:the\\s+)?(?:right|correct)\\s+(?:one|option|choice)\\s+(?:is|:)?\\s*${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:yang\\s+benar|jawaban\\s+yang\\s+tepat)\\s+(?:adalah|itu)?\\s*${letter}(?:\\b|$)`, "i"),
-    new RegExp(`(?:^|[.!?]\\s*)${letter}\\s*(?:adalah|is)\\s*(?:jawaban|the answer|correct)`, "i"),
-    new RegExp(`(?:^|[.!?]\\s*)${letter}\\s+(?:is|adalah)\\s+(?:the\\s+)?(?:correct\\s+)?(?:answer|option|choice)`, "i"),
-  ];
-  if (directLetterPatterns.some((pattern) => pattern.test(replyText))) return true;
-  const option = normalizeAnswerText(questionContext.correctOptionText);
-  if (!option) return false;
-  const directOptionStatements = [
-    `jawaban yang benar adalah ${option}`,
-    `jawaban yang tepat adalah ${option}`,
-    `jawabannya adalah ${option}`,
-    `jawabannya ${option}`,
-    `pilihan yang benar adalah ${option}`,
-    `opsi yang benar adalah ${option}`,
-    `the correct answer is ${option}`,
-    `the answer is ${option}`,
-    `the correct option is ${option}`,
-    `the correct choice is ${option}`,
-    `${option} adalah jawaban yang benar`,
-    `${option} adalah pilihan yang benar`,
-    `${option} is the correct answer`,
-    `${option} is the correct option`,
-  ];
-  if (directOptionStatements.some((statement) => normalizedReply.includes(statement))) return true;
-  const directSelectionPrefixes = ["pilih", "pilih opsi", "pilih pilihan", "tandai", "choose", "choose option", "choose choice", "select", "select option", "select choice", "pick", "pick option", "mark", "mark option", "go with"];
-  return directSelectionPrefixes.some((prefix) => normalizedReply.includes(`${prefix} ${option}`));
-}
-
-function normalizeAnswerText(value: string) {
-  return value.normalize("NFKC").toLocaleLowerCase("en").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
