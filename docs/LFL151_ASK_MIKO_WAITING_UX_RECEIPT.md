@@ -1,7 +1,6 @@
 # LFL-151 — Lively shared Ask Miko chat and 90-second response window
 
-Status: source-complete. Production deployment is not recorded by this
-receipt.
+Status: deployed to PCT128 on 2026-11-23. Source commit: `d8bb81c`.
 
 ## Incident evidence
 
@@ -67,14 +66,30 @@ plausible cause, not a proven diagnosis of that individual request.
 - Development Compose configuration validation — passed.
 - Production Compose config could not be validated locally because the
   protected production environment variables are not present in this
-  workspace; no secret values were read or printed.
+  workspace. The production config was validated on PCT128 with the protected
+  env file; no secret values were read or printed.
 - Generated identifier inventory and `git diff --check` — passed.
 
 ## Remaining evidence
 
-- PCT128 has not been updated by this receipt. No provider-backed canary or
-  authenticated learner retry was issued. The individual failure cause
-  remains unconfirmed until a request on the safe-logging release reports its
-  allowlisted failure category.
+- Release tree: `/opt/rehearse/.releases/d8bb81c`; app image
+  `rehearse-app:d8bb81c`, digest
+  `sha256:b88517d688f1f3fd7992dd727efd587780bec3dd2ec5d1f9b84a859601492d4b`.
+- PostgreSQL backup: `/opt/rehearse/.backups/lfl151-before-20261123.dump`,
+  4,352,098 bytes, mode 600; `pg_restore --list` passed.
+- Migration 053 applied. It removed the two reviewed Ask Miko message-length
+  checks. Attempt and message counts matched before/after: 270 diagnostic
+  attempts, 15 item-thread messages, 18 teaser messages. No rows were rewritten.
+- Only the app container was recreated. The PostgreSQL container remained
+  `b8d72c028dc2`; the retention scheduler remained
+  `dbe454009acb`. The new app is healthy with zero restarts and
+  `ASK_MIKO_TIMEOUT_MS=90000`; the general `OPENAI_TIMEOUT_MS` remains 30000.
+- LAN and public health returned HTTP 200. Signed-out learner and teacher
+  Ask Miko APIs returned 401; the signed-out teaching page returned 307.
+- The exact cause of the screenshot's provider failure remains unconfirmed:
+  the old release had no safe failure-category logs, and no authenticated
+  learner retry or provider-backed canary was issued after deployment.
+- Rollback is app-only to release `/opt/rehearse/.releases/738765b` and image
+  `rehearse-app:738765b` (`sha256:bb47a14f3bb5f87ea87f011c6200a62ff8c2cc1f47ca9af455f6ff2913d0df99`).
 - Responsive visual, keyboard, screen-reader, and classroom review remain
   separate acceptance gates.

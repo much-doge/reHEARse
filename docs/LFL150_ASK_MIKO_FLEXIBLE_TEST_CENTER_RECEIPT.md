@@ -1,8 +1,8 @@
 # LFL-150 — Flexible Test Center Miko and live response UX
 
-Status: source-complete on 2026-11-23. Source commit: `fee40d3`. Not deployed.
-Migration 053 and the application release remain pending deployment
-authorization.
+Status: deployed to PCT128 with LFL-151 on 2026-11-23. Source commit:
+`fee40d3`; release commit: `d8bb81c`. Deployment evidence is recorded in the
+[LFL-151 receipt](./LFL151_ASK_MIKO_WAITING_UX_RECEIPT.md).
 
 ## Incident review
 
@@ -90,8 +90,8 @@ visitor bubble, and animated typing. D062 was explicitly homepage-only.
 
 ## Deployment and remaining review
 
-Not deployed. No migration was run and no production application or data was
-changed. To release, apply migration 053 and deploy the app together, then
-verify health, authorization boundaries, an approved synthetic provider
-response, the pending learner retry, and the responsive chat visually. Human
-screen-reader and classroom review remain unverified.
+The app and migration 053 were deployed together under LFL-151. The app is
+healthy, access boundaries and data preservation were checked, and the current
+Ask Miko timeout is 90 seconds. No authenticated learner retry or provider
+canary was issued; the original provider failure remains undiagnosed. Human
+visual, screen-reader, keyboard, and classroom review remain unverified.

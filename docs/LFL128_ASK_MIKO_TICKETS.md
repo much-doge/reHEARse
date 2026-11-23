@@ -72,8 +72,9 @@ implementation begins.
 
 ## AM-07: Lively, consistent Ask Miko chat and 90-second response window
 
-**Work ID:** LFL-151. **Decision:** D064. **Status:** Approved for source
-implementation on 2026-11-23; deployment remains separate.
+**Work ID:** LFL-151. **Decision:** D064. **Status:** Implemented and
+deployed to PCT128 on 2026-11-23; see the [LFL-151
+receipt](./LFL151_ASK_MIKO_WAITING_UX_RECEIPT.md).
 
 **Outcome:** Use one shared chat timeline and message/progress treatment in
 the homepage teaser, learner item conversation, and teacher item conversation.
@@ -98,7 +99,7 @@ feel animated and characterful with honest, changing progress phrases.
   and all-surface use. Full project
   lint, typecheck, tests, build, generated identifier inventory, and diff
   checks pass.
-- No deployment or Cloudflare changes are included.
+- No Cloudflare configuration changes are included.
 
 Canonical names: [Ask Miko naming extension](./ASK_MIKO_NAMING_DICTIONARY.md).
 

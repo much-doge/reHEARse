@@ -73,8 +73,9 @@ Status: approved for implementation; deployment is not authorized by this record
   retry behavior, model, reasoning effort, or data retention. The previously
   accepted removal of app-defined output ceilings remains in force.
 - Do not change Cloudflare configuration or other provider timeouts.
-- This authorizes source implementation and local verification only. It does
-  not authorize production deployment or live account-setting changes.
+- The owner later authorized implementation and deployment in the active
+  feature thread. LFL-151's deployment evidence is in its receipt; this grill
+  itself is not a standing authorization for future releases.
 
 ## Handoff
 

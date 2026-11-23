@@ -1139,7 +1139,7 @@ retention and exchange limits.
 
 ## D064 — Lively shared Ask Miko chat and 90-second response window (LFL-151)
 
-Status: accepted; source implementation authorized. Deployment is separate.
+Status: accepted; implemented and deployed to PCT128 under LFL-151.
 
 Ask Miko uses a dedicated `ASK_MIKO_TIMEOUT_MS` setting with a default of
 90,000 milliseconds, independently of the general OpenAI timeout. While Miko
