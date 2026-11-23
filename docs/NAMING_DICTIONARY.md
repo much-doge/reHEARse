@@ -51,7 +51,8 @@ Use the [glossary](../GLOSSARY.md) for definitions. The main cross-module
 language is **learner**, **teacher**, **admin**, **activity package**,
 **listening feedback**, **source context**, **Test Center**, **candidate**,
 **assignment**, **attempt**, **question**, **section**, **answer key**,
-**selected option**, and **omitted question**. Preserve context boundaries:
+**selected option**, **omitted question**, **source-backed score conversion**,
+and **estimated score conversion**. Preserve context boundaries:
 `candidate` describes a person acting as a Test Center test taker; the shared
 product term is `learner`.
 

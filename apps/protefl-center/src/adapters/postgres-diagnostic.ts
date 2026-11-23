@@ -6,7 +6,7 @@ import type { PoolClient } from "pg";
 import { getPool } from "@/adapters/db/client";
 import { attemptMatchesAssignmentScope, completesAfterSection, listeningAudioCompleted, listeningAudioPositionAllowed } from "../application/diagnostic-delivery";
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "../application/diagnostic-effective-result";
-import { convertedSectionRangeFromTable, convertedTotalRange, type ScoreConversionTable } from "../application/diagnostic-scoring";
+import { convertedTotalRange, projectMissingScoreConversions, resolvedSectionScore, type ScoreConversionEvidence, type ScoreConversionTable } from "../application/diagnostic-scoring";
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "../application/diagnostic-package";
 import { AskMikoProviderError, replyGivesKey, type AskMikoMessageRole, type AskMikoProvider, type AskMikoProviderTurn, type AskMikoQuestionContext } from "@/application/ask-miko";
 
@@ -378,6 +378,19 @@ function audioContentType(file: string) {
 async function packageJson<T>(code: string, name: string): Promise<T> {
   return JSON.parse(await readFile(join(/*turbopackIgnore: true*/ packageRoot(code), name), "utf8")) as T;
 }
+async function packageScoreTables(descriptor: DiagnosticPackageDescriptor) {
+  const source = await packageJson<ScoreConversionTable>(descriptor.code, descriptor.files.scoreConversion);
+  if (!descriptor.scoreConversionFallback) return { source, fallback: null };
+  const fallbackDescriptor = packageDescriptor(descriptor.scoreConversionFallback.packageCode);
+  const table = await packageJson<ScoreConversionTable>(fallbackDescriptor.code, fallbackDescriptor.files.scoreConversion);
+  return { source, fallback: { table, label: descriptor.scoreConversionFallback.label } };
+}
+
+async function projectedScoreConversions(code: string, value: unknown) {
+  const descriptor = packageDescriptor(code);
+  const tables = await packageScoreTables(descriptor);
+  return projectMissingScoreConversions(value, descriptor.supportedSections, tables.source, tables.fallback);
+}
 async function pinnedPackageHashes(code = defaultPackageCode) {
   const descriptor = packageDescriptor(code);
   const manifest = await packageJson<{ version: number; sourceFiles: Array<{ path: string; sha256: string }> }>(code, descriptor.files.manifest);
@@ -404,9 +417,9 @@ export function isStandaloneSectionAttempt(attempt: Pick<{ scope: string; delive
 async function calculateSectionResult(client: PoolClient, attemptId: string, section: Section) {
   const attempt = (await client.query("SELECT selected_questions,r.code FROM protefl_diagnostic_attempt d JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1", [attemptId])).rows[0];
   const descriptor = packageDescriptor(String(attempt?.code ?? defaultPackageCode));
-  const [keyFile, scoreFile, rows] = await Promise.all([
+  const [keyFile, scoreTables, rows] = await Promise.all([
     packageJson<{ sections: Keys }>(descriptor.code, descriptor.files.answerKey),
-    packageJson<ScoreConversionTable>(descriptor.code, descriptor.files.scoreConversion),
+    packageScoreTables(descriptor),
     client.query(answerQuery, [attemptId]),
   ]);
   const answers = new Map<number, Choice>();
@@ -417,12 +430,14 @@ async function calculateSectionResult(client: PoolClient, attemptId: string, sec
   for (const question of questionNumbers) if (answers.get(question) === keyFile.sections[section][question - 1]) correct += 1;
   const answered = questionNumbers.filter((question) => answers.has(question)).length;
   const total = questionNumbers.length;
+  const resolvedScore = resolvedSectionScore(scoreTables.source, scoreTables.fallback, section, correct);
   const summary = {
     correct,
     incorrect: answered - correct,
     omitted: total - answered,
     total,
-    converted: convertedSectionRangeFromTable(scoreFile, section, correct) as [number, number] | null,
+    converted: resolvedScore?.range ?? null,
+    conversion: resolvedScore?.conversion ?? null,
   };
   const review = questionNumbers.map((question) => {
     const correctAnswer = keyFile.sections[section][question - 1];
@@ -1042,14 +1057,14 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
         await client.query("UPDATE protefl_diagnostic_attempt SET status='completed',current_section='completed',completed_at=now() WHERE id=$1", [attemptId]);
         eventType = "diagnostic_submitted"; section = "reading";
       } else {
-      const [keyFile, scoreFile] = await Promise.all([
+      const [keyFile, scoreTables] = await Promise.all([
         packageJson<{ sections: Keys }>(descriptor.code, descriptor.files.answerKey),
-        packageJson<ScoreConversionTable>(descriptor.code, descriptor.files.scoreConversion),
+        packageScoreTables(descriptor),
       ]);
       const rows = (await client.query(answerQuery, [attemptId])).rows;
       const answers = new Map<string, Choice>();
       for (const row of rows) answers.set(row.section + ":" + row.question_number, row.answer_choice);
-      const sections = {} as Record<Section, { correct: number; incorrect: number; omitted: number; total: number; converted: [number, number] | null }>;
+      const sections = {} as Record<Section, { correct: number; incorrect: number; omitted: number; total: number; converted: [number, number] | null; conversion: ScoreConversionEvidence | null }>;
       let totalCorrect = 0, incorrect = 0, omitted = 0;
       for (const name of ["listening", "structure", "reading"] as const) {
         const count = keyFile.sections[name].length;
@@ -1058,8 +1073,8 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
           const response = answers.get(name + ":" + (index + 1));
           if (response) { answered += 1; if (response === key) correct += 1; }
         });
-        const range = convertedSectionRangeFromTable(scoreFile, name, correct);
-        sections[name] = { correct, incorrect: answered - correct, omitted: count - answered, total: count, converted: range as [number, number] | null };
+        const resolvedScore = resolvedSectionScore(scoreTables.source, scoreTables.fallback, name, correct);
+        sections[name] = { correct, incorrect: answered - correct, omitted: count - answered, total: count, converted: resolvedScore?.range ?? null, conversion: resolvedScore?.conversion ?? null };
         totalCorrect += correct; incorrect += answered - correct; omitted += count - answered;
 
       }
@@ -1069,7 +1084,12 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
         return { section: name, question, selected, correctAnswer, correct: selected === correctAnswer };
       }));
       const totalRange = convertedTotalRange([sections.listening.converted, sections.structure.converted, sections.reading.converted]);
-      const resultData = { sections, total: { correct: totalCorrect, incorrect, omitted, questions: 140 }, convertedTotal: totalRange, answers: Object.fromEntries(answers), review };
+      const estimated = Object.values(sections).some((item) => item.conversion?.basis === "estimated");
+      const convertedTotalConversion = totalRange ? {
+        basis: estimated ? "estimated" as const : "source" as const,
+        source: estimated ? descriptor.scoreConversionFallback?.label ?? "Approved score crosswalk" : scoreTables.source.source ?? "Package source table",
+      } : null;
+      const resultData = { sections, total: { correct: totalCorrect, incorrect, omitted, questions: 140 }, convertedTotal: totalRange, convertedTotalConversion, answers: Object.fromEntries(answers), review };
       await client.query("INSERT INTO protefl_diagnostic_result(attempt_id,is_primary,result_version,package_version,result_data) VALUES($1,$2,$3,$4,$5)", [attemptId, attempt.is_primary, descriptor.resultVersions.full, attempt.package_version, JSON.stringify(resultData)]);
       await client.query("UPDATE protefl_diagnostic_attempt SET status='completed',current_section='completed',completed_at=now() WHERE id=$1", [attemptId]);
       eventType = "diagnostic_submitted"; section = "reading";
@@ -1178,6 +1198,18 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     }));
     const teacherResets = retakes.rows.filter((row) => row.teacher_restarted_by != null).map((row) => ({ section: row.scope, result: row.result_data })) as CompletedSectionReset[];
     if (teacherResets.length && state.result) state.effectiveResult = effectiveDiagnosticResult(state.result as FullDiagnosticResult, teacherResets);
+  }
+  if (attempt.status === "completed") {
+    const packageCode = String(attempt.resource_code ?? defaultPackageCode);
+    for (const key of ["result", "effectiveResult", "primaryResult", "sectionAssignmentResult", "sectionRetakeResult"] as const) {
+      if (state[key]) state[key] = await projectedScoreConversions(packageCode, state[key]);
+    }
+    if (Array.isArray(state.sectionRetakes)) {
+      state.sectionRetakes = await Promise.all((state.sectionRetakes as Array<Record<string, unknown>>).map(async (retake) => ({
+        ...retake,
+        result: await projectedScoreConversions(packageCode, retake.result),
+      })));
+    }
   }
   if (attempt.status === "completed") {
     const unread = await getPool().query(

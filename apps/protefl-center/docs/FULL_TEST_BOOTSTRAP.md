@@ -71,7 +71,8 @@ content:
   questions: <editable-question-metadata>
   directions: <section-and-part-directions>
   answer_key: <server-only-key>
-  score_conversion: <server-only-source-backed-table-or-null>
+  score_conversion: <server-only-source-backed-table-or-explicitly-unavailable>
+  score_conversion_fallback: <null-or-approved-volume-1-practice-test-a-crosswalk>
   page_index: <private-source-audit-map>
 integrity: {content_hash: <sha256>, answer_key_hash: <sha256>, score_table_hash: <sha256-or-null>, timing_map_hash: <sha256>}
 assignment:
@@ -219,7 +220,9 @@ existing attempt; settings for a new access code are immutable on claim.
    single-section assignment must use its own section path, result, and retry
    flow without exposing the other sections.
 7. Show a polished completion view with raw correct/incorrect/omitted counts,
-   section breakdown, score conversion only when the source defines it,
+   section breakdown, source score conversion when the form defines it, and a
+   visibly labelled estimate only when the descriptor selects an approved
+   compatible fallback,
    item review, and separate retake actions. A retake never increases,
    replaces, or combines with the prior attempt's score.
 

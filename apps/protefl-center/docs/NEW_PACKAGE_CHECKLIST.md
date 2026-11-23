@@ -29,6 +29,9 @@ compatibility, and May 2005 for Listening-only without a converted score.
 
 - Produce editable questions, directions, key, conversion metadata (explicitly
   unavailable when unsupported), source/page audit and `package-manifest.json`.
+  The package descriptor must also choose `scoreConversionFallback: null` or
+  the approved Volume 1 Practice Test A crosswalk. Use the fallback only for a
+  compatible TOEFL ITP section shape and label its output as estimated.
   Preserve numbering/wording, options, blanks, underlined spans and passage lines.
 - Map the same recording's response windows and Part A/B/C boundaries. Part B/C
   question maps need both full conversation/talk context and individual cues.
@@ -61,7 +64,7 @@ alignment or end-to-end delivery. Document those checks separately.
 |---|---|
 | Package registration | `apps/protefl-center/src/application/diagnostic-package.ts`: explicit code, directory, candidate path, supported sections/counts, all file paths, private source exclusions and result versions |
 | Server loading and pinned evidence | `apps/protefl-center/src/adapters/postgres-diagnostic.ts`: validate new metadata/score/transcript shapes; preserve content/key/score/timing hashes and attempt lineage |
-| Delivery/scoring | `apps/protefl-center/src/application/diagnostic-delivery.ts` and relevant package/scoring tests; verify full or section-only completion and unavailable conversion behavior |
+| Delivery/scoring | `apps/protefl-center/src/application/diagnostic-delivery.ts` and relevant package/scoring tests; verify full or section-only completion, source conversion, labelled fallback estimates and exhaustive raw-score coverage |
 | Catalogue/publication | New additive migration in `migrations/`; follow 042/045 shapes, choose draft/hidden until acceptance. Publication creates a resource, never an assignment |
 | Build asset tracing | `next.config.ts` derives includes/exclusions from descriptors; confirm every required file exists in the built runner and raw private source is excluded |
 | Candidate route/media | `src/app/test-center/diagnostic/[packageCode]/` and `src/app/api/test-center/diagnostic/`; verify role, assignment, scope and review-state checks |
@@ -74,6 +77,12 @@ wrong-role, wrong-scope, unassigned and pre-review access denials. Use synthetic
 accounts for destructive/complete journey checks. Do not manipulate real
 student attempts to prove a path works. Record desktop/mobile visual checks
 and any missing human listening acceptance explicitly.
+
+The package catalogue test must resolve every integer raw score from zero to
+the supported section maximum through either the package source table or its
+explicit approved fallback. Endpoint-only checks are insufficient. A package
+with nonstandard counts or scoring must provide a separately reviewed complete
+policy rather than inheriting the 50/40/50 crosswalk.
 
 ## 4. Publish and deploy within scope
 

@@ -20,6 +20,10 @@ export type DiagnosticPackageDescriptor = {
     teacherTranscript: string;
   };
   privateSourceFiles: readonly string[];
+  scoreConversionFallback: null | {
+    packageCode: string;
+    label: string;
+  };
   resultVersions: {
     full: string;
     sectionAssignment: string;
@@ -52,6 +56,10 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    scoreConversionFallback: {
+      packageCode: "ets-volume1-practice-test-a",
+      label: "Volume 1 Practice Test A crosswalk",
+    },
     resultVersions: {
       full: "toefl-exercise-package-1.result.v1",
       sectionAssignment: "toefl-exercise-package-1.section-assignment.v1",
@@ -80,6 +88,7 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       "source/ets-toefl-itp-level1-volume1.pdf",
       "source/ets-toefl-itp-level1-volume1-layout.txt",
     ],
+    scoreConversionFallback: null,
     resultVersions: {
       full: "ets-volume1-practice-test-a.result.v1",
       sectionAssignment: "ets-volume1-practice-test-a.section-assignment.v1",
@@ -105,6 +114,10 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: ["source/ets-toefl-itp-volume-3.pdf", "source/ets-toefl-itp-volume-3-layout.txt"],
+    scoreConversionFallback: {
+      packageCode: "ets-volume1-practice-test-a",
+      label: "Volume 1 Practice Test A crosswalk",
+    },
     resultVersions: {
       full: "ets-volume3-practice-test-a.result.v1",
       sectionAssignment: "ets-volume3-practice-test-a.section-assignment.v1",
@@ -130,6 +143,10 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: ["metadata/page-index-v1.json"],
+    scoreConversionFallback: {
+      packageCode: "ets-volume1-practice-test-a",
+      label: "Volume 1 Practice Test A crosswalk",
+    },
     resultVersions: {
       full: "ets-toefl-pbt-2005-05-listening.result.v1",
       sectionAssignment: "ets-toefl-pbt-2005-05-listening.section-assignment.v1",

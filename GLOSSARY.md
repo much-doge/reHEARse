@@ -87,6 +87,14 @@ question.
 **Omitted question**: A question with no selected option when the attempt is
 completed.
 
+**Source-backed score conversion**: A converted section or total range taken
+from the scoring table for the exact Test Center form.
+
+**Estimated score conversion**: A converted practice range calculated from an
+explicitly approved compatible crosswalk when the exact form has no value for
+the raw score. It must name the crosswalk and must not be presented as an
+official TOEFL score or placement judgment.
+
 **Source context**: The original English transcript or passage that grounds a
 question and its explanation.
 

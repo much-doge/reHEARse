@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { diagnosticPackage, diagnosticPackageCodes, diagnosticPackagePath, supportedDiagnosticPackage } from "./diagnostic-package";
-import { convertedSectionRangeFromTable, type ScoreConversionTable } from "./diagnostic-scoring";
+import { convertedSectionRangeFromTable, convertedTotalRange, resolvedSectionScore, type ScoreConversionTable } from "./diagnostic-scoring";
 
 describe("diagnostic package catalogue", () => {
   it("exposes the Volume 1 Practice Test A descriptor", () => {
@@ -65,12 +65,17 @@ describe("diagnostic package catalogue", () => {
     ]);
   });
 
-  it.each(["ets-volume1-practice-test-a", "ets-volume3-practice-test-a"])("can read every full package score table: %s", async (code) => {
+  it.each(diagnosticPackageCodes())("covers every supported raw score with source data or an approved fallback: %s", async (code) => {
     const descriptor = diagnosticPackage(code)!;
     const scoreTable = JSON.parse(await readFile(join(diagnosticPackagePath(code)!, descriptor.files.scoreConversion), "utf8")) as ScoreConversionTable;
-    for (const section of ["listening", "structure", "reading"] as const) {
-      expect(() => convertedSectionRangeFromTable(scoreTable, section, 0)).not.toThrow();
-      expect(() => convertedSectionRangeFromTable(scoreTable, section, descriptor.questionCounts[section])).not.toThrow();
+    const fallbackDescriptor = descriptor.scoreConversionFallback ? diagnosticPackage(descriptor.scoreConversionFallback.packageCode)! : null;
+    const fallbackTable = fallbackDescriptor ? JSON.parse(await readFile(join(diagnosticPackagePath(fallbackDescriptor.code)!, fallbackDescriptor.files.scoreConversion), "utf8")) as ScoreConversionTable : null;
+    for (const section of descriptor.supportedSections) {
+      for (let raw = 0; raw <= descriptor.questionCounts[section]; raw += 1) {
+        expect(resolvedSectionScore(scoreTable, fallbackTable && descriptor.scoreConversionFallback ? {
+          table: fallbackTable, label: descriptor.scoreConversionFallback.label,
+        } : null, section, raw), `${code} ${section} raw ${raw}`).not.toBeNull();
+      }
     }
   });
 
@@ -83,6 +88,25 @@ describe("diagnostic package catalogue", () => {
     expect(convertedSectionRangeFromTable(scoreTable, "structure", 40)).toEqual([63, 68]);
     expect(convertedSectionRangeFromTable(scoreTable, "reading", 0)).toEqual([20, 22]);
     expect(convertedSectionRangeFromTable(scoreTable, "reading", 50)).toEqual([65, 67]);
+  });
+
+  it("estimates the Exercise Package 1 result shown in the reported missing-score journey", async () => {
+    const descriptor = diagnosticPackage("toefl-exercise-package-1")!;
+    const fallbackDescriptor = diagnosticPackage(descriptor.scoreConversionFallback!.packageCode)!;
+    const sourceTable = JSON.parse(await readFile(join(diagnosticPackagePath(descriptor.code)!, descriptor.files.scoreConversion), "utf8")) as ScoreConversionTable;
+    const fallbackTable = JSON.parse(await readFile(join(diagnosticPackagePath(fallbackDescriptor.code)!, fallbackDescriptor.files.scoreConversion), "utf8")) as ScoreConversionTable;
+    const fallback = { table: fallbackTable, label: descriptor.scoreConversionFallback!.label };
+    const scores = [
+      resolvedSectionScore(sourceTable, fallback, "listening", 24),
+      resolvedSectionScore(sourceTable, fallback, "structure", 19),
+      resolvedSectionScore(sourceTable, fallback, "reading", 23),
+    ];
+    expect(scores).toEqual([
+      { range: [46, 47], conversion: { basis: "estimated", source: fallback.label } },
+      { range: [45, 47], conversion: { basis: "estimated", source: fallback.label } },
+      { range: [44, 46], conversion: { basis: "estimated", source: fallback.label } },
+    ]);
+    expect(convertedTotalRange(scores.map((score) => score?.range ?? null))).toEqual([450, 467]);
   });
 
   it.each(diagnosticPackageCodes())("covers every Listening question and complete grouped context with a teacher transcript: %s", async (code) => {

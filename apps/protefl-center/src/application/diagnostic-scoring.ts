@@ -8,8 +8,22 @@ export type ScoreRangeRow = {
 export type DiagnosticSections = "listening" | "structure" | "reading";
 export type SectionScoreRanges = Record<DiagnosticSections, Record<string, string | null>>;
 export type ScoreConversionTable = {
+  source?: string;
   ranges?: ScoreRangeRow[];
   sections?: SectionScoreRanges;
+};
+export type ScoreConversionEvidence = {
+  basis: "source" | "estimated";
+  source: string;
+};
+export type ResolvedSectionScore = {
+  range: [number, number];
+  conversion: ScoreConversionEvidence;
+};
+type ScoreSummaryShape = {
+  correct: number;
+  converted: [number, number] | null;
+  conversion?: ScoreConversionEvidence | null;
 };
 
 export function convertedSectionRange(rows: ScoreRangeRow[], section: DiagnosticSections, raw: number): ConvertedRange {
@@ -44,6 +58,67 @@ export function convertedSectionRangeFromTable(table: ScoreConversionTable, sect
     return converted;
   }
   return null;
+}
+
+export function resolvedSectionScore(
+  sourceTable: ScoreConversionTable,
+  fallback: { table: ScoreConversionTable; label: string } | null,
+  section: DiagnosticSections,
+  raw: number,
+): ResolvedSectionScore | null {
+  const sourceRange = convertedSectionRangeFromTable(sourceTable, section, raw);
+  if (sourceRange) return {
+    range: sourceRange,
+    conversion: { basis: "source", source: sourceTable.source ?? "Package source table" },
+  };
+  if (!fallback) return null;
+  const estimatedRange = convertedSectionRangeFromTable(fallback.table, section, raw);
+  return estimatedRange ? {
+    range: estimatedRange,
+    conversion: { basis: "estimated", source: fallback.label },
+  } : null;
+}
+
+function projectSectionScore(
+  summary: ScoreSummaryShape,
+  section: DiagnosticSections,
+  sourceTable: ScoreConversionTable,
+  fallback: { table: ScoreConversionTable; label: string } | null,
+) {
+  if (summary.converted) return {
+    ...summary,
+    conversion: summary.conversion ?? { basis: "source" as const, source: sourceTable.source ?? "Package source table" },
+  };
+  const resolved = resolvedSectionScore(sourceTable, fallback, section, summary.correct);
+  return resolved ? { ...summary, converted: resolved.range, conversion: resolved.conversion } : summary;
+}
+
+export function projectMissingScoreConversions(
+  value: unknown,
+  supportedSections: readonly DiagnosticSections[],
+  sourceTable: ScoreConversionTable,
+  fallback: { table: ScoreConversionTable; label: string } | null,
+) {
+  if (!value || typeof value !== "object") return value;
+  const result = value as Record<string, unknown>;
+  if (result.summary && result.section && typeof result.section === "string") {
+    return { ...result, summary: projectSectionScore(result.summary as ScoreSummaryShape, result.section as DiagnosticSections, sourceTable, fallback) };
+  }
+  if (!result.sections || typeof result.sections !== "object") return value;
+  const currentSections = result.sections as Record<DiagnosticSections, ScoreSummaryShape>;
+  const sections = { ...currentSections };
+  for (const section of supportedSections) {
+    if (sections[section]) sections[section] = projectSectionScore(sections[section], section, sourceTable, fallback);
+  }
+  const convertedTotal = sections.listening && sections.structure && sections.reading
+    ? convertedTotalRange([sections.listening.converted, sections.structure.converted, sections.reading.converted])
+    : null;
+  const estimated = Object.values(sections).some((section) => section.conversion?.basis === "estimated");
+  const convertedTotalConversion = convertedTotal ? (result.convertedTotalConversion ?? {
+    basis: estimated ? "estimated" : "source",
+    source: estimated ? fallback?.label ?? "Approved score crosswalk" : sourceTable.source ?? "Package source table",
+  }) : null;
+  return { ...result, sections, convertedTotal, convertedTotalConversion };
 }
 
 export function convertedTotalRange(ranges: ConvertedRange[]): ConvertedRange {

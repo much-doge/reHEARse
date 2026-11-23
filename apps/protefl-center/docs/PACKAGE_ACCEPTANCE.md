@@ -100,8 +100,12 @@ Every discrepancy needs a source comparison and recorded resolution.
   debris, missing symbols, duplicated item numbers, fabricated fillers or page
   images masquerading as editable content. Listening prompt visibility follows
   the teacher's pinned setting; do not expose scripts to make answering easier.
-- Keys/conversion: reconcile with the exact form and record unavailable scoring
-  ranges honestly; do not infer a key from what a model thinks is plausible.
+- Keys/conversion: reconcile with the exact form. Source-backed ranges remain
+  authoritative. When the descriptor explicitly selects the approved Volume 1
+  Practice Test A crosswalk, label fallback values as estimates and verify
+  every integer raw score from zero through the supported section maximum.
+  Do not apply the standard crosswalk to incompatible counts/scoring, and do
+  not infer a key from what a model thinks is plausible.
 
 Compare source and rendered content item by item, all passage lines and every
 underline. Check desktop/mobile, passage zoom/scroll and line-reference items.

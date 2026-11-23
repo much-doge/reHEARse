@@ -19,9 +19,11 @@ type Timing = {
   questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }>;
 };
 type SectionResult = { correct: number; incorrect: number; omitted: number; total: number; converted: [number, number] | null };
+type ScoreConversionEvidence = { basis: "source" | "estimated"; source: string };
+type ConvertedSectionResult = SectionResult & { conversion?: ScoreConversionEvidence | null };
 type ReviewItem = { section: Section; question: number; selected: string | null; correct: boolean };
-type Result = { sections: Record<Section, SectionResult>; total: { correct: number; incorrect: number; omitted: number; questions: number }; convertedTotal: [number, number] | null; review: ReviewItem[] };
-type SectionRetakeResult = { section: Section; summary: SectionResult; review: ReviewItem[]; answers: Record<string, string> };
+type Result = { sections: Record<Section, ConvertedSectionResult>; total: { correct: number; incorrect: number; omitted: number; questions: number }; convertedTotal: [number, number] | null; convertedTotalConversion?: ScoreConversionEvidence | null; review: ReviewItem[] };
+type SectionRetakeResult = { section: Section; summary: ConvertedSectionResult; review: ReviewItem[]; answers: Record<string, string> };
 type SectionRetakeHistory = { id: string; section: Section; number: number; teacherIssuedRestart?: boolean; completedAt: string; result: SectionRetakeResult };
 type DiagnosticState = {
   id: string; attemptNumber: number; isPrimary: boolean; status: "in_progress" | "completed";
@@ -815,14 +817,15 @@ function ReadingPassage({ passage }: { passage: Passage }) {
 }
 
 function ScoreSummary({ result, title }: { result: Result; title: string }) {
+  const totalConversion = result.convertedTotalConversion;
   return <section className="ptd-result-summary">
-    <div className="ptd-result-total"><p className="ptd-kicker">{title}</p><h2>{result.convertedTotal ? result.convertedTotal[0] + "–" + result.convertedTotal[1] : "Score range unavailable"}</h2><p>Converted total · Practice Test A table</p><div className="ptd-total-stats"><span><strong>{result.total.correct}</strong> correct</span><span><strong>{result.total.incorrect}</strong> incorrect</span><span><strong>{result.total.omitted}</strong> omitted</span></div></div>
+    <div className="ptd-result-total"><p className="ptd-kicker">{title}</p><h2>{result.convertedTotal ? result.convertedTotal[0] + "–" + result.convertedTotal[1] : "Converted range unavailable"}</h2><p>{totalConversion ? `${totalConversion.basis === "estimated" ? "Estimated total" : "Source-table total"} · ${totalConversion.source}` : "No approved conversion covers this result"}</p><div className="ptd-total-stats"><span><strong>{result.total.correct}</strong> correct</span><span><strong>{result.total.incorrect}</strong> incorrect</span><span><strong>{result.total.omitted}</strong> omitted</span></div></div>
     <div className="ptd-result-sections">{(["listening", "structure", "reading"] as const).map((name) => {
       const sectionResult = result.sections[name];
       return <article key={name} className="ptd-result-section"><div><span>{labels[name]}</span><strong>{sectionResult.correct}/{sectionResult.total}</strong></div>
         <div className="ptd-result-bar" aria-label={sectionResult.correct + " correct of " + sectionResult.total}><span style={{ width: (sectionResult.correct / sectionResult.total * 100) + "%" }} /></div>
         <p>{sectionResult.incorrect} incorrect · {sectionResult.omitted} omitted</p>
-        <small>{sectionResult.converted ? "Converted " + sectionResult.converted[0] + "–" + sectionResult.converted[1] : "The source table does not list this raw-count conversion."}</small>
+        <small>{sectionResult.converted ? `${sectionResult.conversion?.basis === "estimated" ? "Estimated" : "Converted"} ${sectionResult.converted[0]}–${sectionResult.converted[1]}${sectionResult.conversion?.source ? ` · ${sectionResult.conversion.source}` : ""}` : "No approved conversion covers this raw score."}</small>
       </article>;
     })}</div>
   </section>;
@@ -849,7 +852,7 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
     {!state.isPrimary && state.primaryResult && <ScoreSummary result={state.primaryResult} title="Your first completed result · remains your primary result" />}
     {state.effectiveResult && <ScoreSummary result={originalResult} title="Original completed diagnostic · preserved" />}
     <ScoreSummary result={result} title={state.effectiveResult ? "Current recalculated result · latest teacher resets applied" : state.isPrimary ? "Primary diagnostic result" : "This retake · shown separately"} />
-    {result.convertedTotal === null && <p className="ptd-score-note">The ETS conversion table leaves at least one raw-count value without a converted range. That section and the combined range are shown as unavailable rather than estimated.</p>}
+    {result.convertedTotal === null && <p className="ptd-score-note">This result has no approved complete conversion. Raw counts remain available and unchanged.</p>}
     <div className="ptd-result-actions">
       <button className="ptd-primary" onClick={() => setReviewOpen(!reviewOpen)}>{reviewOpen ? "Close answer review" : "Review answers"}</button>
     </div>
@@ -887,7 +890,7 @@ function SectionRetakeResults({ state, result, standalone = false, busy, onAgain
     <h1>{standalone ? "Assigned section complete" : state.teacherIssuedRestart ? "Section reset complete" : "Section retake complete"}</h1>
     <section className="ptd-section-retake-score">
       <div><span>Correct answers</span><strong>{summary.correct}<small>/{summary.total}</small></strong><p>{accuracy}% accuracy {standalone ? "on this section" : "on this retake"}</p></div>
-      <div className="ptd-retake-stat-grid"><span><strong>{summary.incorrect}</strong> Incorrect</span><span><strong>{summary.omitted}</strong> Omitted</span><span><strong>{summary.converted ? `${summary.converted[0]}–${summary.converted[1]}` : "—"}</strong> Converted range</span></div>
+      <div className="ptd-retake-stat-grid"><span><strong>{summary.incorrect}</strong> Incorrect</span><span><strong>{summary.omitted}</strong> Omitted</span><span><strong>{summary.converted ? `${summary.converted[0]}–${summary.converted[1]}` : "—"}</strong> {summary.conversion?.basis === "estimated" ? `Estimated · ${summary.conversion.source}` : "Converted range"}</span></div>
     </section>
     <p className="ptd-score-note">{standalone ? "This result is saved in your attempt history. A retry includes only questions you missed or omitted and does not replace this result." : "This retake is recorded separately. Your completed assigned result has not changed."}</p>
     <div className="ptd-result-actions"><button className="ptd-primary" onClick={onBack}>{standalone ? "Back to Test Center" : state.teacherIssuedRestart ? "Open updated full result" : "Back to complete result"}</button><button className="ptd-secondary" disabled={busy || summary.incorrect + summary.omitted === 0} onClick={onAgain}>{busy ? "Starting…" : summary.incorrect + summary.omitted === 0 ? "No missed questions" : "Retry missed questions"}</button></div>
