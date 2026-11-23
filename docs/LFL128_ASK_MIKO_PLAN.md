@@ -217,7 +217,8 @@ itself cannot fit.
 
 ## LFL-148 — Familiar Ask Miko question chat
 
-Status: source-complete locally; deployment and human visual/accessibility review pending.
+Status: deployed to PCT128 from source commit `fb84423`; human visual,
+keyboard, and screen-reader review remains pending.
 
 The current learner and teacher question conversations render generic stacked
 cards inside a nested scroll region, which makes the interaction look like a
@@ -234,8 +235,9 @@ retry, error, save, access, and persistence behavior remains unchanged.
 Acceptance: inspect both learner and teacher render paths at desktop and narrow
 mobile widths; verify role alignment, readable wrapping, composer attachment,
 keyboard behavior, focus visibility, screen-reader labels, non-jumping scroll,
-and unchanged message/API behavior. No deployment or classroom acceptance is
-claimed by local UI checks.
+and unchanged message/API behavior. Deployment is recorded in the LFL-148
+receipt; classroom acceptance and human visual/accessibility review remain
+separate gates.
 
 ## Goal
 

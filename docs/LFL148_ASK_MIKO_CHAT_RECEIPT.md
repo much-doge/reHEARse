@@ -1,7 +1,7 @@
 # LFL-148 — Ask Miko question chat
 
-Status: source_complete. Source commit: `fb84423`. Not deployed; deployment
-remains a separate release gate.
+Status: deployed to PCT128. Source commit: `fb84423`. Deployment date:
+2026-11-23.
 
 ## Outcome
 
@@ -45,6 +45,28 @@ unchanged.
   identifier entries.
 - `git diff --check` — passed.
 
+## Deployment evidence
+
+- Target: PCT128, Compose project `rehearse`, public host
+  `https://rehearse.najala.org`.
+- Release: `/opt/rehearse/.releases/fb84423`, cloned from the active release
+  and overlaid only with the seven reviewed LFL-148/LFL-147 runtime files.
+- Image: `rehearse-app:1de97fa`, digest
+  `sha256:db00bd97bad0b2a5ce7790532ecfb8b14559b165e5d5bb9dfa22a31be4e9bb51`.
+- Backup: `/opt/rehearse/.backups/lfl148-before-20261123.dump`, 4,433,033
+  bytes, mode 600; `pg_restore --list` passed.
+- App-only recreation completed. PostgreSQL container
+  `b8d72c028dc252b4d53fb7df208e51ca9d0c7af99ea6d87fb7618095603b03e3` and
+  retention scheduler container
+  `dbe454009acb673497d74089e1f1538973fac3285304b8af04c9fa6d2b34468d` were
+  unchanged.
+- LAN and public `/api/health` returned the expected `health.v1` OK response.
+- Signed-out boundaries remained intact: teaching page `307`, learner Ask
+  Miko API `401`, teacher Ask Miko API `401`.
+- Rollback: recreate the app from the preserved prior release
+  `/opt/rehearse/.releases/5c6048ecd9fee67e87006f8bebb27af910225890` and its
+  prior image `rehearse-app:5c6048ecd9fee67e87006f8bebb27af910225890`.
+
 ## Code review
 
 - **Intent:** Both learner and teacher surfaces use the accepted D061 bubble
@@ -57,11 +79,13 @@ unchanged.
   keyboard focus. No new provider call path, stored data, personal data, or
   answer-key exposure was introduced. Reduced-motion styling avoids forcing
   smooth scrolling for users who request less motion.
-- **Known limitation:** This environment has no browser automation fixture for
-  an authenticated completed Test Center attempt, so final visual and real
-  keyboard/screen-reader review remain release gates. Local production build
-  and static review passed.
+- **Known limitation:** Deployment is verified at the HTTP/container boundary,
+  but this environment has no browser automation fixture for an authenticated
+  completed Test Center attempt. Human visual, keyboard, and screen-reader
+  review remain open acceptance gates.
 
 ## Rollback
 
-Revert the LFL-148 source commit. No schema or data rollback is required.
+No schema or data rollback is required. Recreate the app from the preserved
+prior release and image listed above; the source commit remains available for
+the next source-level change.

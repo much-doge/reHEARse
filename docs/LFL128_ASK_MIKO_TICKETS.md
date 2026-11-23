@@ -18,8 +18,9 @@ server-created extractive continuity summary for older turns plus recent
 verbatim turns, while the saved conversation remains complete and indefinite.
 LFL-148 adds the accepted shared Telegram-like question-chat treatment for
 learner and teacher surfaces; it changes presentation and keyboard interaction
-only, not the Ask Miko contracts or persistence policy. AM-05 is source-complete
-locally; deployment and human visual/accessibility review remain pending.
+only, not the Ask Miko contracts or persistence policy. AM-05 is deployed to
+PCT128 from source commit `fb84423`; human visual, keyboard, and screen-reader
+review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
@@ -47,7 +48,8 @@ are recorded. The owner authorized AM-01 implementation on 2026-11-22.
 **Status:** Local application/provider/route and synthetic PostgreSQL checks
 passed; deployed to PCT128 under LFL-142. Semantic AI output review and
 classroom use remain pending. LFL-147's provider-context overflow slice is
-source-complete and not deployed.
+deployed with LFL-148 to PCT128; its runtime evidence is recorded in the
+LFL-147 and LFL-148 receipts.
 
 **Out of scope:** Homepage teaser and archive, teacher replies, answer-key
 reveal, score/result changes, retakes, package edits, and audio delivery to the
@@ -287,7 +289,7 @@ presentation-only and keeps the existing APIs and persistence.
 - Verify desktop and narrow mobile rendering, visible focus, semantic log and
   composer labels, and unchanged API/persistence behavior. Record source,
   focused UI tests, full checks, and known visual/accessibility limits in an
-  LFL-148 receipt. Do not claim deployment or classroom verification here.
+  LFL-148 receipt. Do not claim classroom verification here.
 
 ## Proposed dependency order
 

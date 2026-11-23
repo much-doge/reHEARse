@@ -1,7 +1,7 @@
 # LFL-147 — Ask Miko long-thread continuity
 
-Status: source_complete. Source commit: `6b5323c`. Not deployed; deployment
-was not authorized for this work item.
+Status: deployed to PCT128 with LFL-148. Source commit: `6b5323c`; deployed
+2026-11-23 in app release `/opt/rehearse/.releases/fb84423`.
 
 ## Outcome
 
@@ -65,8 +65,16 @@ prompt contract is now `ask-miko-test-center.2026-11-22.v5`.
   context and current message alone exceed 80,000 bytes, the existing safe
   input-size failure remains retryable.
 
+## Deployment evidence
+
+The LFL-147 runtime files were included in the LFL-148 app-only release. The
+deployed image is `rehearse-app:1de97fa` with digest
+`sha256:db00bd97bad0b2a5ce7790532ecfb8b14559b165e5d5bb9dfa22a31be4e9bb51`.
+The pre-deployment PostgreSQL backup and app/LAN/public health and access
+checks are recorded in the [LFL-148 deployment receipt](./LFL148_ASK_MIKO_CHAT_RECEIPT.md).
+
 ## Rollback
 
-Revert the LFL-147 source commit. No schema or data rollback is required;
-existing saved conversations are unchanged, and v4 prompt-versioned historical
-replies remain readable.
+No schema or data rollback is required; recreate the app from the preserved
+prior release recorded in the LFL-148 receipt. Existing saved conversations
+are unchanged, and v4 prompt-versioned historical replies remain readable.
