@@ -1184,3 +1184,30 @@ Every future registered package must explicitly declare its fallback policy,
 and automated package acceptance must cover every integer raw score in each
 supported section. A nonstandard package that is incompatible with the
 canonical 50/40/50 crosswalk requires its own reviewed scoring policy.
+
+## D066 — Direct-disclosure boundary for Test Center Miko (LFL-154)
+
+Status: accepted by the owner for implementation on 2026-11-23.
+
+Miko may freely quote, compare, transform, and explain every answer option and
+may use the keyed option's words naturally in a pedagogical explanation. This
+supersedes D054 and D063 only where they prohibited reproducing the exact keyed
+option text anywhere in the reply. The prior blanket substring check prevented
+ordinary grammar teaching when a correct option was a common phrase.
+
+Miko still must not directly disclose the key by naming the keyed letter,
+stating that the keyed option text is the answer/correct choice, or instructing
+the learner to choose it. The server guard detects those explicit disclosure
+forms. It is not a general semantic censor and must not reject a reply merely
+because it contains wording from the correct option. The prompt should invite
+adaptive, expansive, pedagogically useful teaching without fixed templates or
+length targets.
+
+Keep the strict versioned reply envelope, non-empty reply validation, input and
+provider-context bounds, provider/model limits, 90-second timeout, `store:
+false`, content-free failure logging, access control, append-only conversation,
+and hidden candidate-facing answer-key DTO boundary. This decision adds no
+application-defined output-token or output-character limit.
+
+The Test Center prompt contract increments to
+`ask-miko-test-center.2026-11-23.v7`.

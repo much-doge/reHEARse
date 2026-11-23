@@ -7,7 +7,7 @@ const testCenterRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "test_center_question_review",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-test-center.2026-11-23.v6",
+  promptVersion: "ask-miko-test-center.2026-11-23.v7",
   messageText: "Can you help me reason through this?",
   conversationHistory: [{ messageRole: "teacher", messageText: "Look at the word after were." }],
   questionContext: {
@@ -36,7 +36,8 @@ describe("OpenAIAskMikoProvider", () => {
       expect(body.input[0].content).toContain("speaking directly to a learner who is reviewing one missed TOEFL ITP Level 1 question");
       expect(body.input[0].content).toContain("including any teacher guidance");
       expect(body.input[0].content).toContain("context_summary");
-      expect(body.input[0].content).toContain("never identify its letter or reproduce the exact keyed option text");
+      expect(body.input[0].content).toContain("quote, compare, transform, and explain every option freely");
+      expect(body.input[0].content).toContain("do not announce its letter");
       expect(body.input[0].content).toContain("there is no required opening, sequence, heading, quotation length, or response length");
       expect(body.input[0].content).toContain("Speak naturally in Bahasa Indonesia as the medium of instruction");
       expect(body).not.toHaveProperty("max_output_tokens");

@@ -24,7 +24,7 @@ type AskMikoProviderRequestBase = {
 };
 export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
   contextKind: "test_center_question_review";
-  promptVersion: "ask-miko-test-center.2026-11-23.v6";
+  promptVersion: "ask-miko-test-center.2026-11-23.v7";
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
@@ -75,7 +75,26 @@ export function replyGivesKey(replyText: string, questionContext: AskMikoQuestio
   ];
   if (directLetterPatterns.some((pattern) => pattern.test(replyText))) return true;
   const option = normalizeAnswerText(questionContext.correctOptionText);
-  return option.length >= 4 && normalizedReply.includes(option);
+  if (!option) return false;
+  const directOptionStatements = [
+    `jawaban yang benar adalah ${option}`,
+    `jawaban yang tepat adalah ${option}`,
+    `jawabannya adalah ${option}`,
+    `jawabannya ${option}`,
+    `pilihan yang benar adalah ${option}`,
+    `opsi yang benar adalah ${option}`,
+    `the correct answer is ${option}`,
+    `the answer is ${option}`,
+    `the correct option is ${option}`,
+    `the correct choice is ${option}`,
+    `${option} adalah jawaban yang benar`,
+    `${option} adalah pilihan yang benar`,
+    `${option} is the correct answer`,
+    `${option} is the correct option`,
+  ];
+  if (directOptionStatements.some((statement) => normalizedReply.includes(statement))) return true;
+  const directSelectionPrefixes = ["pilih", "pilih opsi", "pilih pilihan", "tandai", "choose", "choose option", "choose choice", "select", "select option", "select choice", "pick", "pick option", "mark", "mark option", "go with"];
+  return directSelectionPrefixes.some((prefix) => normalizedReply.includes(`${prefix} ${option}`));
 }
 
 function normalizeAnswerText(value: string) {

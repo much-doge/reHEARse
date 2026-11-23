@@ -24,6 +24,36 @@ review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
+## AM-09: Narrow Test Center Miko's answer-key guard
+
+**Work ID:** LFL-154. **Decision:** D066. **Status:** Source complete on
+2026-11-23; deployment is recorded separately in the LFL-154 receipt.
+
+**Outcome:** Let Miko quote and analyze all option language, including words
+from the keyed option, without discarding a pedagogically useful reply. Reject
+only explicit disclosure of the keyed letter or an explicit statement or
+instruction identifying the keyed option as the answer.
+
+**Must preserve:** the hidden candidate-facing key boundary, structured and
+non-empty provider reply validation, Bahasa Indonesia instruction with
+original English source text, complete question/conversation context, no
+application output ceiling, 90-second timeout, bounded input, `store: false`,
+content-free logs, saved retryable learner turn, ownership and teacher access,
+and unchanged attempt/result data.
+
+**Acceptance evidence:**
+
+- A reply may naturally use or grammatically analyze `a wide range` without
+  failing merely because it is the keyed phrase.
+- “The answer is B”, “choose B”, “the correct answer is a wide range”, and
+  equivalent Indonesian direct disclosures are rejected.
+- The Test Center prompt expressly allows quoting/comparing every option and
+  asks Miko to avoid only direct key disclosure, with no fixed narrative shape
+  or response length.
+- Focused tests, full lint/typecheck/tests/build, naming inventory, diff check,
+  and code review pass. Deployment and authenticated learner retry are recorded
+  as distinct evidence.
+
 ## AM-08: Open and align Ask Miko in student answer review
 
 **Work ID:** LFL-153. **Status:** Implemented and deployed to PCT128 on

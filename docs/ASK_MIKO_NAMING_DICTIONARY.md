@@ -67,7 +67,7 @@ contract mappings and intentional legacy aliases.
 | Conversation read operation | `readAskMikoConversation` | Owner-authorized read of a missed item thread on a completed attempt |
 | Provider adapter | `OpenAIAskMikoProvider` | OpenAI Responses implementation of the provider-neutral `AskMikoProvider` port |
 | Provider factory | `createAskMikoProvider` | Reads existing `FEEDBACK_PROVIDER` and `OPENAI_*` configuration; adds no Ask Miko-specific provider settings |
-| Test Center reply safety check | `replyGivesKey` | Rejects Test Center replies that name the keyed letter or reproduce keyed option text; it does not define homepage teaser policy |
+| Test Center reply safety check | `replyGivesKey` | Compatibility name for the narrow direct-disclosure guard: rejects replies that name the keyed letter or explicitly identify/instruct selection of the keyed option; ordinary quotation and analysis of option text is allowed. It does not define homepage teaser policy. |
 | Ask Miko failure log event | `ask_miko_generation_failed` | Content-free operational event with only context kind and allowlisted failure category |
 | Effective review source | `reviewAttemptIdForQuestion` | Uses the completed teacher-reset attempt that supplied a displayed effective result; otherwise uses the current attempt |
 
@@ -166,8 +166,10 @@ prompt moved to v2 when explicit underline-to-option grounding was added before
 its first provider use. D063 establishes
 `ask-miko-test-center.2026-11-23.v6` for adaptive, natural Test Center
 narration while retaining the no-key rule and removing app-defined generated
-output token and character ceilings. Previous prompt versions remain valid
-historical provenance for saved messages.
+output token and character ceilings. D066 establishes
+`ask-miko-test-center.2026-11-23.v7`, allowing natural quotation and analysis
+of every option while retaining only the direct-disclosure guard. Previous
+prompt versions remain valid historical provenance for saved messages.
 Increment `vN` when prompt behavior changes materially. D062 supersedes the
 homepage behavior of D059 and establishes
 `ask-miko-homepage.2026-11-23.v4` for TOEFL-first flexible answers and adaptive

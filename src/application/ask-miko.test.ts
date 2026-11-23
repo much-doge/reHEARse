@@ -21,13 +21,29 @@ describe("Ask Miko learner reply boundary", () => {
     "Jawaban yang benar adalah C.",
     "The correct option is C.",
     "Choose option C.",
-    "They were please about it.",
+    "Jawabannya adalah please.",
+    "The correct answer is please.",
+    "Pilih please.",
   ])("rejects a reply that reveals the key or exact keyed text: %s", (replyText) => {
     expect(replyGivesKey(replyText, questionContext)).toBe(true);
   });
 
   it("allows a concept hint that guides the learner without naming the key", () => {
     expect(replyGivesKey("Periksa bentuk kata setelah were; di sini dibutuhkan kata sifat.", questionContext)).toBe(false);
+  });
+
+  it.each([
+    "Kata please pada kalimat ini perlu kita analisis dari posisinya setelah were.",
+    "Bandingkan please dengan pleased: keduanya berkaitan, tetapi fungsi gramatikalnya berbeda.",
+    "Mengapa they were please terdengar tidak lengkap? Mari lihat bentuk adjective yang dibutuhkan.",
+  ])("allows natural quotation and analysis of keyed option language: %s", (replyText) => {
+    expect(replyGivesKey(replyText, questionContext)).toBe(false);
+  });
+
+  it("allows a common keyed phrase inside a full pedagogical explanation", () => {
+    const phraseContext = { ...questionContext, correctOptionLetter: "B" as const, correctOptionText: "a wide range" };
+    expect(replyGivesKey("A wide range adalah noun phrase: article a diikuti adjective wide dan noun range. Sekarang cocokkan pola itu dengan bagian setelah encouraged.", phraseContext)).toBe(false);
+    expect(replyGivesKey("The correct answer is a wide range.", phraseContext)).toBe(true);
   });
 
   it("normalizes a valid reply while preserving its visible wording", () => {

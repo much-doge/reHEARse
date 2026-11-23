@@ -314,7 +314,7 @@ export async function askMikoLearnerTurn(
     contractVersion: "ask-miko-provider-request.v1" as const,
     contextKind: "test_center_question_review" as const,
     courseProfileId: "toefl_itp_level_1" as const,
-    promptVersion: "ask-miko-test-center.2026-11-23.v6" as const,
+    promptVersion: "ask-miko-test-center.2026-11-23.v7" as const,
     messageText,
     conversationHistory: history,
     questionContext,
@@ -339,7 +339,7 @@ export async function askMikoLearnerTurn(
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-23.v6','openai',$4)`,
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-23.v7','openai',$4)`,
           [conversationId, sequence, reply.replyText, providerModel],
         );
       }

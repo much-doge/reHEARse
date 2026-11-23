@@ -82,7 +82,7 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
       const data = await response.json() as { conversation?: Conversation; error?: string };
       if (data.conversation) { setConversation(data.conversation); setOptimisticMessage(null); }
       if (!response.ok) {
-        if (data.error === "unsafe_reply") setNotice("Ask Miko could not safely answer that turn. You can retry it.");
+        if (data.error === "unsafe_reply") setNotice("Miko’s reply gave the answer away too directly. Your message is saved—retry it and Miko will take another approach.");
         else if (data.error === "provider_unavailable") setNotice("Ask Miko is temporarily unavailable. Your message is saved; retry it when ready.");
         else setNotice("Ask Miko could not send your message. Please try again.");
         return;
