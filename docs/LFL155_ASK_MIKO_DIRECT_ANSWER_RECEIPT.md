@@ -1,6 +1,6 @@
 # LFL-155 — Direct, pedagogically explained Test Center answers
 
-Status: source complete on 2026-11-23; deployment pending.
+Status: deployed to PCT128 on 2026-11-23; authenticated retry remains pending.
 
 ## Owner direction
 
@@ -45,8 +45,20 @@ inventory generator wrote 31,410 identifier entries. `git diff --check` passed.
 Code review found no remaining issue in the owned diff. The prior direct-key
 rejection is intentionally removed per the owner's clarified product rule.
 
-PCT128 app-only deployment and an authenticated retry of the saved learner
-turn remain separate evidence gates.
+PCT128 release: `/opt/rehearse/.releases/8cbcc46-lfl155`, cloned from the
+running `/opt/rehearse/.releases/23a57d5-lfl154` tree with four committed
+runtime files overlaid. Production Compose configuration and image build
+passed. Image `rehearse-app:8cbcc46-lfl155` has digest
+`sha256:3bdbe23774642d3b34072f721bcb19ece493460d6e0e69270d93ebd215d515f5`.
+Only the app container was recreated; it is healthy with zero restarts.
+PostgreSQL and retention scheduler container IDs were unchanged and have zero
+restarts. No migration or database write occurred for LFL-155. LAN and public
+health returned HTTP 200; signed-out `/test-center` returned HTTP 307.
+
+Rollback: recreate the app from retained release
+`/opt/rehearse/.releases/23a57d5-lfl154` and image
+`rehearse-app:23a57d5-lfl154`. An authenticated retry of the saved learner
+turn remains unverified; this receipt does not claim classroom acceptance.
 
 ## Data and rollback
 
