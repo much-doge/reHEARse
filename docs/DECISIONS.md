@@ -1046,3 +1046,26 @@ This preserves continuity for long-lived teaching threads without deleting or
 silently rewriting learner evidence. The homepage teaser remains unchanged;
 its three-exchange cap makes compaction unnecessary. The Test Center prompt
 contract increments to v5 to describe the summary role and its handling.
+
+## D061 — Telegram-like Ask Miko question chat (LFL-148)
+
+Status: accepted for implementation
+
+The learner and assigned-teacher Test Center Ask Miko conversation surfaces use
+one familiar chat pattern rather than generic stacked cards. The conversation
+is an ordered stream of role-labelled message bubbles: the learner's messages
+are right-aligned, while Miko and teacher messages are left-aligned. Do not add
+avatars in this slice. Keep **Ask Miko** as the feature title and label the
+character as **Miko**.
+
+The message composer is visually attached to the bottom of the chat panel and
+auto-grows to approximately six lines. Enter inserts a newline; Shift+Enter
+sends, reducing accidental provider calls. The Send control remains available
+for pointer, touch, and assistive-technology users. Only the message stream
+scrolls. Opening a conversation or receiving a new message scrolls to the
+latest message when the reader is already near the bottom; a reader who has
+scrolled upward is not moved.
+
+This is a presentation and interaction change only. It does not change
+conversation persistence, provider payloads, authorization, retention, retry
+semantics, or message contracts.

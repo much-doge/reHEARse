@@ -238,22 +238,34 @@
   .ptd-option-cards button>span { width:34px; height:34px; }
 }
 .ptd-ask-miko {
+  display: grid;
+  gap: .75rem;
   border: 1px solid #c9d7df;
   border-radius: 14px;
   padding: 1rem;
   margin-top: 1rem;
   background: #f7fafb;
+  overflow: hidden;
 }
 .ptd-ask-miko-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
 .ptd-ask-miko-heading h3 { margin: .1rem 0; }
 .ptd-ask-miko-heading p, .ptd-ask-miko-notice { font-size: .9rem; color: #46565e; }
-.ptd-ask-miko-messages { display: grid; gap: .7rem; margin: 1rem 0; max-height: 24rem; overflow: auto; }
-.ptd-ask-miko-message { padding: .75rem; border-radius: 10px; background: #fff; border: 1px solid #dce4e8; }
-.ptd-ask-miko-message.ask_miko { background: #edf6f4; }
-.ptd-ask-miko-message.teacher { border-left: 4px solid #8b6b30; }
-.ptd-ask-miko-message p { white-space: pre-wrap; margin: .35rem 0 0; }
-.ptd-ask-miko-label { display: grid; gap: .45rem; margin: .75rem 0; }
-.ptd-ask-miko-label textarea { width: 100%; resize: vertical; border: 1px solid #aab9c1; border-radius: 8px; padding: .7rem; font: inherit; }
+.ptd-ask-miko-messages { display: flex; flex-direction: column; gap: .65rem; min-height: 12rem; max-height: min(52vh, 34rem); margin: 0; overflow-y: auto; padding: .8rem; border: 1px solid #d7e3e8; border-radius: 12px; background: #eef4f4; overscroll-behavior: contain; scroll-behavior: smooth; }
+.ptd-ask-miko-message { width: min(88%, 44rem); padding: .7rem .85rem; border: 1px solid #d4e0e5; border-radius: 15px 15px 15px 5px; background: #fff; color: #344b51; box-shadow: 0 2px 8px #29464d0a; }
+.ptd-ask-miko-message.learner { align-self: flex-end; border-color: #c6dbc8; border-radius: 15px 15px 5px 15px; background: #e8f1e7; color: #2f4a3b; }
+.ptd-ask-miko-message.ask_miko { align-self: flex-start; background: #f7fcfa; }
+.ptd-ask-miko-message.teacher { align-self: flex-start; border-color: #dfd2b4; background: #fffaf0; }
+.ptd-ask-miko-message strong { display: block; color: #315d52; font-size: .78rem; letter-spacing: .01em; }
+.ptd-ask-miko-message.teacher strong { color: #795f2c; }
+.ptd-ask-miko-message p { white-space: pre-wrap; overflow-wrap:anywhere; margin: .35rem 0 0; line-height: 1.58; }
+.ptd-ask-miko-composer { display: flex; align-items: flex-end; gap: .65rem; padding-top: .75rem; border-top: 1px solid #d7e2e5; }
+.ptd-ask-miko-label { display: grid; flex: 1 1 auto; gap: .4rem; min-width: 0; margin: 0; color: #344b51; font-size: .9rem; font-weight: 700; }
+.ptd-ask-miko-label span { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; }
+.ptd-ask-miko-label small { color: #718187; font-size: .75rem; font-weight: 500; }
+.ptd-ask-miko-label textarea { width: 100%; min-height: 2.75rem; max-height: 9rem; resize: none; overflow-y: hidden; border: 1px solid #aab9c1; border-radius: 12px; padding: .7rem .8rem; font: inherit; line-height: 1.45; }
+.ptd-ask-miko-messages:focus-visible, .ptd-ask-miko-label textarea:focus-visible { outline: 3px solid #3a9c6c; outline-offset: 2px; }
+.ptd-ask-miko-composer>.ptd-primary { flex: 0 0 auto; min-height: 2.75rem; }
 .ptd-ask-miko-loading { color:#456254; font-size:.82rem; }
 .ptd-ask-miko-empty { margin:0; color:#65796e; font-size:.85rem; line-height:1.55; }
-@media(max-width:560px) { .ptd-ask-miko-heading { align-items:stretch; flex-direction:column; } .ptd-ask-miko-heading>button { align-self:flex-start; } .ptd-unread-marker { display:block; width:max-content; margin:.25rem 0 0; white-space:normal; } }
+@media(max-width:560px) { .ptd-ask-miko-heading { align-items:stretch; flex-direction:column; } .ptd-ask-miko-heading>button { align-self:flex-start; } .ptd-ask-miko-message { width:94%; } .ptd-ask-miko-composer { align-items:stretch; flex-direction:column; } .ptd-ask-miko-composer>.ptd-primary { width:100%; } .ptd-unread-marker { display:block; width:max-content; margin:.25rem 0 0; white-space:normal; } }
+@media(prefers-reduced-motion: reduce) { .ptd-ask-miko-messages { scroll-behavior:auto; } }

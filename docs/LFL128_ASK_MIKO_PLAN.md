@@ -215,6 +215,28 @@ message, preserved teacher guidance and question context, unchanged full
 transcript storage, and an honest retryable failure when the base request
 itself cannot fit.
 
+## LFL-148 — Familiar Ask Miko question chat
+
+Status: source-complete locally; deployment and human visual/accessibility review pending.
+
+The current learner and teacher question conversations render generic stacked
+cards inside a nested scroll region, which makes the interaction look like a
+form rather than an ongoing chat. Rework both surfaces using the D061 pattern:
+role-labelled bubbles, learner messages on the right, Miko and teacher
+messages on the left, no avatars, and an attached message composer.
+
+The composer grows to approximately six lines. Enter inserts a newline and
+Shift+Enter submits. The explicit Send button remains available. The message
+stream is the only scrolling region; opening and new replies follow the latest
+message only when the reader is already near the bottom. Existing loading,
+retry, error, save, access, and persistence behavior remains unchanged.
+
+Acceptance: inspect both learner and teacher render paths at desktop and narrow
+mobile widths; verify role alignment, readable wrapping, composer attachment,
+keyboard behavior, focus visibility, screen-reader labels, non-jumping scroll,
+and unchanged message/API behavior. No deployment or classroom acceptance is
+claimed by local UI checks.
+
 ## Goal
 
 Add a learner-facing AI tutor branded **Ask Miko** in two contexts: a public

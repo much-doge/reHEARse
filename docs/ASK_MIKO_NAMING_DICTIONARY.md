@@ -214,3 +214,13 @@ mapping here and explain the boundary in the spec or ticket before coding.
 Use **Ask Miko / Tanya Miko** for the feature title and **Miko** for the
 character, message author, and character status. Internal Ask Miko identifiers
 remain unchanged. See the LFL-146 section of the Ask Miko plan.
+
+## Chat presentation names (LFL-148)
+
+Use **Ask Miko chat** for the learner/teacher Test Center conversation surface
+and **message composer** for its text-entry/send control. Keep the feature title
+**Ask Miko** in headings and actions, but label the character's message author
+as **Miko**. The current CSS hooks remain surface-scoped:
+`ptd-ask-miko-*` for the learner review surface and
+`ptc-ask-miko-shared-*` for the teacher shared surface. Enter inserts a newline;
+Shift+Enter submits a message.

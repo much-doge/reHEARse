@@ -92,3 +92,10 @@ question and its explanation.
 
 **Miko**: The tutor character who speaks with the learner. Ask Miko / Tanya Miko
 is the title of the tutoring feature.
+
+**Ask Miko chat**: The learner/teacher conversation surface for one Test Center
+question, presented as an ordered stream of role-labelled message bubbles with
+an attached message composer.
+
+**Message composer**: The text-entry area and send control used to append a
+message to an Ask Miko chat. Enter creates a new line; Shift+Enter submits.

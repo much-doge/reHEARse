@@ -16,6 +16,10 @@ classroom review remain open; see the LFL-145 receipt.
 LFL-147 adds the accepted Test Center provider-context overflow policy: a
 server-created extractive continuity summary for older turns plus recent
 verbatim turns, while the saved conversation remains complete and indefinite.
+LFL-148 adds the accepted shared Telegram-like question-chat treatment for
+learner and teacher surfaces; it changes presentation and keyboard interaction
+only, not the Ask Miko contracts or persistence policy. AM-05 is source-complete
+locally; deployment and human visual/accessibility review remain pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
@@ -259,6 +263,31 @@ learner-attempt, teacher, and admin data/access policies.
 - Record the observed desktop/mobile and role-based journeys, accessibility
   findings, unresolved usability issues, and final UI changes in an AM-04
   receipt. No deployment or classroom verification claim without that evidence.
+
+## AM-05: Make Test Center Ask Miko conversations feel like chat
+
+**What this enables:** Learners and assigned teachers can read and continue an
+Ask Miko question conversation through a familiar, role-separated chat surface
+instead of generic stacked cards.
+
+**Blocked by:** None. D061 and the LFL-148 plan are accepted. This slice is
+presentation-only and keeps the existing APIs and persistence.
+
+**Acceptance evidence:**
+
+- Apply the same chat treatment to learner and teacher views: You/learner
+  bubbles on the right; Miko and teacher bubbles on the left; clear labels; no
+  avatars; readable long-message wrapping.
+- Keep the message stream as the only scroll region. Follow the latest message
+  on open/new reply only when already near the bottom; preserve an upward
+  reader position.
+- Attach the auto-growing message composer to the chat panel. Enter creates a
+  newline; Shift+Enter sends; the Send button remains keyboard-, pointer-, and
+  touch-usable. Preserve existing retry and disabled states.
+- Verify desktop and narrow mobile rendering, visible focus, semantic log and
+  composer labels, and unchanged API/persistence behavior. Record source,
+  focused UI tests, full checks, and known visual/accessibility limits in an
+  LFL-148 receipt. Do not claim deployment or classroom verification here.
 
 ## Proposed dependency order
 
