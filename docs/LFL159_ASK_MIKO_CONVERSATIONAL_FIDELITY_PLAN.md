@@ -1,7 +1,8 @@
 # LFL-159 — Ask Miko conversational fidelity
 
-Status: implementation-ready plan for Luna. This document does not authorize
-deployment by itself.
+Status: deterministic source acceptance complete on 2026-11-24; deployment is
+authorized by the owner's follow-up request. Live semantic canaries and
+deployment evidence remain pending.
 
 Work item: AM-13. Decision: D070.
 
@@ -16,9 +17,9 @@ in particular, do not stage, rewrite, delete, or commit unrelated files under
 
 Implement AM-13 as one bounded work item. Keep documentation, prompt contract,
 provider adapter, tests, naming inventory, receipt, and both sides of every
-changed boundary synchronized. Do not deploy unless the owner explicitly
-authorizes deployment in Luna's session. Do not claim live semantic acceptance
-from unit tests or a healthy container.
+changed boundary synchronized. The owner has explicitly authorized
+implementation and deployment. Do not claim live semantic acceptance from
+unit tests or a healthy container.
 
 ## Goal
 
@@ -179,8 +180,8 @@ new database field, or conversation-state service.
 ## Prompt contract v9
 
 Increment the Test Center prompt identifier from
-`ask-miko-test-center.2026-11-23.v8` to a new v9 identifier using the project's
-current date/version convention. Update the application union, persistence
+`ask-miko-test-center.2026-11-23.v8` to
+`ask-miko-test-center.2026-11-24.v9`. Update the application union, persistence
 write, tests, dictionary, ticket, and receipt together.
 
 The v9 system prompt must convey these requirements without turning them into a

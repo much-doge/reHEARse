@@ -261,6 +261,13 @@ Shift+Enter submits a message.
 | Amount or kind of help the learner explicitly asks for | requested support level | A clue is narrower than a direct answer. The learner may change the requested support level in a later turn. |
 | Exercise, example, comparison, explanation, or other action Miko proposed in its immediately preceding turn | offered next action | It is represented by the visible conversation, not a new persisted state field. An affirmative learner follow-up asks Miko to perform it. |
 | Provider input represented as ordered `system`, `user`, and `assistant` messages | native dialogue turns | Learner turns map to `user`, Miko turns to `assistant`; teacher guidance and continuity summaries stay explicitly labelled context. |
+| Typed Responses API input message | `AskMikoProviderInputMessage` | Adapter-level message with a supported role and string content; not persisted or exposed as an application DTO. |
+| Build the exact provider input from a request | `buildAskMikoProviderInput` | Preserves the homepage wire shape and builds native dialogue turns for Test Center. |
+| Check actual serialized provider input size | `fitsAskMikoProviderInput` | Measures the same input array sent to the provider against `MAX_INPUT_BYTES`. |
+
+The current Test Center prompt version is
+`ask-miko-test-center.2026-11-24.v9`. Historical prompt versions remain valid
+values in saved Ask Miko messages.
 
 Use `AskMikoChatTimeline` for the shared cross-surface message list and
 `AskMikoChatMessage` for normalized visible turns. A timeline message uses

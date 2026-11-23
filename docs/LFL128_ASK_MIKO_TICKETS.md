@@ -26,8 +26,7 @@ acceptance gates.
 
 ## AM-13: Preserve conversational intent and teaching follow-through
 
-**Work ID:** LFL-159. **Decision:** D070. **Status:** Planned for a later
-authorized implementation session.
+**Work ID:** LFL-159. **Decision:** D070. **Status:** Source complete; deployment authorized and pending; semantic provider canaries pending.
 
 **Outcome:** Make Miko honor the learner's latest conversational act and
 requested support level, fulfill an immediately preceding offer when accepted,

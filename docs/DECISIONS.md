@@ -1275,8 +1275,7 @@ behavior, and all provider, access, persistence, and retention boundaries.
 
 ## D070 — Conversational act and requested support govern Miko's next move (LFL-159)
 
-Status: accepted by the owner for planning on 2026-11-24; implementation and
-deployment require their own authorized work.
+Status: implementation and deployment authorized by the owner on 2026-11-24.
 
 Miko must respond first to what the learner is doing in the latest turn and to
 the level of support the learner requested. An explicit clue request receives
@@ -1304,3 +1303,8 @@ saved append-only transcript, the 80,000-byte provider-input boundary, source
 fidelity, Indonesian instruction with original English study text, `store:
 false`, content-free logs, access controls, retry behavior, retention, and the
 90-second timeout.
+
+This narrows D067's authorization to answer whenever Miko considers that
+clearest: explicit answer requests still receive direct answers, but the
+learner's requested support level takes precedence. The Test Center prompt
+contract is `ask-miko-test-center.2026-11-24.v9`.
