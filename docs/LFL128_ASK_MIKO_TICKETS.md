@@ -475,3 +475,44 @@ AM-02 and AM-03 were authorized on 2026-11-22. The owner authorized AM-04
 implementation under Work ID LFL-141 after requesting exact teaser expiry
 deletion first. Its integrated journey/accessibility acceptance remains pending
 until evidence is available.
+
+## AM-11: Give public Ask Miko ten exchanges per 72-hour browser chat
+
+**Work ID:** LFL-157. **Decision:** D068. **Status:** Proposed; awaiting
+owner confirmation before implementation.
+
+**Outcome:** Allow ten successful prompt/reply exchanges in each public Ask
+Miko browser chat. Start a new chat 72 hours after the first prompt in the
+current chat. Keep each expired chat in the admin-only anonymous archive under
+the existing one-year retention policy.
+
+**Assumption to confirm:** If a visitor prompt was saved but Miko's reply
+failed, its retry expires with that chat at 72 hours. The prompt and failure
+remain in the old admin archive; the new chat starts empty. Failed provider
+requests and retries do not consume one of the ten successful exchanges.
+
+**Must preserve:** Server-enforced session lifetime and exchange count;
+refresh-safe session identity; no visitor account link; `store: false`;
+content-free logs; private admin-only archive; one-year retention measured
+from the first saved prompt; existing retry behavior during the active 72-hour
+chat; and all learner/Test Center conversation limits and answer-key rules.
+
+**Acceptance evidence:**
+
+- Ten successful replies are allowed; the eleventh prompt is blocked until a
+  new 72-hour chat begins. Failed replies do not consume an exchange.
+- The 72-hour lifetime starts with the first saved prompt, survives page
+  refreshes, and is enforced on the server. An already-open page also moves to
+  a fresh empty chat when the lifetime ends.
+- Expiry creates a new public conversation without deleting or reusing the
+  old one. Both remain isolated in the admin archive until their respective
+  one-year retention deadlines.
+- A pending failed reply expires with its old chat, subject to confirmation of
+  the stated assumption.
+- Migration is additive and preserves existing session/transcript rows and
+  their retention deadlines. No attempt, score, or Test Center data changes.
+- Focused session/count/retry tests, `pnpm check`, production container build,
+  app-only PCT128 deployment, and live health/session-boundary checks are
+  recorded in the receipt. Human classroom verification remains separate.
+
+Parent spec: [AM-11 implementation and deployment plan](./LFL157_ASK_MIKO_SESSION_PLAN.md).

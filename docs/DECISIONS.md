@@ -1237,3 +1237,19 @@ fixed word count or required narrative template.
 
 The Test Center prompt contract increments to
 `ask-miko-test-center.2026-11-23.v8`.
+
+## D068 — Ten exchanges and 72-hour public Ask Miko sessions (LFL-157)
+
+Status: proposed from owner direction on 2026-11-23; implementation awaits
+confirmation of the written plan.
+
+Increase the public homepage Ask Miko allowance to ten successful prompt/reply
+exchanges per browser session. A session expires 72 hours after its first
+saved prompt and then opens a fresh public chat. Preserve the expired chat in
+the admin-only anonymous transcript archive for one year from its first saved
+prompt. Failed provider replies and retries do not consume an exchange.
+
+Planning assumption for owner confirmation: a saved prompt with no successful
+Miko reply expires with its 72-hour session. The old transcript remains in the
+archive, and the fresh chat starts empty. This decision applies only to the
+public homepage teaser; Test Center Miko limits and policies are unchanged.
