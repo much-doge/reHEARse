@@ -84,7 +84,8 @@ learner/teacher journey or classroom acceptance.
   SHA-256 values matched the committed source.
 - Production Compose validation passed. The app image build passed using the
   release tree and protected production configuration. No migration files
-  changed; no migration or database write was run.
+  changed and no migration was run. The synthetic provider calls bypassed
+  application persistence and created no learner conversations.
 - App image: `rehearse-app:9b3b6f2-lfl159`, image ID
   `sha256:f598484ef5d738e10f5383e152c114d185f2a94fca85d4898717c307409d4ff1`.
 - Only `rehearse-app-1` was recreated. It is healthy with zero restarts; its

@@ -58,6 +58,6 @@ because PCT128 was still running LFL-157. Its shared timeline runtime and the
 LFL-159 provider changes were built together as an app-only release from
 `/opt/rehearse/.releases/9522e19-lfl157`. The resulting app image
 `rehearse-app:9b3b6f2-lfl159` is healthy. PostgreSQL and the Ask Miko retention
-scheduler container identities were unchanged; no migration or database write
-was run. See the LFL-159 receipt for exact IDs, health/access checks, and
-rollback.
+scheduler container identities were unchanged; no migration was run, and the
+synthetic provider calls created no learner records. See the LFL-159 receipt
+for exact IDs, health/access checks, and rollback.
