@@ -1,6 +1,7 @@
 # LFL-157 — Public Ask Miko session and exchange limit
 
-Status: source-complete; PCT128 deployment pending.
+Status: deployed to PCT128 on 2026-11-24; see the
+[implementation and deployment receipt](./LFL157_ASK_MIKO_SESSION_RECEIPT.md).
 
 ## Agreed direction
 

@@ -1,6 +1,6 @@
 # LFL-157 — Public Ask Miko session and exchange limit
 
-Status: source-complete; PCT128 deployment pending.
+Status: deployed to PCT128 on 2026-11-24.
 
 ## Owner direction
 
@@ -50,8 +50,37 @@ content to the public or provider.
 
 ## Deployment
 
-Pending the authorized app-only PCT128 release. Apply migration 054 only after
-a validated protected backup. Record the app image and digest, migration
-result, health/session-boundary checks, unchanged PostgreSQL and scheduler
-containers, and rollback release before marking deployed. No authenticated
-classroom journey has been run or claimed.
+The authorized app-only release used `/opt/rehearse/.releases/9522e19-lfl157`,
+based on active release `/opt/rehearse/.releases/8cbcc46-lfl155` with only the
+LFL-157 runtime files and migration overlaid. Production Compose validation,
+the migrator image, and app image build passed. The deployed image is
+`rehearse-app:9522e19-lfl157`, digest
+`sha256:6b3399a4ba9c030f18c191626d6dbdb8ad484e5687cd92e7fcca880aca8246cc`.
+
+Before migration, the protected backup
+`/opt/rehearse/.backups/lfl157-before-20261124.dump` was created and validated
+with `pg_restore --list`; it is 4,406,418 bytes, mode 600. Migration 054 is
+recorded as applied, and the live check constraint reports `exchange_count`
+between 0 and 10.
+
+Only `rehearse-app-1` was recreated. It is healthy with zero restarts. Its
+container ID is `038b442476ab7415f7ee130ec34b6adb86232a6931585c1111ba880cde0df66a`.
+PostgreSQL remains container
+`b8d72c028dc252b4d53fb7df208e51ca9d0c7af99ea6d87fb7618095603b03e3`, healthy
+with zero restarts. The retention scheduler remains
+`dbe454009acb673497d74089e1f1538973fac3285304b8af04c9fa6d2b34468d`, running
+with zero restarts.
+
+LAN and public HTTPS health checks returned HTTP 200. The public teaser GET
+returned `ask-miko-teaser-view.v2`, an empty conversation, and limit 10. The
+signed-out admin archive returned 404. A synthetic session created 73 hours in
+the past was sent through the public GET route: the response was a fresh empty
+chat, and a read-only archive query confirmed the expired transcript remained
+present. The synthetic session was then deleted by exact hash; verification
+confirmed zero canary rows remained.
+
+Rollback is app-only to `/opt/rehearse/.releases/8cbcc46-lfl155` and image
+`rehearse-app:8cbcc46-lfl155` (digest
+`sha256:3bdbe23774642d3b34072f721bcb19ece493460d6e0e69270d93ebd215d515f5`).
+Migration 054 is additive and remains applied. No authenticated classroom
+journey or provider-backed answer canary was run or claimed.
