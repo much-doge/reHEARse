@@ -1,6 +1,6 @@
 # LFL-157 — Public Ask Miko session and exchange limit
 
-Status: proposed; awaiting owner confirmation before implementation.
+Status: owner-approved for implementation on 2026-11-24.
 
 ## Agreed direction
 
@@ -16,11 +16,12 @@ Status: proposed; awaiting owner confirmation before implementation.
 - Apply the new policy only to public homepage Ask Miko. Do not change learner
   or teacher Test Center conversations.
 
-## Assumption needing owner confirmation
+## Confirmed failed-reply behavior
 
 If the visitor prompt was saved but Miko did not produce a reply before the
 session expires, that failed turn expires with the old session. It remains in
-the archived transcript; it cannot be retried in the fresh public chat.
+the archived transcript; it cannot be retried in the fresh public chat. The
+owner confirmed this behavior on 2026-11-24.
 
 ## Implementation and release outline
 
@@ -43,5 +44,5 @@ the archived transcript; it cannot be retried in the fresh public chat.
 
 ## Owner review
 
-Please confirm this plan, especially the assumption that a pending failed
-reply expires with its 72-hour chat. The implementation has not started.
+The owner confirmed this plan, including the failed-reply expiry behavior, on
+2026-11-24.

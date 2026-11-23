@@ -478,18 +478,19 @@ until evidence is available.
 
 ## AM-11: Give public Ask Miko ten exchanges per 72-hour browser chat
 
-**Work ID:** LFL-157. **Decision:** D068. **Status:** Proposed; awaiting
-owner confirmation before implementation.
+**Work ID:** LFL-157. **Decision:** D068. **Status:** Approved for
+implementation by the owner on 2026-11-24.
 
 **Outcome:** Allow ten successful prompt/reply exchanges in each public Ask
 Miko browser chat. Start a new chat 72 hours after the first prompt in the
 current chat. Keep each expired chat in the admin-only anonymous archive under
 the existing one-year retention policy.
 
-**Assumption to confirm:** If a visitor prompt was saved but Miko's reply
-failed, its retry expires with that chat at 72 hours. The prompt and failure
-remain in the old admin archive; the new chat starts empty. Failed provider
-requests and retries do not consume one of the ten successful exchanges.
+If a visitor prompt was saved but Miko's reply failed, its retry expires with
+that chat at 72 hours. The prompt and failure remain in the old admin archive;
+the new chat starts empty. Failed provider requests and retries do not consume
+one of the ten successful exchanges. The owner confirmed this behavior on
+2026-11-24.
 
 **Must preserve:** Server-enforced session lifetime and exchange count;
 refresh-safe session identity; no visitor account link; `store: false`;
