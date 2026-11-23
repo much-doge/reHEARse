@@ -253,6 +253,15 @@ Shift+Enter submits a message.
 | Helper argument selecting a waiting-message set | `turnIndex` | Fourth argument of `askMikoProgressPhrase`; defaults to zero for compatibility. |
 | Character-driven Miko wait-message pool | `phrases[locale].miko` | Contains at least fifteen reachable lines in both `en` and `id`; phrases are playful character copy, not provider telemetry. |
 
+## Conversational fidelity (LFL-159)
+
+| Meaning | Canonical term | Notes |
+| --- | --- | --- |
+| What the learner is doing with the latest message | learner conversational act | Examples: requesting a clue, requesting the answer, accepting Miko's offer, expressing difficulty, challenging a claim, or requesting elaboration. Do not call this learner intent inference in persisted data; it is an in-request teaching interpretation. |
+| Amount or kind of help the learner explicitly asks for | requested support level | A clue is narrower than a direct answer. The learner may change the requested support level in a later turn. |
+| Exercise, example, comparison, explanation, or other action Miko proposed in its immediately preceding turn | offered next action | It is represented by the visible conversation, not a new persisted state field. An affirmative learner follow-up asks Miko to perform it. |
+| Provider input represented as ordered `system`, `user`, and `assistant` messages | native dialogue turns | Learner turns map to `user`, Miko turns to `assistant`; teacher guidance and continuity summaries stay explicitly labelled context. |
+
 Use `AskMikoChatTimeline` for the shared cross-surface message list and
 `AskMikoChatMessage` for normalized visible turns. A timeline message uses
 `messageId`, `messageRole` (`learner`, `visitor`, `teacher`, or `ask_miko`),

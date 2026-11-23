@@ -24,6 +24,33 @@ review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
+## AM-13: Preserve conversational intent and teaching follow-through
+
+**Work ID:** LFL-159. **Decision:** D070. **Status:** Planned for a later
+authorized implementation session.
+
+**Outcome:** Make Miko honor the learner's latest conversational act and
+requested support level, fulfill an immediately preceding offer when accepted,
+and use role-native provider history so follow-ups continue rather than replay
+the item explanation.
+
+**Must preserve:** direct answers when the learner asks for them; flexible,
+creative pedagogy without a fixed template; complete source and item grounding;
+teacher guidance; append-only saved history; provider input bounds; source
+fidelity and language policy; `store: false`; content-free logs; access,
+retry, retention, timeout, and candidate DTO boundaries; no application output
+ceiling.
+
+**Acceptance evidence:** both owner-supplied failure transcripts become
+canonical semantic cases; deterministic tests prove native role order, current
+message exactly once, teacher/summary labelling, compaction, privacy, and prompt
+contract; bounded `store: false` live canaries cover clue-only, offer
+acceptance, difficulty, direct answer, and learner correction; full project
+checks, naming inventory, review, receipt, and authorized release evidence pass.
+
+See the complete implementation handoff in
+[`LFL159_ASK_MIKO_CONVERSATIONAL_FIDELITY_PLAN.md`](./LFL159_ASK_MIKO_CONVERSATIONAL_FIDELITY_PLAN.md).
+
 ## AM-12: Rotate Miko's witty waiting voice
 
 **Work ID:** LFL-158. **Decision:** D069. **Status:** Source complete; deployment and human timing/voice review remain pending.

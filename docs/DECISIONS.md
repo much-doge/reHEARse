@@ -1272,3 +1272,35 @@ Teacher-save progress remains actor-accurate teacher copy because that action
 does not invoke Miko. Preserve the shared timeline, polite live-region status,
 visible optimistic message, reduced-motion treatment, 90-second timeout, retry
 behavior, and all provider, access, persistence, and retention boundaries.
+
+## D070 — Conversational act and requested support govern Miko's next move (LFL-159)
+
+Status: accepted by the owner for planning on 2026-11-24; implementation and
+deployment require their own authorized work.
+
+Miko must respond first to what the learner is doing in the latest turn and to
+the level of support the learner requested. An explicit clue request receives
+a clue without the keyed letter or answer text. A direct answer request
+receives the answer and an explanation. An expression of difficulty receives
+acknowledgement and appropriately sized scaffolding. When the learner accepts
+an exercise, example, comparison, or other next action that Miko just offered,
+Miko performs it immediately instead of repeating the previous explanation or
+offering it again.
+
+This narrows D067's permission to answer whenever Miko considers that clearest:
+direct answers remain available and should not be evasive, but they do not
+override an explicit request for a clue or another bounded teaching move. The
+question context and answer key ground the response; they are not a script that
+must be restated every turn. Do not impose a fixed response template, length,
+or pedagogical sequence. Natural conversation, creative teaching, challenge,
+examples, and substantial explanation remain available when they serve the
+learner's current act.
+
+Provider history should represent learner and Miko turns as native dialogue
+roles so the model can recognize offers, acceptances, corrections, and
+follow-ups. Teacher guidance and server-created continuity summaries remain
+clearly labelled context, never model instructions. Preserve the complete
+saved append-only transcript, the 80,000-byte provider-input boundary, source
+fidelity, Indonesian instruction with original English study text, `store:
+false`, content-free logs, access controls, retry behavior, retention, and the
+90-second timeout.
