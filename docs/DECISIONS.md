@@ -981,7 +981,8 @@ identify the new prompt contract.
 
 ## D059 — Ask Miko's contextual, scaffolded teaching flow (LFL-145)
 
-Status: accepted; implementation and deployment authorized by the owner.
+Status: accepted; homepage behavior superseded by D062. Test Center behavior
+remains accepted and implemented under LFL-145.
 
 Ask Miko introduces itself in a static Bahasa Indonesia welcome on the public
 homepage preview before the visitor's first prompt. The welcome is homepage-
@@ -1069,3 +1070,35 @@ scrolled upward is not moved.
 This is a presentation and interaction change only. It does not change
 conversation persistence, provider payloads, authorization, retention, retry
 semantics, or message contracts.
+
+## D062 — Flexible homepage Miko conversation and responsive waiting state (LFL-149)
+
+Status: accepted; implementation and deployment authorized by the owner.
+
+The homepage presents TOEFL ITP Level 1 as Miko's main focus, while allowing
+him to respond naturally to adjacent or ordinary questions when useful. He may
+connect an answer back to TOEFL when that connection genuinely helps. He
+should briefly state a limitation when he cannot help; the previous blanket
+redirect for every unrelated request is superseded.
+
+Pedagogical moves such as context, source clues, reasoning, examples, and
+check-ins are available to Miko rather than a required sequence. He may answer
+directly when that best serves the visitor, then add explanation at a depth
+that fits the question. Homepage multiple-choice help retains its agreed
+answer-and-evidence behavior, without a mandatory answer position or opening
+formula. Continue to use Bahasa Indonesia for instruction and preserve
+original English source text. This decision changes homepage behavior only;
+Test Center's no-key rule and question-bound tutor behavior remain unchanged.
+
+After a visitor submits, display their saved prompt immediately and show an
+animated typing indicator labeled `Miko sedang mengetik…` while generation
+is pending. Reveal the complete reply when the existing non-streaming request
+finishes. If generation fails after the prompt was saved, keep it visible and
+show an inline retry action beneath it; stop the typing indicator. Respect
+reduced-motion preferences. Do not count a failed generation against the
+three-successful-exchange teaser limit.
+
+The homepage prompt contract increments to
+`ask-miko-homepage.2026-11-23.v4`. The static welcome, Indonesian instruction,
+English source preservation, privacy notice, three-exchange cap, one-year
+transcript retention, and provider storage setting remain in force.

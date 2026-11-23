@@ -163,7 +163,10 @@ Center prompt becomes `ask-miko-test-center.2026-11-22.v5`. D059 first
 established Test Center v3; LFL-145's canary review led to v4. The Test Center
 prompt moved to v2 when explicit underline-to-option grounding was added before
 its first provider use.
-Increment `vN` when prompt behavior changes materially.
+Increment `vN` when prompt behavior changes materially. D062 supersedes the
+homepage behavior of D059 and establishes
+`ask-miko-homepage.2026-11-23.v4` for TOEFL-first flexible answers and adaptive
+teaching. Test Center remains at its current v5 contract.
 
 ## Existing names and compatibility mappings
 

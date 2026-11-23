@@ -213,7 +213,14 @@
 .marketing-ask-miko-message.visitor { justify-self:end; background:#edf5ef; }
 .marketing-ask-miko-message strong { color:#315943; font-size:11px; }
 .marketing-ask-miko-message p { margin:5px 0 0; color:#31463a; font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
-.marketing-ask-miko-thinking,.marketing-ask-miko-status { margin:0; color:#735d27; font-size:12px; }
+.marketing-ask-miko-thinking,.marketing-ask-miko-status { display:flex; align-items:center; gap:9px; margin:0; color:#735d27; font-size:12px; }
+.marketing-ask-miko-typing-dots { display:inline-flex; align-items:center; gap:3px; height:14px; }
+.marketing-ask-miko-typing-dots i { width:5px; height:5px; border-radius:50%; background:#789481; animation:marketing-ask-miko-type 1s ease-in-out infinite; }
+.marketing-ask-miko-typing-dots i:nth-child(2) { animation-delay:.15s; }
+.marketing-ask-miko-typing-dots i:nth-child(3) { animation-delay:.3s; }
+@keyframes marketing-ask-miko-type { 0%,60%,100% { transform:translateY(0); opacity:.45; } 30% { transform:translateY(-4px); opacity:1; } }
+.marketing-ask-miko-retry { display:block; margin:9px 0 0 auto; border:0; background:none; color:#315943; font:inherit; font-size:12px; font-weight:700; text-decoration:underline; cursor:pointer; }
+.marketing-ask-miko-retry:focus-visible { outline:3px solid #8dbda0; outline-offset:2px; border-radius:3px; }
 .marketing-ask-miko-empty { margin:0; color:#65796e; font-size:13px; line-height:1.55; }
 .marketing-ask-miko-label { display:grid; gap:5px; color:#344d3d; font-size:12px; font-weight:750; }
 .marketing-ask-miko-label textarea { width:100%; resize:vertical; border:1px solid #ccd9ce; border-radius:9px; padding:11px; color:#273c2e; font:inherit; font-weight:400; line-height:1.5; }
@@ -289,4 +296,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marketing-nav-links a { transition: none; }
+  .marketing-ask-miko-typing-dots i { animation:none; opacity:.7; }
 }

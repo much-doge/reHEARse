@@ -169,27 +169,15 @@ analytics.
 
 **Acceptance evidence:**
 
-- Add a text-only homepage chat scoped to `toefl_itp_level_1`. It may accept
-  pasted questions/passages and explain them in Bahasa Indonesia while keeping
-  original English excerpts verbatim. Keep the tutor focused on TOEFL ITP Level
-  1. For pasted multiple-choice exercises it may
-  identify the answer and must give clear hints about where to find the
-  supporting evidence. This is separate from the Test Center no-answer rule.
+- Keep TOEFL ITP Level 1 as the main homepage focus, while allowing Miko to
+  respond naturally to adjacent or ordinary questions when useful. For pasted
+  TOEFL multiple-choice exercises he may identify the answer and should make
+  supporting evidence clear. This remains separate from the Test Center
+  no-answer rule.
 - Show a static Bahasa Indonesia welcome before the first visitor prompt,
   introducing Miko and its TOEFL ITP Level 1 support. This is homepage-only,
   makes no provider call, and consumes no teaser exchange. The Test Center
   keeps its question-specific empty state without a generic welcome.
-- For an unrelated request, return a friendly TOEFL-scope redirect; do not
-  spontaneously translate or teach unrelated content. Provide translation or
-  language explanation when explicitly requested. A generated redirect is a
-  completed reply and consumes one of the three teaser exchanges.
-- Use the shared context-first, clue-grounded, natural prose scaffold. The
-  homepage may reveal an answer only after the reasoning and clue. Include a
-  short example or check-in only when useful; avoid a fixed template and scale
-  the explanation to the question. Verify a simple concept question, a
-  source-grounded multiple-choice prompt, a Reading clue in its passage
-  context, a Listening transcript cue, an explicit translation request, an
-  unrelated request, and a learner correction.
 - Show the provider/storage notice and reminder not to enter personal
   information before the first prompt. A prompt and Ask Miko reply form one
   `teaser exchange`; only a successfully completed exchange consumes the
@@ -290,6 +278,37 @@ presentation-only and keeps the existing APIs and persistence.
   composer labels, and unchanged API/persistence behavior. Record source,
   focused UI tests, full checks, and known visual/accessibility limits in an
   LFL-148 receipt. Do not claim classroom verification here.
+
+## AM-06: Give homepage Miko flexible tutoring and responsive wait/retry UX
+
+**What this enables:** Homepage visitors can receive natural, adaptive help
+without a rigid redirect or response template and can see their message and
+Miko's activity while a reply is being prepared.
+
+**Decision:** D062 accepted; Work ID LFL-149. This slice changes only the
+homepage provider instructions and teaser interaction. Keep Bahasa Indonesia
+instruction, exact English source text, three successful exchanges, anonymous
+saved conversations and retry behavior, one-year retention, and current
+provider boundary. Test Center prompt and key policy do not change.
+
+**Acceptance evidence:**
+
+- Keep TOEFL ITP Level 1 as the homepage's main focus while allowing natural
+  answers to adjacent or ordinary questions. Briefly explain limits only when
+  Miko cannot help. Remove the blanket unrelated-question redirect.
+- Let Miko choose context, clues, reasoning, examples, and check-ins as useful.
+  Do not require an opening frame or a fixed answer position. Preserve answer
+  and evidence behavior for pasted multiple-choice exercises.
+- Show the visitor's message immediately after submission and animated dots
+  with `Miko sedang mengetik…` until the current non-streaming request returns
+  the complete reply. Respect reduced-motion preferences.
+- If generation fails after the message is saved, show retry inline beneath
+  that visitor message, stop the typing state, and retry the same exchange
+  without duplicate messages or teaser-count consumption.
+- Review TOEFL, multiple-choice correction, adjacent/general, unsupported, and
+  multi-turn cases; accessible status announcements; failure/retry behavior;
+  and reduced-motion preference. Record exact evidence and remaining semantic
+  acceptance limits in an LFL-149 receipt.
 
 ## Proposed dependency order
 

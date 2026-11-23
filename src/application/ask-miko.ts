@@ -28,7 +28,7 @@ export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
-  promptVersion: "ask-miko-homepage.2026-11-22.v3";
+  promptVersion: "ask-miko-homepage.2026-11-23.v4";
 });
 export type AskMikoProviderReply = {
   contractVersion: "ask-miko-provider-reply.v1";

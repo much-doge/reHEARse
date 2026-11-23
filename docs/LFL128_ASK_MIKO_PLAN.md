@@ -444,3 +444,37 @@ LFL-141 integrated the surfaces. Those implementation receipts remain the
 source of prior release evidence. LFL-145 is a follow-up prompt/UI change;
 deployment authorization and its current state are recorded in D059 and the
 [LFL-145 receipt](./LFL145_ASK_MIKO_CONTEXTUAL_TUTORING_RECEIPT.md).
+
+## LFL-149 — Flexible homepage Miko and responsive wait/retry UX
+
+Status: D062 accepted; implementation and deployment authorized. Source and
+deployment evidence are pending.
+
+This follow-up accounts for the owner-provided homepage failure under LFL-143,
+the restrictive homepage instructions deployed under LFL-145, and the current
+UI behavior observed during implementation review. The UI waits to show a
+submitted visitor message until provider generation finishes and shows only a
+static preparing status.
+
+The homepage remains TOEFL-first while Miko may naturally answer adjacent or
+ordinary questions and briefly state limits when he cannot help. Teaching
+strategies remain adaptive: context, evidence, reasoning, examples, and
+check-ins are used when helpful, with no required opening or answer position.
+Keep homepage answer-and-evidence behavior, Bahasa Indonesia instruction,
+verbatim English source material, static welcome, privacy notice, successful-
+exchange limit, retention, and provider storage policy. Test Center behavior
+and its no-key validation are outside this work item.
+
+After submission, show the visitor message immediately and animated
+`Miko sedang mengetik…` dots. The existing non-streaming request returns the
+complete reply. If the provider fails after the message is saved, keep it
+visible and show inline retry beneath it; failed generation does not consume
+one of the three successful exchanges. Respect reduced-motion preferences.
+
+Acceptance: inspect a TOEFL grammar question, pasted multiple-choice prompt,
+learner correction, adjacent/general question, genuinely unsupported request,
+and multi-turn follow-up. Verify immediate visitor-message display, accessible
+typing status, replacement by the complete reply, saved-failure retry without
+duplicate turns or teaser-count use, and reduced-motion behavior. Assess
+language/source fidelity and response naturalness qualitatively; prompt
+assertions alone are insufficient.
