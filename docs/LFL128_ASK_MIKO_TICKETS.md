@@ -26,7 +26,7 @@ acceptance gates.
 
 ## AM-13: Preserve conversational intent and teaching follow-through
 
-**Work ID:** LFL-159. **Decision:** D070. **Status:** Source complete; deployment authorized and pending; semantic provider canaries pending.
+**Work ID:** LFL-159. **Decision:** D070. **Status:** Deployed to PCT128 on 2026-11-24; five synthetic provider canaries passed. Authenticated learner/teacher and classroom review remain pending.
 
 **Outcome:** Make Miko honor the learner's latest conversational act and
 requested support level, fulfill an immediately preceding offer when accepted,
@@ -52,7 +52,7 @@ See the complete implementation handoff in
 
 ## AM-12: Rotate Miko's witty waiting voice
 
-**Work ID:** LFL-158. **Decision:** D069. **Status:** Source complete; deployment and human timing/voice review remain pending.
+**Work ID:** LFL-158. **Decision:** D069. **Status:** Deployed to PCT128 in the LFL-159 app-only release; human timing/voice review remains pending.
 
 **Outcome:** Give Miko at least fifteen distinct waiting messages per interface
 language and rotate the four staged messages across successive generated-reply

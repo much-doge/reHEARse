@@ -1,8 +1,8 @@
 # LFL-159 — Ask Miko conversational fidelity
 
-Status: deterministic source acceptance complete on 2026-11-24; deployment is
-authorized by the owner's follow-up request. Live semantic canaries and
-deployment evidence remain pending.
+Status: deployed to PCT128 on 2026-11-24; deterministic checks and all five
+synthetic semantic canaries passed. Authenticated learner/teacher and classroom
+review remain pending.
 
 Work item: AM-13. Decision: D070.
 

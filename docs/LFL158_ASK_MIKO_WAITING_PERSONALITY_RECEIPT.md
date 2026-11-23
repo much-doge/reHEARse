@@ -1,6 +1,7 @@
 # LFL-158 — Ask Miko waiting personality
 
-Status: source complete; deployment is not recorded by this receipt.
+Status: deployed to PCT128 on 2026-11-24 in app-only release
+`rehearse-app:9b3b6f2-lfl159`.
 
 ## Owner direction
 
@@ -44,6 +45,19 @@ optimistic message, retry flow, timeout, and data boundaries do not change.
 - Human review of the joke cadence over a real 90-second provider wait remains
   pending. Automated checks do not establish whether every line lands equally
   well with learners.
-- Deployment and live browser verification are separate release evidence.
+- The app-only deployment is recorded in
+  `docs/LFL159_ASK_MIKO_CONVERSATIONAL_FIDELITY_RECEIPT.md`; human visual and
+  classroom review remain separate evidence.
 - Roll back the LFL-158 source commit to restore the previous four Miko lines;
   no database, provider contract, or saved conversation migration is involved.
+
+## Deployment evidence
+
+The LFL-158 runtime file was included in the committed LFL-159 source release
+because PCT128 was still running LFL-157. Its shared timeline runtime and the
+LFL-159 provider changes were built together as an app-only release from
+`/opt/rehearse/.releases/9522e19-lfl157`. The resulting app image
+`rehearse-app:9b3b6f2-lfl159` is healthy. PostgreSQL and the Ask Miko retention
+scheduler container identities were unchanged; no migration or database write
+was run. See the LFL-159 receipt for exact IDs, health/access checks, and
+rollback.

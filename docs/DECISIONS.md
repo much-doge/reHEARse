@@ -1275,7 +1275,9 @@ behavior, and all provider, access, persistence, and retention boundaries.
 
 ## D070 — Conversational act and requested support govern Miko's next move (LFL-159)
 
-Status: implementation and deployment authorized by the owner on 2026-11-24.
+Status: implemented and deployed to PCT128 on 2026-11-24; five synthetic
+provider canaries passed. Authenticated learner/teacher and classroom review
+remain separate acceptance states.
 
 Miko must respond first to what the learner is doing in the latest turn and to
 the level of support the learner requested. An explicit clue request receives
