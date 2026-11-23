@@ -1,7 +1,8 @@
 # LFL-150 — Flexible Test Center Miko and live response UX
 
-Status: source-complete on 2026-11-23. Not deployed. Migration 053 and the
-application release remain pending deployment authorization.
+Status: source-complete on 2026-11-23. Source commit: `fee40d3`. Not deployed.
+Migration 053 and the application release remain pending deployment
+authorization.
 
 ## Incident review
 
