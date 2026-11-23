@@ -1,6 +1,6 @@
 # LFL-156 — Convert workshop practice codes to classroom codes
 
-Status: authorized; production conversion in progress.
+Status: converted and verified on PCT128 on 2026-11-23.
 
 ## Owner direction
 
@@ -32,7 +32,12 @@ authenticated learner.
 
 ## Verification and rollback
 
-Post-update verification is pending. Confirm both matching rows are classroom,
-unexpired, and unrevoked, and confirm each retains its prior claim and active
-assignment. Roll back only these two `invite_kind` values to `private` if
-required; do not delete or rewrite assignments or attempt history.
+The guarded PCT128 transaction updated exactly two rows and committed. A
+separate post-commit query confirmed both are `classroom`, unexpired through
+2026-11-30, and unrevoked. Both remain claimed, each retains its one active
+assignment, and both resource/package bindings and assignment titles are
+unchanged. No app restart or migration occurred. Existing attempts, results,
+and events were not modified.
+
+Rollback only these two `invite_kind` values to `private` if required; do not
+delete or rewrite assignments or attempt history.
