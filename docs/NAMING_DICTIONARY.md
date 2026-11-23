@@ -72,6 +72,7 @@ name for another.
 | Media | `MediaProvider`, `MediaObject`, `RemoteMediaDelivery`, `RemoteMediaStore` | Keep media storage/provider details behind the media port. |
 | Identity | `AuthenticatedUser`; roles `learner`, `teacher`, `admin` | Use the shared role values for authenticated actors; keep module-specific actor types as adapters to this identity. |
 | Vocabulary | `VocabularyError`; JSON contracts `toefl-vocabulary-package.v4` and `.v5` | Qualify new shared names with `Vocabulary`; preserve package contracts as versioned data. |
+| Test Center student review presentation | `selectedAnswerIsIncorrect` (presentation-only `StructuredQuestionCard` prop); `ptd-review-incorrect` (selected wrong-option class) | Derive the state only from the learner's selected option and review outcome; never use this presentation signal to expose or resolve the answer key. |
 | Test Center teacher AI pilot | `ClippyHint`, `ClippyReviewContext`, `ClippyProvider`, `ClippyProviderError` | These names belong to teacher-only Ask Clippy. Ask Miko has a separate policy and exact names in its linked extension. |
 
 ## Existing compatibility names

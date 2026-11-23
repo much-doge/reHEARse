@@ -717,7 +717,7 @@ export function DiagnosticTest({ assignment, instructions, timing, initial, acti
   return null;
 }
 
-function StructuredQuestionCard({ attemptId, section, question, selected, disabled, onChoose }: { attemptId: string; section: Section; question: number; selected?: string; disabled: boolean; onChoose: (choice: string) => void }) {
+function StructuredQuestionCard({ attemptId, section, question, selected, selectedAnswerIsIncorrect = false, disabled, onChoose }: { attemptId: string; section: Section; question: number; selected?: string; selectedAnswerIsIncorrect?: boolean; disabled: boolean; onChoose: (choice: string) => void }) {
   const requestKey = `${attemptId}:${section}:${question}`;
   const [load, setLoad] = useState<{ key: string; content?: StructuredPayload; failed?: boolean }>({ key: "" });
   useEffect(() => {
@@ -741,7 +741,7 @@ function StructuredQuestionCard({ attemptId, section, question, selected, disabl
       <header><span>{section === "structure" ? content.part === "completion" ? "PART A · SENTENCE COMPLETION" : "PART B · ERROR IDENTIFICATION" : section === "listening" ? `PART ${standardItem?.part ?? ""} · LISTENING` : "READING COMPREHENSION"}</span><strong>Question {question}</strong></header>
       {errorItem ? <p className="ptd-error-sentence">{errorTokens.map((token, index) => <span className={token.choice ? "ptd-underlined" : undefined} data-choice={token.choice} key={index}>{token.text}{index < errorTokens.length - 1 && !errorItem.exactTokenSpacing ? " " : ""}</span>)}</p> : <h2 className={section === "structure" ? "ptd-completion-prompt" : ""}>{renderQuestionPrompt(standardItem!.prompt)}</h2>}
       <p className="ptd-select-prompt">{errorItem ? "Choose the underlined word or phrase that must be changed." : "Choose the best answer."}</p>
-      <div className="ptd-option-cards">{(["A", "B", "C", "D"] as const).map((choice) => <button key={choice} aria-pressed={selected === choice} disabled={disabled} onClick={() => onChoose(choice)}><span>{choice}</span><strong>{content.item.options[choice]}</strong></button>)}</div>
+      <div className="ptd-option-cards">{(["A", "B", "C", "D"] as const).map((choice) => <button key={choice} className={selectedAnswerIsIncorrect && selected === choice ? "ptd-review-incorrect" : undefined} aria-pressed={selected === choice} disabled={disabled} onClick={() => onChoose(choice)}><span>{choice}</span><strong>{content.item.options[choice]}</strong></button>)}</div>
     </article>
   </div>;
 }
@@ -842,10 +842,10 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
   history: Props["history"];
   onOpenAttempt: (id: string) => void;
 }) {
-  const [selected, setSelected] = useState<ReviewItem | null>(null);
   const originalResult = state.result!;
   const result = state.effectiveResult ?? originalResult;
   const review = reviewFilter === "incorrect" ? result.review.filter((item) => !item.correct) : result.review;
+  const [selected, setSelected] = useState<ReviewItem | null>(review.find((item) => !item.correct) ?? review[0] ?? null);
   return <section className="ptd-results">
     <p className="ptd-kicker">DIAGNOSTIC COMPLETE · ATTEMPT {state.attemptNumber}</p>
     <h1>Your results</h1>
@@ -854,7 +854,7 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
     <ScoreSummary result={result} title={state.effectiveResult ? "Current recalculated result · latest teacher resets applied" : state.isPrimary ? "Primary diagnostic result" : "This retake · shown separately"} />
     {result.convertedTotal === null && <p className="ptd-score-note">This result has no approved complete conversion. Raw counts remain available and unchanged.</p>}
     <div className="ptd-result-actions">
-      <button className="ptd-primary" onClick={() => setReviewOpen(!reviewOpen)}>{reviewOpen ? "Close answer review" : "Review answers"}</button>
+      <button className="ptd-primary" onClick={() => { if (!reviewOpen) setSelected(review.find((item) => !item.correct) ?? review[0] ?? null); setReviewOpen(!reviewOpen); }}>{reviewOpen ? "Close answer review" : "Review answers"}</button>
     </div>
     {!!state.pendingSectionResets?.length && <section className="ptd-active-attempts" aria-label="Pending teacher section resets"><p className="ptd-kicker">TEACHER-ASSIGNED RESETS</p><h2>Sections waiting for you</h2><p>Each reset is a complete section attempt. Your current result updates only after that section is finished.</p><div>{state.pendingSectionResets.map((reset) => <button className="ptd-secondary" key={reset.id} onClick={() => onOpenAttempt(reset.id)}><strong>{labels[reset.section]} · Reset {reset.sectionRetakeNumber}</strong><span>Continue {labels[reset.currentSection]}</span></button>)}</div></section>}
     <section className="ptd-section-retakes">
@@ -871,7 +871,7 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
         <span>{labels[item.section]} · {item.question}{hasUnread && <em className="ptd-unread-marker">New teacher reply</em>}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong>
       </button>; })}</div>
       {selected && <article className="ptd-review-detail">
-        <StructuredQuestionCard attemptId={state.id} section={selected.section} question={selected.question} selected={selected.selected ?? undefined} disabled={true} onChoose={() => undefined} />
+        <StructuredQuestionCard attemptId={state.id} section={selected.section} question={selected.question} selected={selected.selected ?? undefined} selectedAnswerIsIncorrect={Boolean(selected.selected) && !selected.correct} disabled={true} onChoose={() => undefined} />
         <p>Your answer: <strong>{selected.selected ?? "No answer"}</strong></p>
         {!selected.correct && <AskMikoThread key={selected.section + ":" + selected.question} attemptId={reviewAttemptIdForQuestion(state, selected.section)} section={selected.section} questionNumber={selected.question} />}
       </article>}
@@ -881,9 +881,9 @@ function DiagnosticResults({ state, busy, reviewOpen, setReviewOpen, reviewFilte
 
 function SectionRetakeResults({ state, result, standalone = false, busy, onAgain, onBack }: { state: DiagnosticState; result: SectionRetakeResult; standalone?: boolean; busy: boolean; onAgain: () => void; onBack: () => void }) {
   const [filter, setFilter] = useState<"incorrect" | "all">("incorrect");
-  const [selected, setSelected] = useState<ReviewItem | null>(null);
   const summary = result.summary;
   const review = filter === "incorrect" ? result.review.filter((item) => !item.correct) : result.review;
+  const [selected, setSelected] = useState<ReviewItem | null>(review.find((item) => !item.correct) ?? review[0] ?? null);
   const accuracy = Math.round(summary.correct / summary.total * 100);
   return <section className="ptd-results">
     <p className="ptd-kicker">{labels[result.section].toUpperCase()} · {standalone ? `ATTEMPT ${state.attemptNumber}` : state.teacherIssuedRestart ? `TEACHER RESTART ${state.sectionRetakeNumber}` : `RETAKE ${state.sectionRetakeNumber}`}</p>
@@ -898,7 +898,7 @@ function SectionRetakeResults({ state, result, standalone = false, busy, onAgain
     <div className="ptd-review">
       <div className="ptd-review-toolbar"><div><h2>Answer review</h2><p>Use Ask Miko to work through missed questions without revealing the answer key.</p></div><label>Show <select value={filter} onChange={(event) => setFilter(event.target.value as "incorrect" | "all")}><option value="incorrect">Incorrect and omitted</option><option value="all">All questions</option></select></label></div>
       <div className="ptd-review-list">{review.map((item) => { const threadAttemptId = reviewAttemptIdForQuestion(state, result.section); const hasUnread = state.unreadAskMikoQuestions?.some((entry) => entry.attemptId === threadAttemptId && entry.section === result.section && entry.questionNumber === item.question); return <button key={item.question} className={selected?.question === item.question ? "active" : ""} onClick={() => setSelected(item)}><span>Question {item.question}{hasUnread && <em className="ptd-unread-marker">New teacher reply</em>}</span><strong>{item.correct ? "Correct" : item.selected ? "Incorrect" : "Omitted"}</strong></button>; })}</div>
-      {selected && <article className="ptd-review-detail"><StructuredQuestionCard attemptId={state.id} section={result.section} question={selected.question} selected={selected.selected ?? undefined} disabled={true} onChoose={() => undefined} /><p>Your answer: <strong>{selected.selected ?? "No answer"}</strong></p>{!selected.correct && <AskMikoThread key={result.section + ":" + selected.question} attemptId={reviewAttemptIdForQuestion(state, result.section)} section={result.section} questionNumber={selected.question} />}</article>}
+      {selected && <article className="ptd-review-detail"><StructuredQuestionCard attemptId={state.id} section={result.section} question={selected.question} selected={selected.selected ?? undefined} selectedAnswerIsIncorrect={Boolean(selected.selected) && !selected.correct} disabled={true} onChoose={() => undefined} /><p>Your answer: <strong>{selected.selected ?? "No answer"}</strong></p>{!selected.correct && <AskMikoThread key={result.section + ":" + selected.question} attemptId={reviewAttemptIdForQuestion(state, result.section)} section={result.section} questionNumber={selected.question} />}</article>}
     </div>
   </section>;
 }

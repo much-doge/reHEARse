@@ -24,6 +24,38 @@ review remains pending.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
+## AM-08: Open and align Ask Miko in student answer review
+
+**Work ID:** LFL-153. **Status:** Source complete on 2026-11-23; deployment is
+tracked separately in the [receipt](./LFL153_STUDENT_ASK_MIKO_REVIEW_RECEIPT.md).
+
+**Outcome:** When a learner opens completed-answer review, immediately show the
+first incorrect or omitted question with its Ask Miko conversation and composer
+open. Keep the conversation visible by default for subsequent missed-question
+selections. Match the homepage chat's light, polished card, message area, and
+composer treatment. In student review only, mark a selected incorrect option in
+a clear red tone instead of using the green correct/active-selection treatment.
+
+**Must preserve:** D054's hidden answer key and missed-question eligibility;
+learner/assigned-teacher access and saved history; D061's shared message order,
+scrolling, and keyboard behavior; D064's shared animation and reduced-motion
+behavior; English Test Center controls; and all current package/attempt data.
+
+**Acceptance evidence:**
+
+- Opening answer review selects the first missed question and renders its chat
+  and composer without requiring an extra Ask Miko button click.
+- Selecting another incorrect/omitted question keeps that question's chat
+  open; correct questions do not show Ask Miko.
+- The student review's wrong selected option has a distinct red state. A
+  correct selected option and all active-test option states retain their
+  existing treatment; the answer key is not introduced to the candidate view.
+- Student and homepage chat cards have consistent visual hierarchy, spacing,
+  card treatment, composer, and message area at desktop and mobile widths.
+- Changed-path lint, typecheck, relevant tests, production build, code review,
+  identifier inventory, and `git diff --check` pass. Deployment is recorded
+  separately and excludes unrelated in-progress work.
+
 ## AM-06: Flexible Test Center Miko narration and responsive wait state
 
 **Work ID:** LFL-150. **Decision:** D063. **Status:** Approved for
