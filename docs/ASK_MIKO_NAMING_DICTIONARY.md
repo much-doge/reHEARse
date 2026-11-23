@@ -44,6 +44,7 @@ contract mappings and intentional legacy aliases.
 | Grounding material | `sourceContext` | Relevant English passage or reviewed transcript text; never audio bytes |
 | Answer options | `options` | Option-letter to exact source-text mapping |
 | Prior turns | `conversationHistory` | Ordered visible messages without internal IDs |
+| Conversation continuity | `conversationHistory` plus current `messageText` | Complete current-thread teaching context: prior visible turns in order, with the current turn sent once; never crosses conversation boundaries |
 | Record creation time | `createdAt` | Server-assigned creation time for a conversation or message |
 | Teaser count | `exchangeCount` | Number of used public teaser exchanges for the session |
 | Teaser limit | `teaserExchangeLimit` | Three exchanges per browser session |

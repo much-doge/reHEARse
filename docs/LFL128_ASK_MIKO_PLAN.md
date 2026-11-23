@@ -147,6 +147,46 @@ Current decision frontier (proposals awaiting owner answers):
    application step when useful, rather than requiring a chain of answers
    before giving help.
 
+### Conversation continuity
+
+Accepted owner requirement: Miko must receive the context of the current
+conversation and use it as cumulative teaching context. A follow-up must build
+on what the learner, Miko, and any assigned teacher have already said. Miko
+must not restart the lesson, repeat an explanation already understood, repeat
+an offer the learner has just accepted, or ask again for information already
+present in the thread. A short reply such as “boleh”, “yes”, “why?”, or “what
+about B?” is interpreted in relation to the immediately preceding exchange.
+
+This applies within the existing conversation boundary. The homepage teaser
+has one browser-session conversation. A Test Center conversation remains bound
+to one completed attempt and question; Miko also receives that question's
+server-resolved item context on every turn. Context does not cross into another
+question, attempt, learner, or anonymous browser session.
+
+Observed implementation: both provider paths currently load every saved
+visible turn for the current conversation in `sequence_number` order, with no
+turn-count truncation. Test Center history includes learner, Miko, and teacher
+messages. The current learner/visitor message is sent separately as
+`messageText` and omitted from `conversationHistory` to avoid duplication.
+Retry handling removes only the pending copy of that same message. The homepage
+is naturally bounded at three exchanges. A Test Center thread can grow
+indefinitely, while the provider request has an 80,000-byte input limit.
+
+Implementation acceptance must therefore verify both payload completeness and
+behavior: exact ordered prior visible turns, teacher guidance, the current
+question context, no duplicated current message, correct retry reconstruction,
+and follow-ups that continue the preceding thought without repeating settled
+material. Prompt assertions alone are insufficient; evaluate a multi-turn
+sequence including a minimal acknowledgment such as “boleh”.
+
+Open decision: if an unusually long Test Center conversation approaches the
+80,000-byte provider limit, the product needs an explicit overflow policy.
+Sending every turn verbatim forever is incompatible with that finite provider
+boundary. The recommended policy is a server-created continuity summary of
+older turns plus the recent verbatim turns, preserving conclusions, learner
+confusions, examples already used, teacher guidance, and unresolved questions;
+the alternative is to stop the conversation honestly at the limit.
+
 No implementation or deployment is included in this design-record change.
 
 ## Goal
