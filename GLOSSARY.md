@@ -89,3 +89,6 @@ completed.
 
 **Source context**: The original English transcript or passage that grounds a
 question and its explanation.
+
+**Miko**: The tutor character who speaks with the learner. Ask Miko / Tanya Miko
+is the title of the tutoring feature.

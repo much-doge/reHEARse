@@ -98,6 +98,43 @@ The owner answered the design questions and then explicitly authorized
 implementation and deployment. Preserve these requirements when changing the
 homepage and Test Center prompts, UI, tests, and release evidence.
 
+## LFL-146 — Miko character naming and natural narration
+
+Status: owner requirements recorded; shared-understanding confirmation pending.
+
+The owner distinguishes the feature title **Ask Miko / Tanya Miko** from the
+character name **Miko**. Keep the feature title for headings and entry actions;
+use Miko for speaker labels and references to the character, including loading,
+thinking, unavailable, retry, and conversation copy in homepage, learner, and
+teacher surfaces. Internal API, persistence, and identifier names remain
+canonical Ask Miko names; this is a presentation distinction.
+
+The owner-provided screenshot shows a Test Center response exposing teaching
+scaffold labels such as “Frame bahasa:” and “Kaitan dengan soal:”. This violates
+the intended natural narration in D059. The owner finds the response improved
+but still stiff and condensed. Retain the concept/context → source clue →
+reasoning flow as an internal teaching strategy. Render it as connected,
+well-paced paragraphs with natural transitions and enough explanation to make
+each reasoning step understandable. Do not render internal scaffold labels,
+rubric names, or a repeated lesson template. Preserve topic complexity rather
+than compressing it into terse summaries. Depth follows the learner's question;
+no fixed word count is proposed.
+
+Acceptance: inspect homepage and Test Center labels/statuses for the title/name
+distinction; review representative Grammar, Reading, and Listening replies for
+natural transitions, explained reasoning, source fidelity, and absence of
+internal scaffold headings. Keep Bahasa Indonesia instruction, English source
+quotations, homepage answer-after-reasoning, Test Center no-key protection,
+scope redirects, and existing storage policies. Prompt assertions alone do not
+prove narrative quality. Record provider observations separately from human
+acceptance.
+
+Observed source: UI copy currently uses “Ask Miko is preparing an explanation”
+and “Ask Miko sedang menyiapkan penjelasan”. The provider prompt requests
+natural prose but does not explicitly prohibit exposing scaffold names.
+
+No implementation or deployment is included in this design-record change.
+
 ## Goal
 
 Add a learner-facing AI tutor branded **Ask Miko** in two contexts: a public

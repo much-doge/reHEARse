@@ -202,3 +202,9 @@ Before adding another public, persisted, provider, or cross-module name, search
 this dictionary and the adjacent code. Reuse the canonical name when the
 meaning is the same. If a compatibility boundary requires an alias, add the
 mapping here and explain the boundary in the spec or ticket before coding.
+
+## Presentation name (LFL-146)
+
+Use **Ask Miko / Tanya Miko** for the feature title and **Miko** for the
+character, message author, and character status. Internal Ask Miko identifiers
+remain unchanged. See the LFL-146 section of the Ask Miko plan.
