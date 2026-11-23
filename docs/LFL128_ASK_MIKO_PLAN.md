@@ -447,8 +447,8 @@ deployment authorization and its current state are recorded in D059 and the
 
 ## LFL-149 — Flexible homepage Miko and responsive wait/retry UX
 
-Status: D062 accepted; implementation and deployment authorized. Source and
-deployment evidence are pending.
+Status: deployed to PCT128 from source commit `738765b`; provider semantic and
+human visual/accessibility review remain open.
 
 This follow-up accounts for the owner-provided homepage failure under LFL-143,
 the restrictive homepage instructions deployed under LFL-145, and the current

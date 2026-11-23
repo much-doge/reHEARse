@@ -1,6 +1,6 @@
 # LFL-149 — Flexible homepage Miko and responsive wait/retry UX
 
-Status: source_complete; deployment pending.
+Status: deployed to PCT128 on 2026-11-23. Source commit: `738765b`.
 
 ## Decision trail covered
 
@@ -51,7 +51,7 @@ extra teaser exchange. Reduced-motion preferences disable the dot animation.
 
 ## Verification
 
-- `node scripts/generate-naming-inventory.mjs` — wrote 30,949 entries.
+- `node scripts/generate-naming-inventory.mjs` — wrote 30,948 entries.
 - `git diff --check` — passed.
 - `corepack pnpm run lint` — passed.
 - Focused Ask Miko provider/factory tests — 7 passed.
@@ -74,11 +74,31 @@ extra teaser exchange. Reduced-motion preferences disable the dot animation.
 - **Known limits:** No provider-backed semantic canary or human visual,
   keyboard, screen-reader, or classroom review was run for this change. Prompt
   changes alone cannot establish factual answer quality; AM-03's broader
-  semantic acceptance remains open. Deployment checks will be recorded below.
+  semantic acceptance remains open.
 
 ## Deployment
 
-Pending.
+- Target: PCT128, Compose project `rehearse`, public host
+  `https://rehearse.najala.org`.
+- Release: `/opt/rehearse/.releases/738765b`, cloned from the active
+  `fb84423` release with only five runtime files overlaid.
+- Image: `rehearse-app:738765b`, digest
+  `sha256:bb47a14f3bb5f87ea87f011c6200a62ff8c2cc1f47ca9af455f6ff2913d0df99`.
+- Backup: `/opt/rehearse/.backups/lfl149-before-20261123.dump`, 4,436,992
+  bytes, mode 600; `pg_restore --list` passed.
+- Only the app service was recreated. PostgreSQL container
+  `b8d72c028dc252b4d53fb7df208e51ca9d0c7af99ea6d87fb7618095603b03e3` and
+  retention scheduler container
+  `dbe454009acb673497d74089e1f1538973fac3285304b8af04c9fa6d2b34468d` stayed
+  unchanged.
+- LAN and public HTTPS `/api/health` returned the expected `health.v1` OK
+  response. Public teaser API returned `200`; signed-out learner and teacher
+  Test Center Ask Miko APIs returned `401`.
+- Rollback source release: `/opt/rehearse/.releases/fb84423`; rollback image
+  `rehearse-app:fb84423`, digest
+  `sha256:62f34f35668cc221c64d319862e54c35ce4789ed23bdc7cee2b772841844e0b9`.
+  Recreate only the app from that release using
+  `REHEARSE_IMAGE_TAG=fb84423`.
 
 ## Rollback
 
