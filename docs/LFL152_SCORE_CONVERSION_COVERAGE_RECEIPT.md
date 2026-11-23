@@ -1,6 +1,6 @@
 # LFL-152 — Score-conversion coverage receipt
 
-Status: source complete on 2026-11-23
+Status: deployed to PCT128 on 2026-11-23
 
 ## Outcome
 
@@ -48,8 +48,28 @@ covered conversion tables cannot silently pass registration.
 
 ## Evidence boundary
 
-This is source-complete local evidence. It is not a deployment or real-user
-browser verification claim.
+## Deployment
+
+- Target: PCT128, Compose project `rehearse`, public host
+  `https://rehearse.najala.org`.
+- Release: `/opt/rehearse/.releases/62bba56-on-d8bb81c`, based on the deployed
+  LFL-151 release `d8bb81c` with only the four committed LFL-152 runtime files
+  overlaid. Overlay archive SHA-256:
+  `606799a2ace075e46b263ee3333ecef44fdd182898d045a626a5f709cd0c197a`.
+- Production Compose validation and the app image build passed. Image:
+  `rehearse-app:62bba56-on-d8bb81c`, digest
+  `sha256:1072dc1f3fbcfb5501555ee5b3cae0c75afa3acbc41d1f8ead2f79e9b84cd570`.
+- Only the app container was recreated. PostgreSQL and the Ask Miko retention
+  scheduler container IDs remained unchanged. No migration or database write
+  was performed. The app is healthy with zero restarts.
+- LAN and public HTTPS `/api/health` returned `health.v1` OK. Signed-out
+  `/test-center` returned the expected `307` sign-in redirect.
+- Rollback: recreate the app from the retained
+  `/opt/rehearse/.releases/d8bb81c` release and image
+  `rehearse-app:d8bb81c`. No database rollback is required.
+
+The authenticated candidate result page was not browser-tested. This receipt
+does not claim an authenticated learner journey or classroom acceptance.
 
 ## Rollback
 
