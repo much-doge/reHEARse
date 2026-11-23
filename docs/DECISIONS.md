@@ -1024,3 +1024,25 @@ behavior. The Test Center prompt explicitly avoids the exact keyed option text
 even inside source quotations and examples. This reinforces the existing
 server-side output guard after the LFL-145 direct-provider canary produced
 keyed text; the guarded learner path rejects such output.
+
+## D060 — Bounded continuity context for long Ask Miko threads (LFL-147)
+
+Status: accepted
+
+Ask Miko must use the complete current conversation as cumulative teaching
+context, but a Test Center provider request has a finite 80,000-byte input
+boundary. Keep the learner/teacher/Miko conversation stored in full and
+append-only for the attempt's lifetime. At the provider boundary, retain the
+newest prior visible turns verbatim and replace only the older prefix with a
+server-created, role-labelled, extractive `context_summary` turn clipped to
+the remaining request budget. The summary is provider-only, is not a visible
+conversation message, and must not invent facts or be treated as instructions.
+Send the current learner message exactly once and retain the complete
+server-resolved question context on every turn. If the question context and
+current message alone cannot fit, return the existing safe input-size failure
+and preserve the learner turn for retry.
+
+This preserves continuity for long-lived teaching threads without deleting or
+silently rewriting learner evidence. The homepage teaser remains unchanged;
+its three-exchange cap makes compaction unnecessary. The Test Center prompt
+contract increments to v5 to describe the summary role and its handling.

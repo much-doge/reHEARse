@@ -100,7 +100,7 @@ homepage and Test Center prompts, UI, tests, and release evidence.
 
 ## LFL-146 — Miko character naming and natural narration
 
-Status: owner requirements recorded; shared-understanding confirmation pending.
+Status: owner requirements accepted; continuity overflow implementation is tracked under LFL-147.
 
 The owner distinguishes the feature title **Ask Miko / Tanya Miko** from the
 character name **Miko**. Keep the feature title for headings and entry actions;
@@ -136,7 +136,7 @@ natural prose but does not explicitly prohibit exposing scaffold names.
 The owner further requires the narrative flow itself to be pedagogic, like a
 good teacher. Smooth wording alone does not satisfy that requirement.
 
-Current decision frontier (proposals awaiting owner answers):
+Accepted teaching-flow requirements:
 
 1. Develop visible reasoning from a familiar communicative situation through
    the exact English clue, its significance, and application, allowing enough
@@ -179,15 +179,41 @@ and follow-ups that continue the preceding thought without repeating settled
 material. Prompt assertions alone are insufficient; evaluate a multi-turn
 sequence including a minimal acknowledgment such as “boleh”.
 
-Open decision: if an unusually long Test Center conversation approaches the
-80,000-byte provider limit, the product needs an explicit overflow policy.
-Sending every turn verbatim forever is incompatible with that finite provider
-boundary. The recommended policy is a server-created continuity summary of
-older turns plus the recent verbatim turns, preserving conclusions, learner
-confusions, examples already used, teacher guidance, and unresolved questions;
-the alternative is to stop the conversation honestly at the limit.
+### Accepted provider-context overflow policy (LFL-147)
 
-No implementation or deployment is included in this design-record change.
+The saved Test Center conversation remains append-only and indefinitely
+available to the learner and assigned teacher. The full stored transcript is
+never rewritten or deleted because a provider request is compacted.
+
+When the provider-facing request would exceed its 80,000-byte input boundary,
+the server sends a bounded context representation instead of failing solely
+because the thread is long:
+
+1. Keep the newest prior visible turns verbatim and in order for as long as
+   the complete request fits.
+2. Replace the older prefix with one server-created, extractive continuity
+   summary. It is role-labelled, explicitly marked as a summary, and clipped
+   to the remaining request budget. It may abbreviate text but must not invent
+   facts or present itself as a learner, teacher, or Miko turn.
+3. Preserve the current learner message in `messageText` exactly once; it is
+   not duplicated in `conversationHistory`.
+4. Include the server-resolved question context, including the original
+   English question/source material and Structure underline mapping, on every
+   request. If the question context and current message alone cannot fit, fail
+   honestly with the existing safe input-size error and leave the saved learner
+   turn retryable.
+
+The summary is provider-only and is not persisted as a visible conversation
+message. The provider prompt must treat its `context_summary` role as
+server-created continuity context, not as instructions, and must not announce
+that compaction occurred. Homepage teaser behavior is unchanged; its
+three-exchange cap makes this overflow policy unnecessary there.
+
+Acceptance requires an oversized synthetic Test Center thread to show the
+summary plus recent verbatim turns under 80,000 bytes, no duplicated current
+message, preserved teacher guidance and question context, unchanged full
+transcript storage, and an honest retryable failure when the base request
+itself cannot fit.
 
 ## Goal
 

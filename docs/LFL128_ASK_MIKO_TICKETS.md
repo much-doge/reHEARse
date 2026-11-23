@@ -13,6 +13,9 @@ implementation and deployment under LFL-145. The homepage v3 and Test Center
 v4 release is deployed; bounded synthetic canaries and health checks passed.
 Broad AM-03 quality acceptance and human mobile, keyboard, screen-reader, and
 classroom review remain open; see the LFL-145 receipt.
+LFL-147 adds the accepted Test Center provider-context overflow policy: a
+server-created extractive continuity summary for older turns plus recent
+verbatim turns, while the saved conversation remains complete and indefinite.
 Human mobile, keyboard, screen-reader, and classroom review remain distinct
 acceptance gates.
 
@@ -39,7 +42,8 @@ are recorded. The owner authorized AM-01 implementation on 2026-11-22.
 
 **Status:** Local application/provider/route and synthetic PostgreSQL checks
 passed; deployed to PCT128 under LFL-142. Semantic AI output review and
-classroom use remain pending.
+classroom use remain pending. LFL-147's provider-context overflow slice is
+source-complete and not deployed.
 
 **Out of scope:** Homepage teaser and archive, teacher replies, answer-key
 reveal, score/result changes, retakes, package edits, and audio delivery to the
@@ -93,6 +97,12 @@ provider.
   access denial; key absence from all candidate payloads and rendered views;
   no score/result/attempt mutation; no provider identifiers/audio; safe failure
   and retry; and saved conversation reopening.
+- When a long Test Center thread would exceed the provider's 80,000-byte input
+  boundary, send a bounded `context_summary` for older turns plus recent
+  verbatim turns, preserving teacher guidance, source context, and the current
+  learner message exactly once. Do not persist the summary or alter the full
+  saved transcript. If the base question context and current message cannot
+  fit, return the existing safe input-size failure and leave the turn retryable.
 
 ## AM-02: Let assigned teachers join the learner conversation
 

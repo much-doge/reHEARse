@@ -7,7 +7,7 @@ const testCenterRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "test_center_question_review",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-test-center.2026-11-22.v4",
+  promptVersion: "ask-miko-test-center.2026-11-22.v5",
   messageText: "Can you help me reason through this?",
   conversationHistory: [{ messageRole: "teacher", messageText: "Look at the word after were." }],
   questionContext: {
@@ -36,6 +36,7 @@ describe("OpenAIAskMikoProvider", () => {
       expect(body.input[0].content).toContain("speaking directly to one TOEFL ITP Level 1 learner");
       expect(body.input[0].content).toContain("Never give advice to a teacher");
       expect(body.input[0].content).toContain("consider them when helping the learner");
+      expect(body.input[0].content).toContain("context_summary");
       expect(body.input[0].content).toContain("Never repeat the exact correct option text anywhere in the reply");
       expect(body.input[0].content).toContain("begin with a concise frame explaining what the relevant language concept does");
       expect(body.input[0].content).toContain("natural, connected Bahasa Indonesia with clear transitions");
@@ -81,8 +82,43 @@ describe("OpenAIAskMikoProvider", () => {
     await expect(new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation }).answer(request)).resolves.toMatchObject({ replyText: "Look for the sentence that summarizes the paragraph." });
   });
 
+  it("compacts only the provider payload while preserving recent turns and the complete question context", async () => {
+    const olderTurns = Array.from({ length: 42 }, (_, index) => ({
+      messageRole: index % 2 === 0 ? "learner" as const : "ask_miko" as const,
+      messageText: `${index}: ${"This is an earlier teaching turn that should remain available through continuity context. ".repeat(35)}`,
+    }));
+    const request: AskMikoProviderRequest = { ...testCenterRequest, messageText: "boleh", conversationHistory: [...olderTurns, { messageRole: "teacher", messageText: "Keep noticing the word after were." }] };
+    const fetchImplementation = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      const requestText = body.input[1].content as string;
+      const bounded = JSON.parse(requestText) as Extract<AskMikoProviderRequest, { contextKind: "test_center_question_review" }>;
+      expect(Buffer.byteLength(requestText, "utf8")).toBeLessThanOrEqual(80_000);
+      expect(bounded.messageText).toBe("boleh");
+      expect(bounded.questionContext).toEqual(testCenterRequest.questionContext);
+      expect(bounded.conversationHistory[0]?.messageRole).toBe("context_summary");
+      expect(bounded.conversationHistory[0]?.messageText).toContain("learner:");
+      expect(bounded.conversationHistory.at(-1)).toEqual({ messageRole: "teacher", messageText: "Keep noticing the word after were." });
+      expect(requestText).not.toContain("clientMessageId");
+      return new Response(JSON.stringify({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Perhatikan petunjuk yang sudah kita bahas." }) }] }] }), { status: 200 });
+    });
+    await expect(new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation }).answer(request)).resolves.toMatchObject({ replyText: "Perhatikan petunjuk yang sudah kita bahas." });
+    expect(request.conversationHistory).toHaveLength(43);
+    expect(request.conversationHistory.at(-1)).toEqual({ messageRole: "teacher", messageText: "Keep noticing the word after were." });
+  });
+
   it("rejects malformed provider envelopes instead of exposing unvalidated output", async () => {
     const provider = new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation: vi.fn(async () => new Response(JSON.stringify({ status: "incomplete", output: [] }), { status: 200 })) });
     await expect(provider.answer(testCenterRequest)).rejects.toMatchObject({ safeCode: "provider_incomplete_response" });
+  });
+
+  it("fails honestly when the question context itself cannot fit", async () => {
+    const request: AskMikoProviderRequest = {
+      ...testCenterRequest,
+      conversationHistory: [],
+      questionContext: { ...testCenterRequest.questionContext, questionText: "x".repeat(90_000) },
+    };
+    const fetchImplementation = vi.fn();
+    await expect(new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation }).answer(request)).rejects.toMatchObject({ safeCode: "review_input_too_large" });
+    expect(fetchImplementation).not.toHaveBeenCalled();
   });
 });

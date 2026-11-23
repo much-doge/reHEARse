@@ -28,7 +28,8 @@ contract mappings and intentional legacy aliases.
 |---|---|---|
 | Tutor context | `AskMikoContextKind` / `contextKind` | `homepage_teaser` or `test_center_question_review` |
 | Course profile | `CourseProfileId` / `courseProfileId` | Initial value: `toefl_itp_level_1` |
-| Message author | `AskMikoMessageRole` / `messageRole` | `visitor`, `learner`, `teacher`, or `ask_miko` |
+| Message author | `AskMikoMessageRole` / `messageRole` | `visitor`, `learner`, `teacher`, or `ask_miko` for visible persisted turns |
+| Provider context role | `AskMikoProviderTurnRole` / `messageRole` | Visible message roles plus `context_summary`, a provider-only server-created continuity summary of older turns |
 | Conversation | `AskMikoConversation` / `conversationId` | One saved homepage session or one completed Test Center question conversation |
 | Message | `AskMikoMessage` / `messageId` | One append-only turn in a conversation |
 | Message text | `messageText` | Exact visible text for a visitor, learner, or teacher turn |
@@ -44,7 +45,7 @@ contract mappings and intentional legacy aliases.
 | Grounding material | `sourceContext` | Relevant English passage or reviewed transcript text; never audio bytes |
 | Answer options | `options` | Option-letter to exact source-text mapping |
 | Prior turns | `conversationHistory` | Ordered visible messages without internal IDs |
-| Conversation continuity | `conversationHistory` plus current `messageText` | Complete current-thread teaching context: prior visible turns in order, with the current turn sent once; never crosses conversation boundaries |
+| Conversation continuity | `conversationHistory` plus current `messageText` | Complete current-thread teaching context: prior visible turns in order, with the current turn sent once; never crosses conversation boundaries. For an oversized Test Center request, older turns may be represented by one provider-only `context_summary` turn while the saved transcript remains complete |
 | Record creation time | `createdAt` | Server-assigned creation time for a conversation or message |
 | Teaser count | `exchangeCount` | Number of used public teaser exchanges for the session |
 | Teaser limit | `teaserExchangeLimit` | Three exchanges per browser session |
@@ -89,8 +90,10 @@ contract mappings and intentional legacy aliases.
 - `AskMikoProviderReply`: validated reply with
   `contractVersion: "ask-miko-provider-reply.v1"` and `replyText`.
 - `AskMikoProviderError`: safe provider failure with a non-content error code.
-- `AskMikoProviderTurn`: visible `messageRole` and `messageText` sent as
-  ordered conversation context; no internal identifiers are included.
+- `AskMikoProviderTurn`: provider-facing `messageRole` and `messageText` sent
+  as ordered conversation context; no internal identifiers are included. A
+  `context_summary` role is server-created, extractive, provider-only context
+  for older turns and is never persisted or shown as a visible author.
 - Failed Ask Miko generation leaves the last learner message pending. A retry
   supplies its `retryMessageId`; the server retries that same turn and does not
   append a duplicate learner message. A new learner turn is rejected while a
@@ -155,9 +158,11 @@ English preserved verbatim. D059 establishes
 flow and scope redirect, and
 `ask-miko-test-center.2026-11-22.v4` for its context-first, scaffolded
 teaching flow and explicit avoidance of keyed answer text in all quotations
-and examples. D059 first established Test Center v3; LFL-145's canary review
-led to v4. The Test Center prompt moved to v2 when explicit underline-to-option
-grounding was added before its first provider use.
+and examples. D060 adds provider-only `context_summary` handling, so the Test
+Center prompt becomes `ask-miko-test-center.2026-11-22.v5`. D059 first
+established Test Center v3; LFL-145's canary review led to v4. The Test Center
+prompt moved to v2 when explicit underline-to-option grounding was added before
+its first provider use.
 Increment `vN` when prompt behavior changes materially.
 
 ## Existing names and compatibility mappings
