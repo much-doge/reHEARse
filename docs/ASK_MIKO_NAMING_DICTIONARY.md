@@ -48,9 +48,12 @@ contract mappings and intentional legacy aliases.
 | Conversation continuity | `conversationHistory` plus current `messageText` | Complete current-thread teaching context: prior visible turns in order, with the current turn sent once; never crosses conversation boundaries. For an oversized Test Center request, older turns may be represented by one provider-only `context_summary` turn while the saved transcript remains complete |
 | Record creation time | `createdAt` | Server-assigned creation time for a conversation or message |
 | Teaser count | `exchangeCount` | Number of used public teaser exchanges for the session |
-| Teaser limit | `teaserExchangeLimit` | Three exchanges per browser session |
+| Teaser limit | `teaserExchangeLimit` | Ten successful exchanges per fixed browser session |
+| Teaser session period | `teaserSessionPeriod` | Seventy-two hours from the first saved visitor prompt; page refreshes do not extend it |
+| Teaser session expiry | `sessionExpiresAt` | Server-provided deadline used to refresh an open public chat into a fresh session |
+| Expired teaser session | `sessionExpired` | Server-only read status telling the route to rotate an expired public browser token |
 | Teaser retention period | `teaserRetentionPeriod` | One year from creation of the first transcript record |
-| Anonymous session token digest | `teaserSessionHash` | Server-only hash used to carry the public session cap across refreshes |
+| Anonymous session token digest | `teaserSessionHash` | Server-only hash used to carry the public session across refreshes and rotate it at expiry |
 | Retention deadline | `retentionExpiresAt` | Public transcript expiry, calculated from the agreed retention clock start |
 | Prompt contract version | `promptVersion` | Versioned identifier for the context-specific tutor instructions |
 | Data contract version | `contractVersion` | Versioned identifier for the provider request or reply shape |
@@ -131,7 +134,7 @@ its conversation/role-scoped uniqueness constraint.
 
 AM-03 public teaser contracts use `AskMikoTeaserRequest` with
 `ask-miko-teaser-request.v1`, and `AskMikoTeaserView` with
-`ask-miko-teaser-view.v1`; visible transcript records use
+`ask-miko-teaser-view.v2`; visible transcript records use
 `AskMikoTeaserMessage`. `AskMikoTeaserArchiveEntry`, `askMikoTeaserTurn`,
 `readAskMikoTeaserArchive`,
 `readAskMikoTeaserTranscript`, and server-only `teaserSessionHash`. Persist
@@ -139,8 +142,12 @@ anonymous records in `ask_miko_teaser_session`,
 `ask_miko_teaser_conversation`, and `ask_miko_teaser_message`. Use
 `ask_miko_teaser_session` as the HTTP-only browser cookie name,
 `teaserExchangeLimit` as the successful exchange cap, and
-`teaserRetentionPeriod` / `retentionExpiresAt` for one-year expiry. Never send
-the cookie value or `teaserSessionHash` to the provider.
+`teaserSessionPeriod` / `sessionExpiresAt` for the fixed 72-hour session
+deadline, and `teaserRetentionPeriod` / `retentionExpiresAt` for one-year
+transcript expiry. The session deadline is based on the database session's
+`created_at`, not the most recent request. Failed turns expire with the public
+session while remaining in the admin archive. Never send the cookie value or
+`teaserSessionHash` to the provider.
 The `ask-miko-retention-scheduler` Compose service runs
 `scripts/ask-miko-retention-scheduler.mjs`; the
 `ask_miko_teaser_retention_schedule` PostgreSQL notification wakes it when an

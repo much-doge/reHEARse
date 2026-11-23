@@ -478,8 +478,8 @@ until evidence is available.
 
 ## AM-11: Give public Ask Miko ten exchanges per 72-hour browser chat
 
-**Work ID:** LFL-157. **Decision:** D068. **Status:** Approved for
-implementation by the owner on 2026-11-24.
+**Work ID:** LFL-157. **Decision:** D068. **Status:** Source-complete;
+PCT128 deployment pending. See the [LFL-157 receipt](./LFL157_ASK_MIKO_SESSION_RECEIPT.md).
 
 **Outcome:** Allow ten successful prompt/reply exchanges in each public Ask
 Miko browser chat. Start a new chat 72 hours after the first prompt in the

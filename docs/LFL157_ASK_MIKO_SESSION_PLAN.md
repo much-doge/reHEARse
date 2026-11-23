@@ -1,6 +1,6 @@
 # LFL-157 — Public Ask Miko session and exchange limit
 
-Status: owner-approved for implementation on 2026-11-24.
+Status: source-complete; PCT128 deployment pending.
 
 ## Agreed direction
 

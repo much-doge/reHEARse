@@ -1,11 +1,12 @@
 import type { AskMikoProvider, AskMikoProviderTurn } from "@/application/ask-miko";
 import { getPool } from "@/adapters/db/client";
 
-export const teaserExchangeLimit = 3;
+export const teaserExchangeLimit = 10;
 export const teaserRetentionPeriod = "1 year";
+export const teaserSessionPeriod = "72 hours";
 
 export type AskMikoTeaserMessage = { messageId: string; messageRole: "visitor" | "ask_miko"; messageText: string; createdAt: string };
-export type AskMikoTeaserView = { contractVersion: "ask-miko-teaser-view.v1"; conversationId: string | null; messages: AskMikoTeaserMessage[]; exchangeCount: number; teaserExchangeLimit: number; retentionExpiresAt: string | null; retryMessageId?: string; errorCode?: string };
+export type AskMikoTeaserView = { contractVersion: "ask-miko-teaser-view.v2"; conversationId: string | null; messages: AskMikoTeaserMessage[]; exchangeCount: number; teaserExchangeLimit: number; retentionExpiresAt: string | null; sessionExpiresAt: string | null; sessionExpired?: boolean; retryMessageId?: string; errorCode?: string };
 export type AskMikoTeaserArchiveEntry = { conversationId: string; createdAt: string; retentionExpiresAt: string; exchangeCount: number; messageCount: number };
 
 async function purgeExpiredTeaserTranscripts() {
@@ -21,20 +22,25 @@ async function loadTeaserMessages(conversationId: string): Promise<AskMikoTeaser
 
 export async function readAskMikoTeaser(sessionHash: string | null): Promise<AskMikoTeaserView> {
   await purgeExpiredTeaserTranscripts();
-  if (!sessionHash) return { contractVersion: "ask-miko-teaser-view.v1", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit, retentionExpiresAt: null };
+  if (!sessionHash) return { contractVersion: "ask-miko-teaser-view.v2", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit, retentionExpiresAt: null, sessionExpiresAt: null };
   const result = await getPool().query(
-    `SELECT s.exchange_count,s.retention_expires_at,c.id
+    `SELECT s.exchange_count,s.created_at,s.retention_expires_at,c.id,
+            (s.created_at + $2::interval) AS session_expires_at,
+            (s.created_at + $2::interval <= now()) AS session_expired
        FROM ask_miko_teaser_session s LEFT JOIN ask_miko_teaser_conversation c ON c.session_hash=s.session_hash
-      WHERE s.session_hash=$1 AND s.retention_expires_at>now()`, [sessionHash],
+      WHERE s.session_hash=$1 AND s.retention_expires_at>now()`, [sessionHash, teaserSessionPeriod],
   );
-  if (!result.rows[0]) return { contractVersion: "ask-miko-teaser-view.v1", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit, retentionExpiresAt: null };
+  if (!result.rows[0]) return { contractVersion: "ask-miko-teaser-view.v2", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit, retentionExpiresAt: null, sessionExpiresAt: null };
   const row = result.rows[0];
+  const sessionExpired = row.session_expired === true;
+  if (sessionExpired) return { contractVersion: "ask-miko-teaser-view.v2", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit, retentionExpiresAt: null, sessionExpiresAt: new Date(row.session_expires_at).toISOString(), sessionExpired: true };
   const conversationId = row.id ? String(row.id) : null;
   const messages = conversationId ? await loadTeaserMessages(conversationId) : [];
   const last = messages.at(-1);
   return {
-    contractVersion: "ask-miko-teaser-view.v1", conversationId, messages, exchangeCount: Number(row.exchange_count), teaserExchangeLimit,
+    contractVersion: "ask-miko-teaser-view.v2", conversationId, messages, exchangeCount: Number(row.exchange_count), teaserExchangeLimit,
     retentionExpiresAt: new Date(row.retention_expires_at).toISOString(),
+    sessionExpiresAt: new Date(row.session_expires_at).toISOString(),
     ...(last?.messageRole === "visitor" ? { retryMessageId: last.messageId } : {}),
   };
 }
@@ -52,8 +58,10 @@ export async function askMikoTeaserTurn(sessionHash: string, messageText: string
       `INSERT INTO ask_miko_teaser_session(session_hash,retention_expires_at)
        VALUES($1,now()+$2::interval) ON CONFLICT(session_hash) DO NOTHING`, [sessionHash, teaserRetentionPeriod],
     );
-    const session = await client.query("SELECT exchange_count,retention_expires_at FROM ask_miko_teaser_session WHERE session_hash=$1 AND retention_expires_at>now() FOR UPDATE", [sessionHash]);
+    const session = await client.query("SELECT exchange_count,created_at,retention_expires_at FROM ask_miko_teaser_session WHERE session_hash=$1 AND retention_expires_at>now() FOR UPDATE", [sessionHash]);
     if (!session.rows[0]) throw new Error("teaser_unavailable");
+    const expiry = await client.query("SELECT $1::timestamptz+interval '72 hours'<=now() AS expired", [session.rows[0].created_at]);
+    if (expiry.rows[0]?.expired === true) throw new Error("teaser_session_expired");
     exchangeCount = Number(session.rows[0].exchange_count);
     if (exchangeCount >= teaserExchangeLimit) throw new Error("teaser_limit_reached");
     await client.query(
@@ -96,15 +104,18 @@ export async function askMikoTeaserTurn(sessionHash: string, messageText: string
     const writer = await getPool().connect();
     try {
       await writer.query("BEGIN");
-      await writer.query("SELECT id FROM ask_miko_teaser_conversation WHERE id=$1 FOR UPDATE", [conversationId]);
-      const last = await writer.query("SELECT id,message_role FROM ask_miko_teaser_message WHERE conversation_id=$1 ORDER BY sequence_number DESC LIMIT 1", [conversationId]);
-      if (String(last.rows[0]?.id) === visitorMessageId && last.rows[0]?.message_role === "visitor") {
-        const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_teaser_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
-        await writer.query(
-          `INSERT INTO ask_miko_teaser_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-homepage.2026-11-23.v4','openai',$4)`, [conversationId, sequence, reply.replyText, providerModel],
-        );
-        await writer.query("UPDATE ask_miko_teaser_session SET exchange_count=exchange_count+1 WHERE session_hash=$1 AND exchange_count<$2 AND retention_expires_at>now()", [sessionHash, teaserExchangeLimit]);
+      const liveSession = await writer.query("SELECT (created_at+interval '72 hours'>now()) AS active FROM ask_miko_teaser_session WHERE session_hash=$1 AND retention_expires_at>now() FOR UPDATE", [sessionHash]);
+      if (liveSession.rows[0]?.active === true) {
+        await writer.query("SELECT id FROM ask_miko_teaser_conversation WHERE id=$1 FOR UPDATE", [conversationId]);
+        const last = await writer.query("SELECT id,message_role FROM ask_miko_teaser_message WHERE conversation_id=$1 ORDER BY sequence_number DESC LIMIT 1", [conversationId]);
+        if (String(last.rows[0]?.id) === visitorMessageId && last.rows[0]?.message_role === "visitor") {
+          const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_teaser_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
+          await writer.query(
+            `INSERT INTO ask_miko_teaser_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
+             VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-homepage.2026-11-23.v4','openai',$4)`, [conversationId, sequence, reply.replyText, providerModel],
+          );
+          await writer.query("UPDATE ask_miko_teaser_session SET exchange_count=exchange_count+1 WHERE session_hash=$1 AND exchange_count<$2 AND retention_expires_at>now() AND created_at+interval '72 hours'>now()", [sessionHash, teaserExchangeLimit]);
+        }
       }
       await writer.query("COMMIT");
     } catch (error) { await writer.query("ROLLBACK"); throw error; }

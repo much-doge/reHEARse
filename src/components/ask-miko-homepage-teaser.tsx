@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { AskMikoChatTimeline } from "@/components/ask-miko-chat-timeline";
 
 type Message = { messageId: string; messageRole: "visitor" | "ask_miko"; messageText: string; createdAt: string };
-type Teaser = { contractVersion: "ask-miko-teaser-view.v1"; conversationId: string | null; messages: Message[]; exchangeCount: number; teaserExchangeLimit: number; retentionExpiresAt: string | null; retryMessageId?: string; errorCode?: string };
+type Teaser = { contractVersion: "ask-miko-teaser-view.v2"; conversationId: string | null; messages: Message[]; exchangeCount: number; teaserExchangeLimit: number; retentionExpiresAt: string | null; sessionExpiresAt: string | null; retryMessageId?: string; errorCode?: string };
 
 export function AskMikoHomepageTeaser() {
-  const [teaser, setTeaser] = useState<Teaser>({ contractVersion: "ask-miko-teaser-view.v1", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit: 3, retentionExpiresAt: null });
+  const [teaser, setTeaser] = useState<Teaser>({ contractVersion: "ask-miko-teaser-view.v2", conversationId: null, messages: [], exchangeCount: 0, teaserExchangeLimit: 10, retentionExpiresAt: null, sessionExpiresAt: null });
   const [draft, setDraft] = useState("");
   const [optimisticMessage, setOptimisticMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -25,6 +25,25 @@ export function AskMikoHomepageTeaser() {
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    if (!teaser.sessionExpiresAt) return;
+    const delay = Math.max(0, new Date(teaser.sessionExpiresAt).getTime() - Date.now()) + 100;
+    const timer = window.setTimeout(() => {
+      void fetch("/api/ask-miko/teaser", { cache: "no-store" }).then(async (response) => {
+        const data = await response.json() as { teaser?: Teaser };
+        if (!response.ok || !data.teaser) return;
+        const expired = teaser.conversationId !== null && data.teaser.conversationId === null;
+        setTeaser(data.teaser);
+        if (expired) {
+          if (teaser.retryMessageId) setDraft("");
+          setOptimisticMessage(null);
+          setNotice("Percakapan 72 jam ini telah berakhir. Kamu bisa mulai percakapan baru.");
+        }
+      }).catch(() => setNotice("Ask Miko is temporarily unavailable. You can try again shortly."));
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [teaser.sessionExpiresAt, teaser.conversationId, teaser.retryMessageId]);
+
   async function send(retry = false, retryText?: string) {
     const submittedText = (retryText ?? draft).trim();
     if (!submittedText || busy) return;
@@ -35,6 +54,13 @@ export function AskMikoHomepageTeaser() {
       const data = await response.json() as { teaser?: Teaser; error?: string };
       if (data.teaser) { setTeaser(data.teaser); setOptimisticMessage(null); }
       if (!response.ok) {
+        if (data.error === "session_expired") {
+          if (data.teaser) setTeaser(data.teaser);
+          setOptimisticMessage(null);
+          setDraft(retry ? "" : submittedText);
+          setNotice("Percakapan 72 jam ini telah berakhir. Kamu bisa mulai percakapan baru.");
+          return;
+        }
         if (data.error === "teaser_limit_reached") {
           const latest = await fetch("/api/ask-miko/teaser", { cache: "no-store" });
           const current = await latest.json() as { teaser?: Teaser };
@@ -71,14 +97,14 @@ export function AskMikoHomepageTeaser() {
     </div>
     <div className="marketing-ask-miko-card">
       <div className="marketing-ask-miko-notice"><strong>Sebelum mulai</strong><p>Pesanmu akan dikirim ke penyedia AI dan disimpan selama satu tahun untuk peninjauan kualitas. Jangan masukkan nama, alamat, nomor telepon, atau informasi pribadi lainnya.</p></div>
-      <div className="marketing-ask-miko-count" aria-label={`Sudah memakai ${teaser.exchangeCount} dari ${teaser.teaserExchangeLimit} kesempatan`} aria-live="polite">Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit}</div>
+      <div className="marketing-ask-miko-count" aria-label={`Sudah memakai ${teaser.exchangeCount} dari ${teaser.teaserExchangeLimit} kesempatan. Sesi direset setiap tiga hari.`} aria-live="polite">Kesempatan: {teaser.exchangeCount} / {teaser.teaserExchangeLimit} · Sesi direset setiap 3 hari</div>
       {loading && <p className="marketing-ask-miko-status" role="status">Memuat percakapan Ask Miko…</p>}
       <AskMikoChatTimeline messages={[...(!loading && teaser.messages.length === 0 ? [{ messageId: "homepage-welcome", messageRole: "ask_miko" as const, messageText: "Halo, aku Miko. Aku bisa bantu kamu memahami TOEFL ITP Level 1—Grammar/Structure, Reading, Listening, kosakata, dan cara menalar soal. Kirim pertanyaan atau bagian soal yang ingin kamu pahami; kita telusuri bersama." }] : []), ...teaser.messages.map(({ messageId, messageRole, messageText }) => ({ messageId, messageRole: messageRole as "visitor" | "ask_miko", messageText })), ...(optimisticMessage ? [{ messageId: "optimistic-visitor", messageRole: "visitor" as const, messageText: optimisticMessage }] : [])]} labels={{ visitor: "Kamu", learner: "Kamu", teacher: "Pengajar", ask_miko: "Miko" }} locale="id" pendingKind={busy ? "miko" : undefined} retryMessageId={teaser.retryMessageId} retryLabel="Coba Miko lagi" retryBusyLabel="Miko lagi berpikir…" onRetry={() => void send(true, teaser.messages.find((message) => message.messageId === teaser.retryMessageId)?.messageText)} busy={busy} ariaLabel="Percakapan Ask Miko" className="marketing-ask-miko-messages" />
       {!limitReached ? <>
         <label className="marketing-ask-miko-label">Tulis pertanyaan<textarea value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={4000} rows={3} placeholder="Contoh: How do I identify the main idea in a reading passage?" disabled={loading || busy || Boolean(teaser.retryMessageId)} /></label>
         <small className="marketing-ask-miko-text-only">Teks saja · Kamu boleh menempelkan soal atau kutipan</small>
         {!teaser.retryMessageId && <button type="button" className="button button-primary" disabled={loading || busy || !draft.trim()} onClick={() => void send()}>{busy ? "Mengirim…" : "Tanya Miko"}</button>}
-      </> : <div className="marketing-ask-miko-limit" role="status"><strong>Tiga kesempatanmu sudah digunakan.</strong><p>Daftar untuk membuat akun, lalu hubungi kami untuk mendapatkan kode akses kelas. Pendaftaran akun belum berarti kamu terdaftar di kelas.</p><div><Link className="button button-primary" href="/register">Buat akun</Link><a className="marketing-secondary" href="https://wa.me/6281228133278" target="_blank" rel="noreferrer">Hubungi kami di WhatsApp</a></div></div>}
+      </> : <div className="marketing-ask-miko-limit" role="status"><strong>Sepuluh kesempatanmu sudah digunakan.</strong><p>Daftar untuk membuat akun, lalu hubungi kami untuk mendapatkan kode akses kelas. Pendaftaran akun belum berarti kamu terdaftar di kelas.</p><div><Link className="button button-primary" href="/register">Buat akun</Link><a className="marketing-secondary" href="https://wa.me/6281228133278" target="_blank" rel="noreferrer">Hubungi kami di WhatsApp</a></div></div>}
       {notice && <p className="marketing-ask-miko-status" role="status">{notice}</p>}
     </div>
   </section>;

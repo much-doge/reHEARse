@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-157 | in_progress | Increase public homepage Ask Miko to 10 successful exchanges in a browser chat that expires 72 hours after its first saved prompt; retain expired anonymous transcript in the admin archive for one year | Owner confirmed plan and failed-reply expiry behavior on 2026-11-24; runtime changes and verification in progress | D068; `docs/LFL128_ASK_MIKO_TICKETS.md`; `docs/LFL157_ASK_MIKO_SESSION_PLAN.md` |
+| LFL-157 | source_complete | Increase public homepage Ask Miko to 10 successful exchanges in a browser chat that expires 72 hours after its first saved prompt; retain expired anonymous transcript in the admin archive for one year | `pnpm check` via Corepack wrapper: lint, TypeScript, 68 files / 283 tests, Next production build; focused store/route tests 4/4; PostgreSQL scratch-table migration constraint check; naming inventory 31,609 entries; diff check passed. PCT128 deployment pending | D068; AM-11; `docs/LFL157_ASK_MIKO_SESSION_RECEIPT.md` |
 
 | LFL-156 | deployed | Convert the two 23 November workshop practice invitations to classroom codes | PCT128 transaction changed only `invite_kind` for the two exact active, unexpired owner-supplied invitations. Post-commit verification confirms both remain unexpired through 2026-11-30, unrevoked, claimed, and each retains its one active assignment. No migration, app restart, code regeneration, or attempt/result/event write. | D040; `docs/LFL156_CLASSROOM_CODE_CONVERSION_RECEIPT.md` |
 

@@ -17,11 +17,42 @@ function teaserSessionHash(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
+function nextTeaserToken(token: string) {
+  return createHash("sha256").update("ask-miko-teaser-session-rotation.v1:").update(token).digest("base64url");
+}
+
+function setTeaserCookie(cookieStore: Awaited<ReturnType<typeof cookies>>, token: string, maxAge?: number) {
+  cookieStore.set(teaserCookieName, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && process.env.SESSION_COOKIE_SECURE !== "false", path: "/", ...(maxAge ? { maxAge } : {}) });
+}
+
+function cookieAge(sessionExpiresAt: string | null) {
+  if (!sessionExpiresAt) return undefined;
+  return Math.max(1, Math.ceil((new Date(sessionExpiresAt).getTime() - Date.now()) / 1000));
+}
+
+async function freshSessionToken(cookieStore: Awaited<ReturnType<typeof cookies>>, token: string) {
+  let currentToken = token;
+  let rotated = false;
+  for (let rotations = 0; rotations < 370; rotations += 1) {
+    const view = await readAskMikoTeaser(teaserSessionHash(currentToken));
+    if (!view.sessionExpired) {
+      setTeaserCookie(cookieStore, currentToken, cookieAge(view.sessionExpiresAt));
+      return { token: currentToken, view, rotated };
+    }
+    currentToken = nextTeaserToken(currentToken);
+    rotated = true;
+  }
+  throw new Error("teaser_unavailable");
+}
+
 export async function GET() {
   try {
-    const token = (await cookies()).get(teaserCookieName)?.value;
-    const hash = token && /^[A-Za-z0-9_-]{40,48}$/.test(token) ? teaserSessionHash(token) : null;
-    return Response.json({ teaser: await readAskMikoTeaser(hash) }, { headers });
+    const cookieStore = await cookies();
+    const token = cookieStore.get(teaserCookieName)?.value;
+    const validToken = token && /^[A-Za-z0-9_-]{40,48}$/.test(token) ? token : null;
+    if (!validToken) return Response.json({ teaser: await readAskMikoTeaser(null) }, { headers });
+    const current = await freshSessionToken(cookieStore, validToken);
+    return Response.json({ teaser: current.view }, { headers });
   } catch { return Response.json({ error: "teaser_unavailable" }, { status: 503, headers }); }
 }
 
@@ -37,12 +68,31 @@ export async function POST(request: Request) {
     const teaserRequest: AskMikoTeaserRequest = parsed.data;
     const cookieStore = await cookies();
     let token = cookieStore.get(teaserCookieName)?.value;
-    if (!token || !/^[A-Za-z0-9_-]{40,48}$/.test(token)) {
-      token = randomBytes(32).toString("base64url");
-      cookieStore.set(teaserCookieName, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && process.env.SESSION_COOKIE_SECURE !== "false", path: "/" });
+    if (!token || !/^[A-Za-z0-9_-]{40,48}$/.test(token)) token = randomBytes(32).toString("base64url");
+    const active = await freshSessionToken(cookieStore, token);
+    token = active.token;
+    if (teaserRequest.retryMessageId && active.rotated) {
+      return Response.json({ teaser: active.view, error: "session_expired" }, { status: 409, headers });
     }
     const model = process.env.OPENAI_MODEL?.trim() ?? "";
-    const teaser = await askMikoTeaserTurn(teaserSessionHash(token), teaserRequest.messageText, createAskMikoProvider, model, teaserRequest.retryMessageId);
+    let teaser: Awaited<ReturnType<typeof askMikoTeaserTurn>>;
+    try {
+      teaser = await askMikoTeaserTurn(teaserSessionHash(token), teaserRequest.messageText, createAskMikoProvider, model, teaserRequest.retryMessageId);
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== "teaser_session_expired") throw error;
+      if (teaserRequest.retryMessageId) {
+        const rotated = await freshSessionToken(cookieStore, nextTeaserToken(token));
+        return Response.json({ teaser: rotated.view, error: "session_expired" }, { status: 409, headers });
+      }
+      token = nextTeaserToken(token);
+      setTeaserCookie(cookieStore, token);
+      teaser = await askMikoTeaserTurn(teaserSessionHash(token), teaserRequest.messageText, createAskMikoProvider, model);
+    }
+    if (teaser.sessionExpired) {
+      const rotated = await freshSessionToken(cookieStore, nextTeaserToken(token));
+      return Response.json({ teaser: rotated.view, error: "session_expired" }, { status: 409, headers });
+    }
+    setTeaserCookie(cookieStore, token, cookieAge(teaser.sessionExpiresAt));
     if (teaser.errorCode) return Response.json({ teaser, error: teaser.errorCode }, { status: 503, headers });
     return Response.json({ teaser }, { headers });
   } catch (error) {
