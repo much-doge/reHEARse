@@ -1,7 +1,7 @@
 # LFL-148 — Ask Miko question chat
 
-Status: source_complete. Source commit will be recorded after the feature
-commit. Not deployed; deployment remains a separate release gate.
+Status: source_complete. Source commit: `fb84423`. Not deployed; deployment
+remains a separate release gate.
 
 ## Outcome
 
