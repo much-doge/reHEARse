@@ -1,6 +1,6 @@
 # LFL-153 — Student Ask Miko review experience
 
-Status: source complete on 2026-11-23; deployment pending.
+Status: deployed to PCT128 on 2026-11-23.
 
 ## Outcome
 
@@ -40,10 +40,36 @@ Authenticated browser and classroom review have not been performed.
 
 ## Deployment
 
-Pending. Release will be an app-only overlay on the current PCT128 production
-release. PostgreSQL and the Ask Miko retention scheduler must remain untouched.
+The release `/opt/rehearse/.releases/3fdb164-lfl153` was built as an app-only
+overlay on the source tree identified by the running app's Compose labels,
+`/opt/rehearse/.releases/62bba56-on-d8bb81c`. Only these three runtime files
+were overlaid: `ask-miko-thread.tsx`, `diagnostic-test.css`, and
+`diagnostic-test.tsx`. The overlay archive SHA-256 is
+`45b1cbfb339de5ef6df52778b6e0d3209ea8d4f9000b7267a20f89d2f72fdc87`.
+
+Production Compose validation and the PCT128 app image build passed. The image
+is `rehearse-app:3fdb164-lfl153`, digest
+`sha256:c4d131869e90c4fedd9a7892fe01a29a9f56e5795e3a37972c6bcad5b23968f9`.
+Only the app container was recreated; it is healthy with zero restarts.
+PostgreSQL stayed at container
+`b8d72c028dc252b4d53fb7df208e51ca9d0c7af99ea6d87fb7618095603b03e3`, and the
+Ask Miko retention scheduler stayed at
+`dbe454009acb673497d74089e1f1538973fac3285304b8af04c9fa6d2b34468d`; both
+have zero restarts. No migration or database write was performed. LAN and
+public HTTPS `/api/health` returned `health.v1` OK; the signed-out Test Center
+route retained its expected `307` sign-in redirect.
+
+The first staging build used a different existing release directory that
+lacked the shared timeline component and failed before deployment. Inspection
+of the live container's Compose labels identified the complete source tree;
+the failed scratch release was retained separately, production was untouched,
+and the corrected production build passed.
+
+The browser check reached the sign-in page because no authenticated browser
+session was available. The authenticated learner page, mobile layout, and
+classroom use remain unverified.
 
 ## Rollback
 
-Restore the previously active PCT128 app image and release tree. No database
-rollback is required.
+Restore `rehearse-app:62bba56-on-d8bb81c` using
+`/opt/rehearse/.releases/62bba56-on-d8bb81c`. No database rollback is required.

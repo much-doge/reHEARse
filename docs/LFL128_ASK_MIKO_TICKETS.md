@@ -26,8 +26,8 @@ acceptance gates.
 
 ## AM-08: Open and align Ask Miko in student answer review
 
-**Work ID:** LFL-153. **Status:** Source complete on 2026-11-23; deployment is
-tracked separately in the [receipt](./LFL153_STUDENT_ASK_MIKO_REVIEW_RECEIPT.md).
+**Work ID:** LFL-153. **Status:** Implemented and deployed to PCT128 on
+2026-11-23; see the [receipt](./LFL153_STUDENT_ASK_MIKO_REVIEW_RECEIPT.md).
 
 **Outcome:** When a learner opens completed-answer review, immediately show the
 first incorrect or omitted question with its Ask Miko conversation and composer
