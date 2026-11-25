@@ -1,0 +1,3292 @@
+{
+  "listening": [
+    {
+      "number": 1,
+      "prompt": "How do the students plan to prepare for the exam?",
+      "options": {
+        "A": "Review their lecture notes.",
+        "B": "Reread chapters that were not discussed in class.",
+        "C": "Compare their notes with Professor Martin's notes.",
+        "D": "Divide the topics and study separately."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 2,
+      "prompt": "What does the man imply about the backpack?",
+      "options": {
+        "A": "He received it as a gift.",
+        "B": "He bought it during a new store's opening sale.",
+        "C": "He ordered it from a campus catalog.",
+        "D": "He has owned it for a long time."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 3,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "The university recently changed its delivery schedule.",
+        "B": "The woman should ask someone who receives mail regularly.",
+        "C": "The mail problem probably affects only the woman.",
+        "D": "He lacks the experience needed to answer her question."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 4,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "She will go to the party.",
+        "B": "She has to work tonight.",
+        "C": "She has no plans for this afternoon.",
+        "D": "She does not know the other student's roommate."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 5,
+      "prompt": "What will the man probably do?",
+      "options": {
+        "A": "Order another full meal.",
+        "B": "Refuse the cake because of his diet.",
+        "C": "Eat some of the birthday cake.",
+        "D": "Take the cake home for later."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 6,
+      "prompt": "What will the man probably do?",
+      "options": {
+        "A": "Lend the woman some money.",
+        "B": "Get the woman's purse.",
+        "C": "Invite the woman to lunch next week.",
+        "D": "Pay for the woman's lunch."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 7,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "Only white is available in that style.",
+        "B": "Blue shirts cost more than white shirts.",
+        "C": "The customer should select a different style.",
+        "D": "She will look for blue but is suggesting white as an alternative."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 8,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "The concert was better than she expected.",
+        "B": "The band performed better the first time she heard it.",
+        "C": "She had always expected an excellent concert.",
+        "D": "The concert was too warm and crowded."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 9,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "The notes should be returned after the final exam.",
+        "B": "She missed important information in chemistry class.",
+        "C": "The final exam has been postponed for a week.",
+        "D": "The delay in returning the notes is not a problem."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 10,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He was annoyed by the long wait.",
+        "B": "He used the waiting time pleasantly.",
+        "C": "He had no time to read his magazine.",
+        "D": "He arrived only a few minutes earlier."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 11,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "The stain is hardly noticeable.",
+        "B": "The dorm is too far away to visit now.",
+        "C": "The stain will disappear without being cleaned.",
+        "D": "The coffee probably did not cause the stain."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 12,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "The sweater is new and expensive.",
+        "B": "He is angry about the accident.",
+        "C": "The spill does not matter much because the sweater is old.",
+        "D": "He wants the woman to replace the sweater."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 13,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She will run if she can leave her part-time job.",
+        "B": "She thinks another candidate is better qualified.",
+        "C": "Her classmates have already nominated her.",
+        "D": "Her current schedule is too full for the position."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 14,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He was the main subject of the news report.",
+        "B": "He deliberately arranged to be interviewed.",
+        "C": "His television appearance was brief and incidental.",
+        "D": "He did not know the news was being recorded."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 15,
+      "prompt": "What does the woman suggest the man do?",
+      "options": {
+        "A": "Drop Professor Morris's class.",
+        "B": "Buy the books directly from Professor Morris.",
+        "C": "Borrow all the books from the library.",
+        "D": "Ask former students whether they will sell their books."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 16,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "The sunglasses are currently unavailable at the campus store.",
+        "B": "The sunglasses are now available only at their regular price.",
+        "C": "The woman can reserve a pair after the sale.",
+        "D": "Another campus store still has the sunglasses."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 17,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "The woman should complain to the restaurant manager.",
+        "B": "The woman should ask the waiter for a different meal.",
+        "C": "The food always tastes unusual there.",
+        "D": "He will finish the woman's dinner."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 18,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He no longer needs the notes.",
+        "B": "He is relieved that the report was canceled.",
+        "C": "He was concerned because he needs the notes for a report due soon.",
+        "D": "He tried to contact the woman three days ago."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 19,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He may take Professor Miller's public-speaking class.",
+        "B": "He has decided never to give another oral report.",
+        "C": "Professor Miller does not teach public speaking anymore.",
+        "D": "He thinks the woman's advice will not help."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 20,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "The novels are exactly what she expected.",
+        "B": "She finds the history novels unexpectedly enjoyable.",
+        "C": "She would rather read a different kind of novel.",
+        "D": "She expected the novels to be assigned in literature class."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 21,
+      "prompt": "What can be inferred about the woman?",
+      "options": {
+        "A": "She is a campus police officer.",
+        "B": "She has permission to use the reserved space.",
+        "C": "She has probably parked illegally and may receive a ticket.",
+        "D": "She has just renewed her parking sticker."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 22,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He sold his truck to his father.",
+        "B": "His truck stopped working, so he is borrowing his father's car.",
+        "C": "He prefers his father's car to a truck.",
+        "D": "He can now afford to buy a new car."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 23,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He missed the bus completely.",
+        "B": "He got off the bus at the wrong stop.",
+        "C": "The bus did not stop at Second Street.",
+        "D": "He waited at Second Street for an hour."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 24,
+      "prompt": "What does the woman imply the man should do?",
+      "options": {
+        "A": "Consider a size that allows for shrinkage.",
+        "B": "Ask for a medium shirt made from another material.",
+        "C": "Wait until the shirts are discounted further.",
+        "D": "Wash the shirt before deciding whether to buy it."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 25,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "She has already hired the recommended guide.",
+        "B": "Her family will make the arrangements, so she does not need a guide.",
+        "C": "She will postpone her trip to San Francisco.",
+        "D": "Her family does not know San Francisco well."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 26,
+      "prompt": "What can be inferred from the conversation?",
+      "options": {
+        "A": "Mary had not planned to attend the seminar.",
+        "B": "Mary had been ill for several weeks.",
+        "C": "Mary forgot about the seminar.",
+        "D": "Mary was not able to attend the seminar."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 27,
+      "prompt": "What does the professor mean?",
+      "options": {
+        "A": "The articles are no longer required.",
+        "B": "She will investigate why the reserve articles are unavailable.",
+        "C": "The student searched in the wrong part of the library.",
+        "D": "She will postpone the papers until the articles are returned."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 28,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He knows every ingredient in the stew.",
+        "B": "His roommate follows the same recipe each time.",
+        "C": "His roommate improvises with vegetables bought on sale.",
+        "D": "The stew will probably not contain vegetables."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 29,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "The next bus leaves at nine o'clock.",
+        "B": "The buses are running an hour late.",
+        "C": "The woman should wait another hour.",
+        "D": "He is unsure when the next bus leaves."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 30,
+      "prompt": "What can be inferred about the man?",
+      "options": {
+        "A": "He does not know anything about engineering.",
+        "B": "He wants the woman to postpone the talk.",
+        "C": "He has not finished preparing for his presentation.",
+        "D": "He regularly gives talks to high-school students."
+      },
+      "sourcePage": 0,
+      "part": "A"
+    },
+    {
+      "number": 31,
+      "prompt": "Why was the new program started?",
+      "options": {
+        "A": "The students needed off-campus jobs.",
+        "B": "The theater department needed more talented students.",
+        "C": "The opera company was looking for volunteers.",
+        "D": "The new dean thought it would provide good experience for the students."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 32,
+      "prompt": "What will the students involved in the new program do?",
+      "options": {
+        "A": "Work with an opera troupe.",
+        "B": "Work part-time for the dean.",
+        "C": "Perform on the radio.",
+        "D": "Submit their suggestions to the dean."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 33,
+      "prompt": "What is required of students participating in the program?",
+      "options": {
+        "A": "A good singing voice.",
+        "B": "A commitment to the project for two semesters.",
+        "C": "An academic concentration in theater arts.",
+        "D": "A certain grade point average."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 34,
+      "prompt": "What did the woman think of the new wing of the museum?",
+      "options": {
+        "A": "She was impressed by it.",
+        "B": "It was a waste of money.",
+        "C": "She was amazed it had opened so soon.",
+        "D": "She did not like it as much as the other wings."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 35,
+      "prompt": "How had the man learned about the museum?",
+      "options": {
+        "A": "He took a tour of the city.",
+        "B": "He read about it.",
+        "C": "He wrote an article about it.",
+        "D": "He worked there as a guide."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 36,
+      "prompt": "According to the woman, what do the paving stones, skylights, and mobile have in common?",
+      "options": {
+        "A": "They came from the original wing.",
+        "B": "They are made of the same material.",
+        "C": "They are similar in shape.",
+        "D": "They were designed by the same person."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 37,
+      "prompt": "What was the problem with the original mobile?",
+      "options": {
+        "A": "It was made of aluminum.",
+        "B": "It was not large enough.",
+        "C": "It would not move in the wind.",
+        "D": "It was too heavy to put up."
+      },
+      "sourcePage": 0,
+      "part": "B"
+    },
+    {
+      "number": 38,
+      "prompt": "What is the purpose of the talk?",
+      "options": {
+        "A": "To review material that will be on a test.",
+        "B": "To introduce a new professor.",
+        "C": "To explain changes in the schedule.",
+        "D": "To describe the contents of a paper."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 39,
+      "prompt": "At what point during the semester does this talk take place?",
+      "options": {
+        "A": "At the beginning.",
+        "B": "In the middle.",
+        "C": "One week before the end.",
+        "D": "At the end."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 40,
+      "prompt": "What did Professor Andrews agree to do?",
+      "options": {
+        "A": "Administer an examination.",
+        "B": "Present a conference paper.",
+        "C": "Explain next week's schedule.",
+        "D": "Take attendance in class."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 41,
+      "prompt": "What will occur at next Wednesday's class time?",
+      "options": {
+        "A": "A regular class will be given.",
+        "B": "An optional review class will be given.",
+        "C": "An exam will be given.",
+        "D": "Class will be canceled."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 42,
+      "prompt": "Why was the student in British Columbia?",
+      "options": {
+        "A": "To study its geography.",
+        "B": "To help at an archaeological dig.",
+        "C": "To take a vacation with friends.",
+        "D": "To do research for a physics project."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 43,
+      "prompt": "What did the student find so unusual about the rainbow he saw?",
+      "options": {
+        "A": "Its shape.",
+        "B": "Its size.",
+        "C": "Its location.",
+        "D": "Its brightness."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 44,
+      "prompt": "What was inside the large circle?",
+      "options": {
+        "A": "Smaller circles.",
+        "B": "Bands of color.",
+        "C": "A large white disc.",
+        "D": "Curved legs of light."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 45,
+      "prompt": "What did the cook say about the phenomenon the student had seen?",
+      "options": {
+        "A": "It had never been seen before.",
+        "B": "It was in the student's imagination.",
+        "C": "It would stay there for days.",
+        "D": "It was fairly common."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 46,
+      "prompt": "What did the cook call the phenomenon?",
+      "options": {
+        "A": "A halo.",
+        "B": "A sunspot.",
+        "C": "A sun dog.",
+        "D": "A rainbow."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 47,
+      "prompt": "What is the talk mainly about?",
+      "options": {
+        "A": "A comparison of fish to warm-blooded animals.",
+        "B": "The difference between saltwater and freshwater environments.",
+        "C": "The importance of fish to human beings.",
+        "D": "How water has affected the development of fish."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 48,
+      "prompt": "What does the speaker mention as a problem that water presents to fish?",
+      "options": {
+        "A": "It cannot be compressed.",
+        "B": "It is often polluted.",
+        "C": "Its temperature often fluctuates dramatically.",
+        "D": "It limits their size."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 49,
+      "prompt": "The speaker compares a fish's movement with that of what creature?",
+      "options": {
+        "A": "A whale.",
+        "B": "A human.",
+        "C": "A snake.",
+        "D": "A snail."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    },
+    {
+      "number": 50,
+      "prompt": "What aspect of a fish does the speaker discuss in the most detail?",
+      "options": {
+        "A": "Its skeleton.",
+        "B": "Its shape.",
+        "C": "Its senses.",
+        "D": "Its body temperature."
+      },
+      "sourcePage": 0,
+      "part": "C"
+    }
+  ],
+  "structure": {
+    "completion": [
+      {
+        "number": 1,
+        "prompt": "The musical comedy Oklahoma did much to expand the potential of the musical stage, and it encouraged others to attempt _____.",
+        "options": {
+          "A": "original themes",
+          "B": "to original themes",
+          "C": "that were original themes",
+          "D": "how original themes"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 2,
+        "prompt": "Despite its fishlike form, the whale is _____ and will drown if submerged too long.",
+        "options": {
+          "A": "an animal breathes air that",
+          "B": "an animal that breathes air",
+          "C": "an animal breathes air",
+          "D": "that an animal breathes air"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 3,
+        "prompt": "The saguaro, found in desert regions in the southwestern United States, _____ cactus in the world.",
+        "options": {
+          "A": "is the largest",
+          "B": "the largest",
+          "C": "that is the largest",
+          "D": "the largest that is a"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 4,
+        "prompt": "It is said that United States literature _____ individuality and identity in the twentieth century, after long imitation of European models.",
+        "options": {
+          "A": "was achieved",
+          "B": "achieved",
+          "C": "to achieve",
+          "D": "achieving"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 5,
+        "prompt": "Lucy Stone, _____ first feminists in the United States, helped organize the American Woman Suffrage Association in 1869.",
+        "options": {
+          "A": "the one",
+          "B": "who was the",
+          "C": "another",
+          "D": "one of the"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 6,
+        "prompt": "_____ including climate, mineral content, and the permanency of surface water, wetlands may be mossy, grassy, scrubby, or wooded.",
+        "options": {
+          "A": "Depending on many factors",
+          "B": "Many factors depending on",
+          "C": "Factors depending on many",
+          "D": "On many factors depending"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 7,
+        "prompt": "Duke Ellington's orchestra, _____ his own often complex compositions, made many innovations in jazz.",
+        "options": {
+          "A": "he played",
+          "B": "playing",
+          "C": "that it played",
+          "D": "was playing"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 8,
+        "prompt": "The term ‘ice age’ refers to any of several periods of time when glaciers covered considerably more of Earth's surface _____.",
+        "options": {
+          "A": "as is today",
+          "B": "than today is",
+          "C": "than they do today",
+          "D": "that today"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 9,
+        "prompt": "From colonial times, United States property owners agreed to tax themselves on the theory _____ directly from services that the government could provide.",
+        "options": {
+          "A": "property owners benefited so that",
+          "B": "why property owners benefited",
+          "C": "that if property owners benefited",
+          "D": "that property owners benefited"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 10,
+        "prompt": "Helium is not flammable and, next to hydrogen, is _____.",
+        "options": {
+          "A": "known the lightest gas",
+          "B": "lightest the known gas",
+          "C": "the lightest gas known",
+          "D": "the known gas lightest"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 11,
+        "prompt": "Wild eagles that survive to adulthood are believed _____ from 20 to 30 years.",
+        "options": {
+          "A": "live",
+          "B": "to live",
+          "C": "they live",
+          "D": "their living"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 12,
+        "prompt": "Portland, _____, is located primarily on two hilly peninsulas overlooking Casco Bay and its many islands.",
+        "options": {
+          "A": "which Maine's largest city",
+          "B": "Maine's largest city where",
+          "C": "is Maine's largest city",
+          "D": "Maine's largest city"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 13,
+        "prompt": "_____ widely used in the chemical industry, sodium carbonate is principally consumed by the glass industry.",
+        "options": {
+          "A": "Despite",
+          "B": "Whether",
+          "C": "Though",
+          "D": "Except for"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 14,
+        "prompt": "Cells, first identified by the early microscopists, began to be considered _____ in the nineteenth century.",
+        "options": {
+          "A": "them as microcosm of living organisms",
+          "B": "the microcosm of living organisms",
+          "C": "the microcosm of living organisms to be",
+          "D": "as which, the microcosm of living organisms"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 15,
+        "prompt": "Like Jupiter, Saturn is a large, gaseous planet composed _____ of hydrogen and helium.",
+        "options": {
+          "A": "it is mostly",
+          "B": "mostly",
+          "C": "almost",
+          "D": "both are almost"
+        },
+        "sourcePage": 0
+      }
+    ],
+    "errorIdentification": [
+      {
+        "number": 16,
+        "prompt": "Bacterial cultures are used commercially in the preparation of food products such that yogurt, sour cream, and vinegar.",
+        "tokens": [
+          {
+            "text": "Bacterial "
+          },
+          {
+            "text": "cultures",
+            "choice": "A"
+          },
+          {
+            "text": " are used "
+          },
+          {
+            "text": "commercially",
+            "choice": "B"
+          },
+          {
+            "text": " in the "
+          },
+          {
+            "text": "preparation",
+            "choice": "C"
+          },
+          {
+            "text": " of food products "
+          },
+          {
+            "text": "such that",
+            "choice": "D"
+          },
+          {
+            "text": " yogurt, sour cream, and vinegar."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "cultures",
+          "B": "commercially",
+          "C": "preparation",
+          "D": "such that"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 17,
+        "prompt": "Televisions are now an everyday feature of most households in the United States, and television viewing is the number one activity leisure.",
+        "tokens": [
+          {
+            "text": "Televisions are now "
+          },
+          {
+            "text": "an everyday",
+            "choice": "A"
+          },
+          {
+            "text": " feature of "
+          },
+          {
+            "text": "most households",
+            "choice": "B"
+          },
+          {
+            "text": " in the United States, and "
+          },
+          {
+            "text": "television viewing",
+            "choice": "C"
+          },
+          {
+            "text": " is the number one "
+          },
+          {
+            "text": "activity leisure",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "an everyday",
+          "B": "most households",
+          "C": "television viewing",
+          "D": "activity leisure"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 18,
+        "prompt": "Bacteria are one of the most abundant life forms on Earth, growing on and inside another living things, in every type of environment.",
+        "tokens": [
+          {
+            "text": "Bacteria are one of the most "
+          },
+          {
+            "text": "abundant",
+            "choice": "A"
+          },
+          {
+            "text": " life "
+          },
+          {
+            "text": "forms",
+            "choice": "B"
+          },
+          {
+            "text": " on Earth, growing on and inside "
+          },
+          {
+            "text": "another",
+            "choice": "C"
+          },
+          {
+            "text": " living things, in every type of "
+          },
+          {
+            "text": "environment",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "abundant",
+          "B": "forms",
+          "C": "another",
+          "D": "environment"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 19,
+        "prompt": "Fluorine is a greenish gas too active that even water and glass burn in it.",
+        "tokens": [
+          {
+            "text": "Fluorine is a "
+          },
+          {
+            "text": "greenish",
+            "choice": "A"
+          },
+          {
+            "text": " gas "
+          },
+          {
+            "text": "too",
+            "choice": "B"
+          },
+          {
+            "text": " active that even water "
+          },
+          {
+            "text": "and",
+            "choice": "C"
+          },
+          {
+            "text": " glass burn in "
+          },
+          {
+            "text": "it",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "greenish",
+          "B": "too",
+          "C": "and",
+          "D": "it"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 20,
+        "prompt": "In general, novels are thought of extended works of prose fiction depicting the inner and outer lives of their characters.",
+        "tokens": [
+          {
+            "text": "In general, novels are thought "
+          },
+          {
+            "text": "of extended",
+            "choice": "A"
+          },
+          {
+            "text": " works of prose fiction "
+          },
+          {
+            "text": "depicting",
+            "choice": "B"
+          },
+          {
+            "text": " the inner and outer "
+          },
+          {
+            "text": "lives",
+            "choice": "C"
+          },
+          {
+            "text": " of their "
+          },
+          {
+            "text": "characters",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "of extended",
+          "B": "depicting",
+          "C": "lives",
+          "D": "characters"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 21,
+        "prompt": "There was at least 2,000 years ago that inhabitants of the Northwest Coast of North America first established trade routes for obsidian.",
+        "tokens": [
+          {
+            "text": "There was",
+            "choice": "A"
+          },
+          {
+            "text": " at least 2,000 years ago "
+          },
+          {
+            "text": "that inhabitants",
+            "choice": "B"
+          },
+          {
+            "text": " of the Northwest Coast of North America first established "
+          },
+          {
+            "text": "trade",
+            "choice": "C"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "routes",
+            "choice": "D"
+          },
+          {
+            "text": " for obsidian."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "There was",
+          "B": "that inhabitants",
+          "C": "trade",
+          "D": "routes"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 22,
+        "prompt": "The simplest polymers are created when pressure or heat causes small molecules alter slightly and link together in a long chain.",
+        "tokens": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "simplest",
+            "choice": "A"
+          },
+          {
+            "text": " polymers "
+          },
+          {
+            "text": "are created",
+            "choice": "B"
+          },
+          {
+            "text": " when pressure or heat causes small "
+          },
+          {
+            "text": "molecules alter",
+            "choice": "C"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "slightly",
+            "choice": "D"
+          },
+          {
+            "text": " and link together in a long chain."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "simplest",
+          "B": "are created",
+          "C": "molecules alter",
+          "D": "slightly"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 23,
+        "prompt": "A Canadian Prime Minister must have the supportive of a majority of the members of the House of Commons to remain in office.",
+        "tokens": [
+          {
+            "text": "A Canadian Prime Minister must have "
+          },
+          {
+            "text": "the supportive",
+            "choice": "A"
+          },
+          {
+            "text": " of "
+          },
+          {
+            "text": "a",
+            "choice": "B"
+          },
+          {
+            "text": " majority of the "
+          },
+          {
+            "text": "members",
+            "choice": "C"
+          },
+          {
+            "text": " of the House of Commons to "
+          },
+          {
+            "text": "remain",
+            "choice": "D"
+          },
+          {
+            "text": " in office."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "the supportive",
+          "B": "a",
+          "C": "members",
+          "D": "remain"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 24,
+        "prompt": "The Ashcan school of painting concentrated on ordinary—even ugly—city scenes, rendering they in straightforward, conventional styles that bordered occasionally on illustration.",
+        "tokens": [
+          {
+            "text": "The Ashcan school of painting "
+          },
+          {
+            "text": "concentrated",
+            "choice": "A"
+          },
+          {
+            "text": " on ordinary—even ugly—city scenes, rendering "
+          },
+          {
+            "text": "they",
+            "choice": "B"
+          },
+          {
+            "text": " in straightforward, conventional "
+          },
+          {
+            "text": "styles",
+            "choice": "C"
+          },
+          {
+            "text": " that bordered "
+          },
+          {
+            "text": "occasionally",
+            "choice": "D"
+          },
+          {
+            "text": " on illustration."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "concentrated",
+          "B": "they",
+          "C": "styles",
+          "D": "occasionally"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 25,
+        "prompt": "Although have there been better singers and actresses than Ethel Waters, none typifies the rise from rags to riches more dramatically than she.",
+        "tokens": [
+          {
+            "text": "Although "
+          },
+          {
+            "text": "have there",
+            "choice": "A"
+          },
+          {
+            "text": " been better singers and actresses than Ethel Waters, "
+          },
+          {
+            "text": "none typifies",
+            "choice": "B"
+          },
+          {
+            "text": " the rise from rags to riches "
+          },
+          {
+            "text": "more dramatically",
+            "choice": "C"
+          },
+          {
+            "text": " than "
+          },
+          {
+            "text": "she",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "have there",
+          "B": "none typifies",
+          "C": "more dramatically",
+          "D": "she"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 26,
+        "prompt": "The college that became Harvard University, the oldest institution of higher learning at the United States, was founded in Cambridge, Massachusetts, in 1636.",
+        "tokens": [
+          {
+            "text": "The college "
+          },
+          {
+            "text": "that",
+            "choice": "A"
+          },
+          {
+            "text": " became Harvard University, "
+          },
+          {
+            "text": "the oldest",
+            "choice": "B"
+          },
+          {
+            "text": " institution of higher learning "
+          },
+          {
+            "text": "at",
+            "choice": "C"
+          },
+          {
+            "text": " the United States, "
+          },
+          {
+            "text": "was founded",
+            "choice": "D"
+          },
+          {
+            "text": " in Cambridge, Massachusetts, in 1636."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "that",
+          "B": "the oldest",
+          "C": "at",
+          "D": "was founded"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 27,
+        "prompt": "In a eclipse of the sun, the regions of umbra experience total eclipse and those of penumbra, partial eclipse.",
+        "tokens": [
+          {
+            "text": "In "
+          },
+          {
+            "text": "a",
+            "choice": "A"
+          },
+          {
+            "text": " eclipse of the sun, the "
+          },
+          {
+            "text": "regions",
+            "choice": "B"
+          },
+          {
+            "text": " of umbra "
+          },
+          {
+            "text": "experience",
+            "choice": "C"
+          },
+          {
+            "text": " total eclipse and those of penumbra, "
+          },
+          {
+            "text": "partial",
+            "choice": "D"
+          },
+          {
+            "text": " eclipse."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "a",
+          "B": "regions",
+          "C": "experience",
+          "D": "partial"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 28,
+        "prompt": "Paleoanthropologists examine fossil remains of extinct primates, while physical anthropologists concern with ethology study the behavior of primates in their natural settings.",
+        "tokens": [
+          {
+            "text": "Paleoanthropologists examine fossil "
+          },
+          {
+            "text": "remains",
+            "choice": "A"
+          },
+          {
+            "text": " of extinct primates, while physical anthropologists "
+          },
+          {
+            "text": "concern",
+            "choice": "B"
+          },
+          {
+            "text": " with ethology study the behavior of primates "
+          },
+          {
+            "text": "in",
+            "choice": "C"
+          },
+          {
+            "text": " their "
+          },
+          {
+            "text": "natural settings",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "remains",
+          "B": "concern",
+          "C": "in",
+          "D": "natural settings"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 29,
+        "prompt": "Although Alaska is the state in the United States with the largest area, Texas is the one that is divide into the largest number of counties.",
+        "tokens": [
+          {
+            "text": "Although",
+            "choice": "A"
+          },
+          {
+            "text": " Alaska "
+          },
+          {
+            "text": "is",
+            "choice": "B"
+          },
+          {
+            "text": " the state in the United States with the largest area, Texas is the one that is "
+          },
+          {
+            "text": "divide",
+            "choice": "C"
+          },
+          {
+            "text": " into the largest "
+          },
+          {
+            "text": "number",
+            "choice": "D"
+          },
+          {
+            "text": " of counties."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Although",
+          "B": "is",
+          "C": "divide",
+          "D": "number"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 30,
+        "prompt": "Much of the early European colonists in North America remarked on the profusion of birds, animals, and fish.",
+        "tokens": [
+          {
+            "text": "Much",
+            "choice": "A"
+          },
+          {
+            "text": " of "
+          },
+          {
+            "text": "the early",
+            "choice": "B"
+          },
+          {
+            "text": " European colonists in North America "
+          },
+          {
+            "text": "remarked on",
+            "choice": "C"
+          },
+          {
+            "text": " the profusion of birds, animals, "
+          },
+          {
+            "text": "and",
+            "choice": "D"
+          },
+          {
+            "text": " fish."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Much",
+          "B": "the early",
+          "C": "remarked on",
+          "D": "and"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 31,
+        "prompt": "The dancer and choreographer Twyla Tharp grew up in Los Angeles, California, and hers childhood included comprehensive training in music and dance.",
+        "tokens": [
+          {
+            "text": "The dancer and choreographer Twyla Tharp "
+          },
+          {
+            "text": "grew up",
+            "choice": "A"
+          },
+          {
+            "text": " in Los Angeles, California, and "
+          },
+          {
+            "text": "hers",
+            "choice": "B"
+          },
+          {
+            "text": " childhood "
+          },
+          {
+            "text": "included",
+            "choice": "C"
+          },
+          {
+            "text": " comprehensive "
+          },
+          {
+            "text": "training",
+            "choice": "D"
+          },
+          {
+            "text": " in music and dance."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "grew up",
+          "B": "hers",
+          "C": "included",
+          "D": "training"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 32,
+        "prompt": "Telecommunication systems involve the transmission of sound, pictures, words, and other types of information by electronic means, training in signals and satellite relays.",
+        "tokens": [
+          {
+            "text": "Telecommunication systems involve the transmission of sound, "
+          },
+          {
+            "text": "pictures",
+            "choice": "A"
+          },
+          {
+            "text": ", words, and other types of "
+          },
+          {
+            "text": "information",
+            "choice": "B"
+          },
+          {
+            "text": " by electronic means, "
+          },
+          {
+            "text": "training",
+            "choice": "C"
+          },
+          {
+            "text": " in signals "
+          },
+          {
+            "text": "and",
+            "choice": "D"
+          },
+          {
+            "text": " satellite relays."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "pictures",
+          "B": "information",
+          "C": "training",
+          "D": "and"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 33,
+        "prompt": "Water droplets in cloud are very small; they must coagulate or grow before they falling as rain or snow.",
+        "tokens": [
+          {
+            "text": "Water",
+            "choice": "A"
+          },
+          {
+            "text": " droplets in cloud "
+          },
+          {
+            "text": "are",
+            "choice": "B"
+          },
+          {
+            "text": " very small; they must coagulate or grow "
+          },
+          {
+            "text": "before they",
+            "choice": "C"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "falling",
+            "choice": "D"
+          },
+          {
+            "text": " as rain or snow."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "Water",
+          "B": "are",
+          "C": "before they",
+          "D": "falling"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 34,
+        "prompt": "One of the most powerful tools available to labor unions has been the ability to strike in order to settle its disputes with management.",
+        "tokens": [
+          {
+            "text": "One of the most powerful "
+          },
+          {
+            "text": "tools",
+            "choice": "A"
+          },
+          {
+            "text": " available to labor unions "
+          },
+          {
+            "text": "has",
+            "choice": "B"
+          },
+          {
+            "text": " been the ability to strike in order to "
+          },
+          {
+            "text": "settle",
+            "choice": "C"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "its",
+            "choice": "D"
+          },
+          {
+            "text": " disputes with management."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "tools",
+          "B": "has",
+          "C": "settle",
+          "D": "its"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 35,
+        "prompt": "The velocity of a river is control by the slope, the depth, and the roughness of the riverbed.",
+        "tokens": [
+          {
+            "text": "The velocity "
+          },
+          {
+            "text": "of",
+            "choice": "A"
+          },
+          {
+            "text": " a river is "
+          },
+          {
+            "text": "control",
+            "choice": "B"
+          },
+          {
+            "text": " by the slope, the "
+          },
+          {
+            "text": "depth",
+            "choice": "C"
+          },
+          {
+            "text": ", and the "
+          },
+          {
+            "text": "roughness",
+            "choice": "D"
+          },
+          {
+            "text": " of the riverbed."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "of",
+          "B": "control",
+          "C": "depth",
+          "D": "roughness"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 36,
+        "prompt": "By selectively breeding plants, researchers have created strains of plants that are more resistance to disease.",
+        "tokens": [
+          {
+            "text": "By "
+          },
+          {
+            "text": "selectively",
+            "choice": "A"
+          },
+          {
+            "text": " breeding plants, researchers "
+          },
+          {
+            "text": "have created",
+            "choice": "B"
+          },
+          {
+            "text": " strains of plants "
+          },
+          {
+            "text": "that are",
+            "choice": "C"
+          },
+          {
+            "text": " more "
+          },
+          {
+            "text": "resistance",
+            "choice": "D"
+          },
+          {
+            "text": " to disease."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "selectively",
+          "B": "have created",
+          "C": "that are",
+          "D": "resistance"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 37,
+        "prompt": "Missouri is a heavily industrialized state whose leading products are transportation equipment, processed food, and chemical.",
+        "tokens": [
+          {
+            "text": "Missouri is a "
+          },
+          {
+            "text": "heavily",
+            "choice": "A"
+          },
+          {
+            "text": " industrialized state "
+          },
+          {
+            "text": "whose",
+            "choice": "B"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "leading",
+            "choice": "C"
+          },
+          {
+            "text": " products are transportation equipment, processed food, and "
+          },
+          {
+            "text": "chemical",
+            "choice": "D"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "heavily",
+          "B": "whose",
+          "C": "leading",
+          "D": "chemical"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 38,
+        "prompt": "Seamounts are isolated submarine mountains believed to be the remnants of extinct volcanoes that either formed or sank far beneath of the ocean surface.",
+        "tokens": [
+          {
+            "text": "Seamounts are "
+          },
+          {
+            "text": "isolated",
+            "choice": "A"
+          },
+          {
+            "text": " submarine mountains "
+          },
+          {
+            "text": "believed to be",
+            "choice": "B"
+          },
+          {
+            "text": " the remnants of extinct "
+          },
+          {
+            "text": "volcanoes",
+            "choice": "C"
+          },
+          {
+            "text": " that either formed or sank far "
+          },
+          {
+            "text": "beneath of",
+            "choice": "D"
+          },
+          {
+            "text": " the ocean surface."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "isolated",
+          "B": "believed to be",
+          "C": "volcanoes",
+          "D": "beneath of"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 39,
+        "prompt": "Transfusion of plasma or whole blood increases the volume of circulating blood, raises blood pressure and ensures adequate distribution of oxygenated blood among the body.",
+        "tokens": [
+          {
+            "text": "Transfusion of plasma or whole blood "
+          },
+          {
+            "text": "increases",
+            "choice": "A"
+          },
+          {
+            "text": " the volume of "
+          },
+          {
+            "text": "circulating",
+            "choice": "B"
+          },
+          {
+            "text": " blood, raises blood pressure and ensures "
+          },
+          {
+            "text": "adequate",
+            "choice": "C"
+          },
+          {
+            "text": " distribution of oxygenated blood "
+          },
+          {
+            "text": "among",
+            "choice": "D"
+          },
+          {
+            "text": " the body."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "increases",
+          "B": "circulating",
+          "C": "adequate",
+          "D": "among"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 40,
+        "prompt": "The national debt is the sum total of financial obligations the national government incurs by borrow from foreign governments, international institutions, or its own population.",
+        "tokens": [
+          {
+            "text": "The national debt is the "
+          },
+          {
+            "text": "sum",
+            "choice": "A"
+          },
+          {
+            "text": " total of "
+          },
+          {
+            "text": "financial",
+            "choice": "B"
+          },
+          {
+            "text": " obligations the national government incurs by "
+          },
+          {
+            "text": "borrow",
+            "choice": "C"
+          },
+          {
+            "text": " from foreign governments, international institutions, or its "
+          },
+          {
+            "text": "own",
+            "choice": "D"
+          },
+          {
+            "text": " population."
+          }
+        ],
+        "exactTokenSpacing": true,
+        "options": {
+          "A": "sum",
+          "B": "financial",
+          "C": "borrow",
+          "D": "own"
+        },
+        "sourcePage": 0
+      }
+    ]
+  },
+  "reading": {
+    "passages": [
+      {
+        "id": "reading-1-8",
+        "questions": [
+          1,
+          8
+        ],
+        "sourceImage": "earth-interior.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "When Jules Verne wrote Journey to the Center of the Earth in 1864, there were",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "many conflicting theories about the nature of the Earth's interior. Some geologists",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "thought that it contained a highly compressed ball of incandescent gas, while others",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "suspected that it consisted of separate shells, each made of a different material. Today,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "well over a century later, there is still little direct evidence of what lies beneath our feet.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "Most of our knowledge of the Earth's interior comes not from mines or boreholes, but",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "from the study of seismic waves—powerful pulses of energy released by earthquakes.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "The way that seismic waves travel shows that the Earth's interior is far from",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 9,
+            "text": "uniform. The continents and the seabed are formed by the crust—a thin sphere of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "relatively light, solid rock. Beneath the crust lies the mantle, a very different layer that",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "extends approximately halfway to the Earth's center. There the rock is the subject of a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "battle between increasing heat and growing pressure.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "In its high levels, the mantle is relatively cool; at greater depths, high temperatures",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 14,
+            "text": "make the rock behave more like a liquid than a solid. Deeper still, the pressure is even",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "more intense, preventing the rock from melting in spite of a higher temperature.",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "Beyond a depth of around 2,900 kilometers, a great change takes place and the mantle",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "gives way to the core. Some seismic waves cannot pass through the core and others are",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "bent by it. From this and other evidence, geologists conclude that the outer core is",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "probably liquid, with a solid center. It is almost certainly made of iron, mixed with",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "smaller amounts of other elements such as nickel.",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "number": 21,
+            "text": "The conditions in the Earth's core make it a far more alien world than space. Its solid",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 22,
+            "text": "iron heart is subjected to unimaginable pressure and has a temperature of about",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "9,000°F. Although scientists can speculate about its nature, neither humans nor",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "machines will ever be able to visit it.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-9-19",
+        "questions": [
+          9,
+          19
+        ],
+        "sourceImage": "printmaking.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "Printmaking is the generic term for a number of processes, of which woodcut and",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "engraving are two prime examples. Prints are made by pressing a sheet of paper (or",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "other material) against an image-bearing surface to which ink has been applied. When",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "the paper is removed, the image adheres to it, but in reverse.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "The woodcut had been used in China from the fifth century A.D. for applying",
+            "line": 5,
+            "paragraphStart": true
+          },
+          {
+            "number": 6,
+            "text": "patterns to textiles. The process was not introduced into Europe until the fourteenth",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "century, first for textile decoration and then for printing on paper. Woodcuts are",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "created by a relief process; first, the artist takes a block of wood, which has been sawed",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "parallel to the grain, covers it with a white ground, and then draws the image in ink. The",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "background is carved away, leaving the design area slightly raised. The woodblock is",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "inked, and the ink adheres to the raised image. It is then transferred to damp paper",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "either by hand or with a printing press.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "Engraving, which grew out of the goldsmith's art, originated in Germany and",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 14,
+            "text": "northern Italy in the middle of the fifteenth century. It is an intaglio process (from Italian",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "intagliare, ‘to carve’). The image is incised into a highly polished metal plate, usually",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "copper, with a cutting instrument, or burin. The artist inks the plate and wipes it clean so",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "that some ink remains in the incised grooves. An impression is made on damp paper in a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "printing press, with sufficient pressure being applied so that the paper picks up the ink.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "Both woodcut and engraving have distinctive characteristics. Engraving lends itself",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 20,
+            "text": "to subtle modeling and shading through the use of fine lines. Hatching and cross-",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "number": 21,
+            "text": "hatching determine the degree of light and shade in a print. Woodcuts tend to be more",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "linear, with sharper contrasts between light and dark. Printmaking is well suited to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "production of multiple images. A set of multiples is called an edition. Both methods can",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "yield several hundred good-quality prints before the original block or plate begins to",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "show signs of wear. Mass production of prints in the sixteenth century made images",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "available, at a lower cost, to a much broader public than before.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-20-30",
+        "questions": [
+          20,
+          30
+        ],
+        "sourceImage": "clinical-nutrition.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "The history of clinical nutrition, or the study of the relationship between health and",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "how the body takes in and utilizes food substances, can be divided into four distinct",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "eras: the first began in the nineteenth century and extended into the early twentieth",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "century when it was recognized for the first time that food contained constituents that",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "were essential for human function and that different foods provided different amounts",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "of these essential agents. Near the end of this era, research studies demonstrated that",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "rapid weight loss was associated with nitrogen imbalance and could only be rectified by",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "providing adequate dietary protein associated with certain foods.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "The second era was initiated in the early decades of the twentieth century and",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 10,
+            "text": "might be called ‘the vitamin period.’ Vitamins came to be recognized in foods, and",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "deficiency syndromes were described. As vitamins became recognized as essential food",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "constituents necessary for health, it became tempting to suggest that every disease and",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "condition for which there had been no previous effective treatment might be responsive",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 14,
+            "text": "to vitamin therapy. At that point in time, medical schools started to become more",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "interested in having their curricula integrate nutritional concepts into the basic sciences.",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "Much of the focus of this education was on the recognition of vitamin deficiency",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "symptoms. Herein lay the beginning of what ultimately turned from ignorance to denial",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "of the value of nutritional therapies in medicine. Reckless claims were made for effects",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "of vitamins that went far beyond what could actually be achieved from the use of them.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "In the third era of nutritional history in the early 1950's to mid-1960's, vitamin",
+            "line": 20,
+            "paragraphStart": true
+          },
+          {
+            "number": 21,
+            "text": "therapy began to fall into disrepute. Concomitant with this, nutrition education in",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "medical schools also became less popular. It was just a decade before this that many",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "drug companies had found their vitamin sales skyrocketing and were quick to supply",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "practicing physicians with generous samples of vitamins and literature extolling the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "virtue of supplementation for a variety of health-related conditions. Expectations as to",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "the success of vitamins in disease control were exaggerated. As is known in retrospect,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 27,
+            "text": "vitamin and mineral therapies are much less effective when applied to health-crisis",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 28,
+            "text": "conditions than when applied to long-term problems of under nutrition that lead to",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 29,
+            "text": "chronic health problems.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-31-41",
+        "questions": [
+          31,
+          41
+        ],
+        "sourceImage": "photoflash.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "Most sources of illumination generate light over an appreciable period, and indeed if",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "an object is lit for a very brief time (less that 1/25 second), the human eye will not react",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "in time to see the object. A photographic emulsion—that is, a light-sensitive coating on",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "photographic film, paper, or glass—will, however, record much shorter bursts of light. A",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "photographic flash can therefore be used to capture high-speed movement on film as well",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "as to correct deficiencies of the normal surrounding lighting. Photoflash is now generated",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 7,
+            "text": "electronically, but the earliest form, first used in 1864, was a paper bag containing",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "magnesium wire and some oxygen-rich substance, such as potassium",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "chlorate. When the bag was ignited, the metal burned with an intense flash. A",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "contemporary observer reported that ‘this quite unsafe device seems to have done",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "number": 11,
+            "text": "nothing worse that engulf the room in dense smoke and lead to pictures of dubious",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "quality and odd poses.’",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "The evolution of the photoflash was slow, flashbulbs, containing fine wire made of a",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 14,
+            "text": "metal, such as magnesium or aluminum, capable of being ignited in an atmosphere of pure",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "oxygen at low pressure, were introduced only in the 1920's. In the earliest type,",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "the metal was separated from the oxygen by a thin glass bulb. The flash was fired by",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "piercing the bulb and allowing the oxygen to come into contact with the metal, which",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "ignited spontaneously. Later bulbs were fired by an electric battery, which heated the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "wire by passing a small current through it. Other combinations, such as the pairing of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "oxygen difluoride with zirconium, have also been used. In each case enough energy is",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "number": 21,
+            "text": "given out to heat the oxidizable metal momentarily to a white-hot emission of visible",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "light. The smoke particles are so small that they cool rapidly; but since they are white,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "they contribute to the brilliance by reflecting the light from their still-glowing neighbors.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "A slightly bigger form of the metal will burn for a longer time.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-42-50",
+        "questions": [
+          42,
+          50
+        ],
+        "sourceImage": "historical-archaeology.png",
+        "lines": [
+          {
+            "number": 1,
+            "text": "Archaeology has long been an accepted tool for studying prehistoric cultures.",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 2,
+            "text": "Relatively recently the same techniques have been systematically applied to studies of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 3,
+            "text": "the more immediate past. This has been called ‘historical archaeology,’ a term that is",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 4,
+            "text": "used in the United States to refer to any archaeological investigation into North",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 5,
+            "text": "American sites that postdate the arrival of Europeans.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "number": 6,
+            "text": "Back in the 1930's and 1940's, when building restoration was popular, historical",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 7,
+            "text": "archaeology was primarily a tool of architectural reconstruction. The role of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 8,
+            "text": "archaeologists was to find the foundations of historic buildings and then take a back seat",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 9,
+            "text": "to architects.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 10,
+            "text": "The mania for reconstruction had largely subsided by the 1950's and 1960's. Most",
+            "line": 10,
+            "paragraphStart": true
+          },
+          {
+            "number": 11,
+            "text": "people entering historical archaeology during this period came out of university",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 12,
+            "text": "anthropology departments, where they had studied prehistoric cultures. They were, by",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 13,
+            "text": "training, social scientists, not historians, and their work tended to reflect this bias. The",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 14,
+            "text": "questions they framed and the techniques they used were designed to help them",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 15,
+            "text": "understand, as scientists, how people behaved. But because they were treading on",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "number": 16,
+            "text": "historical ground for which there was often extensive written documentation and",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 17,
+            "text": "because their own knowledge of these periods was usually limited, their contributions to",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 18,
+            "text": "American history remained circumscribed. Their reports, highly technical and sometimes",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 19,
+            "text": "poorly written, went unread.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 20,
+            "text": "More recently, professional archaeologists have taken over. These researchers have",
+            "line": 20,
+            "paragraphStart": true
+          },
+          {
+            "number": 21,
+            "text": "sought to demonstrate that their work can be a valuable tool not only of science but also",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 22,
+            "text": "of history, providing fresh insights into the daily lives of ordinary people whose existences",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 23,
+            "text": "might not otherwise be so well documented. This newer emphasis on archaeology as",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 24,
+            "text": "social history has shown great promise, and indeed work done in this area has",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 25,
+            "text": "lead to a reinterpretation of the United States past.",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "number": 26,
+            "text": "In Kingston, New York, for example, evidence has been uncovered that indicates that",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 27,
+            "text": "English goods were being smuggled into that city at a time when the Dutch supposedly",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "number": 28,
+            "text": "controlled trading in the area. And in Sacramento an excavation at the site of a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 29,
+            "text": "fashionable nineteenth-century hotel revealed that garbage had been stashed in the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "number": 30,
+            "text": "building's basement despite sanitation laws to the contrary.",
+            "line": 30,
+            "paragraphStart": false
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "prompt": "The word “conflicting” in line 2 is closest in meaning to",
+        "options": {
+          "A": "controlling",
+          "B": "outdated",
+          "C": "opposing",
+          "D": "important"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 2,
+        "prompt": "What is today's richest source of information about the Earth's interior for geologists?",
+        "options": {
+          "A": "Boreholes",
+          "B": "Shells",
+          "C": "Seismic waves",
+          "D": "Mines"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 3,
+        "prompt": "The word “There” in line 11 refers to the",
+        "options": {
+          "A": "mantle",
+          "B": "crust",
+          "C": "seabed",
+          "D": "Earth's center"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 4,
+        "prompt": "Which of the following is a primary characteristic of the Earth's mantle?",
+        "options": {
+          "A": "Light, solid rock",
+          "B": "Uniformity of composition",
+          "C": "Dramatically increasing pressure",
+          "D": "Compressed, incandescent gas"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 5,
+        "prompt": "The phrase “gives way to” in line 17 is closest in meaning to",
+        "options": {
+          "A": "runs along",
+          "B": "rubs against",
+          "C": "turns into",
+          "D": "floats on"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 6,
+        "prompt": "The word “it” in line 18 refers to",
+        "options": {
+          "A": "mantle",
+          "B": "core",
+          "C": "change",
+          "D": "depth"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 7,
+        "prompt": "Why does the author state in line 22 that the Earth's core is “more alien” than space?",
+        "options": {
+          "A": "Government funds are not available to study the Earth's core.",
+          "B": "Scientists are not interested in the characteristics of the Earth's core.",
+          "C": "It is impossible to go to the Earth's core to do research.",
+          "D": "The Earth's core is made of elements that are dangerous to humans."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 8,
+        "prompt": "The word “speculate” in line 23 is closest in meaning to",
+        "options": {
+          "A": "report",
+          "B": "learn",
+          "C": "worry",
+          "D": "hypothesize"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 9,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "The origins of textile decoration",
+          "B": "The characteristics of good-quality prints",
+          "C": "Two types of printmaking",
+          "D": "Types of paper used in printmaking"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 10,
+        "prompt": "The word “prime” in line 2 is closest in meaning to",
+        "options": {
+          "A": "principal",
+          "B": "complex",
+          "C": "general",
+          "D": "recent"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 11,
+        "prompt": "The author's purpose in paragraph 2 is to describe",
+        "options": {
+          "A": "the woodcuts found in China in the fifth century",
+          "B": "the use of woodcuts in the textile industry",
+          "C": "the process involved in creating a woodcut",
+          "D": "the introduction of woodcuts to Europe"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 12,
+        "prompt": "The word “incised” in line 14 is closest in meaning to",
+        "options": {
+          "A": "burned",
+          "B": "cut",
+          "C": "framed",
+          "D": "baked"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 13,
+        "prompt": "Which of the following terms is defined in the passage?",
+        "options": {
+          "A": "“patterns” (line 5)",
+          "B": "“grain” (line 8)",
+          "C": "“burin” (line 15)",
+          "D": "“grooves” (line 16)"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 14,
+        "prompt": "The word “distinctive” in line 18 is closest in meaning to",
+        "options": {
+          "A": "unique",
+          "B": "accurate",
+          "C": "irregular",
+          "D": "similar"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 15,
+        "prompt": "According to the passage, all of the following are true about engraving EXCEPT that it",
+        "options": {
+          "A": "developed from the art of the goldsmiths",
+          "B": "requires that the paper be cut with a burin",
+          "C": "originated in the fifteenth century",
+          "D": "involves carving into a metal plate"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 16,
+        "prompt": "The word “yield” in line 22 is closest in meaning to",
+        "options": {
+          "A": "imitate",
+          "B": "produce",
+          "C": "revise",
+          "D": "contrast"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 17,
+        "prompt": "According to the passage, what do woodcut and engraving have in common?",
+        "options": {
+          "A": "Their designs are slightly raised.",
+          "B": "They achieve contrast through hatching and cross-hatching.",
+          "C": "They were first used in Europe.",
+          "D": "They allow multiple copies to be produced from one original."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 18,
+        "prompt": "According to the author, what made it possible for members of the general public to own prints in the sixteenth century?",
+        "options": {
+          "A": "Prints could be made at low cost.",
+          "B": "The quality of paper and ink had improved.",
+          "C": "Many people became involved in the printmaking industry.",
+          "D": "Decreased demand for prints kept prices affordable."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 19,
+        "prompt": "According to the passage, all of the following are true about prints EXCEPT that they",
+        "options": {
+          "A": "can be reproduced on materials other than paper",
+          "B": "are created from a reversed image",
+          "C": "show variations between light and dark shades",
+          "D": "require a printing press"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 20,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "The effects of vitamins on the human body",
+          "B": "The history of food preferences from the nineteenth century to the present",
+          "C": "The stages of development of clinical nutrition as a field of study",
+          "D": "Nutritional practices of the nineteenth century"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 21,
+        "prompt": "It can be inferred from the passage that which of the following discoveries was made during the first era in the history of nutrition?",
+        "options": {
+          "A": "Protein was recognized as an essential component of diet.",
+          "B": "Vitamins were synthesized from foods.",
+          "C": "Effective techniques of weight loss were determined.",
+          "D": "Certain foods were found to be harmful to good health."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 22,
+        "prompt": "The word “tempting” in line 13 is closest in meaning to",
+        "options": {
+          "A": "necessary",
+          "B": "attractive",
+          "C": "realistic",
+          "D": "correct"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 23,
+        "prompt": "It can be inferred from the passage that medical schools began to teach concepts of nutrition in order to",
+        "options": {
+          "A": "convince medical doctors to participate in research studies on nutrition",
+          "B": "encourage medical doctors to apply concepts of nutrition in the treatment of disease",
+          "C": "convince doctors to conduct experimental vitamin therapies on their patients",
+          "D": "support the creation of artificial vitamins"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 24,
+        "prompt": "The word “Reckless” in line 19 is closest in meaning to",
+        "options": {
+          "A": "recorded",
+          "B": "irresponsible",
+          "C": "informative",
+          "D": "urgent"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 25,
+        "prompt": "The word “them” in line 21 refers to",
+        "options": {
+          "A": "therapies",
+          "B": "claims",
+          "C": "effects",
+          "D": "vitamins"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 26,
+        "prompt": "Why did vitamin therapy begin losing favor in the 1950's?",
+        "options": {
+          "A": "The public lost interest in vitamins.",
+          "B": "Medical schools stopped teaching nutritional concepts.",
+          "C": "Nutritional research was of poor quality.",
+          "D": "Claims for the effectiveness of vitamin therapy were seen to be exaggerated."
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 27,
+        "prompt": "The phrase “concomitant with” in line 23 is closest in meaning to",
+        "options": {
+          "A": "in conjunction with",
+          "B": "prior to",
+          "C": "in dispute with",
+          "D": "in regard to"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 28,
+        "prompt": "The word “skyrocketing” in line 25 is closest in meaning to",
+        "options": {
+          "A": "internationally popular",
+          "B": "increasing rapidly",
+          "C": "acceptable",
+          "D": "surprising"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 29,
+        "prompt": "The word “extolling” in line 26 is closest in meaning to",
+        "options": {
+          "A": "analyzing",
+          "B": "questioning",
+          "C": "praising",
+          "D": "promising"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 30,
+        "prompt": "The paragraph following the passage most probably discusses",
+        "options": {
+          "A": "the fourth era of nutrition history",
+          "B": "problems associated with undernutrition",
+          "C": "how drug companies became successful",
+          "D": "why nutrition education lost its appeal"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 31,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "The history of the photoflash",
+          "B": "Theories about how the eye reacts to light",
+          "C": "The technology of modern photography",
+          "D": "The dangers of using the early photoflash"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 32,
+        "prompt": "According to the passage, 1/25 second is the minimum amount of time required for the",
+        "options": {
+          "A": "recording of an image on film",
+          "B": "generation of artificial light",
+          "C": "creation of a photographic emulsion",
+          "D": "human eye to react to light"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 33,
+        "prompt": "According to the passage, an advantage of using a photoflash is that it",
+        "options": {
+          "A": "can produce repeated bursts of light",
+          "B": "intensifies colors in photographs",
+          "C": "is short enough not to bother human eyes",
+          "D": "supplements existing lighting"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 34,
+        "prompt": "The word “ignited” in line 9 is closest in meaning to",
+        "options": {
+          "A": "set on fire",
+          "B": "cut into",
+          "C": "opened",
+          "D": "shaken"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 35,
+        "prompt": "Which of the following phrases is defined in paragraph 1?",
+        "options": {
+          "A": "“appreciable period” (line 1)",
+          "B": "“photographic emulsion” (line 3)",
+          "C": "“high-speed movement” (line 5)",
+          "D": "“odd poses” (line 11)"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 36,
+        "prompt": "The word “evolution” in line 12 is closest in meaning to",
+        "options": {
+          "A": "publicity",
+          "B": "adoption",
+          "C": "development",
+          "D": "manufacture"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 37,
+        "prompt": "The function of the glass in the first flashbulbs was to",
+        "options": {
+          "A": "produce the spark that initiated the flash",
+          "B": "magnify the light produced by the flash",
+          "C": "protect the photographer from the heat of the flash",
+          "D": "keep the metal and oxygen apart before the flash"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 38,
+        "prompt": "The word “it” in line 18 refers to",
+        "options": {
+          "A": "oxygen",
+          "B": "battery",
+          "C": "wire",
+          "D": "current"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 39,
+        "prompt": "The word “momentarily” in line 20 is closest in meaning to",
+        "options": {
+          "A": "effortlessly",
+          "B": "briefly",
+          "C": "electronically",
+          "D": "gradually"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 40,
+        "prompt": "According to the passage, the white color of the smoke particles generated by a flashbulb contributes to",
+        "options": {
+          "A": "rapid cooling",
+          "B": "bright illumination",
+          "C": "electrical conductivity",
+          "D": "intense heat"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 41,
+        "prompt": "According to the passage, a flashbulb can be made to burn longer by using",
+        "options": {
+          "A": "thicker wire",
+          "B": "more oxygen",
+          "C": "thinner glass",
+          "D": "continuous electricity"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 42,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "Why historical archaeology was first developed",
+          "B": "How the methods and purpose of historical archaeology have changed",
+          "C": "The contributions architects make to historical archaeology",
+          "D": "The attitude of professional archaeologists toward historical archaeology"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 43,
+        "prompt": "According to the first paragraph, what is a relatively new focus in archaeology?",
+        "options": {
+          "A": "Investigating the recent past",
+          "B": "Studying prehistoric cultures",
+          "C": "Excavating ancient sites in what is now the United States",
+          "D": "Comparing ancient sites in what is now the United States"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 44,
+        "prompt": "According to the passage, when had historical archaeologists been trained as anthropologists?",
+        "options": {
+          "A": "Prior to the 1930's",
+          "B": "During the 1930's and 1940's",
+          "C": "During the 1950's and 1960's",
+          "D": "After the 1960's"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 45,
+        "prompt": "The word “framed” in line 13 is closest in meaning to",
+        "options": {
+          "A": "understood",
+          "B": "read",
+          "C": "avoided",
+          "D": "posed"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 46,
+        "prompt": "In the third paragraph, the author implies that the techniques of history and the techniques of social science are",
+        "options": {
+          "A": "quite different from each other",
+          "B": "equally useful in studying prehistoric cultures",
+          "C": "usually taught to students of archaeology",
+          "D": "both based on similar principles"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 47,
+        "prompt": "The phrase “their contributions” in line 16 refers to the contributions of",
+        "options": {
+          "A": "social scientists",
+          "B": "prehistoric cultures",
+          "C": "historians",
+          "D": "documentation and knowledge"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 48,
+        "prompt": "The author mentions an excavation at the site of a hotel in Sacramento in order to give an example of",
+        "options": {
+          "A": "a building reconstruction project",
+          "B": "the work of the earliest historical archaeologists",
+          "C": "a finding that conflicts with written records",
+          "D": "the kind of information that historians routinely examine"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 49,
+        "prompt": "The word “supposedly” in line 26 is closest in meaning to",
+        "options": {
+          "A": "ruthlessly",
+          "B": "tightly",
+          "C": "barely",
+          "D": "seemingly"
+        },
+        "sourcePage": 0
+      },
+      {
+        "number": 50,
+        "prompt": "The word “sanitation” in line 29 is closest in meaning to",
+        "options": {
+          "A": "city",
+          "B": "housing",
+          "C": "health",
+          "D": "trade"
+        },
+        "sourcePage": 0
+      }
+    ]
+  }
+}

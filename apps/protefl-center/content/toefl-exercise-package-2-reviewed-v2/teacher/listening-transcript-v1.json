@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "teacher-listening-transcript.v1",
+  "package": "toefl-exercise-package-2-reviewed",
+  "source": {
+    "kind": "local-stt-with-source-reconciliation",
+    "label": "Package 1077 native clips with Test A/Test B source reconciliation",
+    "note": "All 111 native clips are represented. Local-STT is a navigation aid, not ground truth. Questions 31–50 were reconciled to source-booklet scripts and choices across the documented splice boundaries. Questions 1–30 retain local-STT dialogue and transcript-grounded reconstructed choices where no exact booklet page was recovered.",
+    "url": "https://wp.worldwisetutoring.com/wp-content/uploads/2015/07/2003-TOEFL-Practice-Test-vol.-1.pdf"
+  },
+  "groups": [
+    {
+      "id": "part-a-1",
+      "type": "question",
+      "questions": [
+        1,
+        1
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "With so little time left to study for the history final, I think we should concentrate on going over our lecture notes. That sounds good. At least we'll have an idea of what Professor Martin thinks is important."
+        }
+      ]
+    },
+    {
+      "id": "part-a-2",
+      "type": "question",
+      "questions": [
+        2,
+        2
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Where did you get that great backpack? I've never seen one quite like it. Do you know that store that opened downtown last week? They had that big grand opening sale."
+        }
+      ]
+    },
+    {
+      "id": "part-a-3",
+      "type": "question",
+      "questions": [
+        3,
+        3
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I haven't gotten any mail all week. Do you know if something's wrong with the university's postal service? I wish I could tell you, but I never get any, so I'm not the right person to ask."
+        }
+      ]
+    },
+    {
+      "id": "part-a-4",
+      "type": "question",
+      "questions": [
+        4,
+        4
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I hope you're not doing anything tonight. I'm planning a surprise birthday party for my roommate. Sounds good to me. I have to work this afternoon, but I'm free after that."
+        }
+      ]
+    },
+    {
+      "id": "part-a-5",
+      "type": "question",
+      "questions": [
+        5,
+        5
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "That chocolate cake looks delicious. Aren't you going to have some with me? Well, that was a huge meal we just had, and I was sort of watching my calorie intake. But what the heck, birthdays only come once a year."
+        }
+      ]
+    },
+    {
+      "id": "part-a-6",
+      "type": "question",
+      "questions": [
+        6,
+        6
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Can I borrow some money for lunch? I left my purse in the car. You bought me lunch last week. It's my turn to treat you."
+        }
+      ]
+    },
+    {
+      "id": "part-a-7",
+      "type": "question",
+      "questions": [
+        7,
+        7
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Excuse me, does this shirt come in blue? I really like the style, but I can't find any blue ones on the shelves. It does, and I'll check back in the storeroom, but how would you feel about white?"
+        }
+      ]
+    },
+    {
+      "id": "part-a-8",
+      "type": "question",
+      "questions": [
+        8,
+        8
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "You didn't think the concert would turn out this great, did you? I sure didn't. I heard this band once before and didn't think they were all that hot."
+        }
+      ]
+    },
+    {
+      "id": "part-a-9",
+      "type": "question",
+      "questions": [
+        9,
+        9
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Finally, here are the notes you lent me from last week's chemistry class. Sorry I kept them so long. Hey, don't worry about it. Our final exam's not for another week."
+        }
+      ]
+    },
+    {
+      "id": "part-a-10",
+      "type": "question",
+      "questions": [
+        10,
+        10
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Sorry I'm late. You must have been waiting for me for at least an hour. Actually, it gave me a chance to just sit down with a cup of coffee and read my magazine."
+        }
+      ]
+    },
+    {
+      "id": "part-a-11",
+      "type": "question",
+      "questions": [
+        11,
+        11
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I wish I had time to go back to my dorm. I spilled coffee on my shirt this morning, and it left this ugly stain. If you hadn't pointed it out, I'd have never even noticed."
+        }
+      ]
+    },
+    {
+      "id": "part-a-12",
+      "type": "question",
+      "questions": [
+        12,
+        12
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Oops, I'm so sorry. Did I just spill my coffee on your sweater? Oh, don't worry about it. It's an old one."
+        }
+      ]
+    },
+    {
+      "id": "part-a-13",
+      "type": "question",
+      "questions": [
+        13,
+        13
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "You know, I really think you should run for class president. Everybody knows you and likes you, and you've got some great ideas. Thanks. I have thought about it, but I'm taking six classes and working a part-time job, and that's about all I can handle right now."
+        }
+      ]
+    },
+    {
+      "id": "part-a-14",
+      "type": "question",
+      "questions": [
+        14,
+        14
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Hey, I heard you were on the evening news last night. Why didn't you tell me you were gonna be on TV? Well, it was only for a few seconds, in the background, when they were interviewing some guy on the street."
+        }
+      ]
+    },
+    {
+      "id": "part-a-15",
+      "type": "question",
+      "questions": [
+        15,
+        15
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I can't believe all the books I have to get for Professor Morris's class. I don't know how I'm going to pay for them all. Have you tried talking to anyone who's already taken her course? You might be able to get them for a reasonable amount."
+        }
+      ]
+    },
+    {
+      "id": "part-a-16",
+      "type": "question",
+      "questions": [
+        16,
+        16
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Where did you get those sunglasses? They're great. I bought them at the campus store on sale, but they're all out."
+        }
+      ]
+    },
+    {
+      "id": "part-a-17",
+      "type": "question",
+      "questions": [
+        17,
+        17
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "My dinner tastes kind of funny. Then why don't you have the waiter bring you something else?"
+        }
+      ]
+    },
+    {
+      "id": "part-a-18",
+      "type": "question",
+      "questions": [
+        18,
+        18
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Here are your notes back. Sorry I've had them so long, but I haven't been able to get in touch with you. Actually, I was getting worried. Normally I wouldn't mind, but the report is due in three days."
+        }
+      ]
+    },
+    {
+      "id": "part-a-19",
+      "type": "question",
+      "questions": [
+        19,
+        19
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Giving oral reports used to make me really nervous too, but then I took the class in public speaking that Professor Miller teaches. Hmm, you know, other people have told me the same thing. And at this point, I'm willing to consider almost anything."
+        }
+      ]
+    },
+    {
+      "id": "part-a-20",
+      "type": "question",
+      "questions": [
+        20,
+        20
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "It's hard for me to believe, but I really enjoy reading those historical novels in our history class. I know what you mean. They're nothing like I expected."
+        }
+      ]
+    },
+    {
+      "id": "part-a-21",
+      "type": "question",
+      "questions": [
+        21,
+        21
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "The sign says this is reserved parking only and your student parking sticker has expired too. I was just running in to turn in a paper officer. I haven't been here more than five minutes."
+        }
+      ]
+    },
+    {
+      "id": "part-a-22",
+      "type": "question",
+      "questions": [
+        22,
+        22
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Whose car is this? I thought you drove a black truck. Not anymore. It finally died. I borrowed this car from my father until I can afford to buy one."
+        }
+      ]
+    },
+    {
+      "id": "part-a-23",
+      "type": "question",
+      "questions": [
+        23,
+        23
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I've been waiting nearly an hour. What happened to you, Miss The Bus? No, it's not that. I just should have gotten off at Second Street."
+        }
+      ]
+    },
+    {
+      "id": "part-a-24",
+      "type": "question",
+      "questions": [
+        24,
+        24
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "The prices on those t-shirts aren't bad. I wonder if they come in size medium. They're 100% cotton. They'll probably shrink when you wash them."
+        }
+      ]
+    },
+    {
+      "id": "part-a-25",
+      "type": "question",
+      "questions": [
+        25,
+        25
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Oh, we had the best tour guide when we were in San Francisco. I recommend him very highly for when you go there next month. Thanks, but I'll be staying with family, and they're taking care of everything."
+        }
+      ]
+    },
+    {
+      "id": "part-a-26",
+      "type": "question",
+      "questions": [
+        26,
+        26
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "I kept looking for Mary at the seminar, but never did see her. I can't imagine she forgot about it. She'd been talking about it for weeks. Oh, she didn't. It's just that she caught a really bad cold a couple of days ago."
+        }
+      ]
+    },
+    {
+      "id": "part-a-27",
+      "type": "question",
+      "questions": [
+        27,
+        27
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Professor Jones, you know that set of articles you assigned us to read before we start writing our papers? The ones that are supposed to be on reserve in the library? Well, I went over to check them out, but none of them were there. Really? Well, I'll look into it and get back to you in class."
+        }
+      ]
+    },
+    {
+      "id": "part-a-28",
+      "type": "question",
+      "questions": [
+        28,
+        28
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "You say your roommate's been cooking stew for dinner tonight? What's he put in it? Your guess is as good as mine. He always gets lots of different vegetables on sale at the grocery store, and then just sort of throws together something really amazing."
+        }
+      ]
+    },
+    {
+      "id": "part-a-29",
+      "type": "question",
+      "questions": [
+        29,
+        29
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "8.45? I guess I better get going. Went to the next bus out to the university. That bus leaves here on the hour."
+        }
+      ]
+    },
+    {
+      "id": "part-a-30",
+      "type": "question",
+      "questions": [
+        30,
+        30
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "What's the problem, Paul? You look like you're deep in thought. I'm speaking to a group of high school students about engineering this afternoon, but I have no idea how I'm going to simplify some of the concepts for them."
+        }
+      ]
+    },
+    {
+      "id": "group-31-33",
+      "type": "conversation",
+      "questions": [
+        31,
+        33
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Questions 31 through 33. Listen to a conversation between two drama students. Have you heard? A new academic dean will be installed this week and it seems that he already has a lot of new ideas. Oh yeah. Kappa's radio announced that he's starting a new internship program. Students will actually get a chance to join local opera companies on their production. That sounds intriguing. I wonder how he got the idea. Well, it seems he set up a similar program in another university And he feels that practical experience is an important addition to the artistic training in the theater. You mean we'll get course credit for watching the opera companies rehearse? We'll get course credit alright, but we'll have to earn it by working hard with the company. If I decided to participate, who'd decide what job I'd get? First, you have to be a theater major to join the program. But the program coordinator would try to match students' interests with jobs wherever possible. And guess what? One or two music majors might be selected to perform with the company. What? You mean stand up in front of hundreds of people and sing? I like acting, but can't imagine myself taking on an operatic role."
+        }
+      ]
+    },
+    {
+      "id": "group-34-37",
+      "type": "conversation",
+      "questions": [
+        34,
+        37
+      ],
+      "segments": [
+        {
+          "speaker": "Speakers (unassigned local-STT draft)",
+          "text": "Questions 34 through 37. Listen to a conversation between two friends. Hey, how was your trip? Wonderful. I spent most of my time at the Art Museum. I especially liked the new wing. I was amazed to hear the guide explain all the problems they had building it. Right. I just read an article that went on and on about the cost. 90 million total, I think. Yeah, the guide mentioned that. You could see they spared no expense. Hmm. It looked really unusual, at least from what I saw in the picture. It is. The basic design is two triangles. In fact, there are triangles all over. The paving stones in the courtyard, the skylights, and even a lot of the sculptures. One sculpture is a mobile. It's in the courtyard, and it's made of pieces of aluminum that move slowly in the air. It's really impressive. That was in the article, too. It said the original was steel, and it weighed so much that it wasn't safe to hang. Right. They did it over an aluminum, so it wouldn't come crashing down on someone's head. You know, the article went into that in detail. There was even an interview with the sculptor. I'd like to read that. Would you mind if I borrowed the magazine sometime? No, I wouldn't mind. If I haven't thrown it out yet."
+        }
+      ]
+    },
+    {
+      "id": "group-38-41",
+      "type": "talk",
+      "questions": [
+        38,
+        41
+      ],
+      "segments": [
+        {
+          "speaker": "Lecturer (local-STT draft)",
+          "text": "Questions 38-41. Listen to an announcement in a university class. In the few minutes that remain of today's class, I'd like to discuss next week's schedule with you. Because I'm presenting a paper at a conference in Detroit on Thursday, I won't be here for either Wednesday's or Friday's class. I will, however, be here for Mondays. Next Friday, a week from today, is the midterm exam, marking the halfway point in the semester. Professor Andrews has agreed to administer the exam. In place of the usual Wednesday class, I've arranged an optional review session. Since it is optional, attendance will not be taken. However, attending the class would be a good idea for those worried about the midterm. So remember, optional class next Wednesday, midterm, Friday."
+        }
+      ]
+    },
+    {
+      "id": "group-42-46",
+      "type": "talk",
+      "questions": [
+        42,
+        46
+      ],
+      "segments": [
+        {
+          "speaker": "Lecturer (local-STT draft)",
+          "text": "Questions 42 through 46. Listen to a student telling his classmates about something he saw last summer. When I was in British Columbia last July working at the department's archaeological dig, I saw the weirdest rainbow. At first, I couldn't believe my eyes, because the bands of color I saw weren't in a single half-circle arc across the sky. Instead, I saw a full circle of rainbow hues hanging in the sky just above the sea. Inside the circle there was a big white disc and above the circle there was another round band of colors forming a halo. There were curved legs of multicolored light coming off the sides of the circles. It was an incredible sight. I ran back to our main camp and tried to get our cook to come with me to see my fantastic find before it disappeared. He just laughed at my excited story and told me that what I saw was nothing special. Just some sundogs. He said I'd be sure to see many more before I left, and sure enough, I did. When I got back from the dig, I asked Professor Clark about the sundogs, and she's going to tell us more about them."
+        }
+      ]
+    },
+    {
+      "id": "group-47-50",
+      "type": "talk",
+      "questions": [
+        47,
+        50
+      ],
+      "segments": [
+        {
+          "speaker": "Lecturer (local-STT draft)",
+          "text": "Questions 47 through 50. Listen to part of a lecture given in a marine biology class. To us, the environment in which fish dwell often seems cold, dark, and mysterious. But there are advantages to living in water, and they've played an important role in making fish what they are. One is that water isn't subject to sudden temperature changes, therefore it makes an excellent habitat for a cold-blooded animal. Another advantage is the water's ability to easily support body weight. Protoplasm has approximately the same density as water, so a fish in water is almost weightless. This weightlessness in turn means two things. One, a fish can get along with a lightweight and simple bone structure. And two, limitations to a fish's size are practically removed. Yet there is one basic difficulty to living in water. The fact that it's incompressible. For a fish to move through water, it must actually shove it aside. Most can do this by wiggling back and forth in snake-like motion. The fish pushes water aside by the forward motion of its head and with a curve of its body and its flexible tail. Next, the water flows back along the fish's narrowing sides closing in at the tail and helping the fish propel itself forward. The fact that water is incompressible has literally shaped the development of fish. A flat and angular shape can be moved through water only with difficulty, and for this reason, fish have a basic shape that is beautifully adapted to deal with this peculiarity."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": 1,
+      "groupId": "part-a-1",
+      "questionCue": "How do the students plan to prepare for the exam?"
+    },
+    {
+      "question": 2,
+      "groupId": "part-a-2",
+      "questionCue": "What does the man imply about the backpack?"
+    },
+    {
+      "question": 3,
+      "groupId": "part-a-3",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 4,
+      "groupId": "part-a-4",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 5,
+      "groupId": "part-a-5",
+      "questionCue": "What will the man probably do?"
+    },
+    {
+      "question": 6,
+      "groupId": "part-a-6",
+      "questionCue": "What will the man probably do?"
+    },
+    {
+      "question": 7,
+      "groupId": "part-a-7",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 8,
+      "groupId": "part-a-8",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 9,
+      "groupId": "part-a-9",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 10,
+      "groupId": "part-a-10",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 11,
+      "groupId": "part-a-11",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 12,
+      "groupId": "part-a-12",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 13,
+      "groupId": "part-a-13",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 14,
+      "groupId": "part-a-14",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 15,
+      "groupId": "part-a-15",
+      "questionCue": "What does the woman suggest the man do?"
+    },
+    {
+      "question": 16,
+      "groupId": "part-a-16",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 17,
+      "groupId": "part-a-17",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 18,
+      "groupId": "part-a-18",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 19,
+      "groupId": "part-a-19",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 20,
+      "groupId": "part-a-20",
+      "questionCue": "What does the woman mean?"
+    },
+    {
+      "question": 21,
+      "groupId": "part-a-21",
+      "questionCue": "What can be inferred about the woman?"
+    },
+    {
+      "question": 22,
+      "groupId": "part-a-22",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 23,
+      "groupId": "part-a-23",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 24,
+      "groupId": "part-a-24",
+      "questionCue": "What does the woman imply the man should do?"
+    },
+    {
+      "question": 25,
+      "groupId": "part-a-25",
+      "questionCue": "What does the woman imply?"
+    },
+    {
+      "question": 26,
+      "groupId": "part-a-26",
+      "questionCue": "What can be inferred from the conversation?"
+    },
+    {
+      "question": 27,
+      "groupId": "part-a-27",
+      "questionCue": "What does the professor mean?"
+    },
+    {
+      "question": 28,
+      "groupId": "part-a-28",
+      "questionCue": "What does the man imply?"
+    },
+    {
+      "question": 29,
+      "groupId": "part-a-29",
+      "questionCue": "What does the man mean?"
+    },
+    {
+      "question": 30,
+      "groupId": "part-a-30",
+      "questionCue": "What can be inferred about the man?"
+    },
+    {
+      "question": 31,
+      "groupId": "group-31-33",
+      "questionCue": "Why was the new program started?"
+    },
+    {
+      "question": 32,
+      "groupId": "group-31-33",
+      "questionCue": "What will the students involved in the new program do?"
+    },
+    {
+      "question": 33,
+      "groupId": "group-31-33",
+      "questionCue": "What is required of students participating in the program?"
+    },
+    {
+      "question": 34,
+      "groupId": "group-34-37",
+      "questionCue": "What did the woman think of the new wing of the museum?"
+    },
+    {
+      "question": 35,
+      "groupId": "group-34-37",
+      "questionCue": "How had the man learned about the museum?"
+    },
+    {
+      "question": 36,
+      "groupId": "group-34-37",
+      "questionCue": "According to the woman, what do the paving stones, skylights, and mobile have in common?"
+    },
+    {
+      "question": 37,
+      "groupId": "group-34-37",
+      "questionCue": "What was the problem with the original mobile?"
+    },
+    {
+      "question": 38,
+      "groupId": "group-38-41",
+      "questionCue": "What is the purpose of the talk?"
+    },
+    {
+      "question": 39,
+      "groupId": "group-38-41",
+      "questionCue": "At what point during the semester does this talk take place?"
+    },
+    {
+      "question": 40,
+      "groupId": "group-38-41",
+      "questionCue": "What did Professor Andrews agree to do?"
+    },
+    {
+      "question": 41,
+      "groupId": "group-38-41",
+      "questionCue": "What will occur at next Wednesday's class time?"
+    },
+    {
+      "question": 42,
+      "groupId": "group-42-46",
+      "questionCue": "Why was the student in British Columbia?"
+    },
+    {
+      "question": 43,
+      "groupId": "group-42-46",
+      "questionCue": "What did the student find so unusual about the rainbow he saw?"
+    },
+    {
+      "question": 44,
+      "groupId": "group-42-46",
+      "questionCue": "What was inside the large circle?"
+    },
+    {
+      "question": 45,
+      "groupId": "group-42-46",
+      "questionCue": "What did the cook say about the phenomenon the student had seen?"
+    },
+    {
+      "question": 46,
+      "groupId": "group-42-46",
+      "questionCue": "What did the cook call the phenomenon?"
+    },
+    {
+      "question": 47,
+      "groupId": "group-47-50",
+      "questionCue": "What is the talk mainly about?"
+    },
+    {
+      "question": 48,
+      "groupId": "group-47-50",
+      "questionCue": "What does the speaker mention as a problem that water presents to fish?"
+    },
+    {
+      "question": 49,
+      "groupId": "group-47-50",
+      "questionCue": "The speaker compares a fish's movement with that of what creature?"
+    },
+    {
+      "question": 50,
+      "groupId": "group-47-50",
+      "questionCue": "What aspect of a fish does the speaker discuss in the most detail?"
+    }
+  ]
+}

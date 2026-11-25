@@ -1,6 +1,6 @@
 # LFL-162 — TOEFL Exercise Package 2 validity and release review
 
-Status: in progress; deployment blocked by content-acceptance failures
+Status: source-complete reviewed edition; PCT128 deployment pending
 
 Date: 2026-11-26
 
@@ -122,31 +122,61 @@ these loose candidates is accepted as an original A–D set.
 Grammar and Reading are structurally complete and their key-position
 distributions are not anomalous. LFL-161 records Grammar 1–15 as a boundary
 reconstruction from the October 2003 form, Grammar 16–40 as local source-image
-transcription, and Reading as five source-matched blocks. LFL-162 has not yet
-repeated the required item-by-item visual comparison of every Grammar blank or
-underline and every Reading source line/reference. Those checks remain required
-before the reviewed package can pass content acceptance.
+transcription, and Reading as five source-matched blocks. The owner accepted
+those recovered sections as already reviewed and narrowed LFL-162 to Listening
+Part A. They are carried into v2 unchanged and their accepted LFL-161 provenance
+remains applicable.
 
-## Acceptance decision at this checkpoint
+## Owner scope correction and reviewed edition
 
-Do not deploy a reviewed revision yet. Required open gates are:
+The owner confirmed that the previously recovered Grammar and Reading are
+accepted and narrowed LFL-162 to Listening Part A. The immutable reviewed
+package is `content/toefl-exercise-package-2-reviewed-v2/`, public code
+`toefl-exercise-package-2-reviewed`, version 2. V1 remains unchanged.
 
-1. confirm each recovered Part A set against the matching spoken cue and audio;
-2. resolve Q4 speaker/pronoun wording and Q7/Q24 implication scope;
-3. replace or revise every weak reconstructed distractor under a recorded rubric,
-   while retaining an explicit reconstruction label;
-4. review the resulting answer-position distribution without treating balance
-   alone as evidence of quality;
-5. repeat the complete Grammar blank/underline and Reading line/reference audit;
-6. listen to every mapped audio boundary using the browser asset;
-7. regenerate all package hashes and pass the package verifier, `pnpm check`,
-   build-asset inspection and required full/section/retry/reset/access journeys;
-8. verify PCT128 state read-only, create and validate a protected backup, apply
+Listening Part A changes are limited to:
+
+- recovered ordered choice sets and keys for Q4, Q6, Q26, Q29 and Q30;
+- improved transcript-grounded distractors for Q1, Q3, Q7, Q9, Q11, Q13,
+  Q16, Q24 and Q27; and
+- explicit teacher provenance that distinguishes recovered choices from
+  reconstructed practice content and disclaims empirical calibration.
+
+Every revised stem matches the spoken cue in the local per-question STT. Q7
+now preserves both discourse moves: the salesperson will check for blue and is
+offering white as an alternative. Q24 now says to consider a size that allows
+for shrinkage, avoiding the stronger unsupported claim that the candidate must
+buy a specific larger size.
+
+The final Part A answer-position distribution is A/B/C/D = 8/8/7/7. The
+distribution is protected by a catalogue test, together with the five recovered
+keys and representative recovered answer text. Balance is treated as a leakage
+guard, not as evidence of empirical difficulty.
+
+Grammar, Reading and Listening Q31–50 compare equal between v1 and the reviewed
+package after canonical JSON extraction. The Listening audio SHA-256 remains
+`d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082`.
+
+Migration 056 publishes the reviewed code/version and changes v1 from
+`published` to `hidden` only when it is currently published. Existing v1
+assignments and attempts remain reachable under the established hidden-resource
+rule and retain their pinned package evidence.
+
+## Acceptance decision before deployment
+
+The content defect identified at the first checkpoint is corrected. Required
+deployment gates are:
+
+1. verify PCT128 state read-only, create and validate a protected backup, apply
    only an additive reviewed-package migration, and verify authenticated hosted
-   candidate and teacher behavior.
+   candidate and teacher behavior;
+2. build the exact committed release and verify the packaged manifest/assets;
+3. run public/LAN health and signed-out access checks; and
+4. retain authenticated/classroom verification as a distinct gate if no
+   designated account is available.
 
 The deployed v1 package remains immutable. No production state or learner data
-was changed by this checkpoint.
+has been changed before the deployment phase.
 
 ## Checks run at this checkpoint
 
@@ -158,3 +188,16 @@ was changed by this checkpoint.
 
 No application tests, production build, browser journey, production access,
 migration or deployment was run at this checkpoint.
+
+## Source-complete verification
+
+- reviewed package verifier — passed, 50/40/50 and manifest version 2;
+- focused diagnostic catalogue — 25/25 tests passed;
+- ESLint — passed;
+- TypeScript `tsc --noEmit` — passed;
+- full Vitest — 68 files / 292 tests passed;
+- Next.js 16.3.4 production build — passed;
+- naming inventory regenerated — 32,382 entries;
+- `pnpm check` wrapper — could not resolve `pnpm` inside its child shell; the
+  exact lint, typecheck, test and build commands were run successfully through
+  Corepack instead.

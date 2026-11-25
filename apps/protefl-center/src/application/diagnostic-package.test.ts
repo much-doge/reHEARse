@@ -58,12 +58,44 @@ describe("diagnostic package catalogue", () => {
 
   it("keeps the catalogue enumerable for future package registration", () => {
     expect(diagnosticPackageCodes()).toEqual([
+      "toefl-exercise-package-2-reviewed",
       "toefl-exercise-package-2",
       "toefl-exercise-package-1",
       "ets-volume1-practice-test-a",
       "ets-volume3-practice-test-a",
       "ets-toefl-pbt-2005-05-listening",
     ]);
+  });
+
+  it("exposes the immutable reviewed TOEFL Exercise Package 2 edition", () => {
+    const descriptor = diagnosticPackage("toefl-exercise-package-2-reviewed");
+    expect(descriptor?.supportedSections).toEqual(["listening", "structure", "reading"]);
+    expect(descriptor?.questionCounts).toEqual({ listening: 50, structure: 40, reading: 50 });
+    expect(descriptor?.candidatePath).toBe("/test-center/diagnostic/toefl-exercise-package-2-reviewed");
+    expect(descriptor?.resultVersions.full).toContain("result.v2");
+    expect(diagnosticPackagePath(descriptor!.code)).toContain("apps/protefl-center/content/toefl-exercise-package-2-reviewed-v2");
+  });
+
+  it("keeps the reviewed Part A key distribution bounded and recovered sets pinned", async () => {
+    const descriptor = diagnosticPackage("toefl-exercise-package-2-reviewed")!;
+    const directory = diagnosticPackagePath(descriptor.code)!;
+    const key = JSON.parse(await readFile(join(directory, descriptor.files.answerKey), "utf8")) as {
+      sections: { listening: string[] };
+    };
+    const questions = JSON.parse(await readFile(join(directory, descriptor.files.questions), "utf8")) as {
+      listening: Array<{ number: number; options: Record<string, string> }>;
+    };
+    const counts = new Map<string, number>();
+    for (const answer of key.sections.listening.slice(0, 30)) counts.set(answer, (counts.get(answer) ?? 0) + 1);
+
+    expect(Object.fromEntries(counts)).toEqual({ A: 8, B: 8, C: 7, D: 7 });
+    expect(key.sections.listening[3]).toBe("A");
+    expect(key.sections.listening[5]).toBe("D");
+    expect(key.sections.listening[25]).toBe("D");
+    expect(key.sections.listening[28]).toBe("A");
+    expect(key.sections.listening[29]).toBe("C");
+    expect(questions.listening[5].options.D).toBe("Pay for the woman's lunch.");
+    expect(questions.listening[29].options.C).toBe("He has not finished preparing for his presentation.");
   });
 
   it("exposes TOEFL Exercise Package 2 as a complete 50/40/50 package", () => {
