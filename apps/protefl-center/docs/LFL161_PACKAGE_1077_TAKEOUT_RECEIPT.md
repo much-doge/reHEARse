@@ -1,8 +1,9 @@
 # LFL-161 — ProTEFL package 1077 source takeout
 
-Status: directly addressable assets captured; a bounded no-account payload
-probe did not return package-specific questions or choices. This does not
-import, register, publish, or deploy package 1077.
+Status: static source assets and local OCR/STT drafts are captured in private
+staging. No package-specific question HTML, complete choices, or verified keys
+were recovered. This does not import, register, publish, or deploy package
+1077.
 
 ## Authorization and boundary
 
@@ -19,11 +20,15 @@ import, register, publish, or deploy package 1077.
 - No credentials, cookies, session IDs, participant fields, answer values,
   navigation/process controls, or other package IDs were used or stored. No
   login or timed attempt was started.
-- The requested takeout covers Listening audio and part directions/shared
+- The original takeout request covered Listening audio and part directions/shared
   context, Grammar questions 1–40 and A–D choices, and Reading questions/options
-  with passage images. Retrieval results and the unavailable question/options
-  paths are recorded below.
-- Answer keys and score tables were not requested and are excluded.
+  with passage images. Later, the owner expanded the task to OCR, local STT,
+  offline audio comparison, online source research (including Scribd), possible
+  key discovery, and eventual deployment under the display name “TOEFL Exercise
+  Package 2”.
+- Answer keys and score tables were not requested at initial capture time. The
+  later request for keys is recorded below; web-derived key candidates remain
+  private and unverified against package 1077.
 
 Raw source bytes and offline captures belong under the ignored path
 `apps/protefl-center/private/package-1077-source-takeout/r001/`. The source is
@@ -45,8 +50,9 @@ will be reported only as direct-source observation, not assignment evidence.
 - Retrieved 111 Listening MP3s: question prompts 1–50, five shared
   conversation/talk files, spoken-number cues 1–50, all three part directions,
   both transitions, and the closing clip. All 111 passed `ffprobe` as MP3 with
-  positive duration. The landing-page music was excluded. No full listening,
-  transcript, or audible-boundary review was done.
+  positive duration and later passed a full FFmpeg decode. The landing-page
+  music was excluded. Machine transcripts and a combined audio draft were
+  produced; human all-boundary listening review remains undone.
 - Retrieved 25 distinct Grammar question images for paths 16–40 and all 50
   available Reading PNG paths (`reading/1.png` through `reading/50.png`). The
   Reading paths contain 29 unique SHA-256 values; the private path/hash map
@@ -99,6 +105,115 @@ will be reported only as direct-source observation, not assignment evidence.
   authorization for the timer-changing steps described in ConTEFL's
   `listening-choice-capture/r001` method. That path is not today's decision.
 
+## Cross-package form evidence — 2026-11-26
+
+- The owner supplied a PHP-rendered question form whose hidden fields show
+  `id_soal=1161` and `nomor_soal=50`, with relative form action
+  `soal_0_c.php`. Its hash is
+  `eb4626aa8aeb3b310a99a54279cf9e27f5fe6bf78f175e929f26e0805b5b9c8f`.
+  This is package 1161 evidence, not package 1077 question content.
+- The form also contains hidden `no_peserta` and `sid` fields, radio answer
+  controls, and related captured section forms post to question/section
+  navigation handlers. Their values were not copied or reused.
+- This confirms the field name used for the package identifier and helps
+  explain why the earlier 1077 payload-only probes were insufficient. It does
+  not establish a no-account route for package 1077.
+- After the owner asked to try the supplied form action, one answerless,
+  cookie-free POST was made to `soal_0_c.php` with only `id_soal=1077` and
+  `nomor_soal=38`. It returned HTTP 200 with a generic template (3,188 bytes),
+  no redirect or `Set-Cookie`, and no package-specific item or choices. The
+  sanitized structural report is private at
+  `private/package-1077-source-takeout/r003-observed-form-probe/probe-report.json`.
+  No raw response was retained. No participant/session values, radio choice,
+  or numbered submit control were sent; no timed attempt was started.
+- The generic result does not establish that the endpoint is authorized for
+  package 1077 or that other payloads would work. Stop unauthenticated payload
+  changes here. Further question/key capture requires an authorized
+  package-1077 export or account route and verified rights to host the material.
+
+## Derived OCR, STT, and offline-audio review — 2026-11-26
+
+- Tesseract OCR 5.5.4 with English data was run from the reusable local install
+  at `/home/miko/Documents/playground/tesseract-ocr/`. The install is under the
+  shared playground directory, not system-global. The private OCR manifest
+  covers 78 image paths and 57 unique images: 25 Grammar question images for
+  paths 16–40, 50 Reading image paths, and 3 direction illustrations. No OCR
+  result was empty; 38 unique images have at least one word below confidence
+  60. OCR text is a draft and needs image-level review. Grammar image candidates
+  1–15 still return 404.
+- Local STT used `/home/miko/Documents/playground/local-stt` with
+  faster-whisper `small.en`, CPU `int8`. The selected final outputs combine 50
+  question prompts and 5 shared passages from `stt/native/` with 56 system
+  clips from `stt/native-final/`. All 111 original source hashes and paths
+  validate; 111 JSON, SRT, VTT, and manifest records exist; 335 segments were
+  emitted. Every transcript has `groundTruth: false`. One quality flag remains
+  on `Direction Part C`; all 50 spoken-number cues were recognized. These
+  transcripts are drafts, not verified Listening items or answer keys.
+- The private combined Listening draft contains all 111 source clips in the
+  documented test order, 161 assembled segments, and 50 twelve-second pauses
+  after numbered question prompts. Its duration is 2000.407 seconds and its
+  SHA-256 is
+  `d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082`.
+  `ffprobe` reports 32,007,775 bytes and full FFmpeg decoding exits successfully.
+  The source manifest records ordering and boundaries. Human audibility,
+  overlap, and boundary review is still required by package acceptance.
+- A byte-hash comparison covered all 111 package MP3s and the 72 files in
+  `/media/miko/nextcloud-transit/TEMP/data g/PPB UNY/2013/AUDIO/` (46 MP3, 19
+  WMA, 2 WAV, one RAR, and three other files). It found zero byte-identical
+  files. Raw FFmpeg Chromaprint fingerprints were then compared for all 111
+  package clips and 67 loose offline audio tracks. The calibrated matching
+  method found 17 track-pair hits representing 6 unique package clips: one
+  numbered prompt, three shared dialogue/talk clips, and both part transitions.
+  Multiple offline tracks are duplicate copies of the same matched audio. This
+  is an acoustic/re-encoding match, not byte identity; the remaining clips had
+  no match at the recorded thresholds. The RAR lists one MP3 member but is
+  password-protected; it was not extracted or included in either content
+  comparison. The private match evidence is
+  `private/package-1077-source-takeout/r004-audio-derived/offline-audio-comparison.json`.
+
+## Candidate online source matches — 2026-11-26
+
+Online searches were used to identify possible source forms and answer-key
+locations. These are candidate lineage only; original 1077 question HTML was
+not available for reconciliation, and no candidate key is accepted for scoring
+or publication.
+
+- Reading passage OCR suggests local questions 1–8 align with PBT Practice Test
+  36 items 1–8; local 9–19 with Practice Test 14 items 11–21; local 20–30 with
+  Practice Test 20 items 23–33; local 31–41 with Practice Test 14 items 30–40;
+  and local 42–50 with Practice Test 35 items 42–50. Candidate source/key
+  locations are documented privately in
+  `private/package-1077-source-takeout/r005-web-research/reading-source-key-map.tsv`.
+  Candidate references include [PBT Practice Tests 30–46](https://studylib.net/doc/26174879/toefl-pbt-practice-test),
+  [TOEFL Practice Tests 01–14](https://studylib.net/doc/28023759/vstep),
+  [TOEFL Practice Tests 15–29](https://studylibid.com/doc/4304084/a-colection-of-toefl-reading-comprehension-2),
+  [Scribd printmaking passage](https://www.scribd.com/document/494665173/Toefl-Section-3),
+  [Scribd photoflash passage](https://www.scribd.com/document/628244102/Reading-Practice-test-TOEFL-3),
+  and [Scribd archaeology passage](https://www.scribd.com/document/748054686/TOEFL-Reading-Practice-with-Answers-z-lib-org).
+- Grammar OCR/source searches found candidate counterparts for parts of
+  questions 16–40, including [Scribd Grammar Corrections for TOEFL Practice](https://www.scribd.com/document/470453786/16),
+  [TOEFL Exam Simulation 1](https://studylib.es/doc/9170787/toefl-simulation-1),
+  [the October 2004 TOEFL set on Scribd](https://www.scribd.com/document/434146275/0410-doc),
+  and the [ChaseDream TOEFL grammar notes](https://studylib.net/doc/25599850/toefl-structure-chasedream-v-2005.07-shown-explanation).
+  Other partial candidates include [TOEFL 5/2005](https://englishvntest.blogspot.com/2014/02/toefl-52005.html),
+  [a Scribd grammar set](https://fr.scribd.com/document/762392950/3),
+  [a ChaseDream discussion of a 2005 item](https://forum.chasedream.com/forum.php?mod=viewthread&tid=187050),
+  and [TOEFL 8/2005](https://englishvntest.blogspot.com/2014/02/toefl-82005.html).
+  Grammar questions 1–15 are absent from the local image capture. Search
+  results surfaced text matches for items 21–22, but items 23–24 and 33 remain
+  unmatched. A private index is at
+  `private/package-1077-source-takeout/r005-web-research/grammar-source-map.tsv`.
+  Candidate online matches do not preserve local underline positions or prove
+  the answer labels used by 1077.
+- Listening question 1 has a text match in an online January 2002 transcript,
+  but question 2 differs from that form. This single-item match does not identify
+  the package's Listening form; see [the candidate transcript](https://tingroom.com/lesson/tftlks/68968.html).
+  No complete 1077 Listening option set or key has been independently matched.
+- The candidate Reading key table and raw web-research notes remain under
+  ignored private staging. Candidate keys must not enter package data or
+  candidate-facing payloads until a 1077 source/export and source rights are
+  verified.
+
 ## Retrieval and review record
 
 Per-file source URL, HTTP status, content type, byte count, SHA-256, media
@@ -107,15 +222,21 @@ the private `manifest.json`. `FINDINGS.md`, `LINKS.md`, and the offline image
 galleries accompany it. The documented ConTEFL shared-audio filename bounds
 found five groups; differently named assets could remain undiscovered.
 
-The requested A–D options and item text are not part of the current takeout.
-Direct routes and the bounded no-account payload probe did not identify
-package 1077. No authenticated capture or timed attempt has started.
+Package-specific A–D choices and question HTML are not part of the current
+takeout. Direct routes and bounded no-account payload probes did not identify
+package 1077. The supplied form identifies package 1161 only. No authenticated
+capture or timed attempt has started. Candidate online sources do not replace a
+1077 source/export. Answer-key provenance, score conversion, source licensing,
+and hosting rights remain unverified; the source-only takeout is not eligible
+for package registration or publication.
 
-This source-only takeout is not package acceptance. Listening transcription,
-all-boundary audio review, source-faithful text reconstruction, key/scoring
-provenance, package manifest/verifier, access-control journeys, runtime
-registration, and publication remain separate gates under the new-package
-workflow. LFL-160's audio delivery decision remains open and is not changed by
+This source-only takeout is not package acceptance. All-boundary audio review,
+source-faithful text/underline reconstruction, question/choice reconciliation,
+verified keys and score conversion, package manifest/verifier, access-control
+journeys, runtime registration, publication, and classroom review remain
+separate gates under the new-package workflow. The requested learner-facing
+name is “TOEFL Exercise Package 2”; `1077` remains an internal archive
+identifier. LFL-160's audio delivery decision remains open and is not changed by
 keeping the downloaded source in private staging.
 
 ## Governance required before later digitization or administration
@@ -124,7 +245,9 @@ keeping the downloaded source in private staging.
   the relationship between package 1077 and an assigned account remain
   unverified.
 - Original form title/edition/version, answer-key provenance, and scoring
-  interpretation are not established. No keys or score tables were collected.
+  interpretation are not established. The later key-search request produced
+  private candidate mappings only; no package-verified key or score table was
+  collected.
 - Retention duration, operational access roles for this form, and its
   incident/recovery procedure must be recorded before importing or
   administering it.
@@ -134,8 +257,9 @@ keeping the downloaded source in private staging.
 
 ## Final state
 
-Direct public asset retrieval is complete for the recorded paths. The
-no-account question/option probe was unsuccessful; question text and choices
-remain unavailable. No package acceptance, import, registration, publication,
+Direct public asset retrieval, local OCR, and per-clip STT are complete for the
+recorded paths. The no-account question/option probe was unsuccessful; package
+1077 questions and choices remain incomplete, and online answer mappings remain
+candidates. No package acceptance, import, registration, publication,
 deployment, assignment, or classroom verification is claimed. LFL-160's audio
 delivery decision remains open.
