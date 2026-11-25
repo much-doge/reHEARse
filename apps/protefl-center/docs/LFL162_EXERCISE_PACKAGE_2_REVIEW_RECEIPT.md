@@ -1,6 +1,6 @@
 # LFL-162 — TOEFL Exercise Package 2 validity and release review
 
-Status: deployed to PCT128 on acceptance hold; not available for assignment
+Status: deployed and owner-authorized for PCT128 teacher testing; classroom verification pending
 
 Date: 2026-11-26
 
@@ -268,3 +268,17 @@ Rollback the app to retained image `rehearse-app:1c511b8-lfl161` if needed,
 while keeping additive migration history. Removing the hold requires a new
 recorded acceptance decision and additive migration after the remaining gates
 are completed or explicitly waived by the owner.
+
+## Owner publication override — 2026-11-26
+
+After reviewing the acceptance-hold result, the owner explicitly overrode the
+hold and directed that reviewed version 2 be made public so it can be exercised
+through the authenticated teacher/candidate workflow. Migration 058 publishes
+only `toefl-exercise-package-2-reviewed` version 2. V1 remains hidden, and no
+assignment, invitation, account or attempt is seeded.
+
+This override authorizes catalogue publication for live testing. It does not
+change the provenance of the reconstructed Part A choices, turn machine STT
+into human playback review, establish psychometric calibration, or claim that
+authenticated/classroom verification has already happened. Those gaps remain
+visible until the owner completes the hosted test or supplies new evidence.
