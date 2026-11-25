@@ -1,6 +1,6 @@
 # LFL-162 — TOEFL Exercise Package 2 validity and release review
 
-Status: source-complete reviewed edition; PCT128 deployment pending
+Status: deployed to PCT128 on acceptance hold; not available for assignment
 
 Date: 2026-11-26
 
@@ -201,3 +201,62 @@ migration or deployment was run at this checkpoint.
 - `pnpm check` wrapper — could not resolve `pnpm` inside its child shell; the
   exact lint, typecheck, test and build commands were run successfully through
   Corepack instead.
+
+## PCT128 deployment and acceptance audit — 2026-11-26
+
+Commit `cb88757` was archived directly from Git, excluding unrelated dirty
+presentation/PDF outputs. The 265,625,600-byte archive had SHA-256
+`c9e49a023044060b12215e5b96f98eff437083ff31e2a4b49697e297b6433829`
+locally, on the Proxmox transport, and in PCT128. It was extracted into the
+new release `/opt/rehearse/.releases/cb88757-lfl162`; no existing release was
+overwritten.
+
+Before migration, backup
+`/opt/rehearse/.secrets/lfl162-pre-migration.dump` was created with mode `0600`,
+measured 5,202,906 bytes, and passed `pg_restore --list`. Protected production
+configuration validation passed. PCT128 built
+`rehearse-tools:cb88757-lfl162` and `rehearse-app:cb88757-lfl162`; the in-image
+Next.js 16.3.4 production build and TypeScript phase passed. Migration 056
+applied once. Only the app was recreated; PostgreSQL container
+`b8d72c028dc...` and the Ask Miko retention scheduler `dbe454009acb...`
+retained their exact container IDs and zero-restart state.
+
+The running app became healthy with zero restarts as image
+`rehearse-app:cb88757-lfl162`, image ID
+`sha256:8e419d940cd4416d34a9f082993c7210f7b7e2b55335dfaf7f2e8e6ca065f935`.
+LAN and public `/api/health` returned HTTP 200. Signed-out Test Center and
+direct reviewed-package routes returned HTTP 307 to login; the anonymous
+resources API returned HTTP 401. All eleven manifest-listed files in the
+running image matched their byte counts and SHA-256 values. The resource count
+changed from six to seven; existing assignment and diagnostic-attempt tables
+were not migrated. The reviewed resource has zero assignments and zero
+attempts. The earlier v1 resource also has zero assignments and zero attempts.
+
+### Owner-supplied minimum-standard result
+
+| Gate | Result | Evidence or remaining gap |
+|---|---|---|
+| Complete structured 50/40/50 package, numbering, choices, keys, maps and manifest hashes | Pass | Package verifier, focused catalogue tests, and in-container eleven-file hash sweep pass. |
+| Original/combined audio, order/offset/timestamp/response maps, decode and STT | Partial | All 111 native source clips are privately indexed; local STT and combined-audio construction are reproducible and the final MP3 hash is pinned. STT remains machine evidence and the required human all-item/all-group-boundary listen is not complete. |
+| Original Part A choices and keys | Partial | Q4, Q6, Q26, Q29 and Q30 use recovered ordered sets. The remaining Part A choices are explicitly labelled transcript-grounded practice reconstructions, not original recovered choices. No empirical item calibration exists. |
+| Structure and Reading fidelity | Accepted owner scope | These sections are unchanged from LFL-161 and were expressly accepted by the owner for LFL-162; their mixed reconstruction/source provenance remains disclosed. |
+| Keys and scoring | Partial | Complete server-side keys exist with per-section provenance. No source-backed score table belongs to this mixed package, so the empty source table and estimated Volume 1 fallback are labelled. |
+| Local implementation suite and production build | Pass | Verifier, ESLint, TypeScript, 68 Vitest files / 292 tests, focused 25/25 catalogue tests, and local/PCT128 Next production builds pass. |
+| Runtime integrity, backup, additive migration, service preservation, health and anonymous denial | Pass | Exact archive hashes, validated protected backup, migration 056, unchanged PostgreSQL/scheduler IDs, runtime asset hashes, HTTP 200/307/401 checks recorded above. |
+| Authenticated teacher/candidate full, section-only, reset, focused-retake and protected audio-range journeys | Not run in production | No designated production account was available. The automated local suite passed, but it is not a substitute for the required hosted authenticated checks. |
+| Responsive desktop/mobile and classroom verification | Not run | No authenticated browser or classroom session was available. |
+
+The deployment is technically healthy, but the package does **not** satisfy all
+of the owner's minimum publication criteria. In particular, machine STT is not
+human playback acceptance, reconstructed Part A options are not recovered
+original choices, and authenticated hosted journeys remain unobserved. Under
+the supplied rule that the new resource remain draft/hidden until every gate
+passes, follow-up migration 057 places version 2 on an assignment hold. The
+code and immutable package stay deployed for later verification; no learner
+assignment or invite is created. Classroom verification remains a distinct,
+unclaimed state.
+
+Rollback the app to retained image `rehearse-app:1c511b8-lfl161` if needed,
+while keeping additive migration history. Removing the hold requires a new
+recorded acceptance decision and additive migration after the remaining gates
+are completed or explicitly waived by the owner.
