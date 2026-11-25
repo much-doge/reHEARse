@@ -58,11 +58,21 @@ describe("diagnostic package catalogue", () => {
 
   it("keeps the catalogue enumerable for future package registration", () => {
     expect(diagnosticPackageCodes()).toEqual([
+      "toefl-exercise-package-2",
       "toefl-exercise-package-1",
       "ets-volume1-practice-test-a",
       "ets-volume3-practice-test-a",
       "ets-toefl-pbt-2005-05-listening",
     ]);
+  });
+
+  it("exposes TOEFL Exercise Package 2 as a complete 50/40/50 package", () => {
+    const descriptor = diagnosticPackage("toefl-exercise-package-2");
+    expect(descriptor?.supportedSections).toEqual(["listening", "structure", "reading"]);
+    expect(descriptor?.questionCounts).toEqual({ listening: 50, structure: 40, reading: 50 });
+    expect(descriptor?.candidatePath).toBe("/test-center/diagnostic/toefl-exercise-package-2");
+    expect(descriptor?.privateSourceFiles).toEqual([]);
+    expect(diagnosticPackagePath(descriptor!.code)).toContain("apps/protefl-center/content/toefl-exercise-package-2-v1");
   });
 
   it.each(diagnosticPackageCodes())("covers every supported raw score with source data or an approved fallback: %s", async (code) => {

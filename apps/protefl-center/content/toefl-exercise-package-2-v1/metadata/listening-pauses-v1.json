@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0",
+  "audioDurationMs": 2000332,
+  "source": "Decoded native source clips with exactly 12 seconds of response silence after every numbered question prompt.",
+  "nativeAnswerWindowsPreserved": false,
+  "pauses": [
+    {
+      "question": 1,
+      "answerWindowStartMs": 137695,
+      "answerWindowEndMs": 149695,
+      "durationMs": 12000
+    },
+    {
+      "question": 2,
+      "answerWindowStartMs": 166040,
+      "answerWindowEndMs": 178040,
+      "durationMs": 12000
+    },
+    {
+      "question": 3,
+      "answerWindowStartMs": 194021,
+      "answerWindowEndMs": 206021,
+      "durationMs": 12000
+    },
+    {
+      "question": 4,
+      "answerWindowStartMs": 220347,
+      "answerWindowEndMs": 232347,
+      "durationMs": 12000
+    },
+    {
+      "question": 5,
+      "answerWindowStartMs": 251550,
+      "answerWindowEndMs": 263550,
+      "durationMs": 12000
+    },
+    {
+      "question": 6,
+      "answerWindowStartMs": 276862,
+      "answerWindowEndMs": 288862,
+      "durationMs": 12000
+    },
+    {
+      "question": 7,
+      "answerWindowStartMs": 307576,
+      "answerWindowEndMs": 319576,
+      "durationMs": 12000
+    },
+    {
+      "question": 8,
+      "answerWindowStartMs": 333133,
+      "answerWindowEndMs": 345133,
+      "durationMs": 12000
+    },
+    {
+      "question": 9,
+      "answerWindowStartMs": 359752,
+      "answerWindowEndMs": 371752,
+      "durationMs": 12000
+    },
+    {
+      "question": 10,
+      "answerWindowStartMs": 386623,
+      "answerWindowEndMs": 398623,
+      "durationMs": 12000
+    },
+    {
+      "question": 11,
+      "answerWindowStartMs": 414561,
+      "answerWindowEndMs": 426561,
+      "durationMs": 12000
+    },
+    {
+      "question": 12,
+      "answerWindowStartMs": 438766,
+      "answerWindowEndMs": 450766,
+      "durationMs": 12000
+    },
+    {
+      "question": 13,
+      "answerWindowStartMs": 472332,
+      "answerWindowEndMs": 484332,
+      "durationMs": 12000
+    },
+    {
+      "question": 14,
+      "answerWindowStartMs": 502913,
+      "answerWindowEndMs": 514913,
+      "durationMs": 12000
+    },
+    {
+      "question": 15,
+      "answerWindowStartMs": 534632,
+      "answerWindowEndMs": 546632,
+      "durationMs": 12000
+    },
+    {
+      "question": 16,
+      "answerWindowStartMs": 559388,
+      "answerWindowEndMs": 571388,
+      "durationMs": 12000
+    },
+    {
+      "question": 17,
+      "answerWindowStartMs": 583069,
+      "answerWindowEndMs": 595069,
+      "durationMs": 12000
+    },
+    {
+      "question": 18,
+      "answerWindowStartMs": 612219,
+      "answerWindowEndMs": 624219,
+      "durationMs": 12000
+    },
+    {
+      "question": 19,
+      "answerWindowStartMs": 645317,
+      "answerWindowEndMs": 657317,
+      "durationMs": 12000
+    },
+    {
+      "question": 20,
+      "answerWindowStartMs": 671114,
+      "answerWindowEndMs": 683114,
+      "durationMs": 12000
+    },
+    {
+      "question": 21,
+      "answerWindowStartMs": 699997,
+      "answerWindowEndMs": 711997,
+      "durationMs": 12000
+    },
+    {
+      "question": 22,
+      "answerWindowStartMs": 727572,
+      "answerWindowEndMs": 739572,
+      "durationMs": 12000
+    },
+    {
+      "question": 23,
+      "answerWindowStartMs": 753620,
+      "answerWindowEndMs": 765620,
+      "durationMs": 12000
+    },
+    {
+      "question": 24,
+      "answerWindowStartMs": 781157,
+      "answerWindowEndMs": 793157,
+      "durationMs": 12000
+    },
+    {
+      "question": 25,
+      "answerWindowStartMs": 810936,
+      "answerWindowEndMs": 822936,
+      "durationMs": 12000
+    },
+    {
+      "question": 26,
+      "answerWindowStartMs": 843446,
+      "answerWindowEndMs": 855446,
+      "durationMs": 12000
+    },
+    {
+      "question": 27,
+      "answerWindowStartMs": 879258,
+      "answerWindowEndMs": 891258,
+      "durationMs": 12000
+    },
+    {
+      "question": 28,
+      "answerWindowStartMs": 910324,
+      "answerWindowEndMs": 922324,
+      "durationMs": 12000
+    },
+    {
+      "question": 29,
+      "answerWindowStartMs": 935235,
+      "answerWindowEndMs": 947235,
+      "durationMs": 12000
+    },
+    {
+      "question": 30,
+      "answerWindowStartMs": 966580,
+      "answerWindowEndMs": 978580,
+      "durationMs": 12000
+    },
+    {
+      "question": 31,
+      "answerWindowStartMs": 1121913,
+      "answerWindowEndMs": 1133913,
+      "durationMs": 12000
+    },
+    {
+      "question": 32,
+      "answerWindowStartMs": 1139520,
+      "answerWindowEndMs": 1151520,
+      "durationMs": 12000
+    },
+    {
+      "question": 33,
+      "answerWindowStartMs": 1157714,
+      "answerWindowEndMs": 1169714,
+      "durationMs": 12000
+    },
+    {
+      "question": 34,
+      "answerWindowStartMs": 1249012,
+      "answerWindowEndMs": 1261012,
+      "durationMs": 12000
+    },
+    {
+      "question": 35,
+      "answerWindowStartMs": 1266041,
+      "answerWindowEndMs": 1278041,
+      "durationMs": 12000
+    },
+    {
+      "question": 36,
+      "answerWindowStartMs": 1286853,
+      "answerWindowEndMs": 1298853,
+      "durationMs": 12000
+    },
+    {
+      "question": 37,
+      "answerWindowStartMs": 1304136,
+      "answerWindowEndMs": 1316136,
+      "durationMs": 12000
+    },
+    {
+      "question": 38,
+      "answerWindowStartMs": 1592707,
+      "answerWindowEndMs": 1604707,
+      "durationMs": 12000
+    },
+    {
+      "question": 39,
+      "answerWindowStartMs": 1610949,
+      "answerWindowEndMs": 1622949,
+      "durationMs": 12000
+    },
+    {
+      "question": 40,
+      "answerWindowStartMs": 1628054,
+      "answerWindowEndMs": 1640054,
+      "durationMs": 12000
+    },
+    {
+      "question": 41,
+      "answerWindowStartMs": 1645654,
+      "answerWindowEndMs": 1657654,
+      "durationMs": 12000
+    },
+    {
+      "question": 42,
+      "answerWindowStartMs": 1732780,
+      "answerWindowEndMs": 1744780,
+      "durationMs": 12000
+    },
+    {
+      "question": 43,
+      "answerWindowStartMs": 1751744,
+      "answerWindowEndMs": 1763744,
+      "durationMs": 12000
+    },
+    {
+      "question": 44,
+      "answerWindowStartMs": 1768646,
+      "answerWindowEndMs": 1780646,
+      "durationMs": 12000
+    },
+    {
+      "question": 45,
+      "answerWindowStartMs": 1787142,
+      "answerWindowEndMs": 1799142,
+      "durationMs": 12000
+    },
+    {
+      "question": 46,
+      "answerWindowStartMs": 1803855,
+      "answerWindowEndMs": 1815855,
+      "durationMs": 12000
+    },
+    {
+      "question": 47,
+      "answerWindowStartMs": 1920344,
+      "answerWindowEndMs": 1932344,
+      "durationMs": 12000
+    },
+    {
+      "question": 48,
+      "answerWindowStartMs": 1939132,
+      "answerWindowEndMs": 1951132,
+      "durationMs": 12000
+    },
+    {
+      "question": 49,
+      "answerWindowStartMs": 1957604,
+      "answerWindowEndMs": 1969604,
+      "durationMs": 12000
+    },
+    {
+      "question": 50,
+      "answerWindowStartMs": 1975843,
+      "answerWindowEndMs": 1987843,
+      "durationMs": 12000
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "content-provenance.v1",
+  "authorization": "On 2026-11-26 the owner confirmed all rights to digitize and host package 1077 and explicitly authorized source-triangulated inference for missing content under LFL-161.",
+  "publicName": "TOEFL Exercise Package 2",
+  "internalArchiveIdentifier": "1077",
+  "listening": {
+    "questions1To30": "Native audio/local-STT with transcript-grounded reconstructed choices and keys. Exact online transcript matches include January 2002 items 1, 5, and 9; future corrections require a new immutable revision.",
+    "questions31To50": "Source-booklet choices and printed keys recovered across five identified splice blocks: opera internship 31–33, museum 34–37, schedule 38–41, sundogs 42–46, and fish 47–50."
+  },
+  "structure": {
+    "questions1To15": "October 2003 source-form reconstruction. Local item 16 exactly matches the source form's first Part B item, establishing the 1–15 boundary.",
+    "questions16To40": "Direct local source-image transcription with reviewed underline targets."
+  },
+  "reading": "Five local passage-image blocks matched to source forms; passage text, A–D choices, and keys were reconciled against source copies. The earlier r005 candidate key map was rejected where its table alignment conflicted with the recovered items.",
+  "sources": [
+    "https://download.chasedream.com/toefl/grammar/TOEFL_9612NA_0308_0310_0401_GRAMMAR_NOTES.pdf",
+    "https://iran-oxford.com/wp-content/uploads/2020/02/TOEFL-PBT-Practice-test.pdf",
+    "https://studylib.net/doc/27231455/toefl-course-numerado--5-",
+    "https://kienthuctheonamthang.com/trac-nghiem-phan-doc-toefl-itp-de-dinh-duong-108_test-20_23-33/",
+    "https://wp.worldwisetutoring.com/wp-content/uploads/2015/07/2003-TOEFL-Practice-Test-vol.-1.pdf",
+    "https://tingroom.com/lesson/tftlks/68968.html"
+  ]
+}

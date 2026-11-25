@@ -1,0 +1,76 @@
+{
+  "package": "toefl-exercise-package-2",
+  "version": 1,
+  "form": "TOEFL Exercise Package 2",
+  "scope": "full",
+  "pilot": false,
+  "sourceOwnerAuthorization": "Owner confirmed all rights and authorized the package-1077 reconstruction for deployment as TOEFL Exercise Package 2 on 2026-11-26 (LFL-161).",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "bytes": 498,
+      "sha256": "f4b0da9dfc745cd6c940583c49e80c3bd84f4741568fdda20ae3418b295898b7"
+    },
+    {
+      "path": "metadata/answer-key-exercise-v1.json",
+      "bytes": 2130,
+      "sha256": "72ec4d8badb2599e1f580549724df27af59e729e578a2056f9ef4776708847e5"
+    },
+    {
+      "path": "metadata/instructions-exercise-v1.json",
+      "bytes": 1295,
+      "sha256": "c05a4565a06c718a66a136979e647c06c27338a3345352828c4aee9cf52bc516"
+    },
+    {
+      "path": "metadata/listening-alignment-audit-v1.json",
+      "bytes": 37611,
+      "sha256": "0e360c90eb216021bca4ccda4ccf82189b78ee544e2266a5e2bee72a2980611f"
+    },
+    {
+      "path": "metadata/listening-pauses-v1.json",
+      "bytes": 6926,
+      "sha256": "854218419e5e03004ab6ff8cce12b3ad0fd6ccaee60c4e662ec550d5e8707fc0"
+    },
+    {
+      "path": "metadata/listening-question-map-v1.json",
+      "bytes": 16075,
+      "sha256": "f377ce1fa40ebc4cac8c06287ced4c9102dd206cd1df18575f5328e847c8f1d2"
+    },
+    {
+      "path": "metadata/questions-exercise-v1.json",
+      "bytes": 99150,
+      "sha256": "15cce67f58bcf715eb9e44bbd98745db7c348de46bd1ca895b2fa6d16dfba1f3"
+    },
+    {
+      "path": "metadata/score-conversion-exercise-v1.json",
+      "bytes": 160,
+      "sha256": "ce8c286cf5d26f57a267959d7f481bd1f7d5d9e4598c386c206eb7deea00979d"
+    },
+    {
+      "path": "source/listening.mp3",
+      "bytes": 32007775,
+      "sha256": "d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082"
+    },
+    {
+      "path": "teacher/content-provenance-v1.json",
+      "bytes": 1861,
+      "sha256": "9b3e20bbc65359570d11e1c56dc28c6bc3122efb1d8ac06ad113a8dd1a9b5424"
+    },
+    {
+      "path": "teacher/listening-transcript-v1.json",
+      "bytes": 26923,
+      "sha256": "99c4d87f5a5d3817ff1807fd99f35cfa891afadfa2b988aad59651afe03ff42d"
+    }
+  ],
+  "audio": {
+    "path": "source/listening.mp3",
+    "durationMs": 2000332,
+    "sha256": "d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082"
+  },
+  "integrity": {
+    "contentHash": "3e17813aeb5ff05fcdbffc2990271f05f8f30e1380a9dc937b1987862db814a9",
+    "answerKeyHash": "72ec4d8badb2599e1f580549724df27af59e729e578a2056f9ef4776708847e5",
+    "scoreTableHash": "ce8c286cf5d26f57a267959d7f481bd1f7d5d9e4598c386c206eb7deea00979d",
+    "timingMapHash": "501894821ddf7252593f231d9a7dac8efd8dcd9303690ff9ab4ad07bd1b80507"
+  }
+}

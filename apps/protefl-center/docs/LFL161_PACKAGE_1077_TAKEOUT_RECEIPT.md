@@ -1,9 +1,30 @@
 # LFL-161 — ProTEFL package 1077 source takeout
 
-Status: static source assets and local OCR/STT drafts are captured in private
-staging. No package-specific question HTML, complete choices, or verified keys
-were recovered. This does not import, register, publish, or deploy package
-1077.
+Status: owner-authorized 50/40/50 reconstruction is materialized locally as
+“TOEFL Exercise Package 2” and passes the package verifier. Registration and
+draft-resource migration are prepared; publication, deployment, authenticated
+journeys, human all-boundary playback, and classroom verification remain open.
+
+## Owner rights and inference decision — 2026-11-26
+
+- The owner confirms that they hold all rights required to digitize, adapt,
+  host, and deploy package 1077 in the separately bounded Test Center.
+- The owner explicitly authorizes source-triangulated inference for missing
+  material: Grammar 1–15 may be reconstructed from the matched Part B form;
+  Reading passages, questions, choices, and keys may be reconstructed from
+  matched source packages and checked against every local passage image; and
+  Listening choices and keys may be recovered from online/booklet sources or,
+  where no exact choice page survives, inferred from the native audio and
+  local STT.
+- This decision supersedes the earlier stop condition that kept web-derived
+  candidates out of runtime data until source/hosting rights were confirmed.
+  It does not erase provenance: direct local capture, source-exact recovery,
+  source reconstruction, and transcript-grounded inference remain distinct in
+  `teacher/content-provenance-v1.json`. Corrections create a new immutable
+  package revision.
+- The learner- and teacher-facing name is “TOEFL Exercise Package 2.” `1077`
+  remains an internal archive identifier and is not used in public routes or
+  resource titles.
 
 ## Authorization and boundary
 
@@ -263,3 +284,62 @@ recorded paths. The no-account question/option probe was unsuccessful; package
 candidates. No package acceptance, import, registration, publication,
 deployment, assignment, or classroom verification is claimed. LFL-160's audio
 delivery decision remains open.
+
+## Reconstruction supersession — 2026-11-26
+
+The preceding “Final state” records the end of the source-only takeout phase.
+It is superseded for package construction by the owner's rights and inference
+decision above, while remaining as immutable investigation history.
+
+The local immutable runtime directory is
+`content/toefl-exercise-package-2-v1/`. It contains 50 Listening, 40 Structure,
+and 50 Reading items; the complete 2,000.407-second Listening monolith; 50
+12-second response windows; a teacher transcript; source/inference provenance;
+and content, key, score-table, timing, and audio hashes. The public descriptor
+is `toefl-exercise-package-2`; additive migration 055 seeds only a draft
+resource and creates no assignment.
+
+Reconstruction method and adjudication:
+
+- Grammar Q16 exactly matches the first Part B item of the October 2003 form in
+  the [ChaseDream grammar notes](https://download.chasedream.com/toefl/grammar/TOEFL_9612NA_0308_0310_0401_GRAMMAR_NOTES.pdf).
+  This establishes the form boundary used for Grammar Q1–15. Q16–40 retain the
+  locally reviewed source-image wording and A–D underline targets.
+- Reading local Q1–8 and Q42–50 were reconciled to the matched practice forms
+  in the [PBT 30–46 collection](https://iran-oxford.com/wp-content/uploads/2020/02/TOEFL-PBT-Practice-test.pdf).
+  Printmaking and Photoflash were reconciled to the
+  [numbered TOEFL course copy](https://studylib.net/doc/27231455/toefl-course-numerado--5-),
+  and Clinical Nutrition to the
+  [full passage/item copy](https://kienthuctheonamthang.com/trac-nghiem-phan-doc-toefl-itp-de-dinh-duong-108_test-20_23-33/).
+  Keys were re-adjudicated from the recovered items and source answer evidence;
+  the earlier r005 candidate map was rejected wherever table alignment
+  conflicted with the actual item. It is retained privately as superseded
+  historical evidence.
+- Listening Q31–50 choices and printed keys were recovered from the
+  [TOEFL Practice Tests Volume 1 booklet](https://wp.worldwisetutoring.com/wp-content/uploads/2015/07/2003-TOEFL-Practice-Test-vol.-1.pdf)
+  across the package's splice blocks: opera internship, museum wing, class
+  schedule, sundogs, and fish. Q1–30 use native audio and local STT to construct
+  one unambiguous answer plus three bounded distractors when an exact choice
+  page was not recovered. Online transcript matches, including the
+  [January 2002 transcript](https://tingroom.com/lesson/tftlks/68968.html), are
+  recorded as corroboration rather than as proof that all 30 items share one
+  source form.
+
+Current local checks:
+
+- `verify-diagnostic-package.py` passes with counts 50/40/50.
+- ESLint, repository TypeScript, all 68 Vitest files / 288 tests, the Next.js
+  production build, and `git diff --check` pass. The focused diagnostic
+  catalogue test passes 21/21, including complete raw score coverage through
+  the explicitly labelled Volume 1 fallback.
+- No source-backed score table belongs to this mixed-source exercise; the
+  runtime package therefore stores an empty source table and the descriptor
+  uses the existing estimated Volume 1 crosswalk. Candidate-facing results
+  must label this conversion as estimated.
+
+Still required before claiming acceptance or deployment: container
+verification, human all-boundary playback, exact dirty-revision review,
+migration backup/application, protected runtime integrity, authenticated
+full/section/reset/retake journeys, public health/access checks, and the
+deployment receipt. No live or classroom claim is made by this local
+reconstruction checkpoint.
