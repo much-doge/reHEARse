@@ -1,19 +1,24 @@
 # LFL-161 — ProTEFL package 1077 source takeout
 
-Status: source takeout complete for directly addressable assets; Listening,
-Grammar and Reading question text/options remain unavailable from the direct
-no-cookie HTML routes. This does not import, register, publish, or deploy
-package 1077.
+Status: directly addressable assets captured; a bounded no-account payload
+probe did not return package-specific questions or choices. This does not
+import, register, publish, or deploy package 1077.
 
 ## Authorization and boundary
 
 - Source: `https://testcenter.uny.ac.id/p2b/protefl_g1/1077/`
-- Authorization: the owner explicitly authorized this package takeout in the
-  2026-11-25 request.
-- Access mode: unauthenticated direct asset/page requests with the protected
-  local User-Agent already used by ConTEFL. Its value is not recorded here.
-- No account credentials, cookies, participant identifiers, session IDs, test
-  attempt, answer selection, or submission are in scope.
+- Authorization: the owner explicitly authorized this package takeout on
+  2026-11-25. After authorizing a timed account-based capture on 2026-11-26,
+  the owner superseded that path for today: no account is available, so try a
+  bounded package-specific request payload instead.
+- Access mode: unauthenticated direct asset GETs with the protected local
+  User-Agent already used by ConTEFL, followed by six POST probes to observed
+  question-render routes. The probe bodies contained only `id_soal=1077` and
+  the first section question index in `nomor_soal`. The User-Agent value is not
+  recorded here.
+- No credentials, cookies, session IDs, participant fields, answer values,
+  navigation/process controls, or other package IDs were used or stored. No
+  login or timed attempt was started.
 - The requested takeout covers Listening audio and part directions/shared
   context, Grammar questions 1–40 and A–D choices, and Reading questions/options
   with passage images. Retrieval results and the unavailable question/options
@@ -57,6 +62,15 @@ will be reported only as direct-source observation, not assignment evidence.
   1077 or session state. Grammar and Reading showed four empty choice controls;
   Listening showed no populated choices. Zero valid package-specific
   question/choice pages were captured.
+- A bounded probe POSTed only `id_soal=1077` and `nomor_soal` to the observed
+  render paths `soal.php`, `soal_b_1.php`, `soal_c_1.php`, `soal_2_a.php`,
+  `soal_2_b.php`, and `soal_3_a.php`, using first-item indexes 1, 31, 38, 51,
+  66, and 91 respectively.
+  All six returned HTTP 200 generic templates (14,108–17,256 bytes), with no
+  redirect or Set-Cookie header, no package/SID/participant marker, default
+  response question index `1`, and no populated audio or image path. No raw
+  responses were retained. The sanitized report is
+  `apps/protefl-center/private/package-1077-source-takeout/r002-payload-probes/probe-report.json`.
 - All source and derived takeout files are mode `0600`; directories are
   `0700`. The takeout path is ignored by Git. No account, cookie, credential,
   participant identifier, or session token was used or stored.
@@ -65,6 +79,25 @@ will be reported only as direct-source observation, not assignment evidence.
   `download-listening-1163.cjs`, `takeout-grammar-1163.cjs`, and
   `map-reading-images.cjs`. Source-specific 1163 assumptions will not be
   carried over without checking package 1077 responses.
+
+## Owner decision and payload probe — 2026-11-26
+
+- The direct HTML routes do not identify package 1077 or contain populated
+  choices. The owner first authorized the documented timed account method, then
+  clarified that no account is available today and authorized a package-only
+  payload probe instead.
+- The bounded probe used the observed question-render endpoints and only the
+  two request fields `id_soal` and `nomor_soal`, with package ID 1077 and one
+  first-question index per section. It sent no cookie, session identifier,
+  participant value, answer, or processing/navigation control.
+- All six responses were generic templates with no package-specific data.
+  Stop here: do not guess field names, add process endpoints, or expand to
+  another package. The attempted payload method did not recover question text
+  or choices and is not a working package takeout method.
+- No account, login, or timed attempt was used. A future authenticated capture
+  would need a designated account assigned to package 1077 and explicit
+  authorization for the timer-changing steps described in ConTEFL's
+  `listening-choice-capture/r001` method. That path is not today's decision.
 
 ## Retrieval and review record
 
@@ -75,10 +108,8 @@ galleries accompany it. The documented ConTEFL shared-audio filename bounds
 found five groups; differently named assets could remain undiscovered.
 
 The requested A–D options and item text are not part of the current takeout.
-The direct page templates do not identify package 1077. Completing this part
-requires either the direct package-specific HTML paths or a user-authorized
-account/session route. ConTEFL's instructions require explicit user intent
-before starting or navigating a timed attempt; no such attempt was started.
+Direct routes and the bounded no-account payload probe did not identify
+package 1077. No authenticated capture or timed attempt has started.
 
 This source-only takeout is not package acceptance. Listening transcription,
 all-boundary audio review, source-faithful text reconstruction, key/scoring
@@ -103,9 +134,8 @@ keeping the downloaded source in private staging.
 
 ## Final state
 
-Source-only public asset retrieval is complete for the recorded paths. Question
-text/options remain incomplete as described above. No package acceptance,
-import, registration, publication, deployment, assignment, or classroom
-verification is claimed. Next action: obtain package-specific direct question
-HTML paths or explicit authorization and a suitable account for a timed
-session-based capture. LFL-160's audio delivery decision remains open.
+Direct public asset retrieval is complete for the recorded paths. The
+no-account question/option probe was unsuccessful; question text and choices
+remain unavailable. No package acceptance, import, registration, publication,
+deployment, assignment, or classroom verification is claimed. LFL-160's audio
+delivery decision remains open.
