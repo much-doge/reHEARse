@@ -337,9 +337,54 @@ Current local checks:
   uses the existing estimated Volume 1 crosswalk. Candidate-facing results
   must label this conversion as estimated.
 
-Still required before claiming acceptance or deployment: container
-verification, human all-boundary playback, exact dirty-revision review,
-migration backup/application, protected runtime integrity, authenticated
-full/section/reset/retake journeys, public health/access checks, and the
-deployment receipt. No live or classroom claim is made by this local
-reconstruction checkpoint.
+At this source checkpoint, container verification, human all-boundary playback,
+exact dirty-revision review, migration backup/application, protected runtime
+integrity, authenticated full/section/reset/retake journeys, public
+health/access checks, and a deployment receipt remained open. The production
+receipt below supersedes the deployment-specific gaps without claiming the
+still-unobserved authenticated or classroom checks.
+
+## PCT128 publication receipt — 2026-11-26
+
+Source commit `1c511b898de9002e987eeee49997ce84ac412705` was archived
+directly from Git, excluding the unrelated dirty presentation/PDF outputs. The
+181 MiB archive had SHA-256
+`c8c9fcae1e184553f570d588dbe34b670686b0ef6cfe53942b90ef99c430a682`
+locally, on the Proxmox transport, and in PCT128. It was extracted into the
+isolated release `/opt/rehearse/.releases/1c511b8-lfl161`; no existing release
+tree was overwritten.
+
+Before migration, protected backup
+`/opt/rehearse/.secrets/lfl161-pre-migration.dump` was written with mode `0600`,
+measured 5,202,832 bytes, and passed `pg_restore --list`. Production Compose
+configuration and protected runtime configuration validation passed. PCT128
+built `rehearse-tools:1c511b8-lfl161` and
+`rehearse-app:1c511b8-lfl161`; the in-image Next.js production build and
+TypeScript phase passed.
+
+Only additive migration `055_seed_toefl_exercise_package_2.sql` was pending and
+applied. The seeded resource was then published under public code
+`toefl-exercise-package-2`, version 1, and title `TOEFL Exercise Package 2`.
+No account or assignment was seeded. The resource count changed from 5 to 6;
+the attempt count remained exactly 57. PostgreSQL and the Ask Miko retention
+scheduler retained their exact pre-deployment container IDs and zero-restart
+state. Only the app was recreated.
+
+The running app is `rehearse-app:1c511b8-lfl161`, image digest
+`sha256:ee62504c8c2ffe19fd53de26e9bfc892e59cedc9e6acce1290581f733d3173cb`.
+It became healthy with zero restarts and a clean Next.js ready log. LAN and
+public `/api/health` returned HTTP 200. Signed-out `/test-center` and the direct
+package route returned HTTP 307; the anonymous resources API returned HTTP
+401. All eleven manifest-listed package files were present in the running
+image and matched their pinned SHA-256 values, including the 32,007,775-byte
+Listening monolith.
+
+Teacher entry is `https://rehearse.najala.org/test-center`; the existing
+teacher workflow can now issue an assignment for **TOEFL Exercise Package 2**.
+No account was available in this run, so authenticated teacher catalogue,
+candidate full/section/reset/retake journeys, human all-boundary playback, and
+classroom acceptance remain unclaimed. Roll back the app to retained release
+`/opt/rehearse/.releases/9b3b6f2-lfl159` if necessary, but keep migration 055
+and the published resource row. Once attempts exist, corrections must use a
+new immutable package version rather than changing this v1 content, key, or
+timing.
