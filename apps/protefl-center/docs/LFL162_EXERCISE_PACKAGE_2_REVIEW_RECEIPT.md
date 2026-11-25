@@ -251,10 +251,18 @@ of the owner's minimum publication criteria. In particular, machine STT is not
 human playback acceptance, reconstructed Part A options are not recovered
 original choices, and authenticated hosted journeys remain unobserved. Under
 the supplied rule that the new resource remain draft/hidden until every gate
-passes, follow-up migration 057 places version 2 on an assignment hold. The
-code and immutable package stay deployed for later verification; no learner
-assignment or invite is created. Classroom verification remains a distinct,
-unclaimed state.
+passes, follow-up commit `bfe5793` and migration 057 place version 2 on an
+assignment hold. The three-file hold archive measured 153,600 bytes and had
+SHA-256 `d8012464745c694107d847a969befffce2287a8c2574da7b285e639d25a191ba`
+both locally and across the Proxmox/PCT128 transport. It was overlaid only into
+the new release `/opt/rehearse/.releases/bfe5793-lfl162-hold`; the migrator
+image `rehearse-tools:bfe5793-lfl162-hold` applied migration 057 exactly once.
+Both v1 and reviewed v2 are now `hidden`. The running app was not recreated for
+this data-only hold: it remains healthy with zero restarts on
+`rehearse-app:cb88757-lfl162`; PostgreSQL and the scheduler also retained their
+IDs and zero-restart state. The code and immutable package stay deployed for
+later verification; no learner assignment or invite is created. Classroom
+verification remains a distinct, unclaimed state.
 
 Rollback the app to retained image `rehearse-app:1c511b8-lfl161` if needed,
 while keeping additive migration history. Removing the hold requires a new
