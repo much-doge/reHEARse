@@ -282,3 +282,19 @@ change the provenance of the reconstructed Part A choices, turn machine STT
 into human playback review, establish psychometric calibration, or claim that
 authenticated/classroom verification has already happened. Those gaps remain
 visible until the owner completes the hosted test or supplies new evidence.
+
+Commit `d229c09` supplied the override migration. Its 163,840-byte deployment
+archive had SHA-256
+`e1ba696c7b3eaf06834dcd3cbce1b1d7ce49084dbb4f7288d3338064fa52c442`
+locally, on the Proxmox transport and in PCT128. It was applied from isolated
+release `/opt/rehearse/.releases/d229c09-lfl162-publish` using migrator image
+`rehearse-tools:d229c09-lfl162-publish`. Migration 058 is recorded after 057
+and 056. Final catalogue state is v1 `hidden` and reviewed v2 `published`, both
+with zero assignments and zero attempts at publication time.
+
+This data-only publication did not recreate the application. App, PostgreSQL
+and scheduler retained their exact container IDs and zero-restart state; app
+and PostgreSQL remained healthy. LAN and public health returned HTTP 200. The
+signed-out reviewed-package URL returned HTTP 307 to login, as required. The
+teacher can now create an assignment for **TOEFL Exercise Package 2 —
+Reviewed** through the existing authenticated Test Center workflow.
