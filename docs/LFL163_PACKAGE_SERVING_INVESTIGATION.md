@@ -34,11 +34,10 @@ That preserves interrupted attempts. A new candidate starting after the hide,
 or a retake being allowed after the hide, would be a defect and needs a live
 database/account reproduction.
 
-The legacy login observation is conclusive only about the pre-start boundary:
-`/p2b/protefl_g1/index_a.php` shows Listening Part A directions, one
-`Begin Test` control, and `audio_nomor/Direction Part A.mp3`, but no package ID.
-The current package cannot be named truthfully until the first post-start item
-path is observed or an administrator-side assignment export is supplied.
+The authorized first transition has now identified the legacy package as
+**1467**. The browser did not post `1467` as a package field; after the timer
+boundary, the server returned `soal_a.php` containing the media source
+`/p2b/protefl_g1/1467/audio/1.mp3`.
 
 ## reHEARse package catalogue
 
@@ -130,33 +129,35 @@ unavailable during this pass, so no live status query is claimed.
 ## Legacy ConTEFL observation
 
 Using the repository's protected User-Agent and `run-stage2-listening.sh` in
-`discover` mode on 2026-11-26, the supplied account authenticated successfully:
+`discover` mode on 2026-11-26, the supplied account authenticated successfully
+without starting the timed transition. After the user explicitly authorized a
+synthetic-taker action, an instrumented replay followed the first timer
+transition and resolved package 1467:
 
 - final path: `/p2b/protefl_g1/index_a.php`;
 - login form absent; one visible control: `Begin Test`;
 - one autoplay directions asset:
   `/p2b/protefl_g1/audio_nomor/Direction%20Part%20A.mp3`;
-- no package code, numeric package ID, assignment ID, or account-to-package
-  mapping was present in the pre-start page;
-- no answer selection or submission occurred; the timed transition was not
-  started.
+- no package code or numeric package ID was present in the pre-start page;
+- `POST /soal_0.php` carried only `Submit`, `disp`, and a redacted `sid`;
+- the timer then posted `disp` and redacted `sid` to `/soal_a.php`;
+- the resulting HTML emitted `/1467/audio/1.mp3` and returned it as `206
+  audio/mpeg`;
+- no answer selection or submission occurred.
 
-Historical ConTEFL evidence shows that the package marker appears only after
-an explicitly authorized Begin Test transition: `soal_0.php` then
-`soal_a.php`, where the first question asset historically contained the
-numeric package path (for example `1161/audio/1.mp3`). That historical pattern
-is a method, not proof that the current account is package 1161 or any other
-number. See the linked ConTEFL finding for the private evidence location and
-the current/historical distinction.
+Historical ConTEFL evidence showed the same transition pattern for earlier
+numeric packages. The current run now proves the account-to-package result as
+1467; the historical 1161/1163 examples remain method context only. See the
+linked ConTEFL finding for the private evidence location and full redacted
+request/response table.
 
 ## Verification gap and next safe step
 
 The reHEARse static boundary is documented and testable. The remaining live
-questions are: which legacy numeric package this account is assigned today,
-whether the supposed closed reHEARse resource is hidden, and whether its
-assignment/attempt window still permits a new start. The smallest authorized
-legacy step is one Begin Test transition, read-only from the question-content
-perspective but timer-advancing; it must be explicitly approved before use.
+questions are whether the supposed closed reHEARse resource is hidden and
+whether its assignment/attempt window still permits a new start. For legacy
+ConTEFL, package 1467 is confirmed, but the root server-side expiry record is
+not exposed to the client and requires administrator/database inspection.
 
 No code or deployment change is proposed until that evidence distinguishes an
 intentional resume path from an actual new-start/retake closure defect.
