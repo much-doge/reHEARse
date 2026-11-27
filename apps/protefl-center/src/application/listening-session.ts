@@ -1,7 +1,7 @@
 /** LFL-125: framework-free controlled playback contract. All times are milliseconds. */
 export const PLAYBACK_CONTRACT = "diagnostic-listening-playback.v1" as const;
 export const PLAYBACK_LEASE_MS = 3_500;
-export type PlaybackItem = { question: number; groupId: string; groupType: string; contextStartMs: number; questionAudioStartMs: number; questionAudioEndMs: number; answerWindowStartMs: number; answerWindowEndMs: number };
+export type PlaybackItem = { question: number; groupId: string; groupType: string; contextStartMs: number; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs: number; answerWindowStartMs: number; answerWindowEndMs: number };
 export type PlaybackConfig = { durationMs: number; pauseEnabled?: boolean; items: PlaybackItem[]; selected: number[] | null; mode: "autoplay" | "question_click" };
 export type PlaybackSession = {
   contract: typeof PLAYBACK_CONTRACT; revision: number; owner: string; positionMs: number;
@@ -16,6 +16,10 @@ function itemFor(config: PlaybackConfig, question: number) {
   const item = config.items.find(x => x.question === question);
   if (!item) throw new Error("playback_invalid");
   return item;
+}
+/** Prompt-only start. Group items may map questionAudioStartMs to the conversation/talk lead-in. */
+function questionStartMs(item: PlaybackItem) {
+  return item.spokenQuestionClipStartMs ?? item.questionAudioStartMs;
 }
 export function initialPlayback(config: PlaybackConfig, now: number, positionMs = 0, heard: number[] = []): PlaybackSession {
   const sequence = playbackSequence(config);
@@ -55,13 +59,13 @@ export function advancePlayback(previous: PlaybackSession, command: PlaybackComm
       if (config.mode !== "question_click" || !playbackSequence(config).includes(command.question ?? 0)) throw new Error("playback_invalid");
       const item = itemFor(config, command.question!);
       state.question = item.question; state.index = playbackSequence(config).indexOf(item.question);
-      state.positionMs = command.withContext ? item.contextStartMs : item.questionAudioStartMs;
+      state.positionMs = command.withContext ? item.contextStartMs : questionStartMs(item);
       state.endMs = item.questionAudioEndMs; state.phase = "audio"; state.remainingMs = 0; state.playing = false;
     } else if (command.type === "play") {
       if (segmentedPlayback(config) && state.phase === "ready") {
         const sequence = playbackSequence(config), number = sequence[state.index];
         const item = itemFor(config, number), prior = state.index ? itemFor(config, sequence[state.index - 1]) : null;
-        state.question = number; state.positionMs = !prior || prior.groupId !== item.groupId ? item.contextStartMs : item.questionAudioStartMs;
+        state.question = number; state.positionMs = !prior || prior.groupId !== item.groupId ? item.contextStartMs : questionStartMs(item);
         state.endMs = item.questionAudioEndMs; state.phase = "audio";
       } else if (!segmentedPlayback(config)) continuousPhase(state, config);
       state.playing = segmentedPlayback(config) || state.positionMs < config.durationMs;

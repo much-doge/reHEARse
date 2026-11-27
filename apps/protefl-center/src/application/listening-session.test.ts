@@ -72,6 +72,16 @@ describe("Listening recovery policy", () => {
     expect(h.state.heard).toContain(2); expect(playbackAnswerAllowed(h.state, c, 2, h.now)).toBe(true);
     h.send("segment", { question: 2 }); expect(h.state.positionMs).toBe(17000);
   });
+  it("plays only the spoken prompt for a later group item", () => {
+    const grouped = { ...config, mode: "question_click" as const, selected: [1, 2], items: [
+      { question: 1, groupId: "group", groupType: "conversation", contextStartMs: 0, questionAudioStartMs: 0, spokenQuestionClipStartMs: 4000, questionAudioEndMs: 5000, answerWindowStartMs: 5000, answerWindowEndMs: 17000 },
+      { question: 2, groupId: "group", groupType: "conversation", contextStartMs: 0, questionAudioStartMs: 0, spokenQuestionClipStartMs: 17000, questionAudioEndMs: 20000, answerWindowStartMs: 20000, answerWindowEndMs: 32000 },
+    ] };
+    const h = harness(grouped);
+    h.send("segment", { question: 1, withContext: true }); expect(h.state.positionMs).toBe(0);
+    h.send("segment", { question: 2, withContext: true }); expect(h.state.positionMs).toBe(0);
+    h.send("segment", { question: 2 }); expect(h.state.positionMs).toBe(17000);
+  });
   it("requires natural progression to completion and preserves its read-only cursor", () => {
     const h = harness(); h.send("play");
     for (let ms = 2000; ms <= 40000; ms += 2000) h.send("tick", { positionMs: ms }, 2000);

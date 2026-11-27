@@ -3,6 +3,7 @@ export type ListeningTimingQuestion = {
   groupId: string;
   groupType: string;
   questionAudioStartMs: number;
+  spokenQuestionClipStartMs?: number;
   answerWindowEndMs: number;
   contextStartMs: number;
   answerWindowStartMs: number;
@@ -16,7 +17,8 @@ export function listeningQuestionCueMs(item: ListeningTimingQuestion) {
 }
 
 export function listeningPlaybackStartMs(item: ListeningTimingQuestion, withContext = false) {
-  return withContext ? item.contextStartMs : item.questionAudioStartMs;
+  if (withContext) return item.contextStartMs;
+  return item.spokenQuestionClipStartMs ?? item.questionAudioStartMs;
 }
 
 function eligibleGroupItems(timing: ListeningTimingQuestion[], item: ListeningTimingQuestion, selectedQuestions?: number[] | null) {

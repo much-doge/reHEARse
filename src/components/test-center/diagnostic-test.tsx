@@ -16,7 +16,7 @@ type Assignment = { id: string; code: string; version: number; title: string; as
 type Timing = {
   audioDurationMs: number;
   pauses: Array<{ question: number; answerWindowStartMs: number; answerWindowEndMs: number; durationMs: number }>;
-  questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }>;
+  questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }>;
 };
 type SectionResult = { correct: number; incorrect: number; omitted: number; total: number; converted: [number, number] | null };
 type ScoreConversionEvidence = { basis: "source" | "estimated"; source: string };
@@ -213,7 +213,7 @@ export function DiagnosticTest({ assignment, instructions, timing, initial, acti
   const controlled = !!state?.listeningRecoveryPolicy;
   const recovery = useListeningRecovery({
     attemptId: state?.id, enabled: !!state && section === "listening" && !!state.listeningStartedAt && controlled,
-    audioRef, durationMs: timing.audioDurationMs, segmented: !!focusedAutoplay || state?.listeningMode === "question_click", boundaries: timing.questions.flatMap(item => [item.questionAudioStartMs, item.answerWindowStartMs, item.answerWindowEndMs]),
+    audioRef, durationMs: timing.audioDurationMs, segmented: !!focusedAutoplay || state?.listeningMode === "question_click", boundaries: timing.questions.flatMap(item => [item.questionAudioStartMs, item.spokenQuestionClipStartMs, item.answerWindowStartMs, item.answerWindowEndMs]).filter((ms): ms is number => typeof ms === "number"),
     onSession: (next) => {
       setQuestion(next.question); setAudioNow(next.positionMs); setPlaying(next.playing);
       setState(prev => prev ? { ...prev, heardListeningQuestions: next.heard, playback: next } : prev);
@@ -580,8 +580,8 @@ export function DiagnosticTest({ assignment, instructions, timing, initial, acti
       <aside className="ptd-answer-panel">
         <div className="ptd-current-question"><span>QUESTION</span><strong>{String(question).padStart(2, "0")}</strong><small>of {counts[name]}</small></div>
         {name === "listening" && state?.listeningMode === "question_click" && <div className="ptd-audio-controls">
-          <button onClick={() => void playQuestionAudio(false)} disabled={busy || playing}>{question >= 31 && timing.questions[question - 1]?.questionAudioStartMs === timing.questions[question - 1]?.contextStartMs ? "Play conversation or talk + question" : "Play this question"}</button>
-          {question >= 31 && timing.questions[question - 1]?.contextStartMs < timing.questions[question - 1]?.questionAudioStartMs && <button className="ptd-subtle-button" onClick={() => void playQuestionAudio(true)} disabled={busy || playing}>Replay conversation or talk + question</button>}
+          <button onClick={() => void playQuestionAudio(false)} disabled={busy || playing}>Play this question</button>
+          {timing.questions[question - 1]?.groupType !== "question" && <button className="ptd-subtle-button" onClick={() => void playQuestionAudio(true)} disabled={busy || playing}>Play conversation or talk + question</button>}
         </div>}
         {name === "listening" && state?.listeningMode === "autoplay" && <div className="ptd-audio-window">
           {controlled ? recovery.session?.phase === "answer" && recovery.session.question === question ? <>Answer window · <strong>{(recovery.remainingMs / 1000).toFixed(1)}s</strong></> : "Listen for the selected question" : focusedAutoplay

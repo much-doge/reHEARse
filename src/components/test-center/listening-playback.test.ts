@@ -33,6 +33,17 @@ describe("Listening timing transitions", () => {
     expect(listeningRecoveryPosition(timing, 9_050)).toBe(8_700);
   });
 
+  it("starts a later group item at its spoken prompt, not the group lead-in", () => {
+    const groupTiming = [
+      { question: 31, groupId: "part-b-1", groupType: "conversation", questionAudioStartMs: 1_200, spokenQuestionClipStartMs: 7_000, contextStartMs: 1_200, answerWindowStartMs: 8_500, answerWindowEndMs: 8_620 },
+      { question: 32, groupId: "part-b-1", groupType: "conversation", questionAudioStartMs: 1_200, spokenQuestionClipStartMs: 8_700, contextStartMs: 1_200, answerWindowStartMs: 9_000, answerWindowEndMs: 9_120 },
+    ];
+    expect(listeningPlaybackStartMs(groupTiming[0])).toBe(7_000);
+    expect(listeningPlaybackStartMs(groupTiming[0], true)).toBe(1_200);
+    expect(listeningPlaybackStartMs(groupTiming[1])).toBe(8_700);
+    expect(listeningPlaybackStartMs(groupTiming[1], true)).toBe(1_200);
+  });
+
   it("previews every May 2005 group question during its talk and starts replay at the group cue", () => {
     const path = resolve(process.cwd(), "apps/protefl-center/content/ets-toefl-pbt-2005-05-listening-v1/metadata/listening-question-map-v1.json");
     const packageTiming = JSON.parse(readFileSync(path, "utf8")).questions as ListeningTimingQuestion[];

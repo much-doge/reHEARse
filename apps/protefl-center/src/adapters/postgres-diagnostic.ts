@@ -26,6 +26,7 @@ type ListeningMapItem = {
   groupId: string;
   groupType: "question" | "conversation" | "talk";
   questionAudioStartMs: number;
+  spokenQuestionClipStartMs?: number;
   questionAudioEndMs: number;
   contextStartMs: number;
   answerWindowStartMs: number;
@@ -472,7 +473,7 @@ export async function diagnosticListeningTiming(requestedPackageCode: string) {
   const descriptor = packageDescriptor(requestedPackageCode);
   const [timing, questionMap] = await Promise.all([
     packageJson<{ audioDurationMs: number; pauses: Array<{ question: number; answerWindowStartMs: number; answerWindowEndMs: number; durationMs: number }> }>(descriptor.code, descriptor.files.listeningPauses),
-    packageJson<{ questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }> }>(descriptor.code, descriptor.files.listeningQuestionMap),
+    packageJson<{ questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }> }>(descriptor.code, descriptor.files.listeningQuestionMap),
   ]);
   return { ...timing, questions: questionMap.questions };
 }
@@ -561,7 +562,7 @@ export async function teacherDiagnosticReviewItem(
         groupType: timing.groupType,
         contextStartMs: timing.contextStartMs,
         contextEndMs: Math.max(...group.map((entry) => entry.questionAudioEndMs)),
-        questionStartMs: timing.questionAudioStartMs,
+        questionStartMs: timing.spokenQuestionClipStartMs ?? timing.questionAudioStartMs,
         questionEndMs: timing.questionAudioEndMs,
       },
       transcript: {
