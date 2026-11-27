@@ -51,3 +51,9 @@ Commit `18178c8`:
 
 Revert `18178c8` and rebuild the app image. No migration or database change was
 made.
+
+## Hosted update — 21:50 WIB
+
+The fix is now on the main site as part of the LFL-168 release
+(`rehearse-app:lfl168`). See
+[LFL-168](LFL168_PACKAGE2_V3_RELEASE_RECEIPT.md).
