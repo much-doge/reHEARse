@@ -76,3 +76,14 @@ stopped. The database migrations are additive; restore
 `backups/dev1-pre-759c04d.dump` only for disaster recovery. The secure-cookie
 override is required for the tunnel; running plain `compose.yaml` would start
 the app with `SESSION_COOKIE_SECURE=false` and the development secret.
+
+## Update 19:17 WIB — Ask Miko provider enabled
+
+`FEEDBACK_PROVIDER=openai` with `OPENAI_MODEL=gpt-5-nano`, medium reasoning,
+4,000-output cap, and the standard 60 s/90 s provider timeouts. The OpenAI
+project key is stored only in `.secrets/openai-20261127.txt` (mode 0600,
+ignored) and injected through the same ignored override; it is not committed.
+
+A live public `POST /api/ask-miko/teaser` returned HTTP 200 with a grounded
+Indonesian explanation in 9.8 s and no provider error. The earlier
+template-mode state above remains as recorded.
