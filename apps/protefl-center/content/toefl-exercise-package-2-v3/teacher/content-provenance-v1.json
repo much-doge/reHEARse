@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "content-provenance.v1",
+  "authorization": "On 2026-11-26 the owner confirmed all rights to digitize and host package 1077, authorized source-triangulated inference under LFL-161, accepted the recovered Grammar and Reading under LFL-162, and directed revision and deployment of Listening Part A as transparently reconstructed practice content.",
+  "publicName": "TOEFL Exercise Package 2 — Reviewed",
+  "internalArchiveIdentifier": "1077",
+  "listening": {
+    "questions1To30": "Native audio/local-STT with five recovered ordered choice sets (package questions 4, 6, 26, 29 and 30) and editorially reviewed transcript-grounded choices for the remaining items. The section is a reconstructed practice form; intended difficulty is editorial and not psychometrically calibrated. LFL-162.",
+    "questions31To50": "Source-booklet choices and printed keys recovered across five identified splice blocks: opera internship 31–33, museum 34–37, schedule 38–41, sundogs 42–46, and fish 47–50."
+  },
+  "structure": {
+    "questions1To15": "October 2003 source-form reconstruction. Local item 16 exactly matches the source form's first Part B item, establishing the 1–15 boundary.",
+    "questions16To40": "Direct local source-image transcription with reviewed underline targets."
+  },
+  "reading": "Five local passage-image blocks matched to source forms; passage text, A–D choices, and keys were reconciled against source copies. The earlier r005 candidate key map was rejected where its table alignment conflicted with the recovered items.",
+  "sources": [
+    "https://download.chasedream.com/toefl/grammar/TOEFL_9612NA_0308_0310_0401_GRAMMAR_NOTES.pdf",
+    "https://iran-oxford.com/wp-content/uploads/2020/02/TOEFL-PBT-Practice-test.pdf",
+    "https://studylib.net/doc/27231455/toefl-course-numerado--5-",
+    "https://kienthuctheonamthang.com/trac-nghiem-phan-doc-toefl-itp-de-dinh-duong-108_test-20_23-33/",
+    "https://wp.worldwisetutoring.com/wp-content/uploads/2015/07/2003-TOEFL-Practice-Test-vol.-1.pdf",
+    "https://tingroom.com/lesson/tftlks/68968.html"
+  ]
+}

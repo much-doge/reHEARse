@@ -58,6 +58,7 @@ describe("diagnostic package catalogue", () => {
 
   it("keeps the catalogue enumerable for future package registration", () => {
     expect(diagnosticPackageCodes()).toEqual([
+      "toefl-exercise-package-2-v3",
       "toefl-exercise-package-2-reviewed",
       "toefl-exercise-package-2",
       "toefl-exercise-package-1",
@@ -96,6 +97,21 @@ describe("diagnostic package catalogue", () => {
     expect(key.sections.listening[29]).toBe("C");
     expect(questions.listening[5].options.D).toBe("Pay for the woman's lunch.");
     expect(questions.listening[29].options.C).toBe("He has not finished preparing for his presentation.");
+  });
+
+  it("registers the corrected package 2 v3 under the public title", async () => {
+    const descriptor = diagnosticPackage("toefl-exercise-package-2-v3");
+    expect(descriptor?.candidatePath).toBe("/test-center/diagnostic/toefl-exercise-package-2-v3");
+    const directory = diagnosticPackagePath(descriptor!.code)!;
+    const manifest = JSON.parse(await readFile(join(directory, descriptor!.files.manifest), "utf8")) as { version: number; form: string };
+    expect(manifest.version).toBe(3);
+    expect(manifest.form).toBe("TOEFL Exercise Package 2");
+    const questions = JSON.parse(await readFile(join(directory, descriptor!.files.questions), "utf8")) as {
+      listening: Array<{ number: number; options: Record<string, string> }>;
+    };
+    const q27 = questions.listening[26];
+    expect(q27.options.B).toBe("He will investigate why the reserve articles are unavailable.");
+    expect(q27.options.D).toBe("He will postpone the papers until the articles are returned.");
   });
 
   it("exposes TOEFL Exercise Package 2 as a complete 50/40/50 package", () => {

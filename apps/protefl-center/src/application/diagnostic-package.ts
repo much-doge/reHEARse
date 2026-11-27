@@ -38,6 +38,35 @@ export type DiagnosticPackageDescriptor = {
  * it has an explicit descriptor here.
  */
 const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
+  "toefl-exercise-package-2-v3": {
+    code: "toefl-exercise-package-2-v3",
+    directory: "toefl-exercise-package-2-v3",
+    candidatePath: "/test-center/diagnostic/toefl-exercise-package-2-v3",
+    supportedSections: ["listening", "structure", "reading"],
+    questionCounts: { listening: 50, structure: 40, reading: 50 },
+    files: {
+      manifest: "package-manifest.json",
+      instructions: "metadata/instructions-exercise-v1.json",
+      questions: "metadata/questions-exercise-v1.json",
+      answerKey: "metadata/answer-key-exercise-v1.json",
+      scoreConversion: "metadata/score-conversion-exercise-v1.json",
+      listeningPauses: "metadata/listening-pauses-v1.json",
+      listeningQuestionMap: "metadata/listening-question-map-v1.json",
+      listeningAudio: "source/listening.mp3",
+      teacherTranscript: "teacher/listening-transcript-v1.json",
+    },
+    privateSourceFiles: [],
+    scoreConversionFallback: {
+      packageCode: "ets-volume1-practice-test-a",
+      label: "Volume 1 Practice Test A crosswalk",
+    },
+    resultVersions: {
+      full: "toefl-exercise-package-2-v3.result.v3",
+      sectionAssignment: "toefl-exercise-package-2-v3.section-assignment.v3",
+      sectionRetake: "toefl-exercise-package-2-v3.section-retake.v3",
+      sectionReset: "toefl-exercise-package-2-v3.section-reset.v3",
+    },
+  },
   "toefl-exercise-package-2-reviewed": {
     code: "toefl-exercise-package-2-reviewed",
     directory: "toefl-exercise-package-2-reviewed-v2",
