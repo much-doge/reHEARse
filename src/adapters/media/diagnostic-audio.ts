@@ -5,7 +5,7 @@ import { Readable } from "node:stream";
 
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "@protefl/application/diagnostic-package";
 
-import { readS3MediaConfig } from "./s3-config";
+import { readProtectedAudioConfig } from "./s3-config";
 import { S3CompatibleMediaStore } from "./s3-media-store";
 
 /**
@@ -70,7 +70,7 @@ export async function openDiagnosticAudioForDescriptor(
   const contentType = diagnosticAudioContentType(descriptor.files.listeningAudio);
   const object = descriptor.listeningAudioObject;
   if (object) {
-    const mediaStore = store ?? new S3CompatibleMediaStore(readS3MediaConfig(environment));
+    const mediaStore = store ?? new S3CompatibleMediaStore(readProtectedAudioConfig(environment));
     // Deliberately no fallback to a bundled copy: a package is either external
     // and reachable or it is not served at all. A silent fallback would serve
     // bytes the attempt was not pinned to.

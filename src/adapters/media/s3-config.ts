@@ -29,3 +29,31 @@ export function readS3MediaConfig(environment: NodeJS.ProcessEnv = process.env):
     prefix, deliveryMode, publicBaseUrl,
   };
 }
+
+/**
+ * LFL-160 option B: Test Center listening audio needs its own private bucket.
+ * The activity media configuration is public by design (D-014), so reusing it
+ * for protected assessment audio would expose every package. This reads a
+ * separate, explicitly private configuration and never falls back to the public
+ * one; a missing setting is a configuration error, not a silent downgrade.
+ */
+export function readProtectedAudioConfig(environment: NodeJS.ProcessEnv = process.env): S3MediaConfig {
+  if (!environment.TEST_CENTER_AUDIO_BUCKET) throw new Error("TEST_CENTER_AUDIO_BUCKET is not configured");
+  return readS3MediaConfig({
+    ...environment,
+    OBJECT_STORAGE_REGION: environment.TEST_CENTER_AUDIO_REGION,
+    OBJECT_STORAGE_ENDPOINT: environment.TEST_CENTER_AUDIO_ENDPOINT,
+    OBJECT_STORAGE_BUCKET: environment.TEST_CENTER_AUDIO_BUCKET,
+    OBJECT_STORAGE_ACCESS_KEY_ID: environment.TEST_CENTER_AUDIO_ACCESS_KEY_ID,
+    OBJECT_STORAGE_SECRET_ACCESS_KEY: environment.TEST_CENTER_AUDIO_SECRET_ACCESS_KEY,
+    OBJECT_STORAGE_PREFIX: environment.TEST_CENTER_AUDIO_PREFIX,
+    MEDIA_DELIVERY_MODE: "private",
+    PUBLIC_MEDIA_BASE_URL: undefined,
+    // Deliberately do not inherit the activity media bucket or its public mode.
+    B2_REGION: undefined,
+    B2_BUCKET_NAME: undefined,
+    B2_APPLICATION_KEY_ID: undefined,
+    B2_APPLICATION_KEY: undefined,
+    B2_S3_ENDPOINT: undefined,
+  });
+}

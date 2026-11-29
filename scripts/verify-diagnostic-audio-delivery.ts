@@ -1,8 +1,8 @@
 /**
  * LFL-160 option-B acceptance harness for Test Center listening audio.
  *
- * Proves, against a real S3-compatible endpoint supplied through
- * OBJECT_STORAGE_* environment variables (a private bucket), that:
+ * Proves, against a real S3-compatible endpoint supplied through the
+ * TEST_CENTER_AUDIO_* environment variables (a private bucket), that:
  *   - the object is streamed by byte range,
  *   - head, mid-file seek, open-ended tail and single-byte ranges answer 206
  *     with the expected Content-Range and length,
@@ -12,7 +12,7 @@
  *     range from disk instead of reading the whole asset.
  *
  * Usage:
- *   OBJECT_STORAGE_*=<private bucket> pnpm exec tsx scripts/verify-diagnostic-audio-delivery.ts [package-code]
+ *   TEST_CENTER_AUDIO_*=<private bucket> pnpm exec tsx scripts/verify-diagnostic-audio-delivery.ts [package-code]
  *
  * It never writes unless --upload is passed, and --upload refuses to overwrite
  * an existing key; the media store's own preflight enforces that.
@@ -24,7 +24,7 @@ import { join } from "node:path";
 import { diagnosticPackage, diagnosticPackagePath } from "@protefl/application/diagnostic-package";
 
 import { openDiagnosticAudioForDescriptor } from "../src/adapters/media/diagnostic-audio";
-import { readS3MediaConfig } from "../src/adapters/media/s3-config";
+import { readProtectedAudioConfig } from "../src/adapters/media/s3-config";
 import { S3CompatibleMediaStore } from "../src/adapters/media/s3-media-store";
 
 const code = process.argv[2] ?? "ets-toefl-pbt-2005-05-listening";
@@ -45,8 +45,8 @@ async function main() {
   const sizeBytes = (await stat(path)).size;
   const sha256 = createHash("sha256").update(await readFile(path)).digest("hex");
   const storageKey = `rehearse/media/test-center/${descriptor.directory}/${descriptor.files.listeningAudio}`;
-  const config = readS3MediaConfig();
-  if (config.deliveryMode !== "private") throw new Error("this harness requires MEDIA_DELIVERY_MODE=private");
+  const config = readProtectedAudioConfig();
+  if (config.deliveryMode !== "private") throw new Error("protected audio config must be private");
   console.log(`package=${code} bytes=${sizeBytes} sha256=${sha256.slice(0, 16)}… bucket=${config.bucket} key=${storageKey}`);
 
   const store = new S3CompatibleMediaStore(config);

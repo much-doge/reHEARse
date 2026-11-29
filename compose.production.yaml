@@ -24,6 +24,15 @@ x-runtime: &runtime
   OBJECT_STORAGE_SECRET_ACCESS_KEY: ${OBJECT_STORAGE_SECRET_ACCESS_KEY:?required}
   OBJECT_STORAGE_PREFIX: ${OBJECT_STORAGE_PREFIX:?required}
   PUBLIC_MEDIA_BASE_URL: ${PUBLIC_MEDIA_BASE_URL:?required}
+  # LFL-160 option B: separate PRIVATE bucket for Test Center listening audio.
+  # Optional so a release with no externalized package still starts; a package
+  # that declares an object fails closed when these are absent.
+  TEST_CENTER_AUDIO_ENDPOINT: ${TEST_CENTER_AUDIO_ENDPOINT:-}
+  TEST_CENTER_AUDIO_REGION: ${TEST_CENTER_AUDIO_REGION:-}
+  TEST_CENTER_AUDIO_BUCKET: ${TEST_CENTER_AUDIO_BUCKET:-}
+  TEST_CENTER_AUDIO_ACCESS_KEY_ID: ${TEST_CENTER_AUDIO_ACCESS_KEY_ID:-}
+  TEST_CENTER_AUDIO_SECRET_ACCESS_KEY: ${TEST_CENTER_AUDIO_SECRET_ACCESS_KEY:-}
+  TEST_CENTER_AUDIO_PREFIX: ${TEST_CENTER_AUDIO_PREFIX:-rehearse/media}
 services:
   validate-config:
     image: rehearse-tools:${REHEARSE_IMAGE_TAG:-lfl006}
