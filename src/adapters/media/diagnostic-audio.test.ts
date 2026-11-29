@@ -37,12 +37,22 @@ describe("resolveAudioRange", () => {
 });
 
 describe("openDiagnosticAudio — bundled package", () => {
-  it("streams only the requested byte range, not the whole asset", async () => {
-    const descriptor = diagnosticPackage(bundledCode)!;
-    const root = diagnosticPackagePath(bundledCode)!;
-    const size = (await stat(join(root, descriptor.files.listeningAudio))).size;
+  // Every registered package now declares its audio in object storage, so the
+  // bundled path is exercised through a descriptor clone without that field.
+  const bundled = { ...diagnosticPackage(bundledCode)!, listeningAudioObject: undefined };
 
-    const delivery = await openDiagnosticAudio(bundledCode, "bytes=0-1023");
+  it("declares the shipped packages as external objects", () => {
+    const live = diagnosticPackage(bundledCode)!;
+    expect(live.listeningAudioObject?.storageKey).toMatch(/^rehearse\/media\/test-center\//);
+    expect(live.listeningAudioObject?.sizeBytes).toBeGreaterThan(1_000_000);
+    expect(live.listeningAudioObject?.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("streams only the requested byte range, not the whole asset", async () => {
+    const root = diagnosticPackagePath(bundledCode)!;
+    const size = (await stat(join(root, bundled.files.listeningAudio))).size;
+
+    const delivery = await openDiagnosticAudioForDescriptor(bundled, "bytes=0-1023");
     expect(delivery?.provider).toBe("bundled");
     expect(delivery?.status).toBe(206);
     expect(delivery?.contentLength).toBe(1024);
@@ -51,11 +61,10 @@ describe("openDiagnosticAudio — bundled package", () => {
   });
 
   it("reports the full length for an unqualified request without buffering it", async () => {
-    const descriptor = diagnosticPackage(bundledCode)!;
     const root = diagnosticPackagePath(bundledCode)!;
-    const size = (await stat(join(root, descriptor.files.listeningAudio))).size;
+    const size = (await stat(join(root, bundled.files.listeningAudio))).size;
 
-    const delivery = await openDiagnosticAudio(bundledCode, null);
+    const delivery = await openDiagnosticAudioForDescriptor(bundled, null);
     expect(delivery?.status).toBe(200);
     expect(delivery?.contentLength).toBe(size);
     expect(delivery?.contentRange).toBeUndefined();
@@ -63,14 +72,15 @@ describe("openDiagnosticAudio — bundled package", () => {
   });
 
   it("answers an unsatisfiable range with 416 and the resource length", async () => {
-    const delivery = await openDiagnosticAudio(bundledCode, "bytes=999999999-");
+    const delivery = await openDiagnosticAudioForDescriptor(bundled, "bytes=999999999-");
     expect(delivery?.status).toBe(416);
     expect(delivery?.body).toBeNull();
     expect(delivery?.contentRange).toMatch(/^bytes \*\/\d+$/);
   });
 
   it("derives the content type from the package file", async () => {
-    const delivery = await openDiagnosticAudio("ets-volume3-practice-test-a", "bytes=0-0");
+    const m4a = diagnosticPackage("ets-volume3-practice-test-a")!;
+    const delivery = await openDiagnosticAudioForDescriptor({ ...m4a, listeningAudioObject: undefined }, "bytes=0-0");
     expect(delivery?.contentType).toBe("audio/mp4");
   });
 

@@ -1310,3 +1310,33 @@ This narrows D067's authorization to answer whenever Miko considers that
 clearest: explicit answer requests still receive direct answers, but the
 learner's requested support level takes precedence. The Test Center prompt
 contract is `ask-miko-test-center.2026-11-24.v9`.
+
+## D071 — Test Center listening audio leaves the image, served from the public media bucket (LFL-160)
+
+Owner-selected delivery model: option B, the authenticated route proxies byte
+ranges. The route keeps every existing check — signed-in learner, active
+assignment, owning attempt, package/version pin, Listening section, playback
+start — before it produces a byte, and keeps `private, no-store` responses.
+
+Owner direction also fixed the storage location: `najala-dumpster` under
+`rehearse/media/test-center/`, the same bucket the activity media already uses,
+rather than a new private bucket. Consequences, recorded deliberately:
+
+- The bucket is public-read (D-014). An object is therefore reachable by anyone
+  who knows its URL, so the storage key is the only control. Keys are an
+  unguessable 32-hex token derived from package code plus audio SHA-256
+  (`rehearse/media/test-center/<token>/<file>`), never the package directory
+  name, and are not linked from any public surface.
+- This is weaker than a private bucket: it is unlisted, not access-controlled.
+  Publishing one of these URLs, or leaking a key, exposes that package's audio.
+  A private bucket with a read-only key remains the intended end state.
+- The descriptor keeps `files.listeningAudio` and its manifest hash, so
+  `integrity.contentHash` and every attempt pinned to it stay unchanged while
+  the image stops carrying the bytes.
+- Bytes still travel B2 → PCT128 → Cloudflare → learner; measured B2 range TTFB
+  from PCT128 is 260–930 ms. Removing the app host from the byte path (option A)
+  remains the follow-up if playback latency persists.
+
+`TEST_CENTER_AUDIO_*` carries this storage separately from the activity media
+configuration so a later change of bucket, key or prefix does not touch
+activities.

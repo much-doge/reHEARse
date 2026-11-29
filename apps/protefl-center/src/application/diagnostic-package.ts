@@ -67,6 +67,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/9fdde0274f0c43e1ed4a060f5879a024/listening.mp3",
+      sha256: "d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082",
+      sizeBytes: 32007775,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
@@ -96,6 +101,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/926a9c95af2960b61e2564fa7f949424/listening.mp3",
+      sha256: "d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082",
+      sizeBytes: 32007775,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
@@ -125,6 +135,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/0f0e4f0cec542a1cda5fddb4daf4c2d8/listening.mp3",
+      sha256: "d9bb7ded6b4b3bcaf4061c56764de8e9d47e79cb00bdf103d0cb4147bee26082",
+      sizeBytes: 32007775,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
@@ -154,6 +169,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/375ba816ad61835ab9a123b20f783ba1/listening.mp3",
+      sha256: "754457d2a11e78def8b9a44ac8f2d327d1ffd4f144bdc70e3ce0e912f9d9a51c",
+      sizeBytes: 30885136,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
@@ -186,6 +206,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       "source/ets-toefl-itp-level1-volume1.pdf",
       "source/ets-toefl-itp-level1-volume1-layout.txt",
     ],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/f40bbbf9c244c830119ca2e1474e55c9/practice-test-a-listening.mp3",
+      sha256: "2875dc2a063332e6d987a19e5f4cc08ec5fbe81bded0e50f10be49c4e857355f",
+      sizeBytes: 33520365,
+    },
     scoreConversionFallback: null,
     resultVersions: {
       full: "ets-volume1-practice-test-a.result.v1",
@@ -212,6 +237,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: ["source/ets-toefl-itp-volume-3.pdf", "source/ets-toefl-itp-volume-3-layout.txt"],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/9a182c26e8ff2f296eb3c078704d967d/practice-test-a-listening.m4a",
+      sha256: "dbb8c9d81cd76e02f1c99a29d29101fdb5afab55680032376063ed722df11aa7",
+      sizeBytes: 17180200,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
@@ -241,6 +271,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: ["metadata/page-index-v1.json"],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/78c44658522281919d24004270352ae6/listening.mp3",
+      sha256: "ad16974fdf8435982ac0cb77cfeca160e1d85fec07067f4da9abe39126ee770e",
+      sizeBytes: 11959817,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
