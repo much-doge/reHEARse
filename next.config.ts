@@ -4,8 +4,13 @@ import { diagnosticPackageCodes, diagnosticPackage } from "./apps/protefl-center
 const registeredDiagnosticPackages = diagnosticPackageCodes()
   .map((code) => diagnosticPackage(code))
   .filter((descriptor): descriptor is NonNullable<typeof descriptor> => Boolean(descriptor));
+// LFL-160: an externally stored listening asset must not be traced at all.
+// `outputFileTracingIncludes` wins over `excludes` for the same path, so the
+// audio is filtered out of the include list rather than excluded afterwards.
 const diagnosticPackageAssets = registeredDiagnosticPackages.flatMap((descriptor) =>
-  Object.values(descriptor.files).map((file) => `./apps/protefl-center/content/${descriptor.directory}/${file}`),
+  Object.entries(descriptor.files)
+    .filter(([kind]) => !(kind === "listeningAudio" && descriptor.listeningAudioObject))
+    .map(([, file]) => `./apps/protefl-center/content/${descriptor.directory}/${file}`),
 );
 const diagnosticPrivateSourceFiles = registeredDiagnosticPackages.flatMap((descriptor) =>
   descriptor.privateSourceFiles.map((file) => `./apps/protefl-center/content/${descriptor.directory}/${file}`),
@@ -25,8 +30,12 @@ const nextConfig: NextConfig = {
     "/api/test-center/diagnostic/**/*": diagnosticPackageAssets,
   },
   outputFileTracingExcludes: {
-    "/test-center/diagnostic/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles],
-    "/api/test-center/diagnostic/**/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles],
+    // `source/` holds only the listening asset and evidence PDFs/line maps; the
+    // audio is served from object storage and the evidence is never a runtime
+    // resource. The directory is dynamic in the descriptor lookup, so the whole
+    // tree must be excluded by pattern rather than file by file.
+    "/test-center/diagnostic/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles, "./apps/protefl-center/content/*/source/*"],
+    "/api/test-center/diagnostic/**/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles, "./apps/protefl-center/content/*/source/*"],
   },
   async headers() {
     const privateNoStore = [

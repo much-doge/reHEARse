@@ -16,3 +16,11 @@ imports/private/
 
 # Unreviewed package capture/STT staging never enters Docker build context.
 apps/protefl-center/private/
+
+# LFL-160: listening audio is served from object storage (D071), so the bundled
+# copies must not enter the build context or the image. The files stay in git and
+# in each package manifest, so contentHash and pinned attempts are unchanged.
+apps/protefl-center/content/*/source/*.mp3
+apps/protefl-center/content/*/source/*.m4a
+apps/protefl-center/content/*/source/*.ogg
+apps/protefl-center/content/*/source/*.wav
