@@ -1,7 +1,44 @@
 # LFL-160 — Test Center diagnostic audio storage and delivery
 
-Status: decision in progress. This is a design review, not implementation or
-deployment authorization.
+Status: option B implemented, not deployed. The owner selected B (authenticated
+route proxies private object-storage byte ranges) on 2026-11-29. Implementation
+lives in `src/adapters/media/diagnostic-audio.ts` and both audio routes; see the
+ledger row LFL-160 for verification. No package descriptor has been switched to
+object storage yet, because no private production bucket or key exists.
+
+## Implementation status (option B)
+
+- `DiagnosticPackageDescriptor.listeningAudioObject` names the private object,
+  its SHA-256 and length. The bundled `files.listeningAudio` path and manifest
+  hash stay, so `integrity.contentHash` and attempts pinned to it are unchanged.
+- `openDiagnosticAudio()` streams both paths by range. The bundled path no
+  longer calls `readFile`: a 33 MB asset is read as `createReadStream(start,
+  end)`, so a seek no longer allocates the whole file.
+- Both routes keep the session, active-assignment, owning-attempt and
+  Listening-state checks and apply them before any bytes are produced.
+- A declared object that cannot be read fails closed (503 to the client) rather
+  than falling back to a bundled copy the attempt was not pinned to.
+- `next.config.ts` excludes audio from image tracing only for packages that
+  declare an object, so the image shrinks as each package is migrated.
+
+## Verification performed (2026-11-29)
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` — 69 files, 310 tests pass.
+- `scripts/verify-diagnostic-audio-delivery.ts` against a real S3-compatible
+  endpoint with a private bucket: head, mid-file seek, open-ended tail and
+  single-byte ranges answer 206 with correct `Content-Range`; the full request
+  answers 200 with the object length; a missing object fails closed.
+- Live production is still on the bundled `readFile` path (image `lfl168`).
+
+## Open before rollout
+
+1. A private bucket and an application key scoped to it. The current production
+   key is restricted to the public `najala-dumpster` and `ListBuckets` returns
+   403, so it cannot be reused for protected audio.
+2. Upload each package's audio, then set `listeningAudioObject` per package and
+   redeploy. Descriptor changes alone do not move any bytes.
+3. Build on PCT128: the LXC 130 workspace is 4 GB and `next build` is
+   OOM-killed (exit 137) there.
 
 ## Goal
 

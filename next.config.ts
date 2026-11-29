@@ -10,6 +10,12 @@ const diagnosticPackageAssets = registeredDiagnosticPackages.flatMap((descriptor
 const diagnosticPrivateSourceFiles = registeredDiagnosticPackages.flatMap((descriptor) =>
   descriptor.privateSourceFiles.map((file) => `./apps/protefl-center/content/${descriptor.directory}/${file}`),
 );
+// LFL-160 option B: once a package declares its listening audio in private
+// object storage, the bundled copy must not be traced into the image. The
+// manifest entry and its hash stay, so integrity.contentHash is unchanged.
+const diagnosticExternalAudioFiles = registeredDiagnosticPackages
+  .filter((descriptor) => descriptor.listeningAudioObject)
+  .map((descriptor) => `./apps/protefl-center/content/${descriptor.directory}/${descriptor.files.listeningAudio}`);
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -19,8 +25,8 @@ const nextConfig: NextConfig = {
     "/api/test-center/diagnostic/**/*": diagnosticPackageAssets,
   },
   outputFileTracingExcludes: {
-    "/test-center/diagnostic/*": diagnosticPrivateSourceFiles,
-    "/api/test-center/diagnostic/**/*": diagnosticPrivateSourceFiles,
+    "/test-center/diagnostic/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles],
+    "/api/test-center/diagnostic/**/*": [...diagnosticPrivateSourceFiles, ...diagnosticExternalAudioFiles],
   },
   async headers() {
     const privateNoStore = [

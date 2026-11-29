@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { teacherDiagnosticReviewItem, teacherDiagnosticAudio, teacherDiagnosticAudioContentType } from "@protefl/adapters/postgres-diagnostic";
+import { teacherDiagnosticReviewItem, teacherDiagnosticAudioCode } from "@protefl/adapters/postgres-diagnostic";
+import { openDiagnosticAudio } from "@/adapters/media/diagnostic-audio";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
 
@@ -43,7 +44,6 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   const headers = {
     ...headersBase,
-    "Content-Type": "audio/mp4",
     "Accept-Ranges": "bytes",
     "Content-Disposition": "inline",
     "X-Content-Type-Options": "nosniff",
@@ -56,23 +56,25 @@ export async function GET(request: Request) {
     resourceId: params.get("resourceId"), candidateActorId: params.get("candidateActorId"), attemptId: params.get("attemptId"),
   });
   if (!parsed.success) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
-  const data = await teacherDiagnosticAudio(user.id, user.role, parsed.data.resourceId, parsed.data.candidateActorId, parsed.data.attemptId);
-  if (!data) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
-  const contentType = (await teacherDiagnosticAudioContentType(user.id, user.role, parsed.data.resourceId, parsed.data.candidateActorId, parsed.data.attemptId)) ?? "audio/mp4";
-  const range = request.headers.get("range")?.match(/^bytes=(\d+)-(\d*)$/);
-  const start = range ? Number(range[1]) : 0;
-  const end = Math.min(range?.[2] ? Number(range[2]) : data.byteLength - 1, data.byteLength - 1);
-  if (range && (start > end || start >= data.byteLength)) {
-    return new Response(null, { status: 416, headers: { ...headersBase, "Content-Range": `bytes */${data.byteLength}` } });
+  const code = await teacherDiagnosticAudioCode(user.id, user.role, parsed.data.resourceId, parsed.data.candidateActorId, parsed.data.attemptId);
+  if (!code) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
+  let audio;
+  try {
+    audio = await openDiagnosticAudio(code, request.headers.get("range"));
+  } catch {
+    return Response.json({ error: "media_unavailable" }, { status: 503, headers: headersBase });
   }
-  const body = range ? data.subarray(start, end + 1) : data;
-  return new Response(body, {
-    status: range ? 206 : 200,
+  if (!audio) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
+  if (audio.status === 416) {
+    return new Response(null, { status: 416, headers: { ...headers, "Content-Type": audio.contentType, "Content-Range": audio.contentRange ?? "bytes */0" } });
+  }
+  return new Response(audio.body, {
+    status: audio.status,
     headers: {
       ...headers,
-      "Content-Type": contentType,
-      "Content-Length": String(body.byteLength),
-      ...(range ? { "Content-Range": `bytes ${start}-${end}/${data.byteLength}` } : {}),
+      "Content-Type": audio.contentType,
+      ...(audio.contentLength !== undefined ? { "Content-Length": String(audio.contentLength) } : {}),
+      ...(audio.contentRange ? { "Content-Range": audio.contentRange } : {}),
     },
   });
 }

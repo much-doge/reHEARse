@@ -20,6 +20,17 @@ export type DiagnosticPackageDescriptor = {
     teacherTranscript: string;
   };
   privateSourceFiles: readonly string[];
+  /**
+   * LFL-160 option B: when set, the package's listening audio lives in private
+   * object storage and is streamed through the authenticated route. The
+   * bundled `files.listeningAudio` path and its manifest hash stay unchanged so
+   * `integrity.contentHash` and every attempt pinned to it remain valid.
+   */
+  listeningAudioObject?: {
+    storageKey: string;
+    sha256: string;
+    sizeBytes: number;
+  };
   scoreConversionFallback: null | {
     packageCode: string;
     label: string;

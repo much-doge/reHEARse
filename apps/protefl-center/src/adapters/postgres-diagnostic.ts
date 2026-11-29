@@ -372,9 +372,6 @@ function packageDescriptor(code = defaultPackageCode): DiagnosticPackageDescript
 function packageRoot(code = defaultPackageCode) {
   return diagnosticPackagePath(code) ?? join(process.cwd(), "apps/protefl-center/content/__missing__");
 }
-function audioContentType(file: string) {
-  return file.toLowerCase().endsWith(".mp3") ? "audio/mpeg" : "audio/mp4";
-}
 async function packageJson<T>(code: string, name: string): Promise<T> {
   return JSON.parse(await readFile(join(/*turbopackIgnore: true*/ packageRoot(code), name), "utf8")) as T;
 }
@@ -584,34 +581,12 @@ export async function teacherDiagnosticReviewItem(
   return { section, question: reviewItem, item: content.reading.questions[question - 1], passage };
 }
 
-export async function teacherDiagnosticAudio(
-  staffActorId: string,
-  staffRole: "teacher" | "admin",
-  resourceId: string,
-  candidateActorId: string,
-  attemptId: string,
-) {
-  const authorized = await getPool().query(
-    `SELECT d.id,r.code
-     FROM protefl_diagnostic_attempt d
-     JOIN protefl_resource r ON r.id=d.resource_id
-     JOIN protefl_resource_assignment a ON a.id=d.assignment_id
-     WHERE d.id=$1 AND d.resource_id=$2 AND d.actor_id=$3 AND r.kind='diagnostic_package'
-       AND a.revoked_at IS NULL AND ($5='admin' OR a.assigned_by=$4)
-     LIMIT 1`,
-    [attemptId, resourceId, candidateActorId, staffActorId, staffRole],
-  );
-  if (!authorized.rowCount) return null;
-  const descriptor = diagnosticPackage(String(authorized.rows[0].code));
-  if (!descriptor) return null;
-  try {
-    return await readFile(join(/*turbopackIgnore: true*/ packageRoot(descriptor.code), descriptor.files.listeningAudio));
-  } catch {
-    return null;
-  }
-}
-
-export async function teacherDiagnosticAudioContentType(
+/**
+ * LFL-160 option B: authorization only. Byte delivery lives in
+ * `@/adapters/media/diagnostic-audio`, which streams ranged object-storage or
+ * bundled audio without loading the whole asset into memory.
+ */
+export async function teacherDiagnosticAudioCode(
   staffActorId: string,
   staffRole: "teacher" | "admin",
   resourceId: string,
@@ -628,27 +603,15 @@ export async function teacherDiagnosticAudioContentType(
      LIMIT 1`,
     [attemptId, resourceId, candidateActorId, staffActorId, staffRole],
   );
-  const descriptor = diagnosticPackage(String(authorized.rows[0]?.code ?? ""));
-  return descriptor ? audioContentType(descriptor.files.listeningAudio) : null;
+  const code = String(authorized.rows[0]?.code ?? "");
+  return code && diagnosticPackage(code) ? code : null;
 }
 
-export async function diagnosticAudio(actorId: string, id: string) {
+export async function diagnosticAudioCode(actorId: string, id: string) {
   const attempt = await diagnosticAttempt(actorId, id);
   if (!attempt || attempt.current_section !== "listening" || !attempt.listening_started_at) return null;
-  const descriptor = diagnosticPackage(String(attempt.resource_code ?? ""));
-  if (!descriptor) return null;
-  try {
-    return await readFile(join(/*turbopackIgnore: true*/ packageRoot(descriptor.code), descriptor.files.listeningAudio));
-  } catch {
-    return null;
-  }
-}
-
-export async function diagnosticAudioContentType(actorId: string, id: string) {
-  const attempt = await diagnosticAttempt(actorId, id);
-  if (!attempt || attempt.current_section !== "listening" || !attempt.listening_started_at) return null;
-  const descriptor = diagnosticPackage(String(attempt.resource_code ?? ""));
-  return descriptor ? audioContentType(descriptor.files.listeningAudio) : null;
+  const code = String(attempt.resource_code ?? "");
+  return code && diagnosticPackage(code) ? code : null;
 }
 
 export async function latestDiagnosticAttemptState(actorId: string, assignmentId: string) {
