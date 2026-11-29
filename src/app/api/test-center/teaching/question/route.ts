@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { teacherDiagnosticReviewItem, teacherDiagnosticAudioCode } from "@protefl/adapters/postgres-diagnostic";
-import { openDiagnosticAudio } from "@/adapters/media/diagnostic-audio";
+import { diagnosticAudioRedirectUrl, openDiagnosticAudio } from "@/adapters/media/diagnostic-audio";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
 
@@ -58,6 +58,8 @@ export async function GET(request: Request) {
   if (!parsed.success) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
   const code = await teacherDiagnosticAudioCode(user.id, user.role, parsed.data.resourceId, parsed.data.candidateActorId, parsed.data.attemptId);
   if (!code) return Response.json({ error: "not_found" }, { status: 404, headers: headersBase });
+  const redirect = diagnosticAudioRedirectUrl(code);
+  if (redirect) return new Response(null, { status: 302, headers: { ...headers, Location: redirect } });
   let audio;
   try {
     audio = await openDiagnosticAudio(code, request.headers.get("range"));

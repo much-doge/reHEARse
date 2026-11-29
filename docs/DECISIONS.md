@@ -1340,3 +1340,20 @@ rather than a new private bucket. Consequences, recorded deliberately:
 `TEST_CENTER_AUDIO_*` carries this storage separately from the activity media
 configuration so a later change of bucket, key or prefix does not touch
 activities.
+
+### D071 addendum — option A delivery, because the hosted uplink is the bottleneck (LFL-160)
+
+Measured cause of the reported playback lag: the host sits on a residential
+connection and 17 concurrent candidates saturated it while audio bytes crossed
+it. Server memory and disk reads were a second, smaller contributor. Therefore
+the authenticated route now answers `302` to the object's public media URL after
+successful authorization, so the browser fetches ranges from the storage/CDN
+path (measured `cf-cache-status: HIT`, `max-age=14400`, 206 range support) and
+no audio crosses the host uplink. Option B's streaming proxy stays implemented
+as the fallback for a future private bucket (`TEST_CENTER_AUDIO_*`), where a
+direct public URL must not be handed out.
+
+The security trade-off is unchanged from D071 and remains recorded: the bucket is
+public-read, keys are unguessable, and authorization governs discoverability,
+not the object itself. Splitting each package into per-question clips remains the
+next step for both transfer volume and seek granularity.

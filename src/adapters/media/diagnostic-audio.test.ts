@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { diagnosticPackage, diagnosticPackagePath } from "@protefl/application/diagnostic-package";
 import { describe, expect, it, vi } from "vitest";
 
-import { openDiagnosticAudio, openDiagnosticAudioForDescriptor, resolveAudioRange } from "./diagnostic-audio";
+import { diagnosticAudioRedirectUrl, openDiagnosticAudio, openDiagnosticAudioForDescriptor, resolveAudioRange } from "./diagnostic-audio";
 
 const bundledCode = "ets-toefl-pbt-2005-05-listening";
 const testEnv: NodeJS.ProcessEnv = { NODE_ENV: "test" };
@@ -133,5 +133,35 @@ describe("openDiagnosticAudio — private object storage", () => {
       throw new Error("NoSuchKey");
     });
     await expect(openDiagnosticAudioForDescriptor(external, "bytes=0-15", testEnv, { readObject } as never)).rejects.toThrow("NoSuchKey");
+  });
+});
+
+describe("diagnosticAudioRedirectUrl — option A", () => {
+  const publicEnv: NodeJS.ProcessEnv = {
+    NODE_ENV: "production",
+    OBJECT_STORAGE_REGION: "us-west-000",
+    OBJECT_STORAGE_ENDPOINT: "https://s3.us-west-000.backblazeb2.com",
+    OBJECT_STORAGE_BUCKET: "najala-dumpster",
+    OBJECT_STORAGE_ACCESS_KEY_ID: "test",
+    OBJECT_STORAGE_SECRET_ACCESS_KEY: "test",
+    OBJECT_STORAGE_PREFIX: "rehearse/media",
+    MEDIA_DELIVERY_MODE: "public",
+    PUBLIC_MEDIA_BASE_URL: "https://archive.najala.org/file/najala-dumpster/rehearse/media",
+  };
+
+  it("hands the browser a CDN URL for the pinned object so bytes skip this host", () => {
+    const url = diagnosticAudioRedirectUrl(bundledCode, publicEnv);
+    const object = diagnosticPackage(bundledCode)!.listeningAudioObject!;
+    expect(url).toBe(
+      `https://archive.najala.org/file/najala-dumpster/rehearse/media/${object.storageKey.replace("rehearse/media/", "")}`,
+    );
+  });
+
+  it("returns null for private delivery so the authenticated proxy is used instead", () => {
+    expect(diagnosticAudioRedirectUrl(bundledCode, { ...publicEnv, MEDIA_DELIVERY_MODE: "private" })).toBeNull();
+  });
+
+  it("returns null for an unregistered package or a package without an object", () => {
+    expect(diagnosticAudioRedirectUrl("not-a-package", publicEnv)).toBeNull();
   });
 });

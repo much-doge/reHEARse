@@ -5,8 +5,8 @@ import { Readable } from "node:stream";
 
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "@protefl/application/diagnostic-package";
 
-import { readProtectedAudioConfig } from "./s3-config";
-import { S3CompatibleMediaStore } from "./s3-media-store";
+import { readProtectedAudioConfig, readS3MediaConfig, type S3MediaConfig } from "./s3-config";
+import { S3CompatibleMediaStore, createPublicMediaUrl } from "./s3-media-store";
 
 /**
  * LFL-160 option B — diagnostic listening audio delivery.
@@ -33,6 +33,37 @@ const RANGE_PATTERN = /^bytes=(\d+)-(\d*)$/;
 
 export function diagnosticAudioContentType(file: string) {
   return file.toLowerCase().endsWith(".mp3") ? "audio/mpeg" : "audio/mp4";
+}
+
+/**
+ * Option A (D071): when the package audio already lives in the public media
+ * bucket, the authenticated route can hand the browser a direct URL instead of
+ * relaying bytes. This is what keeps a class off the host's uplink: the media
+ * is served by the storage/CDN path, not by the app.
+ *
+ * The route still performs every access check first; the URL only decides where
+ * the bytes come from afterwards. Returns null when the object is not in the
+ * public media bucket, so the caller falls back to the streaming proxy.
+ */
+export function diagnosticAudioRedirectUrl(
+  code: string,
+  environment: NodeJS.ProcessEnv = process.env,
+): string | null {
+  const descriptor = diagnosticPackage(code);
+  const object = descriptor?.listeningAudioObject;
+  if (!descriptor || !object) return null;
+  let config: S3MediaConfig;
+  try {
+    config = readS3MediaConfig(environment);
+  } catch {
+    return null;
+  }
+  if (config.deliveryMode !== "public") return null;
+  try {
+    return createPublicMediaUrl(config, object.storageKey);
+  } catch {
+    return null;
+  }
 }
 
 /** Parse an HTTP Range header against a known length. `null` means "serve all". */

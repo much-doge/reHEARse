@@ -1,12 +1,22 @@
 # LFL-160 — Test Center diagnostic audio storage and delivery
 
-Status: option B implemented, not deployed. The owner selected B (authenticated
+Status: option A delivery with option B fallback implemented, not deployed. The owner selected B (authenticated
 route proxies private object-storage byte ranges) on 2026-11-29. Implementation
 lives in `src/adapters/media/diagnostic-audio.ts` and both audio routes; see the
 ledger row LFL-160 for verification. No package descriptor has been switched to
 object storage yet, because no private production bucket or key exists.
 
-## Implementation status (option B)
+## Implementation status (option A + B)
+
+Owner finding: the host is on a residential connection and 17 concurrent
+candidates saturated it while audio crossed the host uplink. So the authenticated
+route answers `302` to the object's public media URL once authorization passes
+(option A), and the streaming proxy (option B) stays as the fallback used when
+the configured bucket is private. Measured on the public path:
+`cf-cache-status: HIT`, `max-age=14400`, 206 ranges, 64 KB TTFB 0.1-0.24 s warm,
+no bytes through the host.
+
+### Option B implementation detail
 
 - `DiagnosticPackageDescriptor.listeningAudioObject` names the private object,
   its SHA-256 and length. The bundled `files.listeningAudio` path and manifest

@@ -1,5 +1,5 @@
 import { diagnosticAudioCode } from "@protefl/adapters/postgres-diagnostic";
-import { openDiagnosticAudio } from "@/adapters/media/diagnostic-audio";
+import { diagnosticAudioRedirectUrl, openDiagnosticAudio } from "@/adapters/media/diagnostic-audio";
 import { currentUser } from "@/lib/session";
 import { z } from "zod";
 
@@ -21,6 +21,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ atte
   if (!z.uuid().safeParse(attemptId).success) return Response.json({ error: "not_found" }, { status: 404, headers });
   const code = await diagnosticAudioCode(user.id, attemptId);
   if (!code) return Response.json({ error: "not_found" }, { status: 404, headers });
+  // Option A (D071): authorize first, then let the browser fetch the bytes
+  // from the media/CDN path so the class does not cross this host's uplink.
+  const redirect = diagnosticAudioRedirectUrl(code);
+  if (redirect) return new Response(null, { status: 302, headers: { ...headers, Location: redirect } });
   let audio;
   try {
     audio = await openDiagnosticAudio(code, request.headers.get("range"));
