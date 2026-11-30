@@ -39,7 +39,7 @@ export async function assignedResources(actorId: string): Promise<TestCenterReso
        a.assigned_at,a.starts_at,a.ends_at,a.listening_mode,a.delivery_scope,
             (EXISTS(SELECT 1 FROM protefl_attempt t WHERE t.actor_id=a.actor_id AND t.form_id=r.listening_form_id AND t.status<>'invalidated') OR EXISTS(SELECT 1 FROM protefl_diagnostic_attempt d WHERE d.assignment_id=a.id AND d.archived_at IS NULL)) AS has_attempt
      FROM protefl_resource_assignment a
-     JOIN protefl_resource r ON r.id=a.resource_id
+     JOIN protefl_resource_delivery r ON r.id=a.resource_id
      WHERE a.actor_id=$1 AND a.revoked_at IS NULL
        AND (a.ends_at IS NULL OR a.ends_at>now())
        AND (r.status='published' OR (r.status='hidden' AND (EXISTS(SELECT 1 FROM protefl_attempt t WHERE t.actor_id=a.actor_id AND t.form_id=r.listening_form_id AND t.status<>'invalidated') OR EXISTS(SELECT 1 FROM protefl_diagnostic_attempt d WHERE d.assignment_id=a.id AND d.archived_at IS NULL))))
@@ -88,7 +88,9 @@ export async function claimResource(actorId: string, rawCode: string): Promise<v
     const invite = (await client.query(
       `SELECT i.*,r.status,(i.expires_at>now()) AS not_expired FROM protefl_resource_invite i
        JOIN protefl_resource r ON r.id=i.resource_id
-       WHERE i.code_hash=$1 FOR UPDATE OF i`, [codeHash],
+       WHERE i.code_hash=$1 AND NOT EXISTS (
+         SELECT 1 FROM protefl_diagnostic_publication p WHERE p.resource_id=i.resource_id AND i.created_at<p.recovered_at
+       ) FOR UPDATE OF i`, [codeHash],
     )).rows[0];
     if (!invite || invite.status !== "published" || invite.revoked_at || !invite.not_expired)
       throw new Error("invite_unavailable");
@@ -288,11 +290,12 @@ export async function getManagedQuestionAnalytics(
 
 export async function listManagedResources(staffActorId: string, staffRole: "teacher" | "admin") {
   const result = await getPool().query(
-    `SELECT r.id,r.code,r.version,r.kind,r.title,r.status,r.tags,r.created_at,
+    `SELECT r.id,r.code,COALESCE(p.current_version,r.version) AS version,r.kind,r.title,r.status,r.tags,r.created_at,
        (SELECT count(*)::int FROM protefl_resource_assignment a
         WHERE a.resource_id=r.id AND a.revoked_at IS NULL
           AND ($2='admin' OR a.assigned_by=$1)) AS assigned_count
      FROM protefl_resource r
+     LEFT JOIN protefl_diagnostic_publication p ON p.resource_id=r.id
      WHERE $2='admin'
         OR (r.status='published' AND r.kind='diagnostic_package')
         OR r.created_by=$1
@@ -582,6 +585,7 @@ export async function setResourceStatus(resourceId: string, status: string, acto
     const result = await client.query(
       `UPDATE protefl_resource SET status=$2,published_at=CASE WHEN $2='published' THEN COALESCE(published_at,now()) ELSE published_at END,updated_at=now()
        WHERE id=$1 AND status IN ('draft','published','hidden')
+         AND NOT EXISTS (SELECT 1 FROM protefl_diagnostic_legacy_resource legacy WHERE legacy.legacy_resource_id=protefl_resource.id)
          AND ($4='admin' OR (status='published' AND kind='diagnostic_package') OR created_by=$3
            OR EXISTS (SELECT 1 FROM protefl_resource_assignment a WHERE a.resource_id=protefl_resource.id AND a.assigned_by=$3)
            OR EXISTS (SELECT 1 FROM protefl_resource_invite i WHERE i.resource_id=protefl_resource.id AND i.created_by=$3))

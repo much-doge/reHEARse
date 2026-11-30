@@ -1357,3 +1357,25 @@ The security trade-off is unchanged from D071 and remains recorded: the bucket i
 public-read, keys are unguessable, and authorization governs discoverability,
 not the object itself. Splitting each package into per-question clips remains the
 next step for both transfer volume and seek granularity.
+
+## D072 — Append Test Center revisions without changing learner access
+
+Accepted 2026-11-30. A correction is an append-only, immutable revision of the
+same package, not a new learner-facing catalog resource. Preserve the original
+upload, historical revision bytes, stable package identity and links, existing
+assignments and access rules. Publish the new revision by atomically advancing
+the existing package's current published revision. Do not duplicate the
+resource, hide the original to force a cutover, or require reassignment.
+
+Eligible learners see one package and start new attempts on the latest
+published revision. Attempts already in progress or completed keep their pinned
+content, scoring, and review behavior; a revision is not a reset, extra
+attempt, or permission grant. Rollback changes the current revision pointer,
+not historical attempts or entitlement records.
+
+Release verification must prove that an existing assigned learner still has
+access via the same entry, a permitted new attempt uses the latest revision,
+historical attempts still resolve their pinned revision, and the catalog shows
+no duplicate. This supersedes the new-assignment requirement for corrections
+in D052 and the duplicate-and-hide revision pattern used for Package 2. This
+decision does not itself migrate or alter production data.

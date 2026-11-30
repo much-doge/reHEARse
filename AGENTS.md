@@ -99,6 +99,12 @@ the use case.
 - Separate public DTOs from persistence rows and provider payloads.
 - Version every external, stored, prompt, and AI-output contract.
 - Use append-only evidence and additive migrations by default.
+- Test Center package corrections must append an immutable revision under the
+  existing learner-facing package identity (D072). Never publish a duplicate
+  package or hide the original resource as a revision mechanism. Existing
+  eligible learners keep access through the same package and assignments;
+  new attempts use the latest published revision, while started and completed
+  attempts keep their pinned content and results. Verify both paths before release.
 - Deny access by default and check ownership/role at server boundaries.
 - External AI is optional: provider failure must preserve the attempt and expose
   an honest retry state.

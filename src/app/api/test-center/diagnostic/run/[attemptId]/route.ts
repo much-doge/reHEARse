@@ -37,7 +37,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ att
     const parsed = schema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
     await applyDiagnosticAction(user.id, attemptId, parsed.data);
-    const state = await diagnosticAttemptState(user.id, attemptId);
+    const state = await diagnosticAttemptState(user.id, attemptId, false);
     return state ? Response.json({ state }, { headers }) : Response.json({ error: "not_found" }, { status: 404, headers });
   } catch (error) {
     const code = error instanceof Error ? error.message : "";

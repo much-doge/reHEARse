@@ -18,7 +18,7 @@ export default async function DiagnosticTestPage({ params, searchParams }: { par
   const assignment = await diagnosticAssignment(user.id, assignmentId && /^[0-9a-f-]{36}$/i.test(assignmentId) ? assignmentId : undefined, packageCode);
   if (!assignment) notFound();
   const [instructions, timing, workspace, history] = await Promise.all([
-    diagnosticInstructions(packageCode), diagnosticListeningTiming(packageCode), diagnosticWorkspace(user.id, assignment.id), diagnosticAssignmentHistory(user.id, assignment.id),
+    diagnosticInstructions(assignment.revisionCode), diagnosticListeningTiming(assignment.revisionCode), diagnosticWorkspace(user.id, assignment.id), diagnosticAssignmentHistory(user.id, assignment.id),
   ]);
   const initial = workspace.length === 1
     ? await latestDiagnosticAttemptState(user.id, assignment.id)

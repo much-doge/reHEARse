@@ -102,8 +102,8 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     const parent = "44444444-4444-4444-8444-444444444444";
     clientQuery.mockImplementation(async (sql: string) => {
       if (sql === "BEGIN" || sql === "COMMIT") return { rowCount: 0, rows: [] };
-      if (sql.includes("SELECT d.*,r.code AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
-        id: parent, package_version: 1, resource_version: 1, content_hash: "content", answer_key_hash: "answers",
+      if (sql.includes("AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
+        id: parent, package_version: 1, resource_code: "ets-volume3-practice-test-a", content_hash: "content", answer_key_hash: "answers",
         score_table_hash: "scores", timing_map_hash: "timing", assigned_listening_mode: "autoplay",
         assigned_show_question_text: true, scope: "full", delivery_scope: "full",
       }] };
@@ -117,7 +117,7 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     const result = await restartCandidateDiagnosticSection(resource, assignment, actor, parent, "structure", staff, "teacher");
 
     expect(result).toMatchObject({ attemptNumber: 4, sectionRetakeNumber: 2, section: "structure" });
-    const authorization = clientQuery.mock.calls.find(([sql]) => String(sql).includes("SELECT d.*,r.code AS resource_code,r.status AS resource_status"));
+    const authorization = clientQuery.mock.calls.find(([sql]) => String(sql).includes("AS resource_code,r.status AS resource_status"));
     expect(authorization?.[0]).toContain("a.assigned_by=$5");
     expect(authorization?.[0]).toContain("d.parent_attempt_id IS NULL");
     const insert = clientQuery.mock.calls.find(([sql]) => String(sql).includes("INSERT INTO protefl_diagnostic_attempt"));
@@ -131,8 +131,8 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     const parent = "44444444-4444-4444-8444-444444444444";
     clientQuery.mockImplementation(async (sql: string) => {
       if (sql === "BEGIN" || sql === "COMMIT") return { rowCount: 0, rows: [] };
-      if (sql.includes("SELECT d.*,r.code AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
-        id: parent, package_version: 1, resource_version: 1, content_hash: "content", answer_key_hash: "answers",
+      if (sql.includes("AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
+        id: parent, package_version: 1, resource_code: "ets-volume3-practice-test-a", content_hash: "content", answer_key_hash: "answers",
         score_table_hash: "scores", timing_map_hash: "timing", assigned_listening_mode: "autoplay",
         assigned_show_question_text: true, scope: "full", delivery_scope: "full",
       }] };
@@ -152,8 +152,8 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     const parent = "44444444-4444-4444-8444-444444444444";
     clientQuery.mockImplementation(async (sql: string) => {
       if (sql === "BEGIN" || sql === "COMMIT") return { rowCount: 0, rows: [] };
-      if (sql.includes("SELECT d.*,r.code AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
-        id: parent, package_version: 1, resource_version: 1, content_hash: "content", answer_key_hash: "answers",
+      if (sql.includes("AS resource_code,r.status AS resource_status")) return { rowCount: 1, rows: [{
+        id: parent, package_version: 1, resource_code: "ets-volume3-practice-test-a", content_hash: "content", answer_key_hash: "answers",
         score_table_hash: "scores", timing_map_hash: "timing", assigned_listening_mode: "question_click",
         assigned_show_question_text: true, scope: "reading", delivery_scope: "reading",
       }] };

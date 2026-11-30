@@ -8,7 +8,7 @@ const { clientQuery, connect, poolQuery } = vi.hoisted(() => ({
 
 vi.mock("@/adapters/db/client", () => ({ getPool: () => ({ connect, query: poolQuery }) }));
 
-import { diagnosticWorkspace, isStandaloneSectionAttempt, startSectionRetake, teacherDiagnosticReviewItem } from "./postgres-diagnostic";
+import { diagnosticWorkspace, isStandaloneSectionAttempt, startOrResumeDiagnostic, startSectionRetake, teacherDiagnosticReviewItem } from "./postgres-diagnostic";
 
 const actor = "11111111-1111-4111-8111-111111111111";
 const assignment = "22222222-2222-4222-8222-222222222222";
@@ -21,6 +21,23 @@ describe("diagnostic section retake assignment boundaries", () => {
     vi.clearAllMocks();
     connect.mockResolvedValue({ query: clientQuery, release: vi.fn() });
     poolQuery.mockReset();
+  });
+
+  it("pins an eligible new start to the published revision rather than the assignment URL", async () => {
+    clientQuery.mockImplementation(async (sql: string) => {
+      if (sql.includes("a.show_listening_question_text,a.delivery_scope")) return { rows: [{
+        id: resource, assignment_id: assignment, status: "published", version: 3,
+        revision_code: "toefl-exercise-package-2-v3", delivery_scope: "full",
+        listening_mode: "question_click", show_listening_question_text: true,
+      }] };
+      if (sql.includes("max(attempt_number)")) return { rows: [{ number: 0 }] };
+      if (sql.includes("INSERT INTO protefl_diagnostic_attempt")) return { rows: [{ id: retake }] };
+      return { rows: [], rowCount: 0 };
+    });
+    await expect(startOrResumeDiagnostic(actor, assignment, "toefl-exercise-package-2-reviewed"))
+      .resolves.toEqual({ attemptId: retake, resumed: false });
+    const insert = clientQuery.mock.calls.find(([sql]) => String(sql).includes("INSERT INTO protefl_diagnostic_attempt"));
+    expect(insert?.[1].slice(0, 6)).toEqual([resource, assignment, actor, 1, true, 3]);
   });
 
   it("classifies a section-only root separately from a child reset", () => {
@@ -41,7 +58,7 @@ describe("diagnostic section retake assignment boundaries", () => {
       if (sql.includes("SELECT d.*,r.status AS resource_status")) {
         return { rowCount: 1, rows: [{
           id: source, resource_id: "55555555-5555-4555-8555-555555555555", assignment_id: assignment,
-          actor_id: actor, package_version: 1, resource_version: 1, resource_status: "published",
+          actor_id: actor, package_version: 1, resource_version: 1, revision_code: "ets-volume3-practice-test-a", resource_status: "published",
           assigned_listening_mode: "question_click", assigned_show_question_text: true,
           delivery_scope: "full", content_hash: "content", answer_key_hash: "answers",
           score_table_hash: "scores", timing_map_hash: "timing",
@@ -75,7 +92,7 @@ describe("diagnostic section retake assignment boundaries", () => {
       if (sql.includes("SELECT d.*,r.status AS resource_status")) return { rowCount: 1, rows: [{
         id: source, resource_id: "55555555-5555-4555-8555-555555555555", assignment_id: assignment,
         actor_id: actor, scope: "full", delivery_scope: "listening", parent_attempt_id: null,
-        package_version: 1, resource_version: 1, resource_status: "published", assignment_delivery_scope: "listening",
+        package_version: 1, resource_version: 1, revision_code: "ets-toefl-pbt-2005-05-listening", resource_status: "published", assignment_delivery_scope: "listening",
         assigned_listening_mode: "autoplay", assigned_show_question_text: true,
       }] };
       if (sql.includes("SELECT result_data FROM protefl_diagnostic_result")) return { rowCount: 1, rows: [{ result_data: {

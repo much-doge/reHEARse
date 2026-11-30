@@ -32,6 +32,7 @@ type DiagnosticState = {
   listeningStartedAt: string | null; structureStartedAt: string | null; structureDeadlineAt: string | null;
   readingStartedAt: string | null; readingDeadlineAt: string | null; serverTime: string;
   answers: Record<string, string>; heardListeningQuestions: number[]; lastListeningPositionMs: number;
+  delivery?: { instructions: Directions; timing: Timing };
   selectedQuestions?: number[] | null; showListeningQuestionText?: boolean;
   teacherIssuedRestart?: boolean; listeningRecoveryPolicy?: string; playbackPauseEnabled?: boolean; playback?: PlaybackSession | null;
   pendingSectionResets?: Array<{ id: string; attemptNumber: number; section: Section; sectionRetakeNumber: number; currentSection: Section; createdAt: string }>;
@@ -96,10 +97,11 @@ async function parsePayload<T>(response: Response): Promise<T & { error?: string
   return response.json() as Promise<T & { error?: string }>;
 }
 
-export function DiagnosticTest({ assignment, instructions, timing, initial, activeAttempts, history }: Props) {
+export function DiagnosticTest({ assignment, instructions: currentInstructions, timing: currentTiming, initial, activeAttempts, history }: Props) {
   const router = useRouter();
   const initialState = initial as DiagnosticState | null;
   const [state, setState] = useState<DiagnosticState | null>(initialState);
+  const { instructions, timing } = state?.delivery ?? { instructions: currentInstructions, timing: currentTiming };
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [saveStatus, setSaveStatus] = useState("Saved");
@@ -132,7 +134,7 @@ export function DiagnosticTest({ assignment, instructions, timing, initial, acti
   const focusedAutoplay = state?.scope === "listening" && state.listeningMode === "autoplay" && !!state.selectedQuestions?.length;
 
   const acceptState = useCallback((next: DiagnosticState) => {
-    setState(next);
+    setState(previous => previous?.id === next.id && !next.delivery ? { ...next, delivery: previous.delivery } : next);
     setServerTime(next.serverTime);
     clockAnchor.current = { server: new Date(next.serverTime).getTime(), monotonic: performance.now() };
     heardRef.current = new Set(next.heardListeningQuestions ?? []);

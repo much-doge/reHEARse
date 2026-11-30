@@ -412,8 +412,8 @@ export function isStandaloneSectionAttempt(attempt: Pick<{ scope: string; delive
 }
 
 async function calculateSectionResult(client: PoolClient, attemptId: string, section: Section) {
-  const attempt = (await client.query("SELECT selected_questions,r.code FROM protefl_diagnostic_attempt d JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1", [attemptId])).rows[0];
-  const descriptor = packageDescriptor(String(attempt?.code ?? defaultPackageCode));
+  const attempt = (await client.query("SELECT selected_questions,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code FROM protefl_diagnostic_attempt d WHERE d.id=$1", [attemptId])).rows[0];
+  const descriptor = packageDescriptor(String(attempt?.code ?? ""));
   const [keyFile, scoreTables, rows] = await Promise.all([
     packageJson<{ sections: Keys }>(descriptor.code, descriptor.files.answerKey),
     packageScoreTables(descriptor),
@@ -446,11 +446,11 @@ async function calculateSectionResult(client: PoolClient, attemptId: string, sec
 
 export async function diagnosticAssignment(actorId: string, assignmentId: string | undefined, requestedPackageCode: string) {
   packageDescriptor(requestedPackageCode);
-  const assignmentFilter = assignmentId ? "a.id=$1 AND a.actor_id=$2 AND r.code=$3" : "a.actor_id=$1 AND r.code=$2";
+  const assignmentFilter = assignmentId ? "a.id=$1 AND a.actor_id=$2 AND $3 IN (r.code,r.identity_code)" : "a.actor_id=$1 AND $2 IN (r.code,r.identity_code)";
   const values = assignmentId ? [assignmentId, actorId, requestedPackageCode] : [actorId, requestedPackageCode];
   const result = await getPool().query(
-    `SELECT r.id,a.id AS assignment_id,r.code,r.version,r.title,r.status,COALESCE(a.assignment_title,r.title) AS assignment_title,a.listening_mode,a.delivery_scope,EXISTS(SELECT 1 FROM protefl_diagnostic_attempt d WHERE d.assignment_id=a.id AND d.archived_at IS NULL) AS has_attempt
-     FROM protefl_resource_assignment a JOIN protefl_resource r ON r.id=a.resource_id
+    `SELECT r.id,a.id AS assignment_id,r.code,r.revision_code,r.version,r.title,r.status,COALESCE(a.assignment_title,r.title) AS assignment_title,a.listening_mode,a.delivery_scope,EXISTS(SELECT 1 FROM protefl_diagnostic_attempt d WHERE d.assignment_id=a.id AND d.archived_at IS NULL) AS has_attempt
+     FROM protefl_resource_assignment a JOIN protefl_resource_delivery r ON r.id=a.resource_id
      WHERE ${assignmentFilter} AND r.kind='diagnostic_package' AND a.revoked_at IS NULL
        AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
        AND (r.status='published' OR EXISTS(SELECT 1 FROM protefl_diagnostic_attempt d WHERE d.assignment_id=a.id AND d.archived_at IS NULL))
@@ -458,7 +458,7 @@ export async function diagnosticAssignment(actorId: string, assignmentId: string
     values,
   );
   const row = result.rows[0];
-  return row ? { id: String(row.assignment_id), resourceId: String(row.id), code: row.code as string, version: Number(row.version), title: row.title as string, assignmentTitle: row.assignment_title as string, status: row.status as string, listeningMode: row.listening_mode as "autoplay" | "question_click", deliveryScope: row.delivery_scope as "full" | Section, hasAttempt: row.has_attempt === true } : null;
+  return row ? { id: String(row.assignment_id), resourceId: String(row.id), code: row.code as string, revisionCode: row.revision_code as string, version: Number(row.version), title: row.title as string, assignmentTitle: row.assignment_title as string, status: row.status as string, listeningMode: row.listening_mode as "autoplay" | "question_click", deliveryScope: row.delivery_scope as "full" | Section, hasAttempt: row.has_attempt === true } : null;
 }
 
 export async function diagnosticInstructions(requestedPackageCode: string) {
@@ -480,9 +480,10 @@ export async function protectedDiagnosticItem(actorId: string, attemptId: string
   const section = sectionValue as Section;
   const question = Number(questionValue);
   const attempt = await diagnosticAttempt(actorId, attemptId);
-  const code = String(attempt?.resource_code ?? defaultPackageCode);
+  if (!attempt) return null;
+  const code = String(attempt.resource_code);
   const descriptor = packageDescriptor(code);
-  if (!attempt || !validQuestion(section, question, code) || (attempt.status !== "completed" && attempt.current_section !== section)) return null;
+  if (!validQuestion(section, question, code) || (attempt.status !== "completed" && attempt.current_section !== section)) return null;
   if (Array.isArray(attempt.selected_questions) && !attempt.selected_questions.map(Number).includes(question)) return null;
   const content = await packageJson<ItemPackage>(code, descriptor.files.questions);
   if (section === "listening") {
@@ -507,7 +508,7 @@ export async function teacherDiagnosticReviewItem(
   const section = sectionValue as Section;
   const question = Number(questionValue);
   const result = await getPool().query(
-    `SELECT d.id,d.package_version,d.status,d.archived_at,d.selected_questions,r.code,dr.result_data
+    `SELECT d.id,d.package_version,d.status,d.archived_at,d.selected_questions,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code,dr.result_data
      FROM protefl_diagnostic_attempt d
      JOIN protefl_resource r ON r.id=d.resource_id
      JOIN protefl_resource_assignment a ON a.id=d.assignment_id
@@ -594,7 +595,7 @@ export async function teacherDiagnosticAudioCode(
   attemptId: string,
 ) {
   const authorized = await getPool().query(
-    `SELECT r.code
+    `SELECT protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code
      FROM protefl_diagnostic_attempt d
      JOIN protefl_resource r ON r.id=d.resource_id
      JOIN protefl_resource_assignment a ON a.id=d.assignment_id
@@ -683,10 +684,11 @@ export async function diagnosticAssignmentHistory(actorId: string, assignmentId:
 
 export async function diagnosticAttempt(actorId: string, id: string) {
   const result = await getPool().query(
-    "SELECT d.*,r.code AS resource_code,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) LIMIT 1",
+    "SELECT d.*,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS resource_code,r.revision_identity_id,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource_delivery r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) LIMIT 1",
     [id, actorId],
   );
-  return result.rows[0] ?? null;
+  const attempt = result.rows[0];
+  return attempt && diagnosticPackage(String(attempt.resource_code ?? "")) ? attempt : null;
 }
 
 export async function startOrResumeDiagnostic(actorId: string, assignmentId: string, requestedPackageCode: string, retake = false) {
@@ -696,7 +698,7 @@ export async function startOrResumeDiagnostic(actorId: string, assignmentId: str
   try {
     await client.query("BEGIN");
     const access = (await client.query(
-      "SELECT a.id AS assignment_id,r.id,r.status,r.version,a.listening_mode,a.show_listening_question_text,a.delivery_scope FROM protefl_resource_assignment a JOIN protefl_resource r ON r.id=a.resource_id WHERE a.id=$1 AND a.actor_id=$2 AND r.code=$3 AND r.kind='diagnostic_package' AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF a,r",
+      "SELECT a.id AS assignment_id,r.id,r.status,r.version,r.revision_code,a.listening_mode,a.show_listening_question_text,a.delivery_scope FROM protefl_resource_assignment a JOIN protefl_resource_delivery r ON r.id=a.resource_id WHERE a.id=$1 AND a.actor_id=$2 AND $3 IN (r.code,r.identity_code) AND r.kind='diagnostic_package' AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF a",
       [assignmentId, actorId, requestedPackageCode],
     )).rows[0];
     if (!access) throw new Error("resource_unavailable");
@@ -717,7 +719,7 @@ export async function startOrResumeDiagnostic(actorId: string, assignmentId: str
     const sequence = (await client.query("SELECT coalesce(max(attempt_number),0)::int AS number FROM protefl_diagnostic_attempt WHERE assignment_id=$1 AND actor_id=$2", [access.assignment_id, actorId])).rows[0];
     const number = Number(sequence.number) + 1;
     const primary = !(await client.query("SELECT 1 FROM protefl_diagnostic_attempt WHERE assignment_id=$1 AND actor_id=$2 AND is_primary=true AND archived_at IS NULL LIMIT 1", [access.assignment_id, actorId])).rowCount;
-    const hashes = await pinnedPackageHashes(requestedPackageCode);
+    const hashes = await pinnedPackageHashes(String(access.revision_code));
     if (hashes.version !== Number(access.version)) throw new Error("resource_unavailable");
     const inserted = (await client.query(
       "INSERT INTO protefl_diagnostic_attempt(resource_id,assignment_id,actor_id,attempt_number,is_primary,package_version,content_hash,answer_key_hash,score_table_hash,timing_map_hash,listening_mode,show_listening_question_text,delivery_scope,current_section) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id",
@@ -739,7 +741,7 @@ export async function startSectionRetake(actorId: string, assignmentId: string, 
   try {
     await client.query("BEGIN");
     const source = (await client.query(
-      "SELECT d.id,d.assignment_id,d.scope,d.delivery_scope,d.parent_attempt_id,d.status,r.code FROM protefl_diagnostic_attempt d JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.assignment_id=$2 AND d.actor_id=$3 AND d.archived_at IS NULL",
+      "SELECT d.id,d.assignment_id,d.scope,d.delivery_scope,d.parent_attempt_id,d.status FROM protefl_diagnostic_attempt d WHERE d.id=$1 AND d.assignment_id=$2 AND d.actor_id=$3 AND d.archived_at IS NULL",
       [sourceAttemptId, assignmentId, actorId],
     )).rows[0];
     if (!source || source.status !== "completed" || (source.scope !== "full" && source.scope !== section)) throw new Error("attempt_unavailable");
@@ -748,7 +750,7 @@ export async function startSectionRetake(actorId: string, assignmentId: string, 
     const parentAttemptId = source.scope === "full" || standaloneSectionRoot ? source.id : source.parent_attempt_id;
     if (!parentAttemptId) throw new Error("attempt_unavailable");
     const parent = (await client.query(
-      "SELECT d.*,r.status AS resource_status,r.version AS resource_version,a.listening_mode AS assigned_listening_mode,a.delivery_scope AS assignment_delivery_scope FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.status='completed' AND d.archived_at IS NULL AND ((d.scope='full' AND d.delivery_scope='full' AND a.delivery_scope='full') OR (d.scope='full' AND d.delivery_scope=$3 AND d.parent_attempt_id IS NULL AND a.delivery_scope=$3) OR (d.scope=$3 AND d.delivery_scope=$3 AND d.parent_attempt_id IS NULL AND a.delivery_scope=$3)) AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d,a,r",
+      "SELECT d.*,r.status AS resource_status,r.version AS resource_version,r.revision_code,a.listening_mode AS assigned_listening_mode,a.delivery_scope AS assignment_delivery_scope FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource_delivery r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.status='completed' AND d.archived_at IS NULL AND ((d.scope='full' AND d.delivery_scope='full' AND a.delivery_scope='full') OR (d.scope='full' AND d.delivery_scope=$3 AND d.parent_attempt_id IS NULL AND a.delivery_scope=$3) OR (d.scope=$3 AND d.delivery_scope=$3 AND d.parent_attempt_id IS NULL AND a.delivery_scope=$3)) AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d,a",
       [parentAttemptId, actorId, section],
     )).rows[0];
     if (!parent || parent.resource_status !== "published") throw new Error("attempt_unavailable");
@@ -765,11 +767,12 @@ export async function startSectionRetake(actorId: string, assignmentId: string, 
     }
     const sequence = (await client.query("SELECT coalesce(max(attempt_number),0)::int AS number FROM protefl_diagnostic_attempt WHERE assignment_id=$1 AND actor_id=$2", [parent.assignment_id, actorId])).rows[0];
     const retake = (await client.query("SELECT coalesce(max(section_retake_number),0)::int AS number FROM protefl_diagnostic_attempt WHERE parent_attempt_id=$1 AND scope=$2", [parentAttemptId, section])).rows[0];
-    const hashes = await pinnedPackageHashes(String(source.code ?? defaultPackageCode));
-    if (hashes.version !== Number(parent.resource_version)) throw new Error("attempt_unavailable");
+    const revisionCode = String(parent.revision_code);
+    const hashes = await pinnedPackageHashes(revisionCode);
+    if (hashes.version !== Number(parent.resource_version) || selectedQuestions.some((question: number) => !validQuestion(section, question, revisionCode))) throw new Error("attempt_unavailable");
     const inserted = (await client.query(
       "INSERT INTO protefl_diagnostic_attempt(resource_id,assignment_id,actor_id,attempt_number,is_primary,package_version,content_hash,answer_key_hash,score_table_hash,timing_map_hash,listening_mode,scope,parent_attempt_id,section_retake_number,current_section,show_listening_question_text,selected_questions,delivery_scope) VALUES($1,$2,$3,$4,false,$5,$6,$7,$8,$9,$10,$11,$12,$13,$11,$14,$15,$16) RETURNING id",
-      [parent.resource_id, parent.assignment_id, actorId, Number(sequence.number) + 1, parent.package_version, hashes.contentHash, hashes.answerKeyHash, hashes.scoreTableHash, hashes.timingMapHash, parent.assigned_listening_mode, section, parentAttemptId, Number(retake.number) + 1, parent.show_listening_question_text, JSON.stringify(selectedQuestions), parent.delivery_scope],
+      [parent.resource_id, parent.assignment_id, actorId, Number(sequence.number) + 1, hashes.version, hashes.contentHash, hashes.answerKeyHash, hashes.scoreTableHash, hashes.timingMapHash, parent.assigned_listening_mode, section, parentAttemptId, Number(retake.number) + 1, parent.show_listening_question_text, JSON.stringify(selectedQuestions), parent.delivery_scope],
     )).rows[0];
     await client.query("COMMIT");
     return { attemptId: String(inserted.id), resumed: false };
@@ -795,17 +798,17 @@ export async function restartCandidateDiagnosticSection(
   try {
     await client.query("BEGIN");
     const parent = (await client.query(
-      `SELECT d.*,r.code AS resource_code,r.status AS resource_status,r.version AS resource_version,
+      `SELECT d.*,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS resource_code,r.status AS resource_status,
          a.listening_mode AS assigned_listening_mode,a.show_listening_question_text AS assigned_show_question_text
        FROM protefl_diagnostic_attempt d
        JOIN protefl_resource_assignment a ON a.id=d.assignment_id
-       JOIN protefl_resource r ON r.id=d.resource_id
+       JOIN protefl_resource_delivery r ON r.id=d.resource_id
        WHERE d.id=$1 AND d.resource_id=$2 AND d.assignment_id=$3 AND d.actor_id=$4
          AND d.parent_attempt_id IS NULL AND d.status='completed' AND d.archived_at IS NULL
          AND r.kind='diagnostic_package' AND r.status='published' AND a.revoked_at IS NULL
          AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
          AND ($6='admin' OR a.assigned_by=$5)
-       FOR UPDATE OF d,a,r`,
+       FOR UPDATE OF d,a`,
       [parentAttemptId, resourceId, assignmentId, candidateActorId, staffActorId, staffRole],
     )).rows[0];
     if (!parent || !(
@@ -853,8 +856,8 @@ export async function restartCandidateDiagnosticSection(
       "SELECT coalesce(max(section_retake_number),0)::int AS number FROM protefl_diagnostic_attempt WHERE parent_attempt_id=$1 AND scope=$2",
       [parentAttemptId, section],
     )).rows[0];
-    const hashes = await pinnedPackageHashes(String(parent.resource_code ?? defaultPackageCode));
-    if (hashes.version !== Number(parent.resource_version) || hashes.version !== Number(parent.package_version))
+    const hashes = await pinnedPackageHashes(String(parent.resource_code ?? ""));
+    if (hashes.version !== Number(parent.package_version))
       throw new Error("section_restart_unavailable");
 
     const inserted = (await client.query(
@@ -898,11 +901,11 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
   try {
     await client.query("BEGIN");
     const attempt = (await client.query(
-      "SELECT d.*,r.code AS resource_code,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d",
+      "SELECT d.*,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS resource_code,now() AS server_now FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2 AND d.archived_at IS NULL AND a.revoked_at IS NULL AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now()) FOR UPDATE OF d",
       [attemptId, actorId],
     )).rows[0];
     if (!attempt) throw new Error("attempt_unavailable");
-    const descriptor = packageDescriptor(String(attempt.resource_code ?? defaultPackageCode));
+    const descriptor = packageDescriptor(String(attempt.resource_code ?? ""));
     const duplicate = await client.query("SELECT id FROM protefl_diagnostic_event WHERE attempt_id=$1 AND idempotency_key=$2", [attemptId, action.requestId]);
     if (duplicate.rowCount) {
       await client.query("COMMIT");
@@ -1072,7 +1075,7 @@ export async function applyDiagnosticAction(actorId: string, attemptId: string, 
   }
 }
 
-export async function diagnosticAttemptState(actorId: string, attemptId: string) {
+export async function diagnosticAttemptState(actorId: string, attemptId: string, includeDelivery = true) {
   const attempt = await diagnosticAttempt(actorId, attemptId);
   if (!attempt) return null;
   const events = (await getPool().query("SELECT section,question_number,answer_choice,event_type,event_data FROM protefl_diagnostic_event WHERE attempt_id=$1 ORDER BY id", [attemptId])).rows;
@@ -1105,6 +1108,12 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     listeningRecoveryPolicy: attempt.listening_recovery_policy ?? "legacy", playbackPauseEnabled: attempt.playback_pause_enabled !== false,
     answers: Object.fromEntries(answers), heardListeningQuestions: [...heard].sort((a, b) => a - b), lastListeningPositionMs,
   };
+  if (includeDelivery && attempt.revision_identity_id) {
+    const [instructions, timing] = await Promise.all([
+      diagnosticInstructions(attempt.resource_code), diagnosticListeningTiming(attempt.resource_code),
+    ]);
+    state.delivery = { instructions, timing };
+  }
   if (attempt.status === "in_progress" && attempt.current_section === "listening") {
     state.playback = (await getPool().query("SELECT session_data FROM protefl_diagnostic_playback WHERE attempt_id=$1", [attemptId])).rows[0]?.session_data ?? null;
   }
@@ -1130,12 +1139,14 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
     if (latestSectionReset.rows[0]) state.sectionAssignmentResult = latestSectionReset.rows[0].result_data;
   }
   const primary = await getPool().query(
-      "SELECT d.id,r.result_data FROM protefl_diagnostic_attempt d JOIN protefl_diagnostic_result r ON r.attempt_id=d.id WHERE d.assignment_id=$1 AND d.actor_id=$2 AND d.is_primary=true AND d.archived_at IS NULL",
+      "SELECT d.id,r.result_data,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code FROM protefl_diagnostic_attempt d JOIN protefl_diagnostic_result r ON r.attempt_id=d.id WHERE d.assignment_id=$1 AND d.actor_id=$2 AND d.is_primary=true AND d.archived_at IS NULL",
       [attempt.assignment_id, actorId],
   );
   if (primary.rows[0]) {
     state.primaryAttemptId = String(primary.rows[0].id);
-    if (attempt.is_primary !== true) state.primaryResult = primary.rows[0].result_data;
+    if (attempt.is_primary !== true) state.primaryResult = attempt.status === "completed"
+      ? await projectedScoreConversions(primary.rows[0].code, primary.rows[0].result_data)
+      : primary.rows[0].result_data;
   }
   const rootAttemptId = attempt.parent_attempt_id ? String(attempt.parent_attempt_id) : String(attempt.id);
   const pendingResets = await getPool().query(
@@ -1153,25 +1164,19 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string)
   }));
   if ((attempt.scope === "full" || isStandaloneSectionAttempt(attempt)) && attempt.status === "completed") {
     const retakes = await getPool().query(
-      "SELECT d.id,d.scope,d.section_retake_number,d.completed_at,d.teacher_restarted_by,r.result_data FROM protefl_diagnostic_attempt d JOIN protefl_diagnostic_result r ON r.attempt_id=d.id WHERE d.parent_attempt_id=$1 AND d.status='completed' AND d.archived_at IS NULL ORDER BY d.completed_at,d.attempt_number",
+      "SELECT d.id,d.scope,d.section_retake_number,d.completed_at,d.teacher_restarted_by,r.result_data,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code FROM protefl_diagnostic_attempt d JOIN protefl_diagnostic_result r ON r.attempt_id=d.id WHERE d.parent_attempt_id=$1 AND d.status='completed' AND d.archived_at IS NULL ORDER BY d.completed_at,d.attempt_number",
       [attemptId],
     );
-    state.sectionRetakes = retakes.rows.map((row) => ({
-      id: String(row.id), section: row.scope as Section, number: Number(row.section_retake_number), teacherIssuedRestart: row.teacher_restarted_by != null, completedAt: new Date(row.completed_at).toISOString(), result: row.result_data,
-    }));
+    state.sectionRetakes = await Promise.all(retakes.rows.map(async (row) => ({
+      id: String(row.id), section: row.scope as Section, number: Number(row.section_retake_number), teacherIssuedRestart: row.teacher_restarted_by != null, completedAt: new Date(row.completed_at).toISOString(), result: await projectedScoreConversions(row.code, row.result_data),
+    })));
     const teacherResets = retakes.rows.filter((row) => row.teacher_restarted_by != null).map((row) => ({ section: row.scope, result: row.result_data })) as CompletedSectionReset[];
     if (teacherResets.length && state.result) state.effectiveResult = effectiveDiagnosticResult(state.result as FullDiagnosticResult, teacherResets);
   }
   if (attempt.status === "completed") {
-    const packageCode = String(attempt.resource_code ?? defaultPackageCode);
-    for (const key of ["result", "effectiveResult", "primaryResult", "sectionAssignmentResult", "sectionRetakeResult"] as const) {
+    const packageCode = String(attempt.resource_code ?? "");
+    for (const key of ["result", "effectiveResult", "sectionAssignmentResult", "sectionRetakeResult"] as const) {
       if (state[key]) state[key] = await projectedScoreConversions(packageCode, state[key]);
-    }
-    if (Array.isArray(state.sectionRetakes)) {
-      state.sectionRetakes = await Promise.all((state.sectionRetakes as Array<Record<string, unknown>>).map(async (retake) => ({
-        ...retake,
-        result: await projectedScoreConversions(packageCode, retake.result),
-      })));
     }
   }
   if (attempt.status === "completed") {
@@ -1206,7 +1211,7 @@ export async function updateDiagnosticPlayback(actorId: string, attemptId: strin
   try {
     await client.query("BEGIN");
     const attempt = (await client.query(
-      `SELECT d.*,r.code AS resource_code,now() AS server_now
+      `SELECT d.*,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS resource_code,now() AS server_now
        FROM protefl_diagnostic_attempt d JOIN protefl_resource_assignment a ON a.id=d.assignment_id
        JOIN protefl_resource r ON r.id=d.resource_id WHERE d.id=$1 AND d.actor_id=$2
        AND d.status='in_progress' AND d.current_section='listening' AND d.listening_started_at IS NOT NULL
