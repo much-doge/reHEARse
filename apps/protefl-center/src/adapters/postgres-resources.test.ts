@@ -28,6 +28,8 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     await expect(listManagedResources(staff, "teacher")).resolves.toEqual([]);
 
     expect(poolQuery.mock.calls[0]?.[0]).toContain("r.status='published' AND r.kind='diagnostic_package'");
+    expect(poolQuery.mock.calls[0]?.[0]).toContain("NOT EXISTS (SELECT 1 FROM protefl_diagnostic_legacy_resource legacy WHERE legacy.legacy_resource_id=r.id)");
+    expect(poolQuery.mock.calls[1]?.[0]).toContain("COALESCE(legacy.resource_id,a.resource_id) AS resource_id");
   });
 
   it("lets a teacher issue a code for a published package before it has assignments", async () => {

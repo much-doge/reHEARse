@@ -1379,3 +1379,12 @@ historical attempts still resolve their pinned revision, and the catalog shows
 no duplicate. This supersedes the new-assignment requirement for corrections
 in D052 and the duplicate-and-hide revision pattern used for Package 2. This
 decision does not itself migrate or alter production data.
+
+### D072 addendum — management catalog presentation
+
+The teacher management list resolves legacy revision rows to the package
+identity and aggregates their assignments, so a correction never appears as a
+second catalog entry. Legacy rows stay in the database for pinned delivery and
+audit; they are not separate entries and their status cannot be changed
+directly. This is how the “catalog shows no duplicate” verification above is
+met for staff views as well as learners.

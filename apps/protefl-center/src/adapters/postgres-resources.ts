@@ -292,20 +292,22 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
   const result = await getPool().query(
     `SELECT r.id,r.code,COALESCE(p.current_version,r.version) AS version,r.kind,r.title,r.status,r.tags,r.created_at,
        (SELECT count(*)::int FROM protefl_resource_assignment a
-        WHERE a.resource_id=r.id AND a.revoked_at IS NULL
+        WHERE (a.resource_id=r.id OR a.resource_id IN (SELECT legacy_resource_id FROM protefl_diagnostic_legacy_resource WHERE resource_id=r.id))
+          AND a.revoked_at IS NULL
           AND ($2='admin' OR a.assigned_by=$1)) AS assigned_count
      FROM protefl_resource r
      LEFT JOIN protefl_diagnostic_publication p ON p.resource_id=r.id
-     WHERE $2='admin'
+     WHERE ($2='admin'
         OR (r.status='published' AND r.kind='diagnostic_package')
         OR r.created_by=$1
         OR EXISTS (SELECT 1 FROM protefl_resource_assignment owned WHERE owned.resource_id=r.id AND owned.assigned_by=$1)
-        OR EXISTS (SELECT 1 FROM protefl_resource_invite owned WHERE owned.resource_id=r.id AND owned.created_by=$1)
+        OR EXISTS (SELECT 1 FROM protefl_resource_invite owned WHERE owned.resource_id=r.id AND owned.created_by=$1))
+       AND NOT EXISTS (SELECT 1 FROM protefl_diagnostic_legacy_resource legacy WHERE legacy.legacy_resource_id=r.id)
      ORDER BY r.created_at DESC`,
     [staffActorId, staffRole],
   );
   const candidates = await getPool().query(
-    `SELECT a.id AS assignment_id,a.resource_id,a.actor_id,a.delivery_scope,COALESCE(a.assignment_title,r.title) AS assignment_title,u.display_name,u.email,
+    `SELECT a.id AS assignment_id,COALESCE(legacy.resource_id,a.resource_id) AS resource_id,a.actor_id,a.delivery_scope,COALESCE(a.assignment_title,r.title) AS assignment_title,u.display_name,u.email,
        ($2='admin' OR a.assigned_by=$1) AS can_reset_password,
        COALESCE(stats.attempt_count,0)::int AS attempt_count,
        COALESCE(stats.retake_count,0)::int AS retake_count,
@@ -315,6 +317,7 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
      FROM protefl_resource_assignment a
      JOIN app_user u ON u.id=a.actor_id
      JOIN protefl_resource r ON r.id=a.resource_id
+     LEFT JOIN protefl_diagnostic_legacy_resource legacy ON legacy.legacy_resource_id=a.resource_id
      LEFT JOIN LATERAL (
        SELECT count(*)::int AS attempt_count,
               COALESCE(sum(root.retake_count),0)::int AS retake_count,
