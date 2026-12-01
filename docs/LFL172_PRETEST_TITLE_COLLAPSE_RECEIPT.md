@@ -86,3 +86,22 @@ for this change and was not attempted on production.
 - The teacher catalog and the candidate heading were read back in SQL, not in a
   browser. An authenticated look at `/test-center/teaching` is still owed.
 - Whether the owner wants the Evening Class sub-group preserved.
+
+## Update 22:00 WIB — migration artifacts repaired
+
+The deployed release tree `/opt/rehearse/.releases/lfl171` carried migrations
+through 060, and no `rehearse-tools:lfl171` image existed; the 061 row in
+`app_migration` therefore could not be reproduced from the deployed artifacts.
+
+Repair:
+
+- copied `061_collapse_pretest_dec01_assignment_titles.sql` into the release
+  tree (now 001–061, no gaps);
+- built `rehearse-tools:lfl171` and confirmed the image lists 061;
+- created a scratch database, ran the normal migrate service from the release
+  tree, and reached `061_collapse_pretest_dec01_assignment_titles.sql` with 62
+  public tables and 7 resources; dropped the scratch database.
+
+The earlier sentence that the tree “stops at migration 037” was wrong; it
+carried 001–060. The preimage directory `/opt/rehearse/backups` is 0700 and the
+two CSVs are 0600.
