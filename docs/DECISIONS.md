@@ -1388,3 +1388,7 @@ second catalog entry. Legacy rows stay in the database for pinned delivery and
 audit; they are not separate entries and their status cannot be changed
 directly. This is how the “catalog shows no duplicate” verification above is
 met for staff views as well as learners.
+
+### D031 addendum — Authorized re-display of active access codes (LFL-176)
+
+Accepted 2026-12-06. New invites issued through the structured teacher form retain an authenticated encrypted copy of the code. The server derives a dedicated encryption key from the deployment session secret. Code validation continues to use the hash. Staff can retrieve active codes they issued. Administrators can retrieve active codes across issuers. Closed invites retain their history and claimant identities. History responses omit the code for closed invites. Private claims clear the encrypted copy in the claim transaction. Legacy invites retain their existing hashes and appear in history without a recoverable code. Rotating the session secret prevents re-display of previously encrypted codes and their hashes still support claims.

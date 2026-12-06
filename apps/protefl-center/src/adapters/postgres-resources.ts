@@ -1,4 +1,4 @@
-import { createHash, randomInt } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt } from "node:crypto";
 
 import { getPool } from "@/adapters/db/client";
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "../application/diagnostic-effective-result";
@@ -114,7 +114,7 @@ export async function claimResource(actorId: string, rawCode: string): Promise<v
       [invite.resource_id, actorId, invite.created_by, invite.id, invite.listening_mode, invite.show_listening_question_text, invite.delivery_scope, invite.assignment_title],
     );
     if (invite.invite_kind === "private")
-      await client.query("UPDATE protefl_resource_invite SET claimed_at=now(),claimed_by=$2 WHERE id=$1", [invite.id, actorId]);
+      await client.query("UPDATE protefl_resource_invite SET claimed_at=now(),claimed_by=$2,encrypted_code=NULL WHERE id=$1", [invite.id, actorId]);
     await client.query("INSERT INTO protefl_resource_event(resource_id,actor_id,invite_id,event_type) VALUES($1,$2,$3,'invite_claimed')", [invite.resource_id, actorId, invite.id]);
     await client.query("COMMIT");
   } catch (error) {
@@ -534,6 +534,71 @@ export async function resetAssignedLearnerPassword(
   }
 }
 
+export type AssignmentDetails = {
+  cohort: string;
+  name: string;
+  recipient: string;
+  info: string;
+};
+
+function inviteEncryptionKey() {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 20) throw new Error("invite_key_unavailable");
+  return createHmac("sha256", secret).update("protefl-invite-code-v1").digest();
+}
+
+function encryptInviteCode(code: string) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", inviteEncryptionKey(), iv);
+  const ciphertext = Buffer.concat([cipher.update(code, "utf8"), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString("base64url");
+}
+
+function decryptInviteCode(value: string | null) {
+  if (!value) return null;
+  try {
+    const encrypted = Buffer.from(value, "base64url");
+    const decipher = createDecipheriv("aes-256-gcm", inviteEncryptionKey(), encrypted.subarray(0, 12));
+    decipher.setAuthTag(encrypted.subarray(12, 28));
+    return Buffer.concat([decipher.update(encrypted.subarray(28)), decipher.final()]).toString("utf8");
+  } catch {
+    return null;
+  }
+}
+
+export async function listManagedInvites(actorId: string, staffRole: "teacher" | "admin") {
+  const { rows } = await getPool().query(
+    `SELECT i.id,i.resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
+       i.created_at,i.expires_at,claims.names,
+       CASE WHEN i.revoked_at IS NOT NULL THEN 'Revoked'
+         WHEN i.invite_kind='private' AND i.claimed_at IS NOT NULL THEN 'Claimed'
+         WHEN i.expires_at<=now() THEN 'Expired'
+         WHEN r.status<>'published' OR i.created_at<p.recovered_at THEN 'Unavailable'
+         ELSE 'Active' END AS status,i.encrypted_code
+     FROM protefl_resource_invite i JOIN protefl_resource r ON r.id=i.resource_id
+     LEFT JOIN protefl_diagnostic_publication p ON p.resource_id=i.resource_id
+     CROSS JOIN LATERAL (
+       SELECT ARRAY(SELECT COALESCE(u.display_name,'Unknown participant')
+         FROM (
+           SELECT a.actor_id FROM protefl_resource_assignment a WHERE a.invite_id=i.id
+           UNION SELECT i.claimed_by WHERE i.claimed_by IS NOT NULL
+           UNION SELECT e.actor_id FROM protefl_resource_event e WHERE e.invite_id=i.id AND e.event_type='invite_claimed'
+         ) claimant LEFT JOIN app_user u ON u.id=claimant.actor_id
+         ORDER BY u.display_name, claimant.actor_id) AS names
+     ) claims
+     WHERE i.created_by=$1 OR $2='admin'
+     ORDER BY i.created_at DESC,i.id DESC`,
+    [actorId, staffRole],
+  );
+  return rows.map(row => ({
+    id: String(row.id), resourceId: String(row.resource_id), resourceTitle: row.title as string,
+    title: row.assignment_title as string | null, details: row.assignment_details as AssignmentDetails | null,
+    kind: row.invite_kind as "private" | "classroom", status: row.status as string,
+    createdAt: new Date(row.created_at).toISOString(), expiresAt: new Date(row.expires_at).toISOString(),
+    claimants: row.names as string[], code: row.status === "Active" ? decryptInviteCode(row.encrypted_code) : null,
+  }));
+}
+
 export async function issueResourceInvite(
   resourceId: string,
   actorId: string,
@@ -543,6 +608,7 @@ export async function issueResourceInvite(
   showListeningQuestionText = true,
   deliveryScope: "full" | "listening" | "structure" | "reading" = "full",
   inviteKind: "private" | "classroom" = "private",
+  assignmentDetails?: AssignmentDetails,
 ) {
   const pinnedTitle = assignmentTitle.trim();
   if (!pinnedTitle || pinnedTitle.length > 120) throw new Error("invalid_assignment_title");
@@ -565,9 +631,9 @@ export async function issueResourceInvite(
     if (!(inviteKind === "private" || inviteKind === "classroom")) throw new Error("invalid_invite_kind");
     const pinnedMode = resource.kind === "diagnostic_package" ? listeningMode : "question_click";
     const invite = (await client.query(
-      `INSERT INTO protefl_resource_invite(resource_id,code_hash,created_by,expires_at,listening_mode,show_listening_question_text,delivery_scope,invite_kind,assignment_title)
-       VALUES($1,$2,$3,now()+interval '7 days',$4,$5,$6,$7,$8) RETURNING id`,
-      [resourceId, hashResourceCode(code), actorId, pinnedMode, showListeningQuestionText, deliveryScope, inviteKind, pinnedTitle],
+      `INSERT INTO protefl_resource_invite(resource_id,code_hash,created_by,expires_at,listening_mode,show_listening_question_text,delivery_scope,invite_kind,assignment_title,assignment_details,encrypted_code)
+       VALUES($1,$2,$3,now()+interval '7 days',$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
+      [resourceId, hashResourceCode(code), actorId, pinnedMode, showListeningQuestionText, deliveryScope, inviteKind, pinnedTitle, assignmentDetails ?? null, assignmentDetails ? encryptInviteCode(code) : null],
     )).rows[0];
     await client.query("INSERT INTO protefl_resource_event(resource_id,actor_id,invite_id,event_type) VALUES($1,$2,$3,'invite_created')", [resourceId, actorId, invite.id]);
     await client.query("COMMIT");

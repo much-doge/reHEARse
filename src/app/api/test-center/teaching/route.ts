@@ -1,4 +1,4 @@
-import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
+import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listManagedInvites, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
 import { restartCandidateDiagnosticSection } from "@protefl/adapters/postgres-diagnostic";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
@@ -13,6 +13,13 @@ export async function GET(request: Request) {
   if (!user) return Response.json({ error: "authentication_required" }, { status: 401, headers });
   if (!staff(user.role)) return Response.json({ error: "not_found" }, { status: 404, headers });
   const params = new URL(request.url).searchParams;
+  if (params.get("view") === "invites") {
+    try {
+      return Response.json({ invites: await listManagedInvites(user.id, user.role as "teacher" | "admin") }, { headers });
+    } catch {
+      return Response.json({ error: "invite_history_unavailable" }, { status: 503, headers });
+    }
+  }
   const resourceId = params.get("resourceId");
   const assignmentId = params.get("assignmentId");
   const candidateActorId = params.get("candidateActorId");
@@ -36,7 +43,7 @@ export async function POST(request: Request) {
   try {
     const raw = await request.text();
     if (raw.length > 20000) return Response.json({ error: "invalid_request" }, { status: 400, headers });
-    const body = JSON.parse(raw) as { action?: unknown; resourceId?: unknown; assignmentId?: unknown; assignmentIds?: unknown; candidateActorId?: unknown; parentAttemptId?: unknown; section?: unknown; status?: unknown; listeningMode?: unknown; showListeningQuestionText?: unknown; deliveryScope?: unknown; inviteKind?: unknown; assignmentTitle?: unknown; tags?: unknown };
+    const body = JSON.parse(raw) as { action?: unknown; resourceId?: unknown; assignmentId?: unknown; assignmentIds?: unknown; candidateActorId?: unknown; parentAttemptId?: unknown; section?: unknown; status?: unknown; listeningMode?: unknown; showListeningQuestionText?: unknown; deliveryScope?: unknown; inviteKind?: unknown; assignmentTitle?: unknown; assignmentDetails?: unknown; tags?: unknown };
     if (typeof body.resourceId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.resourceId))
       return Response.json({ error: "invalid_request" }, { status: 400, headers });
     if (body.action === "question_analytics") {
@@ -59,7 +66,17 @@ export async function POST(request: Request) {
         return Response.json({ error: "invalid_request" }, { status: 400, headers });
       const deliveryScope = body.deliveryScope === "listening" || body.deliveryScope === "structure" || body.deliveryScope === "reading" ? body.deliveryScope : "full";
       const inviteKind = body.inviteKind === "classroom" ? "classroom" : "private";
-      const invite = await issueResourceInvite(body.resourceId, user.id, user.role as "teacher" | "admin", body.assignmentTitle, listeningMode, body.showListeningQuestionText !== false, deliveryScope, inviteKind);
+      let assignmentDetails;
+      if (body.assignmentDetails !== undefined) {
+        const details = body.assignmentDetails as Record<string, unknown> | null;
+        if (!details || !["cohort", "name", "recipient", "info"].every(key => typeof details[key] === "string" && details[key].length <= 120))
+          return Response.json({ error: "invalid_assignment_details" }, { status: 400, headers });
+        const { cohort, name, recipient, info } = details as Record<string, string>;
+        assignmentDetails = { cohort: cohort.trim(), name: name.trim(), recipient: recipient.trim(), info: info.trim() };
+        if (!assignmentDetails.name || [assignmentDetails.cohort, assignmentDetails.name].filter(Boolean).join(" · ") !== body.assignmentTitle.trim())
+          return Response.json({ error: "invalid_assignment_details" }, { status: 400, headers });
+      }
+      const invite = await issueResourceInvite(body.resourceId, user.id, user.role as "teacher" | "admin", body.assignmentTitle, listeningMode, body.showListeningQuestionText !== false, deliveryScope, inviteKind, assignmentDetails);
       return Response.json({ invite }, { headers });
     }
     if (body.action === "set_status" && (body.status === "published" || body.status === "hidden")) {
