@@ -1,7 +1,7 @@
 # Change ledger
 
 
-| LFL-176 | local checks passed, release in progress | Structured assignment form and access-code history | Owner approved active-code re-display. Lint and unit tests exclude the nested worktree. Typecheck passed and 319 tests passed with one skipped. PCT128 release verification follows. | LFL-175; migration 062 |
+| LFL-176 | deployed | Structured assignment form and access-code history | PCT128 app lfl176 and migration 062. Health and signed-out access checks passed. Read-only history query returned 137 invites. Authenticated browser journey remains unverified. | `docs/LFL176_INVITE_HISTORY_DEPLOYMENT.md` |
 | LFL-175 | discovery | Revise the existing Test Center teacher workspace with the owner | Owner interview open. Record assessment operations, individual and group teaching needs, and verify feature continuity against the deployed baseline described by LFL-174. | `docs/LFL175_TEACHER_WORKSPACE.md` |
 
 | LFL-173 | deployed | Repair 061 migration artifacts so a fresh database can be built from the deployed release | `.releases/lfl171/migrations` stopped at 060 and `rehearse-tools:lfl171` did not exist although both databases recorded 061. Copied 061 into the tree (001–061, no gaps), rebuilt the tools image, and ran the normal migrate service against a scratch database: reached 061 with 62 public tables and 7 resources, then dropped it. Preimage CSVs chmod 0600 in a 0700 directory. | `docs/LFL172_PRETEST_TITLE_COLLAPSE_RECEIPT.md` (Update 22:00 WIB); migration 061 |
