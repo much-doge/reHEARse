@@ -31,3 +31,13 @@ First resolve the teacher's real workflow and the relationship between classes a
 ## Verification
 
 Documentation only. Compared glossary terms, the LFL-172 ledger entry and the LFL-174 worktree receipt. No application or deployment changes.
+
+## Narrow first slice · 2026-12-06
+
+The owner postponed the broader workspace design. Keep an assignment form at the top of the teacher workspace, available after issuance and independent of expanding a package. Select the package in the form and preserve the existing scope, playback, question-text and access-code options. Show the generated code immediately. Capture cohort, assignment name, individual or class, and optional suffix/information as separate fields. Offer historical suggestions and preserve original labels when a split is ambiguous.
+
+Provide a staff-scoped register of every generated invite, including zero-claim invites. Show package, assignment, issue and expiry times, code availability, distinct claiming accounts and their names. Show claim activity separately from whether the code can still accept claims. A classroom code can have prior claims and remain open. A private code can be claimed once. Preserve revoked status. Returning to the workspace must restore the register.
+
+Historical evidence: the local hosted pre-061 backup from December 1 contains 132 invite rows, including 19 without an assignment title and 106 distinct case-folded title values including the missing-value marker. Examples from LFL-172 combine a dated pretest label with either a person or a class. This snapshot predates the title correction. Use current staff-scoped history for the actual suggestions. Keep names and codes out of shared planning records.
+
+D031 and the existing issuance path store only a hash. Existing records support historical claim/expiry review. Re-displaying the original secret for future invites requires an explicit retention decision. Proposed default: permit authorized re-display while the code is usable and retain the audit row after it closes. Owner decision pending.
