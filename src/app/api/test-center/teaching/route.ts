@@ -1,4 +1,4 @@
-import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listManagedInvites, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
+import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listAssignmentSuggestions, listManagedInvites, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
 import { restartCandidateDiagnosticSection } from "@protefl/adapters/postgres-diagnostic";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
@@ -13,6 +13,13 @@ export async function GET(request: Request) {
   if (!user) return Response.json({ error: "authentication_required" }, { status: 401, headers });
   if (!staff(user.role)) return Response.json({ error: "not_found" }, { status: 404, headers });
   const params = new URL(request.url).searchParams;
+  if (params.get("view") === "assignment-suggestions") {
+    try {
+      return Response.json({ suggestions: await listAssignmentSuggestions(user.id, user.role as "teacher" | "admin") }, { headers });
+    } catch {
+      return Response.json({ error: "assignment_suggestions_unavailable" }, { status: 503, headers });
+    }
+  }
   if (params.get("view") === "invites") {
     try {
       return Response.json({ invites: await listManagedInvites(user.id, user.role as "teacher" | "admin") }, { headers });

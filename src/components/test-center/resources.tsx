@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { TestCenterResource } from "@protefl/adapters/postgres-resources";
-import type { AssignmentDetails, listManagedInvites } from "@protefl/adapters/postgres-resources";
+import type { AssignmentDetails, listAssignmentSuggestions, listManagedInvites } from "@protefl/adapters/postgres-resources";
 import { TeacherAskMikoThread } from "./teacher-ask-miko-thread";
 
 export function ResourceClaim({ onClaimed }: { onClaimed: () => void | Promise<void> }) {
@@ -552,17 +552,6 @@ function CohortSnapshot({ resourceId, candidates }: { resourceId: string; candid
   </section>;
 }
 
-function historicalAssignmentDetails(title: string | null): AssignmentDetails {
-  const label = title ?? "";
-  const datedPretest = /^(Pretest\s+[A-Za-z]+\s+\d{1,2})\s+-\s+(.+)$/i.exec(label);
-  return {
-    cohort: "",
-    name: datedPretest?.[1] ?? label,
-    recipient: datedPretest?.[2] ?? "",
-    info: "",
-  };
-}
-
 export function ResourceManager({ resources: initial }: { resources: ManagedResource[] }) {
   const [resources, setResources] = useState(initial);
   const [message, setMessage] = useState("");
@@ -570,6 +559,26 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   const [issuedCode, setIssuedCode] = useState<{ title: string; code: string; scope: DeliveryScope; listeningMode: "autoplay" | "question_click"; inviteKind: "private" | "classroom" } | null>(null);
   const [assignmentDetails, setAssignmentDetails] = useState<AssignmentDetails>({ cohort: "", name: "", recipient: "", info: "" });
   const [assignmentResourceId, setAssignmentResourceId] = useState("");
+  const [assignmentOpen, setAssignmentOpen] = useState(true);
+  const [inviteHistoryOpen, setInviteHistoryOpen] = useState(false);
+  const [suggestions, setSuggestions] = useState<Awaited<ReturnType<typeof listAssignmentSuggestions>>>();
+  const [suggestionsFailed, setSuggestionsFailed] = useState(false);
+  const reloadSuggestions = useCallback(async (signal?: AbortSignal) => {
+    try {
+      const response = await fetch("/api/test-center/teaching?view=assignment-suggestions", { cache: "no-store", signal });
+      if (!response.ok) throw new Error();
+      setSuggestions((await response.json()).suggestions);
+      setSuggestionsFailed(false);
+    } catch {
+      if (!signal?.aborted) setSuggestionsFailed(true);
+    }
+  }, []);
+  useEffect(() => {
+    if (!assignmentOpen) return;
+    const request = new AbortController();
+    const timer = window.setTimeout(() => void reloadSuggestions(request.signal), 0);
+    return () => { window.clearTimeout(timer); request.abort(); };
+  }, [assignmentOpen, reloadSuggestions]);
   const [inviteQuery, setInviteQuery] = useState("");
   const [inviteStatus, setInviteStatus] = useState("");
   const [inviteLimit, setInviteLimit] = useState(8);
@@ -596,10 +605,10 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     }
   }, []);
   useEffect(() => {
-    const initialLoad = window.setTimeout(() => void reloadInvites(), 0);
-    const timer = window.setInterval(() => void reloadInvites(), 30000);
-    return () => { window.clearTimeout(initialLoad); window.clearInterval(timer); };
-  }, [reloadInvites]);
+    if (!inviteHistoryOpen) return;
+    const timer = window.setTimeout(() => void reloadInvites(), 0);
+    return () => window.clearTimeout(timer);
+  }, [inviteHistoryOpen, reloadInvites]);
   const shownInvites = invites.filter(invite =>
     (!inviteStatus || invite.status === inviteStatus) &&
     [invite.title, invite.resourceTitle, invite.details?.recipient, invite.details?.info, invite.code, ...invite.claimants]
@@ -719,7 +728,8 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       const data = await response.json() as { invite?: { code: string; assignmentTitle: string; deliveryScope: DeliveryScope; listeningMode: "autoplay" | "question_click"; inviteKind: "private" | "classroom" }; resource?: { status: string }; error?: string };
       if (!response.ok) throw new Error("The change could not be saved.");
       if (data.invite) setIssuedCode({ title: data.invite.assignmentTitle, code: data.invite.code, scope: data.invite.deliveryScope, listeningMode: data.invite.listeningMode, inviteKind: data.invite.inviteKind });
-      void reloadInvites();
+      if (inviteHistoryOpen) void reloadInvites();
+      if (data.invite) void reloadSuggestions();
       if (data.resource) setResources((current) => current.map((item) => item.id === resource.id ? { ...item, status: data.resource!.status } : item));
     } catch (error) { setMessage(error instanceof Error ? error.message : "Something went wrong."); }
     finally { setBusy(null); }
@@ -821,20 +831,30 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     {resetCredential && <section className="ptc-reset-credential" role="status"><div><span className="eyebrow">TEMPORARY PASSWORD CREATED</span><strong>{resetCredential.name}</strong><small>{resetCredential.email}</small></div><code>{resetCredential.temporaryPassword}</code><p>Copy and send this password securely. It is shown only here and is not stored in the audit record. {resetCredential.revokedSessions} existing {resetCredential.revokedSessions === 1 ? "session was" : "sessions were"} signed out.</p><div><button onClick={() => { navigator.clipboard?.writeText(resetCredential.temporaryPassword); setMessage("Temporary password copied."); }}>Copy password</button><button className="secondary" onClick={() => setResetCredential(null)}>Dismiss</button></div></section>}
     {assignmentResource ? ((resource) => (
       <section className="ptc-assignment-builder ptc-invite-panel" aria-labelledby="ptc-assign-title">
-        <header><h2 id="ptc-assign-title">Assign a test</h2><p>Choose a package and create an access code to share.</p></header>
-        <form className="ptc-resource-actions" onSubmit={event => { event.preventDefault(); void mutate(resource, "issue_invite"); }}>
+        <header className="ptc-invite-toolbar"><div><h2 id="ptc-assign-title">Assign a test</h2></div>
+          <button className="ptc-invite-button" type="button" aria-expanded={assignmentOpen} aria-controls="ptc-assignment-form" onClick={() => setAssignmentOpen(open => !open)}>{assignmentOpen ? "Hide assignment form" : "Show assignment form"}</button>
+        </header>
+        <div id="ptc-assignment-form" hidden={!assignmentOpen}><form className="ptc-resource-actions" onSubmit={event => { event.preventDefault(); void mutate(resource, "issue_invite"); }}>
         <label className="ptc-listening-mode">Test package
           <select value={resource.id} onChange={event => setAssignmentResourceId(event.target.value)}>
             {publishedResources.map(packageResource => <option key={packageResource.id} value={packageResource.id}>{packageResource.title} · v{packageResource.version}</option>)}
           </select>
         </label>
-        {([["name", "Assignment name"], ["cohort", "Cohort"], ["recipient", "Individual or class"], ["info", "Additional information"]] as const).map(([field, label]) => <label key={field} className="ptc-listening-mode"><span>{label}{field !== "name" && <small> · Optional</small>}</span>
-          <input placeholder={{cohort: "e.g. December workshop", name: "e.g. Practice Test 1", recipient: settingsFor(resource.id).inviteKind === "classroom" ? "e.g. Evening class" : "e.g. Learner name", info: "e.g. Second practice"}[field]} list={field === "info" ? undefined : `invite-history-${field}`} value={assignmentDetails[field]} maxLength={120} required={field === "name"}
-            onChange={event => setAssignmentDetails(current => ({ ...current, [field]: event.target.value }))} />
-          <datalist id={`invite-history-${field}`}>
-            {[...new Set(invites.flatMap(invite => (invite.details ?? historicalAssignmentDetails(invite.title))[field] || []).filter(Boolean))].sort().map(value => <option key={value} value={value} />)}
-          </datalist>
-        </label>)}
+        {([["name", "Assignment name"], ["cohort", "Cohort"], ["recipient", "Individual or class"], ["info", "Additional information"]] as const).map(([field, label]) => <div key={field} className="ptc-suggestion-field">
+          <label>{label}{field !== "name" && <small>Optional</small>}
+            <input autoComplete="off" value={assignmentDetails[field]} maxLength={120} required={field === "name"}
+              onChange={event => setAssignmentDetails(current => ({ ...current, [field]: event.target.value }))} />
+          </label>
+          <select aria-label={`Previously used ${label.toLowerCase()}`} value="" disabled={!suggestions?.[field].length}
+            onChange={event => {
+              const value = event.target.value;
+              if (value) setAssignmentDetails(current => ({ ...current, [field]: value }));
+            }}>
+            <option value="">{suggestions?.[field].length ? "Choose previous value" : suggestions ? "No previous values" : "Previous values"}</option>
+            {suggestions?.[field].map(value => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </div>)}
+        {suggestionsFailed && <p role="alert">Previous values could not be loaded. <button type="button" className="ptc-invite-button" onClick={() => void reloadSuggestions()}>Retry</button></p>}
         {(() => { const settings = settingsFor(resource.id); return <>
         <label className="ptc-listening-mode">Access code type
           <select value={settings.inviteKind} onChange={(event) => updateSettings(resource.id, { inviteKind: event.target.value as "private" | "classroom" })}>
@@ -858,20 +878,22 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
         </div>
         </>; })()}
       {assignmentTitle.length > 120 && <p role="alert">Cohort and assignment name together must fit within 120 characters.</p>}
-      </form>
-    {issuedCode && <section className="ptc-issued-code" role="status"><div><span className="eyebrow">{issuedCode.inviteKind === "classroom" ? "CLASSROOM CODE CREATED" : "PRIVATE CODE CREATED"}</span><strong>{issuedCode.title}</strong></div><code>{issuedCode.code}</code><p>{issuedCode.inviteKind === "classroom" ? "May be claimed by multiple signed-in learners." : "May be claimed by one signed-in learner."} Scope: {issuedCode.scope === "full" ? "Full diagnostic" : issuedCode.scope === "structure" ? "Structure and Written Expression" : issuedCode.scope[0].toUpperCase() + issuedCode.scope.slice(1)}{issuedCode.scope === "full" || issuedCode.scope === "listening" ? ` · Listening: ${issuedCode.listeningMode === "autoplay" ? "Autoplay" : "Manual, play each question"}` : ""}. Expires in 7 days. Active codes are available in Generated codes.</p><button type="button" onClick={() => void copyInviteCode(issuedCode.code)}>Copy code</button></section>}
+      </form></div>
+    {assignmentOpen && issuedCode && <section className="ptc-issued-code" role="status"><div><span className="eyebrow">{issuedCode.inviteKind === "classroom" ? "CLASSROOM CODE CREATED" : "PRIVATE CODE CREATED"}</span><strong>{issuedCode.title}</strong></div><code>{issuedCode.code}</code><p>{issuedCode.inviteKind === "classroom" ? "May be claimed by multiple signed-in learners." : "May be claimed by one signed-in learner."} Scope: {issuedCode.scope === "full" ? "Full diagnostic" : issuedCode.scope === "structure" ? "Structure and Written Expression" : issuedCode.scope[0].toUpperCase() + issuedCode.scope.slice(1)}{issuedCode.scope === "full" || issuedCode.scope === "listening" ? ` · Listening: ${issuedCode.listeningMode === "autoplay" ? "Autoplay" : "Manual, play each question"}` : ""}. Expires in 7 days. Active codes are available in Generated codes.</p><button type="button" onClick={() => void copyInviteCode(issuedCode.code)}>Copy code</button></section>}
 
       </section>
     ))(assignmentResource) : <p>No published packages are available.</p>}
     <section className="ptc-invite-panel" aria-labelledby="ptc-codes-title">
-      <header className="ptc-invite-toolbar"><div><h2 id="ptc-codes-title">Generated codes</h2><p>{invites.length} invitations</p></div>
-        <button className="ptc-invite-button" type="button" onClick={() => void reloadInvites()}>Refresh</button>
+      <header className="ptc-invite-toolbar"><div><h2 id="ptc-codes-title">Generated codes</h2>{inviteHistoryState === "ready" && <p>{invites.length} invitations</p>}</div>
+        <button className="ptc-invite-button" type="button" aria-expanded={inviteHistoryOpen} aria-controls="ptc-invite-register" onClick={() => setInviteHistoryOpen(open => !open)}>{inviteHistoryOpen ? "Hide generated codes" : "Show generated codes"}</button>
       </header>
-      <div className="ptc-invite-toolbar">
+      <div id="ptc-invite-register" hidden={!inviteHistoryOpen}>
+      {inviteHistoryOpen && <><div className="ptc-invite-toolbar">
         <label>Search invitations<input type="search" value={inviteQuery} onChange={event => { setInviteQuery(event.target.value); setInviteLimit(8); }} placeholder="Assignment, package, participant or code" /></label>
         <label>Status<select value={inviteStatus} onChange={event => { setInviteStatus(event.target.value); setInviteLimit(8); }}>
           <option value="">All statuses</option>{["Active", "Claimed", "Expired", "Revoked", "Unavailable"].map(status => <option key={status}>{status}</option>)}
         </select></label>
+        <button className="ptc-invite-button" type="button" onClick={() => void reloadInvites()}>Refresh</button>
       </div>
       {inviteHistoryState === "loading" && <p role="status">Loading code history…</p>}
       {inviteHistoryState === "error" && <p role="alert">Code history could not be loaded. Try Refresh.</p>}
@@ -889,6 +911,8 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
         <div className="ptc-invite-copy">{invite.code ? <><code>{invite.code}</code><button className="ptc-invite-button" type="button" onClick={() => void copyInviteCode(invite.code!)}>Copy code</button></> : <p>{invite.status === "Active" ? "Original code unavailable" : "Code closed"}</p>}</div>
       </li>)}</ul>}
       {shownInvites.length > inviteLimit && <button className="ptc-invite-button" type="button" onClick={() => setInviteLimit(limit => limit + 8)}>Show more · {shownInvites.length - inviteLimit} remaining</button>}
+      </>}
+      </div>
     </section>
     <p className="ptc-invite-feedback" role="status">{codeNotice}</p>
     <div className="ptc-resource-view-controls" aria-label="Resource display"><span>{resources.length} activities</span><label>Sort activities <select value={resourceSort} onChange={(event) => setResourceSort(event.target.value as typeof resourceSort)}><option value="newest">Newest first</option><option value="title">Title A–Z</option><option value="status">Status</option><option value="assignments">Most assigned</option><option value="tags">Tag A–Z</option></select></label><div><button className={viewMode === "compact" ? "active" : ""} onClick={() => changeViewMode("compact")} aria-pressed={viewMode === "compact"}>Compact</button><button className={viewMode === "expanded" ? "active" : ""} onClick={() => changeViewMode("expanded")} aria-pressed={viewMode === "expanded"}>Expanded</button></div></div>

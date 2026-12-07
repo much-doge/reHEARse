@@ -566,27 +566,52 @@ function decryptInviteCode(value: string | null) {
   }
 }
 
+export async function listAssignmentSuggestions(actorId: string, staffRole: "teacher" | "admin") {
+  const { rows } = await getPool().query<{ title: string | null; details: AssignmentDetails | null }>(
+    `SELECT assignment_title AS title, assignment_details AS details
+     FROM protefl_resource_invite
+     WHERE ${staffRole === "admin" ? "true" : "created_by=$1"}
+     ORDER BY created_at DESC
+     LIMIT 300`,
+    staffRole === "admin" ? [] : [actorId],
+  );
+
+  const fields = { name: new Set<string>(), cohort: new Set<string>(), recipient: new Set<string>(), info: new Set<string>() };
+  for (const row of rows) {
+    const label = row.title ?? "";
+    const datedPretest = /^(Pretest\s+[A-Za-z]+\s+\d{1,2})\s+-\s+(.+)$/i.exec(label);
+    const details = row.details ?? { name: datedPretest?.[1] ?? label, cohort: "", recipient: datedPretest?.[2] ?? "", info: "" };
+    for (const field of Object.keys(fields) as (keyof AssignmentDetails)[]) {
+      if (details[field] && fields[field].size < 60) fields[field].add(details[field]);
+    }
+  }
+  return { name: [...fields.name], cohort: [...fields.cohort], recipient: [...fields.recipient], info: [...fields.info] };
+}
+
 export async function listManagedInvites(actorId: string, staffRole: "teacher" | "admin") {
   const { rows } = await getPool().query(
-    `SELECT i.id,i.resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
-       i.created_at,i.expires_at,claims.names,
+    `WITH scoped_invites AS MATERIALIZED (
+       SELECT * FROM protefl_resource_invite WHERE created_by=$1 OR $2='admin'
+     ), claimant_accounts AS (
+       SELECT a.invite_id,a.actor_id FROM protefl_resource_assignment a JOIN scoped_invites i ON i.id=a.invite_id
+       UNION SELECT id,claimed_by FROM scoped_invites WHERE claimed_by IS NOT NULL
+       UNION SELECT e.invite_id,e.actor_id FROM protefl_resource_event e JOIN scoped_invites i ON i.id=e.invite_id
+         WHERE e.event_type='invite_claimed'
+     ), claimant_names AS (
+       SELECT c.invite_id,array_agg(COALESCE(u.display_name,'Unknown participant') ORDER BY u.display_name,c.actor_id) AS names
+       FROM claimant_accounts c LEFT JOIN app_user u ON u.id=c.actor_id
+       GROUP BY c.invite_id
+     )
+     SELECT i.id,i.resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
+       i.created_at,i.expires_at,COALESCE(claims.names,ARRAY[]::text[]) AS names,
        CASE WHEN i.revoked_at IS NOT NULL THEN 'Revoked'
          WHEN i.invite_kind='private' AND i.claimed_at IS NOT NULL THEN 'Claimed'
          WHEN i.expires_at<=now() THEN 'Expired'
          WHEN r.status<>'published' OR i.created_at<p.recovered_at THEN 'Unavailable'
          ELSE 'Active' END AS status,i.encrypted_code
-     FROM protefl_resource_invite i JOIN protefl_resource r ON r.id=i.resource_id
+     FROM scoped_invites i JOIN protefl_resource r ON r.id=i.resource_id
      LEFT JOIN protefl_diagnostic_publication p ON p.resource_id=i.resource_id
-     CROSS JOIN LATERAL (
-       SELECT ARRAY(SELECT COALESCE(u.display_name,'Unknown participant')
-         FROM (
-           SELECT a.actor_id FROM protefl_resource_assignment a WHERE a.invite_id=i.id
-           UNION SELECT i.claimed_by WHERE i.claimed_by IS NOT NULL
-           UNION SELECT e.actor_id FROM protefl_resource_event e WHERE e.invite_id=i.id AND e.event_type='invite_claimed'
-         ) claimant LEFT JOIN app_user u ON u.id=claimant.actor_id
-         ORDER BY u.display_name, claimant.actor_id) AS names
-     ) claims
-     WHERE i.created_by=$1 OR $2='admin'
+     LEFT JOIN claimant_names claims ON claims.invite_id=i.id
      ORDER BY i.created_at DESC,i.id DESC`,
     [actorId, staffRole],
   );

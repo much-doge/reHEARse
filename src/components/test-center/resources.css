@@ -410,3 +410,12 @@
 @media (max-width: 640px) {
   .ptc-invite-panel .ptc-issued-code, .ptc-invite-list > li { grid-template-columns: 1fr; }
 }
+
+.ptc-suggestion-field {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  min-width: 0;
+}
+.ptc-invite-panel .ptc-suggestion-field > select { padding-block: .35rem; font-size: .8125rem; }
+.ptc-suggestion-field > select:disabled { opacity: .65; }

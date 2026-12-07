@@ -1,6 +1,8 @@
 # Change ledger
 
 
+| LFL-179 | locally verified, release in progress | Collapsible assignment tools and database suggestions | Chromium fixture passed at 1100 and 390 px. Scoped lint and typecheck passed. 319 tests passed, one skipped. Production read-only SQL matched all 146 admin history rows and returned no rows for an unrelated teacher. Suggestion and history query execution measured 0.29 and 2.44 ms. | LFL-175 |
+
 | LFL-178 | locally verified | Improve assignment and code history usability | Reworked form hierarchy and history layout. Chromium fixture at 1100 and 390 px verified filter, Show more, and no horizontal overflow. Typecheck, focused lint and 12 focused tests passed. Hosted authenticated journey pending. | LFL-175 |
 | LFL-177 | documentation | Require end-to-end endpoint and UI acceptance | Owner identified form and register UX issues and named Word Studio as the UI quality reference. Recorded repository workflow and Test Center acceptance criteria. | `AGENTS.md`; `docs/LFL175_TEACHER_WORKSPACE.md` |
 
