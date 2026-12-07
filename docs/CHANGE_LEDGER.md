@@ -1,5 +1,7 @@
 # Change ledger
 
+| LFL-177 | documentation | Require end-to-end endpoint and UI acceptance | Owner identified form and register UX issues and named Word Studio as the UI quality reference. Recorded repository workflow and Test Center acceptance criteria. | `AGENTS.md`; `docs/LFL175_TEACHER_WORKSPACE.md` |
+
 
 | LFL-176 | deployed | Structured assignment form and access-code history | PCT128 app lfl176 and migration 062. Health and signed-out access checks passed. Read-only history query returned 137 invites. Authenticated browser journey remains unverified. | `docs/LFL176_INVITE_HISTORY_DEPLOYMENT.md` |
 | LFL-175 | discovery | Revise the existing Test Center teacher workspace with the owner | Owner interview open. Record assessment operations, individual and group teaching needs, and verify feature continuity against the deployed baseline described by LFL-174. | `docs/LFL175_TEACHER_WORKSPACE.md` |

@@ -117,6 +117,23 @@ the use case.
 - Keep source-complete, container-verified, deployed, and classroom-verified
   states distinct.
 
+## Feature acceptance
+
+- Before editing a feature, trace each user journey across its UI, entry
+  routes, affected endpoints and callers, authorization, persistence, and
+  downstream views. Record the affected surfaces and acceptance cases in the
+  Work ID. Verify success, failure and recovery, role and ownership boundaries,
+  legacy data, and reload behavior where applicable.
+- Design and review the whole affected workflow. Use Word Studio as a quality
+  reference for visual consistency and interaction clarity. Reuse reHEARse
+  components, tokens, typography, and control states across the page. Review
+  density, hierarchy, readable labels, responsive layout, and keyboard use.
+- For user-facing changes, exercise the real workflow in an authenticated
+  browser with representative data and the appropriate roles. Inspect desktop
+  and narrow layouts and capture evidence of key states. Record gaps explicitly
+  and leave UX acceptance open until the browser journey is verified. See the
+  project design system and the active feature requirements.
+
 ## Workflow and commits
 
 1. Claim or create a Work ID in `docs/CHANGE_LEDGER.md` before implementation.

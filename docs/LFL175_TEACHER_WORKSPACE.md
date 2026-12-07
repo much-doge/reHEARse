@@ -43,3 +43,29 @@ Historical evidence: the local hosted pre-061 backup from December 1 contains 13
 D031 and the existing issuance path store only a hash. Existing records support historical claim/expiry review. Re-displaying the original secret for future invites requires an explicit retention decision. Proposed default: permit authorized re-display while the code is usable and retain the audit row after it closes. Owner decision pending.
 
 The owner accepted active-only code re-display and authorized implementation and deployment to PCT128 on December 6. See LFL-176 and the D031 addendum. The cohort and assignment name form the learner-facing assignment title. Individual/class and additional information remain separate invite metadata so changing either does not fragment cohort filters.
+
+
+## Assignment and code history acceptance · 2026-12-07
+
+Owner review of the deployed screen identified weak hierarchy in the assignment
+form, cramped text in code history, inconsistent native Copy and Refresh
+controls, and a clipped history list. The owner named Word Studio as the
+reference for a polished, uniform UI.
+
+- Make package, recipient context, and assignment name easy to scan. Identify
+  required and optional fields, explain historical suggestions, place advanced
+  test options together, and show the issued code beside the form.
+- Make code history readable and navigable with representative production-sized
+  data. Give users a clear way to reach older rows and expand claimant names.
+  Show code availability, claim count and expiry clearly. Explain why a legacy
+  code cannot be copied. Use the same typography, control styling, spacing,
+  states and focus treatment across the form, history and package catalog.
+- Trace the full journey through the teacher page, code issuance, history
+  retrieval, learner redemption, and assignment access and delivery. Exercise
+  private and classroom codes, claimed and expired states, legacy rows,
+  role and ownership checks, reload, copy feedback, and retry after a failed
+  request. Verify that the resulting assignment appears with the intended
+  scope and Listening settings.
+- Review the signed-in browser journey on desktop and a narrow viewport.
+  Include keyboard access and representative long names and histories.
+  Keep the UX acceptance open until those checks have evidence.
