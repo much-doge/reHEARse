@@ -570,6 +570,18 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   const [issuedCode, setIssuedCode] = useState<{ title: string; code: string; scope: DeliveryScope; listeningMode: "autoplay" | "question_click"; inviteKind: "private" | "classroom" } | null>(null);
   const [assignmentDetails, setAssignmentDetails] = useState<AssignmentDetails>({ cohort: "", name: "", recipient: "", info: "" });
   const [assignmentResourceId, setAssignmentResourceId] = useState("");
+  const [inviteQuery, setInviteQuery] = useState("");
+  const [inviteStatus, setInviteStatus] = useState("");
+  const [inviteLimit, setInviteLimit] = useState(8);
+  const [codeNotice, setCodeNotice] = useState("");
+  async function copyInviteCode(code: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCodeNotice("Code copied.");
+    } catch {
+      setCodeNotice("Could not copy automatically. Select the code to copy it.");
+    }
+  }
   const [invites, setInvites] = useState<Awaited<ReturnType<typeof listManagedInvites>>>([]);
   const [inviteHistoryState, setInviteHistoryState] = useState("loading");
   const reloadInvites = useCallback(async () => {
@@ -588,6 +600,11 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     const timer = window.setInterval(() => void reloadInvites(), 30000);
     return () => { window.clearTimeout(initialLoad); window.clearInterval(timer); };
   }, [reloadInvites]);
+  const shownInvites = invites.filter(invite =>
+    (!inviteStatus || invite.status === inviteStatus) &&
+    [invite.title, invite.resourceTitle, invite.details?.recipient, invite.details?.info, invite.code, ...invite.claimants]
+      .some(value => value?.toLocaleLowerCase().includes(inviteQuery.trim().toLocaleLowerCase()))
+  );
   const assignmentTitle = [assignmentDetails.cohort.trim(), assignmentDetails.name.trim()].filter(Boolean).join(" · ");
   const publishedResources = resources.filter(resource => resource.status === "published");
   const assignmentResource = publishedResources.find(resource => resource.id === assignmentResourceId) ?? publishedResources[0];
@@ -801,17 +818,18 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     <header className="ptc-resources-header"><Link href="/test-center">← Candidate view</Link><strong>TOEFL-like Test Center</strong><Link href="/dashboard">Dashboard</Link></header>
     <section className="ptc-resources-intro"><p className="eyebrow">TEACHER / ADMIN WORKSPACE</p><h1>Assignments and results</h1><p>Review candidate progress, publish resources, and issue private or classroom access codes.</p></section>
     {message && <p role="alert" className="ptc-resource-notice">{message}</p>}
-    {issuedCode && <section className="ptc-issued-code" role="status"><div><span className="eyebrow">{issuedCode.inviteKind === "classroom" ? "CLASSROOM CODE CREATED" : "PRIVATE CODE CREATED"}</span><strong>{issuedCode.title}</strong></div><code>{issuedCode.code}</code><p>{issuedCode.inviteKind === "classroom" ? "May be claimed by multiple signed-in learners." : "May be claimed by one signed-in learner."} Scope: {issuedCode.scope === "full" ? "Full diagnostic" : issuedCode.scope === "structure" ? "Structure and Written Expression" : issuedCode.scope[0].toUpperCase() + issuedCode.scope.slice(1)}{issuedCode.scope === "full" || issuedCode.scope === "listening" ? ` · Listening: ${issuedCode.listeningMode === "autoplay" ? "Autoplay" : "Manual, play each question"}` : ""}. Expires in 7 days. Active codes are available in Generated codes.</p><button onClick={() => { navigator.clipboard?.writeText(issuedCode.code); setMessage("Code copied."); }}>Copy code</button></section>}
     {resetCredential && <section className="ptc-reset-credential" role="status"><div><span className="eyebrow">TEMPORARY PASSWORD CREATED</span><strong>{resetCredential.name}</strong><small>{resetCredential.email}</small></div><code>{resetCredential.temporaryPassword}</code><p>Copy and send this password securely. It is shown only here and is not stored in the audit record. {resetCredential.revokedSessions} existing {resetCredential.revokedSessions === 1 ? "session was" : "sessions were"} signed out.</p><div><button onClick={() => { navigator.clipboard?.writeText(resetCredential.temporaryPassword); setMessage("Temporary password copied."); }}>Copy password</button><button className="secondary" onClick={() => setResetCredential(null)}>Dismiss</button></div></section>}
     {assignmentResource ? ((resource) => (
-      <section className="ptc-assignment-builder"><div className="ptc-control-heading"><span className="eyebrow">NEW ASSIGNMENT</span><h3>Assign a test</h3><p>These choices are pinned when the candidate claims the code.</p></div><div className="ptc-resource-actions">
+      <section className="ptc-assignment-builder ptc-invite-panel" aria-labelledby="ptc-assign-title">
+        <header><h2 id="ptc-assign-title">Assign a test</h2><p>Choose a package and create an access code to share.</p></header>
+        <form className="ptc-resource-actions" onSubmit={event => { event.preventDefault(); void mutate(resource, "issue_invite"); }}>
         <label className="ptc-listening-mode">Test package
           <select value={resource.id} onChange={event => setAssignmentResourceId(event.target.value)}>
             {publishedResources.map(packageResource => <option key={packageResource.id} value={packageResource.id}>{packageResource.title} · v{packageResource.version}</option>)}
           </select>
         </label>
-        {([["cohort", "Cohort"], ["name", "Assignment name"], ["recipient", "Individual or class"], ["info", "Additional information"]] as const).map(([field, label]) => <label key={field} className="ptc-listening-mode">{label}
-          <input list={field === "info" ? undefined : `invite-history-${field}`} value={assignmentDetails[field]} maxLength={120} required={field === "name"}
+        {([["name", "Assignment name"], ["cohort", "Cohort"], ["recipient", "Individual or class"], ["info", "Additional information"]] as const).map(([field, label]) => <label key={field} className="ptc-listening-mode"><span>{label}{field !== "name" && <small> · Optional</small>}</span>
+          <input placeholder={{cohort: "e.g. December workshop", name: "e.g. Practice Test 1", recipient: settingsFor(resource.id).inviteKind === "classroom" ? "e.g. Evening class" : "e.g. Learner name", info: "e.g. Second practice"}[field]} list={field === "info" ? undefined : `invite-history-${field}`} value={assignmentDetails[field]} maxLength={120} required={field === "name"}
             onChange={event => setAssignmentDetails(current => ({ ...current, [field]: event.target.value }))} />
           <datalist id={`invite-history-${field}`}>
             {[...new Set(invites.flatMap(invite => (invite.details ?? historicalAssignmentDetails(invite.title))[field] || []).filter(Boolean))].sort().map(value => <option key={value} value={value} />)}
@@ -823,6 +841,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
             <option value="private">Private · one learner</option><option value="classroom">Classroom · many learners</option>
           </select><small>{settings.inviteKind === "classroom" ? "Share one code with the class; every signed-in learner receives a separate assignment." : "The code binds to the first signed-in learner who claims it."}</small>
         </label>
+        <details className="ptc-invite-options"><summary>Test settings</summary><div className="ptc-resource-actions">
         {resource.kind === "diagnostic_package" && <label className="ptc-listening-mode">Assigned test scope
           <select value={settings.deliveryScope} onChange={(event) => updateSettings(resource.id, { deliveryScope: event.target.value as DeliveryScope })}>
             <option value="full">Full diagnostic · all three sections</option><option value="listening">Listening only</option><option value="structure">Structure and Written Expression only</option><option value="reading">Reading only</option>
@@ -834,26 +853,44 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           </select>
         </label>}
         {resource.kind === "diagnostic_package" && (settings.deliveryScope === "full" || settings.deliveryScope === "listening") && <label className="ptc-listening-mode"><span><input type="checkbox" checked={settings.showListeningQuestionText} onChange={(event) => updateSettings(resource.id, { showListeningQuestionText: event.target.checked })} /> Show listening question text</span><small>This choice is pinned when each access code is issued.</small></label>}
-        <div className="ptc-primary-actions"><button disabled={busy !== null || resource.status !== "published" || !assignmentDetails.name.trim() || assignmentTitle.length > 120} onClick={() => mutate(resource, "issue_invite")}>{busy === resource.id ? "Creating…" : settings.inviteKind === "classroom" ? "Create classroom code" : "Create private code"}</button>
+        </div></details>
+        <div className="ptc-primary-actions"><button disabled={busy !== null || resource.status !== "published" || !assignmentDetails.name.trim() || assignmentTitle.length > 120} type="submit">{busy === resource.id ? "Creating…" : settings.inviteKind === "classroom" ? "Create classroom code" : "Create private code"}</button>
         </div>
         </>; })()}
-      </div></section>
+      {assignmentTitle.length > 120 && <p role="alert">Cohort and assignment name together must fit within 120 characters.</p>}
+      </form>
+    {issuedCode && <section className="ptc-issued-code" role="status"><div><span className="eyebrow">{issuedCode.inviteKind === "classroom" ? "CLASSROOM CODE CREATED" : "PRIVATE CODE CREATED"}</span><strong>{issuedCode.title}</strong></div><code>{issuedCode.code}</code><p>{issuedCode.inviteKind === "classroom" ? "May be claimed by multiple signed-in learners." : "May be claimed by one signed-in learner."} Scope: {issuedCode.scope === "full" ? "Full diagnostic" : issuedCode.scope === "structure" ? "Structure and Written Expression" : issuedCode.scope[0].toUpperCase() + issuedCode.scope.slice(1)}{issuedCode.scope === "full" || issuedCode.scope === "listening" ? ` · Listening: ${issuedCode.listeningMode === "autoplay" ? "Autoplay" : "Manual, play each question"}` : ""}. Expires in 7 days. Active codes are available in Generated codes.</p><button type="button" onClick={() => void copyInviteCode(issuedCode.code)}>Copy code</button></section>}
+
+      </section>
     ))(assignmentResource) : <p>No published packages are available.</p>}
-    <section className="ptc-candidate-results" aria-label="Generated codes">
-      <div className="ptc-candidate-heading"><h2>Generated codes</h2><button type="button" onClick={() => void reloadInvites()}>Refresh</button></div>
-      {inviteHistoryState === "loading" && <p>Loading code history…</p>}
+    <section className="ptc-invite-panel" aria-labelledby="ptc-codes-title">
+      <header className="ptc-invite-toolbar"><div><h2 id="ptc-codes-title">Generated codes</h2><p>{invites.length} invitations</p></div>
+        <button className="ptc-invite-button" type="button" onClick={() => void reloadInvites()}>Refresh</button>
+      </header>
+      <div className="ptc-invite-toolbar">
+        <label>Search invitations<input type="search" value={inviteQuery} onChange={event => { setInviteQuery(event.target.value); setInviteLimit(8); }} placeholder="Assignment, package, participant or code" /></label>
+        <label>Status<select value={inviteStatus} onChange={event => { setInviteStatus(event.target.value); setInviteLimit(8); }}>
+          <option value="">All statuses</option>{["Active", "Claimed", "Expired", "Revoked", "Unavailable"].map(status => <option key={status}>{status}</option>)}
+        </select></label>
+      </div>
+      {inviteHistoryState === "loading" && <p role="status">Loading code history…</p>}
       {inviteHistoryState === "error" && <p role="alert">Code history could not be loaded. Try Refresh.</p>}
-      {inviteHistoryState === "ready" && invites.length === 0 && <p>No codes have been generated.</p>}
-      {invites.length > 0 && <div className="ptc-question-table-wrap ptc-invite-history"><table className="ptc-question-table">
-        <thead><tr><th scope="col">Assignment</th><th scope="col">Code</th><th scope="col">Status</th><th scope="col">Claimed by</th><th scope="col">Issued</th><th scope="col">Expires</th></tr></thead>
-        <tbody>{invites.map(invite => <tr key={invite.id}>
-          <th scope="row">{invite.title ?? invite.resourceTitle}<br /><small>{[invite.resourceTitle, invite.details?.recipient, invite.details?.info].filter(Boolean).join(" · ")}</small></th>
-          <td>{invite.code ? <><code>{invite.code}</code> <button type="button" onClick={() => void navigator.clipboard.writeText(invite.code!).then(() => setMessage("Code copied."), () => setMessage("Could not copy the code."))}>Copy</button></> : "—"}</td>
-          <td>{invite.status} · {invite.kind}</td><td>{invite.claimants.length ? <details><summary>{invite.claimants.length} claimed</summary><ul>{invite.claimants.map((name, index) => <li key={index}>{name}</li>)}</ul></details> : "No claims"}</td>
-          <td>{new Date(invite.createdAt).toLocaleString("en")}</td><td>{new Date(invite.expiresAt).toLocaleString("en")}</td>
-        </tr>)}</tbody>
-      </table></div>}
+      {inviteHistoryState === "ready" && shownInvites.length === 0 && <p>{invites.length ? "No invitations match your filters." : "No codes have been generated."}</p>}
+      {shownInvites.length > 0 && <ul className="ptc-invite-list">{shownInvites.slice(0, inviteLimit).map(invite => <li key={invite.id}>
+        <div><strong>{invite.title ?? invite.resourceTitle}</strong><p>{invite.resourceTitle}</p>
+          {(invite.details?.recipient || invite.details?.info) && <p>{[invite.details.recipient, invite.details.info].filter(Boolean).join(" · ")}</p>}
+          <p>{invite.kind === "classroom" ? "Classroom code" : "Private code"}</p>
+        </div>
+        <div><strong className="ptc-invite-status" data-status={invite.status}>{invite.status}</strong>
+          <p>Issued <time dateTime={invite.createdAt}>{new Date(invite.createdAt).toLocaleString("en")}</time></p>
+          <p>Expires <time dateTime={invite.expiresAt}>{new Date(invite.expiresAt).toLocaleString("en")}</time></p>
+          {invite.claimants.length ? <details><summary>{invite.claimants.length} claimed</summary><ul>{invite.claimants.map((name, index) => <li key={index}>{name}</li>)}</ul></details> : <p>No claims</p>}
+        </div>
+        <div className="ptc-invite-copy">{invite.code ? <><code>{invite.code}</code><button className="ptc-invite-button" type="button" onClick={() => void copyInviteCode(invite.code!)}>Copy code</button></> : <p>{invite.status === "Active" ? "Original code unavailable" : "Code closed"}</p>}</div>
+      </li>)}</ul>}
+      {shownInvites.length > inviteLimit && <button className="ptc-invite-button" type="button" onClick={() => setInviteLimit(limit => limit + 8)}>Show more · {shownInvites.length - inviteLimit} remaining</button>}
     </section>
+    <p className="ptc-invite-feedback" role="status">{codeNotice}</p>
     <div className="ptc-resource-view-controls" aria-label="Resource display"><span>{resources.length} activities</span><label>Sort activities <select value={resourceSort} onChange={(event) => setResourceSort(event.target.value as typeof resourceSort)}><option value="newest">Newest first</option><option value="title">Title A–Z</option><option value="status">Status</option><option value="assignments">Most assigned</option><option value="tags">Tag A–Z</option></select></label><div><button className={viewMode === "compact" ? "active" : ""} onClick={() => changeViewMode("compact")} aria-pressed={viewMode === "compact"}>Compact</button><button className={viewMode === "expanded" ? "active" : ""} onClick={() => changeViewMode("expanded")} aria-pressed={viewMode === "expanded"}>Expanded</button></div></div>
     <section className={`ptc-resource-list is-${viewMode}`}>{orderedResources.map((resource) => {
       const showDetails = resourceVisibility[resource.id] ?? viewMode === "expanded";

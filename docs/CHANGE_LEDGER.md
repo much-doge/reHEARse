@@ -1,5 +1,7 @@
 # Change ledger
 
+
+| LFL-178 | locally verified | Improve assignment and code history usability | Reworked form hierarchy and history layout. Chromium fixture at 1100 and 390 px verified filter, Show more, and no horizontal overflow. Typecheck, focused lint and 12 focused tests passed. Hosted authenticated journey pending. | LFL-175 |
 | LFL-177 | documentation | Require end-to-end endpoint and UI acceptance | Owner identified form and register UX issues and named Word Studio as the UI quality reference. Recorded repository workflow and Test Center acceptance criteria. | `AGENTS.md`; `docs/LFL175_TEACHER_WORKSPACE.md` |
 
 
