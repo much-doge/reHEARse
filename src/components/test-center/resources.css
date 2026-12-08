@@ -458,3 +458,59 @@
 @media (max-width: 640px) {
   .ptc-invite-lifecycle { border-top: 1px solid #d4ded7; padding-top: .6rem; }
 }
+
+.ptc-assignment-desk {
+  --desk-divider: #d3dfd5;
+  margin: 0 0 2.5rem;
+  border: 1px solid var(--desk-divider);
+  border-radius: 22px;
+  background: var(--paper, #fffdf7);
+  overflow: clip;
+}
+.ptc-desk-heading {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+  padding: clamp(20px, 4vw, 36px);
+  background: #e9f1e9;
+  border-bottom: 1px solid var(--desk-divider);
+}
+.ptc-desk-heading h2, .ptc-catalog-title {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(28px, 4vw, 42px)/1.05 var(--font-display), Georgia, serif;
+  letter-spacing: -.035em;
+}
+.ptc-desk-heading p { margin: .45rem 0 0; color: var(--muted, #52625e); }
+.ptc-desk-heading a { color: #175e51; font-weight: 700; text-underline-offset: .22em; }
+.ptc-assignment-desk .ptc-invite-panel {
+  margin: 0; padding: clamp(16px, 4vw, 32px); border: 0; border-radius: 0; background: transparent;
+}
+.ptc-assignment-desk .ptc-invite-panel + .ptc-invite-panel { border-top: 1px solid var(--desk-divider); }
+.ptc-assignment-desk .ptc-invite-toolbar h3 {
+  margin: 0;
+  font: 500 1.65rem/1.08 var(--font-display), Georgia, serif;
+  letter-spacing: -.025em;
+}
+.ptc-assignment-desk .ptc-invite-toolbar:has(> div > h3) { align-items: center; margin-bottom: 0; }
+.ptc-assignment-desk .ptc-invite-toolbar:not(:has(> div > h3)) { margin-top: 1rem; }
+.ptc-assignment-desk .ptc-invite-feedback:not(:empty) { padding-inline: clamp(16px, 4vw, 32px); }
+.ptc-catalog-title { margin: 0 0 .75rem; }
+.ptc-participant-tools {
+  margin-top: 1rem; padding: .75rem 1rem;
+  border: 1px solid #d4ded7; border-radius: 12px; background: #f8faf6;
+}
+.ptc-participant-tools > summary { font-weight: 700; color: #175e51; cursor: pointer; }
+.ptc-candidate[data-invite-target] > summary { padding-inline: .65rem; border-radius: 10px; }
+
+.ptc-assignment-desk .ptc-suggestion-field {
+  grid-template-columns: minmax(0, 1fr) minmax(118px, .52fr);
+  align-items: end;
+}
+.ptc-assignment-desk .ptc-suggestion-field > select {
+  min-height: 40px;
+  background: #edf5ef;
+  color: #175e51;
+}
+.ptc-assignment-desk .ptc-suggestion-field input { min-height: 40px; }
+@media (max-width: 360px) {
+  .ptc-assignment-desk .ptc-suggestion-field { grid-template-columns: minmax(0, 1fr); }
+}

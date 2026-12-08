@@ -847,9 +847,14 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     <section className="ptc-resources-intro"><p className="eyebrow">TEACHER / ADMIN WORKSPACE</p><h1>Assignments and results</h1><p>Review candidate progress, publish resources, and issue private or classroom access codes.</p></section>
     {message && <p role="alert" className="ptc-resource-notice">{message}</p>}
     {resetCredential && <section className="ptc-reset-credential" role="status"><div><span className="eyebrow">TEMPORARY PASSWORD CREATED</span><strong>{resetCredential.name}</strong><small>{resetCredential.email}</small></div><code>{resetCredential.temporaryPassword}</code><p>Copy and send this password securely. It is shown only here and is not stored in the audit record. {resetCredential.revokedSessions} existing {resetCredential.revokedSessions === 1 ? "session was" : "sessions were"} signed out.</p><div><button onClick={() => { navigator.clipboard?.writeText(resetCredential.temporaryPassword); setMessage("Temporary password copied."); }}>Copy password</button><button className="secondary" onClick={() => setResetCredential(null)}>Dismiss</button></div></section>}
+    <section className="ptc-assignment-desk" aria-label="Assignment desk">
+      <header className="ptc-desk-heading">
+        <div><h2>Assignment desk</h2><p>Issue test access and follow it through to participant results.</p></div>
+        <a href="#ptc-package-catalog">Browse test packages ↓</a>
+      </header>
     {assignmentResource ? ((resource) => (
       <section className="ptc-assignment-builder ptc-invite-panel" aria-labelledby="ptc-assign-title">
-        <header className="ptc-invite-toolbar"><div><h2 id="ptc-assign-title">Assign a test</h2></div>
+        <header className="ptc-invite-toolbar"><div><h3 id="ptc-assign-title">Assign a test</h3></div>
           <button className="ptc-invite-button" type="button" aria-expanded={assignmentOpen} aria-controls="ptc-assignment-form" onClick={() => setAssignmentOpen(open => !open)}>{assignmentOpen ? "Hide assignment form" : "Show assignment form"}</button>
         </header>
         <div id="ptc-assignment-form" hidden={!assignmentOpen}><form className="ptc-resource-actions" onSubmit={event => { event.preventDefault(); void mutate(resource, "issue_invite"); }}>
@@ -859,7 +864,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           </select>
         </label>
         {([["name", "Assignment name"], ["cohort", "Cohort"], ["recipient", "Individual or class"], ["info", "Additional information"]] as const).map(([field, label]) => <div key={field} className="ptc-suggestion-field">
-          <label>{label}{field !== "name" && <small>Optional</small>}
+          <label><span>{label}{field !== "name" && <small> · Optional</small>}</span>
             <input autoComplete="off" value={assignmentDetails[field]} maxLength={120} required={field === "name"}
               onChange={event => setAssignmentDetails(current => ({ ...current, [field]: event.target.value }))} />
           </label>
@@ -868,7 +873,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
               const value = event.target.value;
               if (value) setAssignmentDetails(current => ({ ...current, [field]: value }));
             }}>
-            <option value="">{suggestions?.[field].length ? "Choose previous value" : suggestions ? "No previous values" : "Previous values"}</option>
+            <option value="">{suggestions?.[field].length ? "Saved values" : suggestions ? "No saved values" : "Saved values"}</option>
             {suggestions?.[field].map(value => <option key={value} value={value}>{value}</option>)}
           </select>
         </div>)}
@@ -902,7 +907,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       </section>
     ))(assignmentResource) : <p>No published packages are available.</p>}
     <section className="ptc-invite-panel" aria-labelledby="ptc-codes-title">
-      <header className="ptc-invite-toolbar"><div><h2 tabIndex={-1} id="ptc-codes-title">Generated codes</h2>{inviteHistoryState === "ready" && <p>{invites.length} invitations</p>}</div>
+      <header className="ptc-invite-toolbar"><div><h3 tabIndex={-1} id="ptc-codes-title">Generated codes</h3>{inviteHistoryState === "ready" && <p>{invites.length} invitations</p>}</div>
         <button className="ptc-invite-button" type="button" aria-expanded={inviteHistoryOpen} aria-controls="ptc-invite-register" onClick={() => setInviteHistoryOpen(open => !open)}>{inviteHistoryOpen ? "Hide generated codes" : "Show generated codes"}</button>
       </header>
       <div id="ptc-invite-register" hidden={!inviteHistoryOpen}>
@@ -950,6 +955,8 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       </div>
     </section>
     <p className="ptc-invite-feedback" role="status">{codeNotice}</p>
+    </section>
+    <h2 className="ptc-catalog-title" id="ptc-package-catalog">Test packages</h2>
     <div className="ptc-resource-view-controls" aria-label="Resource display"><span>{resources.length} activities</span><label>Sort activities <select value={resourceSort} onChange={(event) => setResourceSort(event.target.value as typeof resourceSort)}><option value="newest">Newest first</option><option value="title">Title A–Z</option><option value="status">Status</option><option value="assignments">Most assigned</option><option value="tags">Tag A–Z</option></select></label><div><button className={viewMode === "compact" ? "active" : ""} onClick={() => changeViewMode("compact")} aria-pressed={viewMode === "compact"}>Compact</button><button className={viewMode === "expanded" ? "active" : ""} onClick={() => changeViewMode("expanded")} aria-pressed={viewMode === "expanded"}>Expanded</button></div></div>
     <section className={`ptc-resource-list is-${viewMode}`}>{orderedResources.map((resource) => {
       const showDetails = resourceVisibility[resource.id] ?? viewMode === "expanded";
@@ -992,8 +999,6 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
                 onClick={() => document.getElementById("ptc-codes-title")?.focus({ preventScroll: true })}>↑ Back to generated codes</a>}
               {!history ? <p className="ptc-review-empty">{historyBusy[historyKey] ? "Loading immutable attempt and answer history…" : "Open this candidate to load their live and archived review."}</p> : <>
               <div className="ptc-history-actions"><div><button className="secondary" disabled={historyBusy[historyKey]} onClick={() => void loadCandidateHistory(resource, candidate, true)}>{historyBusy[historyKey] ? "Refreshing…" : "Refresh now"}</button><label><input type="checkbox" checked={liveReview} onChange={(event) => setLiveReview(event.target.checked)} /> Live refresh every 15 seconds</label></div><span>{historyRefreshedAt[historyKey] ? `Last checked ${new Date(historyRefreshedAt[historyKey]).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}.` : "Live answers and progress load from the signed-in learner record."}</span></div>
-              {history.canResetPassword && <div className="ptc-password-reset"><div><strong>Sign-in recovery</strong><p>Create a temporary password and sign this learner out of existing sessions. Their course records remain unchanged.</p></div><button disabled={busy !== null} onClick={() => void resetCandidatePassword(resource, history)}>{busy === `password:${candidate.actorId}` ? "Resetting…" : "Reset sign-in password"}</button></div>}
-              {history.attempts.filter((attempt) => !attempt.archivedAt).length > 0 && <div className="ptc-candidate-reset"><div><strong>Restart {history.deliveryScope === "full" ? "the full diagnostic" : `${history.deliveryScope} only`}</strong><p>Archive this assignment’s current attempt lineage. All answers and results remain visible in this history.</p></div><button className="danger" disabled={busy !== null} onClick={() => void archiveCandidate(resource, history)}>{busy === `archive:${candidate.actorId}` ? "Archiving…" : "Archive current attempt and restart"}</button></div>}
               {history.attempts.filter((attempt) => !attempt.archivedAt).length === 0 && history.attempts.length > 0 && <p className="ptc-restart-ready">Current attempt archived · candidate is ready to start again.</p>}
               {history.attempts.length === 0 ? <p className="ptc-review-empty">This candidate has not started an attempt.</p> : history.attempts.map((attempt) => <section className={`ptc-attempt-card${attempt.archivedAt ? " is-archived" : ""}`} key={`attempt-${attempt.number}`}>
                 <header><div><p className="eyebrow">{attempt.deliveryScope === "full" ? "FULL DIAGNOSTIC" : `${attempt.deliveryScope.toUpperCase()} ASSIGNMENT`} · ATTEMPT {attempt.number}</p><strong>{attempt.archivedAt ? "Archived" : attempt.status === "completed" ? "Completed" : `In progress · ${attempt.scope}`}</strong></div><div className="ptc-attempt-dates"><time dateTime={attempt.completedAt ?? attempt.createdAt}>{new Date(attempt.completedAt ?? attempt.createdAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</time>{attempt.archivedAt && <small>Archived {new Date(attempt.archivedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</small>}</div></header>
@@ -1022,6 +1027,13 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
                   {retake.result && <details className="ptc-answer-review"><summary>Missed questions and answer key</summary><MissedQuestions result={retake.result} resourceId={resource.id} candidateActorId={history.actorId} attemptId={retake.id} /></details>}
                 </article>)}</div>}
               </section>)}
+              {(history.canResetPassword || history.attempts.some(attempt => !attempt.archivedAt)) &&
+                <details className="ptc-participant-tools">
+                  <summary>Participant management</summary>
+              {history.canResetPassword && <div className="ptc-password-reset"><div><strong>Sign-in recovery</strong><p>Create a temporary password and sign this learner out of existing sessions. Their course records remain unchanged.</p></div><button disabled={busy !== null} onClick={() => void resetCandidatePassword(resource, history)}>{busy === `password:${candidate.actorId}` ? "Resetting…" : "Reset sign-in password"}</button></div>}
+              {history.attempts.filter((attempt) => !attempt.archivedAt).length > 0 && <div className="ptc-candidate-reset"><div><strong>Restart {history.deliveryScope === "full" ? "the full diagnostic" : `${history.deliveryScope} only`}</strong><p>Archive this assignment’s current attempt lineage. All answers and results remain visible in this history.</p></div><button className="danger" disabled={busy !== null} onClick={() => void archiveCandidate(resource, history)}>{busy === `archive:${candidate.actorId}` ? "Archiving…" : "Archive current attempt and restart"}</button></div>}
+                </details>}
+
               </>}
             </div>
           </details>;
