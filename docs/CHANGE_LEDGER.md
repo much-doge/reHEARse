@@ -1,6 +1,8 @@
 # Change ledger
 
 
+| LFL-184 | locally verified | Add per-question Ask Miko forum | Staff see their assigned learners’ per-question threads, sort by activity and reply through the existing conversation. Lint and tests excluded the nested worktree. Typecheck, build and 321 tests passed with one skipped. Chromium fixture verified open, sort, reply and layout at 1100 and 390 px. Production read-only query returned 21 rows including lookahead, all with pinned package codes. Hosted authenticated acceptance pending. | D054; LFL-138 |
+
 | LFL-183 | locally verified | Integrate return navigation into participant history | Standard participant row and integrated history toolbar. Returns focus to the originating claimant control. Typecheck, scoped lint and Chrome synthetic round-trip with desktop and mobile visual review passed. Hosted acceptance open. | LFL-182 |
 
 | LFL-182 | locally verified | Compose the assignment desk and participant results | Grouped issuance and code history in the Assignment desk, added a catalog entry, and put participant results before recovery controls. Typecheck, scoped lint, Chromium fixtures and visual review at 1100 and 390 px passed. Hosted authenticated acceptance pending. | LFL-175; LFL-181 |

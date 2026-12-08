@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { appendTeacherAskMikoMessage, readTeacherAskMikoConversation } from "@protefl/adapters/postgres-diagnostic";
+import { appendTeacherAskMikoMessage, listTeacherAskMikoTopics, readTeacherAskMikoConversation } from "@protefl/adapters/postgres-diagnostic";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
 
@@ -15,6 +15,18 @@ export async function GET(request: Request) {
   if (!user) return Response.json({ error: "authentication_required" }, { status: 401, headers });
   if (user.role !== "teacher" && user.role !== "admin") return Response.json({ error: "not_found" }, { status: 404, headers });
   const params = new URL(request.url).searchParams;
+  if (params.get("view") === "topics") {
+    const query = z.object({
+      order: z.enum(["latest", "oldest"]),
+      page: z.coerce.number().int().min(1).max(10000),
+    }).safeParse({ order: params.get("order") ?? "latest", page: params.get("page") ?? 1 });
+    if (!query.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
+    try {
+      return Response.json(await listTeacherAskMikoTopics(user.id, query.data.order, query.data.page), { headers });
+    } catch {
+      return Response.json({ error: "conversation_unavailable" }, { status: 503, headers });
+    }
+  }
   const parsed = identitySchema.safeParse({ resourceId: params.get("resourceId"), candidateActorId: params.get("candidateActorId"), attemptId: params.get("attemptId"), section: params.get("section"), questionNumber: Number(params.get("questionNumber")) });
   if (!parsed.success) return Response.json({ error: "not_found" }, { status: 404, headers });
   const conversation = await readTeacherAskMikoConversation(user.id, user.role, parsed.data.resourceId, parsed.data.candidateActorId, parsed.data.attemptId, parsed.data.section, parsed.data.questionNumber);

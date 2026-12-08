@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { TestCenterResource } from "@protefl/adapters/postgres-resources";
 import type { AssignmentDetails, listAssignmentSuggestions, listManagedInvites } from "@protefl/adapters/postgres-resources";
+import { TeacherAskMikoForum } from "./teacher-ask-miko-forum";
 import { TeacherAskMikoThread } from "./teacher-ask-miko-thread";
 
 export function ResourceClaim({ onClaimed }: { onClaimed: () => void | Promise<void> }) {
@@ -1052,5 +1053,6 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       </section> : null}
       </>}
     </article>})}</section>
+    <TeacherAskMikoForum />
   </main>;
 }

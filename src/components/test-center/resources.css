@@ -511,3 +511,52 @@
 @media (max-width: 360px) {
   .ptc-assignment-desk .ptc-suggestion-field { grid-template-columns: minmax(0, 1fr); }
 }
+
+.ptc-ask-miko-forum {
+  margin-top: 2.5rem; overflow: clip; border-radius: 22px;
+  border: 1px solid #d3dfd5; background: var(--paper, #fffdf7);
+}
+#ptc-forum-content { padding: clamp(16px, 4vw, 32px); }
+.ptc-forum-toolbar, .ptc-forum-pages {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem;
+}
+.ptc-forum-toolbar label { display: grid; gap: .25rem; font-weight: 650; font-size: .875rem; }
+.ptc-forum-toolbar select {
+  padding: .55rem .75rem; border: 1px solid #b9cdc4; border-radius: 9px;
+  background: white; color: var(--ink); font: inherit;
+}
+.ptc-forum-topics { list-style: none; padding: 0; margin: 1rem 0; }
+.ptc-forum-topics > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(125px, auto) auto; align-items: center;
+  gap: clamp(.75rem, 3vw, 1.5rem); padding: 1rem 0; border-top: 1px solid #d3dfd5;
+}
+.ptc-forum-topics h3, .ptc-forum-conversation h3 {
+  font: 500 1.35rem/1.15 var(--font-display), Georgia, serif; margin: .25rem 0;
+}
+.ptc-forum-topics p, .ptc-forum-conversation p { margin: .2rem 0; overflow-wrap: anywhere; }
+.ptc-forum-item { color: #175e51; font-weight: 750; font-size: .82rem; }
+.ptc-forum-activity { display: grid; gap: .25rem; color: var(--muted); font-size: .85rem; }
+.ptc-forum-conversation {
+  margin: 1rem 0; padding: clamp(14px, 3vw, 24px); border: 1px solid #d3dfd5;
+  border-radius: 14px; background: #f8faf6;
+}
+.ptc-forum-conversation > header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .65rem; }
+.ptc-forum-conversation > details { margin: .75rem 0; }
+.ptc-forum-conversation dd { margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.ptc-forum-conversation summary { color: #175e51; font-weight: 650; cursor: pointer; }
+.ptc-forum-pages { justify-content: end; align-items: center; }
+.ptc-forum-pages button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 640px) {
+  .ptc-forum-topics > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ptc-forum-topics > li > div:first-child { grid-column: 1 / -1; }
+}
+
+.ptc-forum-conversation .ptc-ask-miko-shared {
+  border: 0; padding: 0; background: transparent;
+}
+.ptc-forum-conversation .ptc-ask-miko-shared-heading strong { display: none; }
+.ptc-forum-conversation .ptc-ask-miko-shared-composer > button {
+  border: 1px solid #175e51; border-radius: 9px; background: #175e51; color: white;
+  padding: .65rem .85rem; min-height: 40px; font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer;
+}
+.ptc-forum-conversation .ptc-ask-miko-shared-composer > button:disabled { opacity: .6; cursor: not-allowed; }

@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { appendTeacherAskMikoMessage, readTeacherAskMikoConversation, currentUser, isSameOriginRequest } = vi.hoisted(() => ({
+const { appendTeacherAskMikoMessage, listTeacherAskMikoTopics, readTeacherAskMikoConversation, currentUser, isSameOriginRequest } = vi.hoisted(() => ({
   appendTeacherAskMikoMessage: vi.fn(),
+  listTeacherAskMikoTopics: vi.fn(),
   readTeacherAskMikoConversation: vi.fn(),
   currentUser: vi.fn(),
   isSameOriginRequest: vi.fn(() => true),
 }));
 
-vi.mock("@protefl/adapters/postgres-diagnostic", () => ({ appendTeacherAskMikoMessage, readTeacherAskMikoConversation }));
+vi.mock("@protefl/adapters/postgres-diagnostic", () => ({ appendTeacherAskMikoMessage, listTeacherAskMikoTopics, readTeacherAskMikoConversation }));
 vi.mock("@/lib/session", () => ({ currentUser }));
 vi.mock("@/lib/same-origin", () => ({ isSameOriginRequest }));
 
@@ -60,5 +61,26 @@ describe("assigned-teacher Ask Miko API", () => {
     }));
     expect(response.status).toBe(200);
     expect(appendTeacherAskMikoMessage).toHaveBeenCalledWith("teacher-id", "teacher", resourceId, candidateActorId, attemptId, "structure", 21, "Check the word form.", clientMessageId);
+  });
+});
+
+
+describe("Ask Miko topic discovery", () => {
+  it("keeps the list scoped to the signed-in issuer and validates paging", async () => {
+    currentUser.mockResolvedValue({ id: "issuer", role: "admin" });
+    listTeacherAskMikoTopics.mockResolvedValue({ topics: [], hasNext: false });
+    const valid = await GET(new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics&order=oldest&page=2"));
+    expect(valid.status).toBe(200);
+    expect(valid.headers.get("cache-control")).toContain("no-store");
+    expect(listTeacherAskMikoTopics).toHaveBeenCalledWith("issuer", "oldest", 2);
+    const invalid = await GET(new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics&page=0"));
+    expect(invalid.status).toBe(400);
+  });
+
+  it("keeps the topic list private from signed-out users and learners", async () => {
+    const request = new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics");
+    currentUser.mockResolvedValueOnce(null).mockResolvedValueOnce({ id: "learner", role: "learner" });
+    expect((await GET(request)).status).toBe(401);
+    expect((await GET(request)).status).toBe(404);
   });
 });

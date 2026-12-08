@@ -172,6 +172,57 @@ async function teacherAskMikoAttempt(staffActorId: string, staffRole: "teacher" 
   return review && !review.correct ? { packageVersion: Number(attempt.package_version) } : null;
 }
 
+export type TeacherAskMikoTopic = {
+  conversationId: string;
+  resourceId: string;
+  candidateActorId: string;
+  candidateName: string;
+  attemptId: string;
+  attemptNumber: number;
+  packageTitle: string;
+  packageCode: string;
+  packageVersion: number;
+  section: "listening" | "structure" | "reading";
+  questionNumber: number;
+  lastActivity: string;
+  lastRole: "learner" | "teacher" | "ask_miko";
+};
+
+export async function listTeacherAskMikoTopics(staffActorId: string, order: "latest" | "oldest", page: number) {
+  const pageSize = 20;
+  const direction = order === "oldest" ? "ASC" : "DESC";
+  const { rows } = await getPool().query(
+    `SELECT c.id AS conversation_id,d.resource_id,d.actor_id,u.display_name,
+       d.id AS attempt_id,d.attempt_number,r.title,
+       protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS package_code,
+       c.package_version,c.section,c.question_number,latest.created_at,latest.message_role
+     FROM ask_miko_question_conversation c
+     JOIN protefl_diagnostic_attempt d ON d.id=c.attempt_id
+     JOIN protefl_resource_assignment a ON a.id=d.assignment_id
+     JOIN protefl_resource r ON r.id=d.resource_id
+     JOIN app_user u ON u.id=d.actor_id
+     JOIN LATERAL (
+       SELECT m.created_at,m.message_role FROM ask_miko_conversation_message m
+       WHERE m.conversation_id=c.id ORDER BY m.sequence_number DESC LIMIT 1
+     ) latest ON true
+     WHERE a.assigned_by=$1 AND a.revoked_at IS NULL
+       AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
+       AND d.status='completed' AND d.archived_at IS NULL AND r.kind='diagnostic_package'
+       AND EXISTS (SELECT 1 FROM ask_miko_conversation_message m WHERE m.conversation_id=c.id AND m.message_role='learner')
+     ORDER BY latest.created_at ${direction},c.id ${direction}
+     LIMIT $2 OFFSET $3`,
+    [staffActorId, pageSize + 1, (page - 1) * pageSize],
+  );
+  const topics: TeacherAskMikoTopic[] = rows.slice(0, pageSize).map(row => ({
+    conversationId: row.conversation_id, resourceId: row.resource_id, candidateActorId: row.actor_id,
+    candidateName: row.display_name, attemptId: row.attempt_id, attemptNumber: row.attempt_number,
+    packageTitle: row.title, packageCode: row.package_code, packageVersion: row.package_version,
+    section: row.section, questionNumber: row.question_number,
+    lastActivity: new Date(row.created_at).toISOString(), lastRole: row.message_role,
+  }));
+  return { topics, hasNext: rows.length > pageSize };
+}
+
 export async function readTeacherAskMikoConversation(staffActorId: string, staffRole: "teacher" | "admin", resourceId: string, candidateActorId: string, attemptId: string, section: string, questionNumber: number): Promise<AskMikoTeacherConversationView | null> {
   const authorized = await teacherAskMikoAttempt(staffActorId, staffRole, resourceId, candidateActorId, attemptId, section, questionNumber);
   if (!authorized) return null;

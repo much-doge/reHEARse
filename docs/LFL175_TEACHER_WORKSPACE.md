@@ -69,3 +69,9 @@ reference for a polished, uniform UI.
 - Review the signed-in browser journey on desktop and a narrow viewport.
   Include keyboard access and representative long names and histories.
   Keep the UX acceptance open until those checks have evidence.
+
+## Per-question Ask Miko forum · LFL-184
+
+The teacher can discover assigned learner conversations from below the Test Center package catalog, sort by newest or oldest activity, open a thread and post a learner-visible reply. The thread identifies the learner, attempt, pinned package version, section and question number. Exact attempt and thread IDs are available on demand.
+
+The list endpoint must apply the same assigning-staff boundary as the conversation read and reply routes. Include only completed, unarchived attempts with a valid assignment and an actual learner message. Keep the homepage teaser outside this view. Load the list on demand with bounded pages and no transcript bodies. Opening a thread fetches its saved conversation, and replying uses the existing authorization and idempotency checks. Verify signed-out and learner denial, loading and retry states, sorting, opening a question and replying on desktop and mobile.
