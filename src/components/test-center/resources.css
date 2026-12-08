@@ -419,3 +419,7 @@
 }
 .ptc-invite-panel .ptc-suggestion-field > select { padding-block: .35rem; font-size: .8125rem; }
 .ptc-suggestion-field > select:disabled { opacity: .65; }
+
+.ptc-claimant-link { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; color: #175e51; text-decoration: underline; text-underline-offset: .18em; }
+.ptc-claimant-date { display: block; color: var(--muted, #52625e); }
+.ptc-candidate[id] { scroll-margin-top: 1rem; }

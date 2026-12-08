@@ -226,7 +226,9 @@ export async function getManagedCandidateHistory(
   staffRole: "teacher" | "admin",
 ) {
   const result = await getPool().query(
-    `${managedCandidateHistoryQuery} AND a.resource_id=$3 AND a.id=$4 AND a.actor_id=$5 LIMIT 1`,
+    `${managedCandidateHistoryQuery} AND (a.resource_id=$3 OR EXISTS (
+      SELECT 1 FROM protefl_diagnostic_legacy_resource l WHERE l.legacy_resource_id=a.resource_id AND l.resource_id=$3
+    )) AND a.id=$4 AND a.actor_id=$5 LIMIT 1`,
     [staffActorId, staffRole, resourceId, assignmentId, candidateActorId],
   );
   return result.rows[0] ? mapManagedCandidateHistory(result.rows[0]) : null;
@@ -592,18 +594,30 @@ export async function listManagedInvites(actorId: string, staffRole: "teacher" |
   const { rows } = await getPool().query(
     `WITH scoped_invites AS MATERIALIZED (
        SELECT * FROM protefl_resource_invite WHERE created_by=$1 OR $2='admin'
+     ), claim_evidence AS (
+       SELECT a.invite_id,a.actor_id,a.assigned_at AS claimed_at,
+         CASE WHEN a.revoked_at IS NULL THEN a.id END AS assignment_id
+       FROM protefl_resource_assignment a JOIN scoped_invites i ON i.id=a.invite_id
+       UNION ALL SELECT id,claimed_by,claimed_at,NULL FROM scoped_invites WHERE claimed_by IS NOT NULL
+       UNION ALL SELECT e.invite_id,e.actor_id,e.created_at,NULL
+       FROM protefl_resource_event e JOIN scoped_invites i ON i.id=e.invite_id
+       WHERE e.event_type='invite_claimed'
      ), claimant_accounts AS (
-       SELECT a.invite_id,a.actor_id FROM protefl_resource_assignment a JOIN scoped_invites i ON i.id=a.invite_id
-       UNION SELECT id,claimed_by FROM scoped_invites WHERE claimed_by IS NOT NULL
-       UNION SELECT e.invite_id,e.actor_id FROM protefl_resource_event e JOIN scoped_invites i ON i.id=e.invite_id
-         WHERE e.event_type='invite_claimed'
+       SELECT invite_id,actor_id,min(claimed_at) AS claimed_at,
+         (array_agg(assignment_id ORDER BY claimed_at DESC,assignment_id) FILTER (WHERE assignment_id IS NOT NULL))[1] AS assignment_id
+       FROM claim_evidence GROUP BY invite_id,actor_id
      ), claimant_names AS (
-       SELECT c.invite_id,array_agg(COALESCE(u.display_name,'Unknown participant') ORDER BY u.display_name,c.actor_id) AS names
+       SELECT c.invite_id,jsonb_agg(jsonb_build_object(
+         'actorId',c.actor_id,'name',COALESCE(u.display_name,'Unknown participant'),
+         'claimedAt',c.claimed_at,'assignmentId',c.assignment_id
+       ) ORDER BY u.display_name,c.actor_id) AS participants
        FROM claimant_accounts c LEFT JOIN app_user u ON u.id=c.actor_id
        GROUP BY c.invite_id
      )
      SELECT i.id,i.resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
-       i.created_at,i.expires_at,COALESCE(claims.names,ARRAY[]::text[]) AS names,
+       i.created_at,i.expires_at,i.claimed_at,i.revoked_at,
+       CASE WHEN r.status='published' AND i.created_at<p.recovered_at THEN p.recovered_at END AS unavailable_at,
+       COALESCE(claims.participants,'[]'::jsonb) AS participants,
        CASE WHEN i.revoked_at IS NOT NULL THEN 'Revoked'
          WHEN i.invite_kind='private' AND i.claimed_at IS NOT NULL THEN 'Claimed'
          WHEN i.expires_at<=now() THEN 'Expired'
@@ -620,7 +634,10 @@ export async function listManagedInvites(actorId: string, staffRole: "teacher" |
     title: row.assignment_title as string | null, details: row.assignment_details as AssignmentDetails | null,
     kind: row.invite_kind as "private" | "classroom", status: row.status as string,
     createdAt: new Date(row.created_at).toISOString(), expiresAt: new Date(row.expires_at).toISOString(),
-    claimants: row.names as string[], code: row.status === "Active" ? decryptInviteCode(row.encrypted_code) : null,
+    statusAt: (row.status === "Claimed" ? row.claimed_at : row.status === "Expired" ? row.expires_at :
+      row.status === "Revoked" ? row.revoked_at : row.status === "Unavailable" ? row.unavailable_at : row.created_at
+    ) as Date | null,
+    claimants: row.participants as Array<{ actorId: string; name: string; claimedAt: string | null; assignmentId: string | null }>, code: row.status === "Active" ? decryptInviteCode(row.encrypted_code) : null,
   }));
 }
 

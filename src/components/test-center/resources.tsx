@@ -611,7 +611,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   }, [inviteHistoryOpen, reloadInvites]);
   const shownInvites = invites.filter(invite =>
     (!inviteStatus || invite.status === inviteStatus) &&
-    [invite.title, invite.resourceTitle, invite.details?.recipient, invite.details?.info, invite.code, ...invite.claimants]
+    [invite.title, invite.resourceTitle, invite.details?.recipient, invite.details?.info, invite.code, ...invite.claimants.map(claimant => claimant.name)]
       .some(value => value?.toLocaleLowerCase().includes(inviteQuery.trim().toLocaleLowerCase()))
   );
   const assignmentTitle = [assignmentDetails.cohort.trim(), assignmentDetails.name.trim()].filter(Boolean).join(" · ");
@@ -622,6 +622,18 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   const [viewMode, setViewMode] = useState<"compact" | "expanded">("compact");
   const [resourceSort, setResourceSort] = useState<"newest" | "title" | "status" | "assignments" | "tags">("newest");
   const [candidateSort, setCandidateSort] = useState<"name" | "email" | "recent" | "status" | "score" | "answered" | "retakes">("name");
+  const [candidateJump, setCandidateJump] = useState<{ assignmentId: string } | null>(null);
+  const candidateTargets = useMemo(() => new Map(resources.flatMap(resource =>
+    (resource.candidates ?? []).map(candidate => [candidate.assignmentId, resource.id] as const)
+  )), [resources]);
+  useEffect(() => {
+    if (!candidateJump) return;
+    const row = document.getElementById(`assignment-${candidateJump.assignmentId}`) as HTMLDetailsElement | null;
+    if (!row) return;
+    row.open = true;
+    row.querySelector("summary")?.focus({ preventScroll: true });
+    row.scrollIntoView({ block: "start" });
+  }, [candidateJump]);
   const [resourceVisibility, setResourceVisibility] = useState<Record<string, boolean>>({});
   const [tagDrafts, setTagDrafts] = useState<Record<string, string>>(() => Object.fromEntries(initial.map((resource) => [resource.id, resource.tags.join(", ")])));
   const [candidateQueries, setCandidateQueries] = useState<Record<string, string>>({});
@@ -707,6 +719,12 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       const rightDate = rightLatest?.completedAt ?? rightLatest?.createdAt ?? "";
       return rightDate.localeCompare(leftDate) || left.name.localeCompare(right.name, "en");
     });
+  }
+  function jumpToAssignment(assignmentId: string, resourceId: string) {
+    setResourceVisibility(current => ({ ...current, [resourceId]: true }));
+    setCandidateQueries(current => ({ ...current, [resourceId]: "" }));
+    setCandidateGroups(current => ({ ...current, [resourceId]: "all" }));
+    setCandidateJump({ assignmentId });
   }
   function filteredCandidates(resource: ManagedResource) {
     const candidates = resource.candidates ?? [];
@@ -904,9 +922,26 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           <p>{invite.kind === "classroom" ? "Classroom code" : "Private code"}</p>
         </div>
         <div><strong className="ptc-invite-status" data-status={invite.status}>{invite.status}</strong>
-          <p>Issued <time dateTime={invite.createdAt}>{new Date(invite.createdAt).toLocaleString("en")}</time></p>
-          <p>Expires <time dateTime={invite.expiresAt}>{new Date(invite.expiresAt).toLocaleString("en")}</time></p>
-          {invite.claimants.length ? <details><summary>{invite.claimants.length} claimed</summary><ul>{invite.claimants.map((name, index) => <li key={index}>{name}</li>)}</ul></details> : <p>No claims</p>}
+          <p>Created <time dateTime={invite.createdAt}>{new Date(invite.createdAt).toLocaleString("en")}</time></p>
+          {invite.status === "Expired" || invite.status === "Active" ? (
+            <p>{invite.status === "Expired" ? "Expired" : "Expires"} <time dateTime={invite.expiresAt}>{new Date(invite.expiresAt).toLocaleString("en")}</time></p>
+          ) : invite.statusAt ? (
+            <p>{invite.status} <time dateTime={String(invite.statusAt)}>{new Date(invite.statusAt).toLocaleString("en")}</time></p>
+          ) : <p>Status date unavailable</p>}
+          {invite.claimants.length ? <details open={invite.claimants.length === 1}>
+            <summary>{invite.claimants.length} claimed</summary>
+            <ul>{invite.claimants.map(claimant => {
+              const assignmentId = claimant.assignmentId;
+              const target = assignmentId ? candidateTargets.get(assignmentId) : undefined;
+              return <li key={claimant.actorId}>
+                {assignmentId && target ? <button type="button" className="ptc-claimant-link"
+                  onClick={() => jumpToAssignment(assignmentId, target)}>
+                  {claimant.name}
+                </button> : claimant.name}
+                {claimant.claimedAt && <small className="ptc-claimant-date">Claimed <time dateTime={claimant.claimedAt}>{new Date(claimant.claimedAt).toLocaleString("en")}</time></small>}
+              </li>;
+            })}</ul>
+          </details> : <p>No claims</p>}
         </div>
         <div className="ptc-invite-copy">{invite.code ? <><code>{invite.code}</code><button className="ptc-invite-button" type="button" onClick={() => void copyInviteCode(invite.code!)}>Copy code</button></> : <p>{invite.status === "Active" ? "Original code unavailable" : "Code closed"}</p>}</div>
       </li>)}</ul>}
@@ -939,7 +974,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           const latest = candidate.attempts.filter((attempt) => !attempt.archivedAt).at(-1);
           const displayName = hideParticipantNames ? `Participant ${String(candidateIndex + 1).padStart(2, "0")}` : candidate.name;
           const displayEmail = hideParticipantNames ? "Identity hidden in this view" : candidate.email;
-          return <details className="ptc-candidate" key={candidate.assignmentId} onToggle={(event) => {
+          return <details className="ptc-candidate" id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
             const open = (event.currentTarget as HTMLDetailsElement).open;
             setOpenHistoryKeys((current) => ({ ...current, [historyKey]: open }));
             if (open) void loadCandidateHistory(resource, candidate, true);

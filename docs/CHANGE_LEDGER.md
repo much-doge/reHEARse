@@ -1,6 +1,8 @@
 # Change ledger
 
 
+| LFL-180 | locally verified | Date invite lifecycle and link claimants to assignments | Invite lifecycle dates and claimant-to-assignment navigation. History lookup accepts canonical IDs for legacy assignments and retains ownership checks. Scoped lint, typecheck, build, 319 tests with one skipped, and Chromium fixture at 1100 and 390 px passed. Read-only production query returned 151 rows. Hosted authenticated journey pending. | LFL-175 |
+
 | LFL-179 | deployed | Collapsible assignment tools and database suggestions | Chromium fixture passed at 1100 and 390 px. Scoped lint and typecheck passed. 319 tests passed, one skipped. Production read-only SQL matched all 146 admin history rows and returned no rows for an unrelated teacher. Suggestion and history query execution measured 0.29 and 2.44 ms. PCT128 built rehearse-app:lfl179 (sha256:7a700cc2867b4c0fa4e73df0e958e57b430f77f4a4f2412d25c85293e33631a3). Cutover stopped before recreation after the ten-minute wait still showed active assessment events. The owner then requested immediate cutover on 2026-12-08. Recreated only the app, no migration. LFL-179 healthy. LAN health and login 200, signed-out teaching 307, invite and suggestion endpoints 401. Authenticated production browser journey pending. Rollback image lfl176. | LFL-175 |
 
 | LFL-178 | locally verified | Improve assignment and code history usability | Reworked form hierarchy and history layout. Chromium fixture at 1100 and 390 px verified filter, Show more, and no horizontal overflow. Typecheck, focused lint and 12 focused tests passed. Hosted authenticated journey pending. | LFL-175 |
