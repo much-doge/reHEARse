@@ -1,6 +1,8 @@
 # Change ledger
 
 
+| LFL-183 | locally verified | Integrate return navigation into participant history | Standard participant row and integrated history toolbar. Returns focus to the originating claimant control. Typecheck, scoped lint and Chrome synthetic round-trip with desktop and mobile visual review passed. Hosted acceptance open. | LFL-182 |
+
 | LFL-182 | locally verified | Compose the assignment desk and participant results | Grouped issuance and code history in the Assignment desk, added a catalog entry, and put participant results before recovery controls. Typecheck, scoped lint, Chromium fixtures and visual review at 1100 and 390 px passed. Hosted authenticated acceptance pending. | LFL-175; LFL-181 |
 
 | LFL-181 | locally verified | Polish invite-to-participant journey | Applied Word Studio panel and card treatments to the invite-to-participant journey. Added destination highlight and return navigation. Summary reads loaded history and reset controls use consistent styling. Scoped lint, typecheck, Chromium fixture and desktop/mobile visual review passed. Production authenticated journey and broader workspace visual review remain open. | LFL-180; LFL-175 |

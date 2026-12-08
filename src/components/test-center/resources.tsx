@@ -622,7 +622,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   const [viewMode, setViewMode] = useState<"compact" | "expanded">("compact");
   const [resourceSort, setResourceSort] = useState<"newest" | "title" | "status" | "assignments" | "tags">("newest");
   const [candidateSort, setCandidateSort] = useState<"name" | "email" | "recent" | "status" | "score" | "answered" | "retakes">("name");
-  const [candidateJump, setCandidateJump] = useState<{ assignmentId: string } | null>(null);
+  const [candidateJump, setCandidateJump] = useState<{ assignmentId: string; origin: HTMLButtonElement } | null>(null);
   const candidateTargets = useMemo(() => new Map(resources.flatMap(resource =>
     (resource.candidates ?? []).map(candidate => [candidate.assignmentId, resource.id] as const)
   )), [resources]);
@@ -720,11 +720,11 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       return rightDate.localeCompare(leftDate) || left.name.localeCompare(right.name, "en");
     });
   }
-  function jumpToAssignment(assignmentId: string, resourceId: string) {
+  function jumpToAssignment(assignmentId: string, resourceId: string, origin: HTMLButtonElement) {
     setResourceVisibility(current => ({ ...current, [resourceId]: true }));
     setCandidateQueries(current => ({ ...current, [resourceId]: "" }));
     setCandidateGroups(current => ({ ...current, [resourceId]: "all" }));
-    setCandidateJump({ assignmentId });
+    setCandidateJump({ assignmentId, origin });
   }
   function filteredCandidates(resource: ManagedResource) {
     const candidates = resource.candidates ?? [];
@@ -939,7 +939,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
               const target = assignmentId ? candidateTargets.get(assignmentId) : undefined;
               return <li key={claimant.actorId}>
                 {assignmentId && target ? <button type="button" className="ptc-claimant-link"
-                  onClick={() => jumpToAssignment(assignmentId, target)}>
+                  onClick={event => jumpToAssignment(assignmentId, target, event.currentTarget)}>
                   {claimant.name}<span aria-hidden="true"> ↓</span>
                 </button> : claimant.name}
                 {claimant.claimedAt && !(invite.kind === "private" && invite.status === "Claimed") &&
@@ -982,7 +982,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           const latest = summary.attempts.filter((attempt) => !attempt.archivedAt).at(-1);
           const displayName = hideParticipantNames ? `Participant ${String(candidateIndex + 1).padStart(2, "0")}` : candidate.name;
           const displayEmail = hideParticipantNames ? "Identity hidden in this view" : candidate.email;
-          return <details className="ptc-candidate" data-invite-target={candidateJump?.assignmentId === candidate.assignmentId || undefined} id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
+          return <details className="ptc-candidate" id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
             const open = (event.currentTarget as HTMLDetailsElement).open;
             setOpenHistoryKeys((current) => ({ ...current, [historyKey]: open }));
             if (open) void loadCandidateHistory(resource, candidate, true);
@@ -995,10 +995,19 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
               <span className="ptc-expand-label">{historyBusy[historyKey] ? "Loading history…" : history ? "View history" : "Load history"}</span>
             </summary>
             <div className="ptc-candidate-history">
-              {candidateJump?.assignmentId === candidate.assignmentId && <a className="ptc-claimant-link" href="#ptc-codes-title"
-                onClick={() => document.getElementById("ptc-codes-title")?.focus({ preventScroll: true })}>↑ Back to generated codes</a>}
-              {!history ? <p className="ptc-review-empty">{historyBusy[historyKey] ? "Loading immutable attempt and answer history…" : "Open this candidate to load their live and archived review."}</p> : <>
-              <div className="ptc-history-actions"><div><button className="secondary" disabled={historyBusy[historyKey]} onClick={() => void loadCandidateHistory(resource, candidate, true)}>{historyBusy[historyKey] ? "Refreshing…" : "Refresh now"}</button><label><input type="checkbox" checked={liveReview} onChange={(event) => setLiveReview(event.target.checked)} /> Live refresh every 15 seconds</label></div><span>{historyRefreshedAt[historyKey] ? `Last checked ${new Date(historyRefreshedAt[historyKey]).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}.` : "Live answers and progress load from the signed-in learner record."}</span></div>
+              <div className="ptc-history-actions">
+                <div>
+                  {candidateJump?.assignmentId === candidate.assignmentId && <button type="button" onClick={() => {
+                    const origin = candidateJump.origin.isConnected ? candidateJump.origin : document.getElementById("ptc-codes-title");
+                    origin?.focus();
+                    origin?.scrollIntoView({ block: "nearest" });
+                  }}>← Generated codes</button>}
+                  <button type="button" disabled={historyBusy[historyKey]} onClick={() => void loadCandidateHistory(resource, candidate, true)}>{historyBusy[historyKey] ? "Refreshing…" : "Refresh now"}</button>
+                  <label><input type="checkbox" checked={liveReview} onChange={event => setLiveReview(event.target.checked)} /> Live refresh every 15 seconds</label>
+                </div>
+                {historyRefreshedAt[historyKey] && <span>Last checked {new Date(historyRefreshedAt[historyKey]).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}.</span>}
+              </div>
+              {!history ? <p className="ptc-review-empty">{historyBusy[historyKey] ? "Loading attempt history…" : "Attempt history is unavailable. Try Refresh now."}</p> : <>
               {history.attempts.filter((attempt) => !attempt.archivedAt).length === 0 && history.attempts.length > 0 && <p className="ptc-restart-ready">Current attempt archived · candidate is ready to start again.</p>}
               {history.attempts.length === 0 ? <p className="ptc-review-empty">This candidate has not started an attempt.</p> : history.attempts.map((attempt) => <section className={`ptc-attempt-card${attempt.archivedAt ? " is-archived" : ""}`} key={`attempt-${attempt.number}`}>
                 <header><div><p className="eyebrow">{attempt.deliveryScope === "full" ? "FULL DIAGNOSTIC" : `${attempt.deliveryScope.toUpperCase()} ASSIGNMENT`} · ATTEMPT {attempt.number}</p><strong>{attempt.archivedAt ? "Archived" : attempt.status === "completed" ? "Completed" : `In progress · ${attempt.scope}`}</strong></div><div className="ptc-attempt-dates"><time dateTime={attempt.completedAt ?? attempt.createdAt}>{new Date(attempt.completedAt ?? attempt.createdAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</time>{attempt.archivedAt && <small>Archived {new Date(attempt.archivedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</small>}</div></header>

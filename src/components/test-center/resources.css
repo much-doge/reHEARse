@@ -431,8 +431,6 @@
 }
 .ptc-claimant-list > li { padding: .3rem 0; }
 .ptc-claimant-link { min-height: 32px; text-align: start; font-weight: 650; }
-.ptc-candidate[data-invite-target] > summary { box-shadow: inset 3px 0 #175e51; background: #edf5ef; }
-.ptc-candidate-history > .ptc-claimant-link { display: inline-flex; align-items: center; margin-bottom: .35rem; }
 .ptc-section-reset button {
   min-height: 40px; padding: .5rem .7rem; border: 1px solid #b9cdc4; border-radius: 8px;
   background: white; color: #175e51; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
@@ -499,7 +497,6 @@
   border: 1px solid #d4ded7; border-radius: 12px; background: #f8faf6;
 }
 .ptc-participant-tools > summary { font-weight: 700; color: #175e51; cursor: pointer; }
-.ptc-candidate[data-invite-target] > summary { padding-inline: .65rem; border-radius: 10px; }
 
 .ptc-assignment-desk .ptc-suggestion-field {
   grid-template-columns: minmax(0, 1fr) minmax(118px, .52fr);
