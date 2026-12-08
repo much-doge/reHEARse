@@ -423,3 +423,38 @@
 .ptc-claimant-link { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; color: #175e51; text-decoration: underline; text-underline-offset: .18em; }
 .ptc-claimant-date { display: block; color: var(--muted, #52625e); }
 .ptc-candidate[id] { scroll-margin-top: 1rem; }
+
+.ptc-invite-list .ptc-claimant-list {
+  list-style: none;
+  margin: .35rem 0 0;
+  padding: 0;
+}
+.ptc-claimant-list > li { padding: .3rem 0; }
+.ptc-claimant-link { min-height: 32px; text-align: start; font-weight: 650; }
+.ptc-candidate[data-invite-target] > summary { box-shadow: inset 3px 0 #175e51; background: #edf5ef; }
+.ptc-candidate-history > .ptc-claimant-link { display: inline-flex; align-items: center; margin-bottom: .35rem; }
+.ptc-section-reset button {
+  min-height: 40px; padding: .5rem .7rem; border: 1px solid #b9cdc4; border-radius: 8px;
+  background: white; color: #175e51; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+}
+.ptc-section-reset button:disabled { opacity: .58; cursor: not-allowed; }
+
+.ptc-invite-panel { border-color: #d4ded7; }
+.ptc-assignment-builder.ptc-invite-panel { background: #e9f1e9; }
+#ptc-codes-title { scroll-margin-top: 1rem; }
+.ptc-invite-list { display: grid; gap: .65rem; }
+.ptc-invite-list > li {
+  gap: clamp(.75rem, 2vw, 1.25rem); padding: clamp(.85rem, 2vw, 1.15rem);
+  border: 1px solid #d4ded7; border-radius: 14px; background: #f8faf6;
+}
+.ptc-invite-identity > small { color: #176b5d; font-weight: 750; }
+.ptc-invite-identity h3 { margin: .24rem 0; font: 500 1.35rem/1.15 var(--font-display), Georgia, serif; }
+.ptc-invite-lifecycle .ptc-invite-status {
+  display: inline-block; border-radius: 999px; padding: .15rem .55rem;
+  font-size: .78rem; background: #e4ebe5; color: #345447;
+}
+.ptc-invite-lifecycle .ptc-invite-status[data-status="Active"] { background: #d9eee1; color: #175e51; }
+.ptc-invite-copy code { padding: .3rem .5rem; border-radius: 6px; background: var(--paper, #fffdf7); }
+@media (max-width: 640px) {
+  .ptc-invite-lifecycle { border-top: 1px solid #d4ded7; padding-top: .6rem; }
+}

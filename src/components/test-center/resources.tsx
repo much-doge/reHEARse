@@ -902,7 +902,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       </section>
     ))(assignmentResource) : <p>No published packages are available.</p>}
     <section className="ptc-invite-panel" aria-labelledby="ptc-codes-title">
-      <header className="ptc-invite-toolbar"><div><h2 id="ptc-codes-title">Generated codes</h2>{inviteHistoryState === "ready" && <p>{invites.length} invitations</p>}</div>
+      <header className="ptc-invite-toolbar"><div><h2 tabIndex={-1} id="ptc-codes-title">Generated codes</h2>{inviteHistoryState === "ready" && <p>{invites.length} invitations</p>}</div>
         <button className="ptc-invite-button" type="button" aria-expanded={inviteHistoryOpen} aria-controls="ptc-invite-register" onClick={() => setInviteHistoryOpen(open => !open)}>{inviteHistoryOpen ? "Hide generated codes" : "Show generated codes"}</button>
       </header>
       <div id="ptc-invite-register" hidden={!inviteHistoryOpen}>
@@ -917,11 +917,10 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       {inviteHistoryState === "error" && <p role="alert">Code history could not be loaded. Try Refresh.</p>}
       {inviteHistoryState === "ready" && shownInvites.length === 0 && <p>{invites.length ? "No invitations match your filters." : "No codes have been generated."}</p>}
       {shownInvites.length > 0 && <ul className="ptc-invite-list">{shownInvites.slice(0, inviteLimit).map(invite => <li key={invite.id}>
-        <div><strong>{invite.title ?? invite.resourceTitle}</strong><p>{invite.resourceTitle}</p>
+        <div className="ptc-invite-identity"><small>{invite.kind === "classroom" ? "Classroom code" : "Private code"}</small><h3>{invite.title ?? invite.resourceTitle}</h3><p>{invite.resourceTitle}</p>
           {(invite.details?.recipient || invite.details?.info) && <p>{[invite.details.recipient, invite.details.info].filter(Boolean).join(" · ")}</p>}
-          <p>{invite.kind === "classroom" ? "Classroom code" : "Private code"}</p>
         </div>
-        <div><strong className="ptc-invite-status" data-status={invite.status}>{invite.status}</strong>
+        <div className="ptc-invite-lifecycle"><strong className="ptc-invite-status" data-status={invite.status}>{invite.status}</strong>
           <p>Created <time dateTime={invite.createdAt}>{new Date(invite.createdAt).toLocaleString("en")}</time></p>
           {invite.status === "Expired" || invite.status === "Active" ? (
             <p>{invite.status === "Expired" ? "Expired" : "Expires"} <time dateTime={invite.expiresAt}>{new Date(invite.expiresAt).toLocaleString("en")}</time></p>
@@ -930,15 +929,16 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           ) : <p>Status date unavailable</p>}
           {invite.claimants.length ? <details open={invite.claimants.length === 1}>
             <summary>{invite.claimants.length} claimed</summary>
-            <ul>{invite.claimants.map(claimant => {
+            <ul className="ptc-claimant-list">{invite.claimants.map(claimant => {
               const assignmentId = claimant.assignmentId;
               const target = assignmentId ? candidateTargets.get(assignmentId) : undefined;
               return <li key={claimant.actorId}>
                 {assignmentId && target ? <button type="button" className="ptc-claimant-link"
                   onClick={() => jumpToAssignment(assignmentId, target)}>
-                  {claimant.name}
+                  {claimant.name}<span aria-hidden="true"> ↓</span>
                 </button> : claimant.name}
-                {claimant.claimedAt && <small className="ptc-claimant-date">Claimed <time dateTime={claimant.claimedAt}>{new Date(claimant.claimedAt).toLocaleString("en")}</time></small>}
+                {claimant.claimedAt && !(invite.kind === "private" && invite.status === "Claimed") &&
+                  <small className="ptc-claimant-date">Claimed <time dateTime={claimant.claimedAt}>{new Date(claimant.claimedAt).toLocaleString("en")}</time></small>}
               </li>;
             })}</ul>
           </details> : <p>No claims</p>}
@@ -971,10 +971,11 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
         {visibleCandidates.map((candidate, candidateIndex) => {
           const historyKey = `${resource.id}:${candidate.assignmentId}`;
           const history = candidateHistories[historyKey];
-          const latest = candidate.attempts.filter((attempt) => !attempt.archivedAt).at(-1);
+          const summary = history ?? candidate;
+          const latest = summary.attempts.filter((attempt) => !attempt.archivedAt).at(-1);
           const displayName = hideParticipantNames ? `Participant ${String(candidateIndex + 1).padStart(2, "0")}` : candidate.name;
           const displayEmail = hideParticipantNames ? "Identity hidden in this view" : candidate.email;
-          return <details className="ptc-candidate" id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
+          return <details className="ptc-candidate" data-invite-target={candidateJump?.assignmentId === candidate.assignmentId || undefined} id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
             const open = (event.currentTarget as HTMLDetailsElement).open;
             setOpenHistoryKeys((current) => ({ ...current, [historyKey]: open }));
             if (open) void loadCandidateHistory(resource, candidate, true);
@@ -983,10 +984,12 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
               <span className="ptc-candidate-person"><strong>{displayName}</strong><small>{displayEmail}</small><small>Assignment: {candidate.assignmentTitle}</small></span>
               <span className="ptc-candidate-state">{latest ? latest.status === "completed" ? `Latest · ${resultLabel(latest.effectiveResult ?? latest.result) ?? "Completed"}` : "Attempt in progress" : "Not started"}</span>
               <span className="ptc-candidate-scope">{candidate.deliveryScope === "full" ? "Full diagnostic" : `${candidate.deliveryScope} only`}</span>
-              <span className="ptc-candidate-retries">{candidate.attemptCount} historical {candidate.attemptCount === 1 ? "attempt" : "attempts"} · {candidate.retakeCount} section retakes</span>
+              <span className="ptc-candidate-retries">{summary.attemptCount} historical {summary.attemptCount === 1 ? "attempt" : "attempts"} · {summary.retakeCount} section retakes</span>
               <span className="ptc-expand-label">{historyBusy[historyKey] ? "Loading history…" : history ? "View history" : "Load history"}</span>
             </summary>
             <div className="ptc-candidate-history">
+              {candidateJump?.assignmentId === candidate.assignmentId && <a className="ptc-claimant-link" href="#ptc-codes-title"
+                onClick={() => document.getElementById("ptc-codes-title")?.focus({ preventScroll: true })}>↑ Back to generated codes</a>}
               {!history ? <p className="ptc-review-empty">{historyBusy[historyKey] ? "Loading immutable attempt and answer history…" : "Open this candidate to load their live and archived review."}</p> : <>
               <div className="ptc-history-actions"><div><button className="secondary" disabled={historyBusy[historyKey]} onClick={() => void loadCandidateHistory(resource, candidate, true)}>{historyBusy[historyKey] ? "Refreshing…" : "Refresh now"}</button><label><input type="checkbox" checked={liveReview} onChange={(event) => setLiveReview(event.target.checked)} /> Live refresh every 15 seconds</label></div><span>{historyRefreshedAt[historyKey] ? `Last checked ${new Date(historyRefreshedAt[historyKey]).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}.` : "Live answers and progress load from the signed-in learner record."}</span></div>
               {history.canResetPassword && <div className="ptc-password-reset"><div><strong>Sign-in recovery</strong><p>Create a temporary password and sign this learner out of existing sessions. Their course records remain unchanged.</p></div><button disabled={busy !== null} onClick={() => void resetCandidatePassword(resource, history)}>{busy === `password:${candidate.actorId}` ? "Resetting…" : "Reset sign-in password"}</button></div>}
