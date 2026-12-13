@@ -39,6 +39,7 @@
 .ptc-score-state { display: inline-block; padding: 4px 7px; border-radius: 999px; background: #eef3f0; color: #597069; font-size: 9px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
 .ptc-score-state.is-completed { background: #e8f6ef; color: #1f7058; }
 .ptc-score-state.is-in-progress { background: #fff4df; color: #8a611d; }
+.ptc-score-state.is-retake-in-progress { background: #fff4df; color: #8a611d; }
 .ptc-score-state.is-not-started { background: #f2f0e8; color: #796b48; }
 .ptc-score-row-select { border: 0; border-radius: 7px; padding: 5px 8px; background: #edf6f2; color: #176b5d; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 .ptc-score-row-select.is-selected { background: #173f4b; color: white; }

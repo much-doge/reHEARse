@@ -25,8 +25,9 @@ function deltaLabel(value: number | null): string {
 }
 
 function stateLabel(candidate: ManagedScoreCandidate, points: ScorePoint[]): string {
-  if (points.length) return "Completed";
-  return candidate.attempts.some((attempt) => !attempt.archivedAt && attempt.status === "in_progress") ? "In progress" : "Not started";
+  const active = candidate.attempts.some((attempt) => !attempt.archivedAt && attempt.status === "in_progress");
+  if (active) return points.length ? "Retake in progress" : "In progress";
+  return points.length ? "Completed" : "Not started";
 }
 
 function escapeCsv(value: string | number | null | undefined): string {
@@ -60,7 +61,7 @@ function downloadCsv(candidates: ManagedScoreCandidate[]) {
         point.sections.listening ? `${point.sections.listening.correct}/${point.sections.listening.total}` : "",
         point.sections.structure ? `${point.sections.structure.correct}/${point.sections.structure.total}` : "",
         point.sections.reading ? `${point.sections.reading.correct}/${point.sections.reading.total}` : "",
-        index === points.length - 1 ? "Latest completed" : "Completed",
+        index === points.length - 1 ? stateLabel(candidate, points) : "Completed",
       ]);
     });
   }
