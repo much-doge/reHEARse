@@ -1,7 +1,7 @@
 # Change ledger
 
 
-| LFL-187 | source_complete | Show the latest completed score while a retake is in progress | Teacher candidate rows read only the newest attempt, so an active section retake hid the completed full score. Added a tested progress label that reads `latestCompletedAttempt`; highest-score sorting now uses the completed attempt. `pnpm check` passed; deployment pending. | `docs/LFL187_TEACHER_SCORE_VISIBILITY.md` |
+| LFL-187 | deployed | Show the latest completed score while a retake is in progress | Teacher candidate rows read only the newest attempt, so an active section retake hid the completed full score. Added a tested progress label that reads `latestCompletedAttempt`; highest-score sorting now uses the completed attempt. `pnpm check` passed; PCT128 image `rehearse-app:lfl187` healthy, no migration; public health/login 200 and teaching 307. Authenticated teacher-browser observation pending. | `docs/LFL187_TEACHER_SCORE_VISIBILITY.md` |
 
 | LFL-186 | source_complete | Make Test Center package upload a mandatory agent contract | Consolidated package intake, external audio delivery, playback/retake, publication, verification and recording into `PACKAGE_UPLOAD_CONTRACT.md`; added `RECORDING_CONTRACT.md`, D073 public-read trade-off, lifecycle glossary, runnable `package:check` / `package:audio-object` / `package:manifest` gates, and a descriptor/object contract test. `pnpm check` passed with 657 tests (2 skipped); Test B package and object checks passed; inventory regenerated. Root AGENTS direct edit blocked; mandatory pointer is carried by PROJECT_CONTROL and package docs. Human journeys remain pending. | `docs/LFL186_PACKAGE_UPLOAD_CONTRACT.md`; D073 |
 

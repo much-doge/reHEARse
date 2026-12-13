@@ -1,6 +1,8 @@
 # LFL-187 — Teacher score visibility during an active retake
 
-Status: source-complete; production deployment pending.
+Status: deployed on PCT128 as `rehearse-app:lfl187`; source checks and local
+regression test passed. Authenticated teacher-browser observation remains
+pending.
 
 ## Reported symptom
 
@@ -54,9 +56,16 @@ Authenticated teacher-browser observation after deployment remains pending.
 
 ## Deployment
 
-Pending.
+- PCT128 release tree `/opt/rehearse/.releases/lfl187-0b76982`.
+- Image `rehearse-app:lfl187`,
+  digest `sha256:325066b76ac6f3b1ecf381c3ed08b743f12409609f8ce887329cffcb0b06548a`.
+- No migration; database unchanged.
+- Public `/api/health`, `/`, `/login` return 200; `/test-center/teaching`
+  returns 307 to login when signed out. Container healthy with no startup error.
+- Authenticated teacher-browser observation of the candidate row remains
+  pending because no test teacher credential was used.
 
 ## Rollback
 
-Revert the UI commit and restore the prior app image. No migration or data
-change is involved.
+Restore `/opt/rehearse/.env.production.pre-lfl187`, run the app service with the
+previous tag, or revert the UI commit. No migration or data change is involved.

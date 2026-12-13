@@ -31,17 +31,21 @@ commit; record checks actually run and outstanding gates before handoff.
 
 ## Current baseline — 2026-12-13
 
-- Latest Work ID: LFL-186 (package upload contract and gates).
-- Latest deployed app: `rehearse-app:lfl186`
-  (`sha256:71892e9c90eed2429861efdc5b6dfaf5f0c16fdce8bf7882dd71ff179140057a`)
+- Latest Work ID: LFL-187 (teacher score visibility during retake).
+- Latest deployed app: `rehearse-app:lfl187`
+  (`sha256:325066b76ac6f3b1ecf381c3ed08b743f12409609f8ce887329cffcb0b06548a`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
-- `ets-volume3-practice-test-b` is now a registered full 50/40/50 package and
-  its resource is published as `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
+- LFL-187 keeps the last completed score visible in the teacher candidate row
+  while a section retake is active. The API already provided
+  `latestCompletedAttempt`; this was a rendering defect.
+- `ets-volume3-practice-test-b` is a registered full 50/40/50 package and its
+  resource is published as `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
   Its audio is the external object
   `rehearse/media/test-center/232924d9f6e6f2e3bb2f105f8fb75571/practice-test-b-listening.m4a`
   (33,870,029 bytes, SHA-256 `232924d9...8552266a8`).
-- Authenticated candidate playback, human key/listening review, dev1 propagation
-  and classroom verification remain pending.
+- Authenticated candidate playback, authenticated teacher-browser observation,
+  human key/listening review, dev1 propagation and classroom verification remain
+  pending.
 - `apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` is the mandatory package
   upload entry point.
 
