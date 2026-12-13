@@ -1,7 +1,8 @@
 # LFL-185 — ETS Volume 3 Practice Test B full diagnostic
 
-Status: source-complete; package verifier, typecheck, full tests and production
-build passed. Deployment and human classroom listening/key review are pending.
+Status: deployed on PCT128 as `rehearse-app:lfl186`; package verifier,
+typecheck, full tests and production build passed. Authenticated candidate
+playback, human classroom listening/key review and dev1 propagation are pending.
 
 ## Identity
 
@@ -99,3 +100,35 @@ manifest   854e6d0fdc759066c21aa175adcc8ab4a63628afa4c5df08f0d1ee5a39c0de56
 - The resource is registered as `draft` by migration 063. It becomes visible
   only after the publication migration is applied; rollback is to leave it
   hidden and keep the previous image.
+
+## Deployment — 2026-12-13 16:18 WIB
+
+- Target: PCT128 (`rehearse.najala.org`), release tree
+  `/opt/rehearse/.releases/lfl186-985c563`.
+- Image: `rehearse-app:lfl186`,
+  digest `sha256:71892e9c90eed2429861efdc5b6dfaf5f0c16fdce8bf7882dd71ff179140057a`.
+- Migrations: `063_register_volume3_practice_test_b.sql` and
+  `064_publish_volume3_practice_test_b.sql`; `app_migration` head is
+  `064_publish_volume3_practice_test_b.sql`.
+- Database: `ets-volume3-practice-test-b` v1 is `published` with the title
+  `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
+- Audio object:
+  `rehearse/media/test-center/232924d9f6e6f2e3bb2f105f8fb75571/practice-test-b-listening.m4a`,
+  read back inside the running app with the app S3 client as 33,870,029 bytes
+  and SHA-256 `232924d9f6e6f2e3bb2f105f8fb75571eee1ff1704c1e3e8e0296608552266a8`.
+- Public checks: `/api/health` 200, `/` 200, `/login` 200,
+  `/test-center/teaching` 307, `/test-center/diagnostic/ets-volume3-practice-test-b`
+  307 to login. Container `rehearse-app:lfl186` healthy; startup logs show
+  Next ready with no package error.
+- Package content present in the running image:
+  `metadata/questions-practice-test-b-v1.json` 107,109 bytes.
+
+Authenticated candidate audio/range delivery, teacher catalog rendering, a
+complete learner attempt, human key/listening review, dev1 propagation and
+classroom verification remain pending. The object path is the established
+LFL-160 option-A public-media proxy, not the future private-bucket fallback.
+
+Rollback: copy `/opt/rehearse/.env.production.pre-lfl186` back to
+`/opt/rehearse/.env.production`, run `docker compose ... up -d --no-deps app`
+to restore the previous image, and set the resource back to `draft` if the
+catalog must be withdrawn. Existing attempts and assignments are untouched.
