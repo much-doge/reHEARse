@@ -1,0 +1,15 @@
+import { listManagedScoreHistory } from "@protefl/adapters/postgres-resources";
+import { redirect } from "next/navigation";
+
+import { ScoreAdministration } from "@/components/test-center/score-administration";
+import { requireUser } from "@/lib/session";
+import "@/components/test-center/resources.css";
+import "@/components/test-center/score-administration.css";
+
+export const dynamic = "force-dynamic";
+
+export default async function ScoreAdministrationPage() {
+  const user = await requireUser("/test-center/scores");
+  if (user.role !== "teacher" && user.role !== "admin") redirect("/test-center");
+  return <ScoreAdministration initial={await listManagedScoreHistory(user.id, user.role)} />;
+}

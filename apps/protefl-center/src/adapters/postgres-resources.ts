@@ -24,6 +24,49 @@ export type TestCenterResource = {
   deliveryScope: "full" | "listening" | "structure" | "reading";
 };
 
+export type ScoreResultData = {
+  total?: { correct: number; incorrect: number; omitted: number; questions: number; converted?: number[] };
+  summary?: { correct: number; incorrect: number; omitted: number; total: number; converted?: number[] };
+  sections?: Record<string, { correct: number; incorrect: number; omitted: number; total: number }>;
+};
+
+export type ManagedScoreAttempt = {
+  id: string;
+  number: number;
+  status: string;
+  scope: string;
+  deliveryScope: "full" | "listening" | "structure" | "reading";
+  createdAt: string;
+  completedAt: string | null;
+  archivedAt: string | null;
+  result: ScoreResultData | null;
+  effectiveResult?: ScoreResultData | null;
+  retakes: Array<{
+    id: string;
+    section: string;
+    number: number;
+    status: string;
+    teacherIssuedRestart: boolean;
+    createdAt: string;
+    completedAt: string | null;
+    archivedAt: string | null;
+    result: ScoreResultData | null;
+  }>;
+};
+
+export type ManagedScoreCandidate = {
+  resourceId: string;
+  resourceCode: string;
+  resourceTitle: string;
+  assignmentId: string;
+  assignmentTitle: string;
+  actorId: string;
+  name: string;
+  email: string;
+  deliveryScope: "full" | "listening" | "structure" | "reading";
+  attempts: ManagedScoreAttempt[];
+};
+
 const publicStatus = (status: string) => ["draft", "published", "hidden", "retired"].includes(status);
 const temporaryPasswordAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
 
@@ -232,6 +275,103 @@ export async function getManagedCandidateHistory(
     [staffActorId, staffRole, resourceId, assignmentId, candidateActorId],
   );
   return result.rows[0] ? mapManagedCandidateHistory(result.rows[0]) : null;
+}
+
+const managedScoreHistoryQuery = `
+  SELECT COALESCE(legacy.resource_id,a.resource_id) AS resource_id,
+    r.code AS resource_code,r.title AS resource_title,
+    a.id AS assignment_id,a.actor_id,a.delivery_scope,
+    COALESCE(a.assignment_title,r.title) AS assignment_title,
+    u.display_name,u.email,
+    COALESCE(history.attempts,'[]'::jsonb) AS attempts
+  FROM protefl_resource_assignment a
+  JOIN app_user u ON u.id=a.actor_id
+  JOIN protefl_resource r ON r.id=a.resource_id
+  LEFT JOIN protefl_diagnostic_legacy_resource legacy ON legacy.legacy_resource_id=a.resource_id
+  LEFT JOIN LATERAL (
+    SELECT jsonb_agg(jsonb_build_object(
+      'id',d.id,'number',d.attempt_number,'status',d.status,'scope',d.scope,'deliveryScope',d.delivery_scope,
+      'createdAt',d.created_at,'completedAt',d.completed_at,'archivedAt',d.archived_at,
+      'result',CASE WHEN result_row.result_data IS NULL THEN NULL ELSE jsonb_build_object(
+        'total',result_row.result_data->'total','sections',result_row.result_data->'sections','summary',result_row.result_data->'summary'
+      ) END,
+      'retakes',COALESCE((
+        SELECT jsonb_agg(jsonb_build_object(
+          'id',retry.id,'section',retry.scope,'number',retry.section_retake_number,'status',retry.status,
+          'teacherIssuedRestart',(retry.teacher_restarted_by IS NOT NULL),
+          'createdAt',retry.created_at,'completedAt',retry.completed_at,'archivedAt',retry.archived_at,
+          'result',CASE WHEN rr.result_data IS NULL THEN NULL ELSE jsonb_build_object(
+            'total',rr.result_data->'total','sections',rr.result_data->'sections','summary',rr.result_data->'summary'
+          ) END
+        ) ORDER BY retry.attempt_number)
+        FROM protefl_diagnostic_attempt retry
+        LEFT JOIN protefl_diagnostic_result rr ON rr.attempt_id=retry.id
+        WHERE retry.parent_attempt_id=d.id
+      ),'[]'::jsonb)
+    ) ORDER BY d.attempt_number) AS attempts
+    FROM protefl_diagnostic_attempt d
+    LEFT JOIN protefl_diagnostic_result result_row ON result_row.attempt_id=d.id
+    WHERE d.assignment_id=a.id AND d.parent_attempt_id IS NULL
+  ) history ON true
+  WHERE a.revoked_at IS NULL
+    AND ($2='admin' OR a.assigned_by=$1)
+  ORDER BY r.title,u.display_name,a.id`;
+
+function effectiveScoreResult(
+  result: ScoreResultData | null,
+  resets: Array<{ section: string; result: ScoreResultData }>,
+): ScoreResultData | null {
+  if (!result || !resets.length) return null;
+  const latest = new Map<string, ScoreResultData>();
+  for (const reset of resets) latest.set(reset.section, reset.result);
+  if (!result.sections) return latest.values().next().value ?? null;
+  const sections = { ...result.sections };
+  for (const [section, reset] of latest) {
+    const summary = reset.summary;
+    if (summary) sections[section] = { correct: summary.correct, incorrect: summary.incorrect, omitted: summary.omitted, total: summary.total };
+  }
+  const values = Object.values(sections);
+  return {
+    sections,
+    total: {
+      correct: values.reduce((sum, item) => sum + item.correct, 0),
+      incorrect: values.reduce((sum, item) => sum + item.incorrect, 0),
+      omitted: values.reduce((sum, item) => sum + item.omitted, 0),
+      questions: values.reduce((sum, item) => sum + item.total, 0),
+      converted: result.total?.converted,
+    },
+  };
+}
+
+export async function listManagedScoreHistory(
+  staffActorId: string,
+  staffRole: "teacher" | "admin",
+): Promise<ManagedScoreCandidate[]> {
+  const result = await getPool().query(managedScoreHistoryQuery, [staffActorId, staffRole]);
+  return result.rows.map((row) => {
+    const attempts = ((row.attempts ?? []) as ManagedScoreAttempt[]).map((attempt) => {
+      const resets = (attempt.retakes ?? [])
+        .filter((retry) => retry.teacherIssuedRestart && !retry.archivedAt && retry.status === "completed" && retry.result && (retry.section === "listening" || retry.section === "structure" || retry.section === "reading"))
+        .map((retry) => ({ section: retry.section, result: retry.result as ScoreResultData }));
+      return {
+        ...attempt,
+        result: attempt.result ?? null,
+        effectiveResult: effectiveScoreResult(attempt.result, resets),
+      };
+    });
+    return {
+      resourceId: String(row.resource_id),
+      resourceCode: String(row.resource_code),
+      resourceTitle: String(row.resource_title),
+      assignmentId: String(row.assignment_id),
+      assignmentTitle: String(row.assignment_title),
+      actorId: String(row.actor_id),
+      name: String(row.display_name),
+      email: String(row.email),
+      deliveryScope: row.delivery_scope as ManagedScoreCandidate["deliveryScope"],
+      attempts,
+    };
+  });
 }
 
 export async function getManagedQuestionAnalytics(
