@@ -55,11 +55,13 @@ and Reading sections and registers the complete form.
   playback replay the whole passage. Added `spokenQuestionClipStartMs` for
   Q31, Q35, Q38, Q42 and Q47, measured by targeted local STT (1,121,490;
   1,294,340; 1,635,950; 1,823,700; 2,016,060 ms).
-- STT boundary audit: 43/50 question cues and 46/50 number markers were
-  detected within the 1,500 ms tolerance. The remaining seven cue misses are
-  ASR detection gaps (the recording has speech at those offsets), not silent
-  audio; the acoustic answer windows and the published script remain the
-  timing/source authority. Part A group-opening deltas in the raw report are
+- STT boundary audit: all 35 group boundaries and both Part A-to-B and
+  Part B-to-C transitions passed. 46/50 spoken question cues matched within the
+  1,500 ms tolerance; Q35, Q36, Q47 and Q48 were not detected as cues (Q35 and
+  Q47 were then recovered by targeted clip STT and now carry
+  `spokenQuestionClipStartMs`). The remaining misses are ASR detection gaps,
+  not silent audio; the acoustic answer windows and the published script remain
+  the timing/source authority. Part A group-opening deltas in the raw report are
   expected because Part A's map uses the section start as context; they are not
   item offsets.
 
