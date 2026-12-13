@@ -1,6 +1,6 @@
 # LFL-188 — Score administration and participant score history
 
-Status: deployed on PCT128 as `rehearse-app:lfl189`; source checks, live SQL
+Status: deployed on PCT128 as `rehearse-app:lfl190`; source checks, live SQL
 query and public route checks passed. Authenticated teacher-browser observation
 remains pending.
 
@@ -59,21 +59,21 @@ not as a score.
 - No cross-package cumulative “TOEFL total” is invented. The graph shows the
   score carried by each completed result; a full result has its own total and
   sections, while section-only assignments show their own summary.
-- Converted scores are present in the underlying result summary but the table
-  uses raw correct/total and percentage. Converted ranges remain available in
-  the attempt result data for a later display.
+- Converted score ranges are shown when the result carries them, in the table,
+  detail metric, attempt history and CSV. They are not calculated across
+  packages; the underlying result is the source of truth.
 - Authenticated teacher-browser observation remains pending.
 
 ## Deployment
 
-- PCT128 release tree `/opt/rehearse/.releases/lfl189-a03f6b3`.
-- Image `rehearse-app:lfl189`, digest
-  `sha256:77783d225dc1f88d6b7311049bb9fe9069cdfcf33e5dd95723292ecc736d451d`.
+- PCT128 release tree `/opt/rehearse/.releases/lfl190-41253de`.
+- Image `rehearse-app:lfl190`, digest
+  `sha256:a490309577bcd8494dd8c10d132ba516bfb91d51f583ee0caf58515cc686ff9b`.
 - No migration; database unchanged.
 - Public `/api/health` 200; `/test-center/scores` 307 to login when signed out;
   `/api/test-center/scores` 401 when signed out. Container healthy.
-- The first deployed image (`lfl188`) contained the score workspace; `lfl189`
-  adds the active-retake state distinction.
+- Deployment sequence: `lfl188` score workspace, `lfl189` active-retake state,
+  `lfl190` converted-score display.
 
 ## Rollback
 
