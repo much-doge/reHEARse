@@ -34,6 +34,7 @@ describe("diagnostic package catalogue", () => {
     expect(descriptor?.questionCounts).toEqual({ listening: 50, structure: 40, reading: 50 });
     expect(descriptor?.candidatePath).toBe("/test-center/diagnostic/ets-volume3-practice-test-b");
     expect(descriptor?.files.listeningAudio).toBe("source/practice-test-b-listening.m4a");
+    expect(descriptor?.listeningAudioObject?.sha256).toBe("232924d9f6e6f2e3bb2f105f8fb75571eee1ff1704c1e3e8e0296608552266a8");
     expect(descriptor?.scoreConversionFallback?.packageCode).toBe("ets-volume1-practice-test-a");
     expect(diagnosticPackagePath(descriptor!.code)).toContain("apps/protefl-center/content/ets-volume3-practice-test-b-v1");
   });

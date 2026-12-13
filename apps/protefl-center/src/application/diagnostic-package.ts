@@ -271,6 +271,11 @@ const descriptors: Readonly<Record<string, DiagnosticPackageDescriptor>> = {
       teacherTranscript: "teacher/listening-transcript-v1.json",
     },
     privateSourceFiles: [],
+    listeningAudioObject: {
+      storageKey: "rehearse/media/test-center/232924d9f6e6f2e3bb2f105f8fb75571/practice-test-b-listening.m4a",
+      sha256: "232924d9f6e6f2e3bb2f105f8fb75571eee1ff1704c1e3e8e0296608552266a8",
+      sizeBytes: 33870029,
+    },
     scoreConversionFallback: {
       packageCode: "ets-volume1-practice-test-a",
       label: "Volume 1 Practice Test A crosswalk",
