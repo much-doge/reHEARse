@@ -7,6 +7,7 @@ import type { TestCenterResource } from "@protefl/adapters/postgres-resources";
 import type { AssignmentDetails, listAssignmentSuggestions, listManagedInvites } from "@protefl/adapters/postgres-resources";
 import { TeacherAskMikoForum } from "./teacher-ask-miko-forum";
 import { TeacherAskMikoThread } from "./teacher-ask-miko-thread";
+import { candidateProgressLabel } from "./candidate-score";
 
 export function ResourceClaim({ onClaimed }: { onClaimed: () => void | Promise<void> }) {
   const [code, setCode] = useState("");
@@ -702,8 +703,10 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       if (candidateSort === "email") return left.email.localeCompare(right.email, "en") || left.name.localeCompare(right.name, "en");
       if (candidateSort === "status") return (leftLatest?.status ?? "not_started").localeCompare(rightLatest?.status ?? "not_started", "en") || left.name.localeCompare(right.name, "en");
       if (candidateSort === "score") {
-        const leftScore = leftLatest?.effectiveResult?.total?.correct ?? leftLatest?.result?.total?.correct ?? -1;
-        const rightScore = rightLatest?.effectiveResult?.total?.correct ?? rightLatest?.result?.total?.correct ?? -1;
+        const leftScoreAttempt = left.latestCompletedAttempt ?? left.attempts.filter((attempt) => attempt.status === "completed").at(-1) ?? leftLatest;
+        const rightScoreAttempt = right.latestCompletedAttempt ?? right.attempts.filter((attempt) => attempt.status === "completed").at(-1) ?? rightLatest;
+        const leftScore = leftScoreAttempt?.effectiveResult?.total?.correct ?? leftScoreAttempt?.result?.total?.correct ?? -1;
+        const rightScore = rightScoreAttempt?.effectiveResult?.total?.correct ?? rightScoreAttempt?.result?.total?.correct ?? -1;
         return rightScore - leftScore || left.name.localeCompare(right.name, "en");
       }
       if (candidateSort === "answered") {
@@ -981,6 +984,10 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           const history = candidateHistories[historyKey];
           const summary = history ?? candidate;
           const latest = summary.attempts.filter((attempt) => !attempt.archivedAt).at(-1);
+          const latestCompleted = summary.latestCompletedAttempt
+            ?? candidate.latestCompletedAttempt
+            ?? summary.attempts.filter((attempt) => !attempt.archivedAt && attempt.status === "completed").at(-1)
+            ?? null;
           const displayName = hideParticipantNames ? `Participant ${String(candidateIndex + 1).padStart(2, "0")}` : candidate.name;
           const displayEmail = hideParticipantNames ? "Identity hidden in this view" : candidate.email;
           return <details className="ptc-candidate" id={`assignment-${candidate.assignmentId}`} key={candidate.assignmentId} onToggle={(event) => {
@@ -990,7 +997,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
           }}>
             <summary>
               <span className="ptc-candidate-person"><strong>{displayName}</strong><small>{displayEmail}</small><small>Assignment: {candidate.assignmentTitle}</small></span>
-              <span className="ptc-candidate-state">{latest ? latest.status === "completed" ? `Latest · ${resultLabel(latest.effectiveResult ?? latest.result) ?? "Completed"}` : "Attempt in progress" : "Not started"}</span>
+              <span className="ptc-candidate-state">{candidateProgressLabel(latest, latestCompleted)}</span>
               <span className="ptc-candidate-scope">{candidate.deliveryScope === "full" ? "Full diagnostic" : `${candidate.deliveryScope} only`}</span>
               <span className="ptc-candidate-retries">{summary.attemptCount} historical {summary.attemptCount === 1 ? "attempt" : "attempts"} · {summary.retakeCount} section retakes</span>
               <span className="ptc-expand-label">{historyBusy[historyKey] ? "Loading history…" : history ? "View history" : "Load history"}</span>
