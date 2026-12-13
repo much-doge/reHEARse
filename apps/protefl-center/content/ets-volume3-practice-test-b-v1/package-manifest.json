@@ -1,0 +1,66 @@
+{
+  "package": "ets-volume3-practice-test-b",
+  "version": 1,
+  "form": "Practice Test B",
+  "rights": "Owner confirmed in chat on 2026-11-08 that they have full rights to digitize and deliver this book to their students, and explicitly instructed that all artifacts be committed.",
+  "officialSource": "https://www.ets.org/s/toefl-itp/l1v3_ebook/",
+  "audioSource": "Matched complete Practice Test B Listening recording; source checkpoint records YouTube FGSAKtHwjXc (TOEFL ITP TEST 4 Section 1)",
+  "status": "structured content complete; package verifier, typecheck, tests and build passed; deployment pending",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "bytes": 2232,
+      "sha256": "20ed134dcfaa7416bdb6238c8cb95b433c54467ddffd598c626329cd58ee8ee4"
+    },
+    {
+      "path": "metadata/answer-key-practice-test-b-v1.json",
+      "bytes": 1791,
+      "sha256": "4fee1a4a9f2adec64988c85b7efb12411d57b385f7d6021fb90707c7efeea16d"
+    },
+    {
+      "path": "metadata/instructions-practice-test-b-v1.json",
+      "bytes": 2649,
+      "sha256": "b82ab69f7c8aaff68e19ec7d77df63a5144a9545048720ae7c5600d73c1abd2f"
+    },
+    {
+      "path": "metadata/listening-alignment-audit-v1.json",
+      "bytes": 1726,
+      "sha256": "83cb8b0b0ebe5ada4821a58042d9807b57b835673d61f9729df9a42bc5de5b0b"
+    },
+    {
+      "path": "metadata/listening-pauses-v1.json",
+      "bytes": 6905,
+      "sha256": "ce8550ffe782e9f71a482c3d87ab9f87c10f15018d2cf8c78ece7728efb76fed"
+    },
+    {
+      "path": "metadata/listening-question-map-v1.json",
+      "bytes": 14486,
+      "sha256": "fd2b49837bab67048d3b761d2f55e9831cd082b8d0852a8b47203b109e0f518a"
+    },
+    {
+      "path": "metadata/page-index-v1.json",
+      "bytes": 3670,
+      "sha256": "838be0703a018adc35a4410cf75e8c03b216f27132df62de6492b94a02c6e1fe"
+    },
+    {
+      "path": "metadata/questions-practice-test-b-v1.json",
+      "bytes": 107109,
+      "sha256": "b046f447c7b6afea4714351559261e0409a42493ff0c2e0732f8d59360626fcb"
+    },
+    {
+      "path": "metadata/score-conversion-practice-test-b-v1.json",
+      "bytes": 3538,
+      "sha256": "11775bbb911d5df22dd50aba877840c5e2ceb0fae420c3b4479e95d2a8ab7adb"
+    },
+    {
+      "path": "source/practice-test-b-listening.m4a",
+      "bytes": 33870029,
+      "sha256": "232924d9f6e6f2e3bb2f105f8fb75571eee1ff1704c1e3e8e0296608552266a8"
+    },
+    {
+      "path": "teacher/listening-transcript-v1.json",
+      "bytes": 30988,
+      "sha256": "5caca85a900578bc0931847dbc3b50eb75e4ebff98fbf02f3e540f6eb8629020"
+    }
+  ]
+}

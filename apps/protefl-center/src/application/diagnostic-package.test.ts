@@ -28,6 +28,16 @@ describe("diagnostic package catalogue", () => {
     expect(diagnosticPackagePath(descriptor!.code)).toContain("apps/protefl-center/content/ets-volume3-practice-test-a-v1");
   });
 
+  it("exposes the Practice Test B full diagnostic descriptor", () => {
+    const descriptor = diagnosticPackage("ets-volume3-practice-test-b");
+    expect(descriptor?.supportedSections).toEqual(["listening", "structure", "reading"]);
+    expect(descriptor?.questionCounts).toEqual({ listening: 50, structure: 40, reading: 50 });
+    expect(descriptor?.candidatePath).toBe("/test-center/diagnostic/ets-volume3-practice-test-b");
+    expect(descriptor?.files.listeningAudio).toBe("source/practice-test-b-listening.m4a");
+    expect(descriptor?.scoreConversionFallback?.packageCode).toBe("ets-volume1-practice-test-a");
+    expect(diagnosticPackagePath(descriptor!.code)).toContain("apps/protefl-center/content/ets-volume3-practice-test-b-v1");
+  });
+
   it("exposes the May 2005 Listening-only package without other sections", () => {
     const descriptor = diagnosticPackage("ets-toefl-pbt-2005-05-listening");
     expect(descriptor?.supportedSections).toEqual(["listening"]);
@@ -64,6 +74,7 @@ describe("diagnostic package catalogue", () => {
       "toefl-exercise-package-1",
       "ets-volume1-practice-test-a",
       "ets-volume3-practice-test-a",
+      "ets-volume3-practice-test-b",
       "ets-toefl-pbt-2005-05-listening",
     ]);
   });

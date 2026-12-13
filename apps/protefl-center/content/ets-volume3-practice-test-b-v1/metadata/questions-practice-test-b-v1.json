@@ -1,0 +1,3933 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "ETS TOEFL ITP Level 1 Practice Tests, Volume 3, Practice Test B, pages 63–103",
+  "listening": [
+    {
+      "number": 1,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He would like to take a break.",
+        "B": "He thinks the library will close soon.",
+        "C": "He does not want to stop working.",
+        "D": "He does not like coffee."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 2,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "Mary is not going to the concert.",
+        "B": "Mary does not know about the concert.",
+        "C": "The man should call Mary.",
+        "D": "The man should go to the concert without Mary."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 3,
+      "prompt": "What can be inferred about the man?",
+      "options": {
+        "A": "He bought a new jacket.",
+        "B": "He used to have longer hair.",
+        "C": "He does not usually wear glasses.",
+        "D": "He wants to introduce the woman to his friends."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 4,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She did not know about the library’s summer schedule.",
+        "B": "The library has only a few employees in the summer.",
+        "C": "The library is closed in the summer.",
+        "D": "Not many people use the library in the summer."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 5,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He read an article about Professor Monroe’s research.",
+        "B": "He does not know Professor Monroe.",
+        "C": "Professor Monroe probably will talk to the woman.",
+        "D": "Professor Monroe does not like giving interviews."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 6,
+      "prompt": "What does the woman imply about the headphones?",
+      "options": {
+        "A": "She expects the man to have them repaired.",
+        "B": "She is angry with the man for forgetting them.",
+        "C": "She does not know where they are.",
+        "D": "She would like the man to return them by tonight."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 7,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "She needs more time to get ready for the dinner.",
+        "B": "She thought the dinner was at another time.",
+        "C": "She forgot about the plans she made for dinner.",
+        "D": "She will not be able to go to dinner."
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 8,
+      "prompt": "What will the woman probably do next?",
+      "options": {
+        "A": "Cash her paycheck",
+        "B": "Lend the man some money",
+        "C": "Pay the man back money she borrowed from him",
+        "D": "Help the man look for his wallet"
+      },
+      "sourcePage": 63,
+      "part": "A"
+    },
+    {
+      "number": 9,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He will help the woman prepare her speech.",
+        "B": "The woman should prepare her speech carefully.",
+        "C": "The woman is one of the best speakers in the class.",
+        "D": "The speech does not count toward the final grade for the course."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 10,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She likes the view of the mountains in winter.",
+        "B": "She has never been in Montana.",
+        "C": "The man should take a winter vacation.",
+        "D": "The man would not enjoy living in Montana all year."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 11,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She does not agree that it is a stressful time.",
+        "B": "She does not feel as calm as she seems.",
+        "C": "She admires the man’s calmness.",
+        "D": "She will help the man to deal with his stress."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 12,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "The woman can have his old phone.",
+        "B": "The woman should not buy the phone.",
+        "C": "The woman should buy the phone at a different store.",
+        "D": "The woman should wait for the phone to go on sale."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 13,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He went to the bookstore early.",
+        "B": "The line at the bookstore moves quickly.",
+        "C": "Books are cheaper at the bookstore than online.",
+        "D": "The woman does not have to wait in line at the bookstore."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 14,
+      "prompt": "What does the woman imply the man should do?",
+      "options": {
+        "A": "Accept the job offer",
+        "B": "Discuss the job offer with a friend",
+        "C": "Apply for a job that is not so far away",
+        "D": "Keep his current job"
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 15,
+      "prompt": "What does the woman say about her brother?",
+      "options": {
+        "A": "He is spending too much time with his friends.",
+        "B": "He was in an accident.",
+        "C": "He is looking for his friend.",
+        "D": "He had a disagreement with his friend."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 16,
+      "prompt": "What can be inferred from the conversation?",
+      "options": {
+        "A": "The man is in the wrong classroom.",
+        "B": "The man is sitting in the wrong seat.",
+        "C": "The man forgot to bring his textbook.",
+        "D": "The woman did not attend the first class."
+      },
+      "sourcePage": 64,
+      "part": "A"
+    },
+    {
+      "number": 17,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She had a difficult time finding a summer job.",
+        "B": "She never had a summer job before.",
+        "C": "She began to enjoy her job as she gained experience.",
+        "D": "Her job became more stressful as she learned more about it."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 18,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He does not know Peter.",
+        "B": "Peter does not usually eat lunch.",
+        "C": "Peter often behaves the way he did at lunch.",
+        "D": "The woman should invite Peter to lunch."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 19,
+      "prompt": "What will the woman probably do?",
+      "options": {
+        "A": "Lend the man an umbrella",
+        "B": "Go to the movie by herself",
+        "C": "Wait with the man until the rain stops",
+        "D": "Help the man find his umbrella"
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 20,
+      "prompt": "What does the woman imply?",
+      "options": {
+        "A": "She is planning to quit her job at the bookstore.",
+        "B": "She will have lunch with the man in the cafeteria.",
+        "C": "The man can save money by eating in the cafeteria.",
+        "D": "The man might be able to get a job in the cafeteria."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 21,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He spent a month in Mexico last year.",
+        "B": "He is ready to leave for Mexico.",
+        "C": "The woman should postpone her trip.",
+        "D": "The woman should apply for a passport soon."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 22,
+      "prompt": "What will the man probably do?",
+      "options": {
+        "A": "Finish his lab report before the next class",
+        "B": "Ask the professor for help with his lab report",
+        "C": "Ask the professor for a higher grade",
+        "D": "Speak to the professor about the grading system"
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 23,
+      "prompt": "What does the woman imply about the bakery?",
+      "options": {
+        "A": "It lost customers to another business.",
+        "B": "It has a new owner.",
+        "C": "It opened only recently.",
+        "D": "It stopped selling coffee."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 24,
+      "prompt": "What does the man imply?",
+      "options": {
+        "A": "He did not enjoy living in a small town.",
+        "B": "He is planning to visit his hometown soon.",
+        "C": "He and the woman are from the same hometown.",
+        "D": "He would like to visit the woman’s hometown."
+      },
+      "sourcePage": 65,
+      "part": "A"
+    },
+    {
+      "number": 25,
+      "prompt": "What does the woman want to know?",
+      "options": {
+        "A": "Whether the man wants money for his ticket",
+        "B": "Whether the man can see the play on a different date",
+        "C": "Whether the man needs more tickets for the play",
+        "D": "Whether the man has already given his ticket to someone else"
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 26,
+      "prompt": "What does the woman mean?",
+      "options": {
+        "A": "She recovered from a cold before the exam period started.",
+        "B": "She is glad she has managed to stay healthy.",
+        "C": "She is relieved she has already finished all her exams.",
+        "D": "She knows several people who are not feeling well."
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 27,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "It is too windy to go on a boat ride.",
+        "B": "The woman should take the bus.",
+        "C": "The sightseeing tour is worth taking.",
+        "D": "He is not familiar with the sightseeing tour."
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 28,
+      "prompt": "What does the man mean?",
+      "options": {
+        "A": "He is pleased that so many people auditioned.",
+        "B": "More people would have come if the event had been better organized.",
+        "C": "The weather kept some people from participating.",
+        "D": "The snowstorm was not as severe as the weather report had predicted."
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 29,
+      "prompt": "What will the man probably do next Friday?",
+      "options": {
+        "A": "Get a ride to the station with the woman",
+        "B": "Take the woman to the station",
+        "C": "Borrow the woman’s car to go to the station",
+        "D": "Drive his car instead of taking the train"
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 30,
+      "prompt": "What does the woman imply the man should do?",
+      "options": {
+        "A": "Return the lamp to the store",
+        "B": "Have the lamp repaired",
+        "C": "Buy different lightbulbs",
+        "D": "Borrow a lamp from a colleague"
+      },
+      "sourcePage": 66,
+      "part": "A"
+    },
+    {
+      "number": 31,
+      "prompt": "What is the conversation mainly about?",
+      "options": {
+        "A": "A concert the woman attended",
+        "B": "The man’s collection of CDs",
+        "C": "A new software program",
+        "D": "An instrument the woman is learning to play"
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 32,
+      "prompt": "Why did the woman apologize to the man?",
+      "options": {
+        "A": "She lost one of his CDs.",
+        "B": "She did not invite him to the concert.",
+        "C": "She missed class.",
+        "D": "She forgot about a meeting."
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 33,
+      "prompt": "What is unusual about the baryton?",
+      "options": {
+        "A": "It does not need to be tuned.",
+        "B": "It has two sets of strings.",
+        "C": "Its pitch is exceptionally high.",
+        "D": "It is played with the hands and feet."
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 34,
+      "prompt": "What does the woman want to borrow from the man?",
+      "options": {
+        "A": "A baryton",
+        "B": "Some CDs",
+        "C": "A computer program",
+        "D": "His class notes"
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 35,
+      "prompt": "What are the speakers mainly discussing?",
+      "options": {
+        "A": "A change in sea turtle behavior",
+        "B": "A form of light pollution",
+        "C": "Various ways different animals perceive light",
+        "D": "Ecological building designs"
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 36,
+      "prompt": "What does the professor imply about polarized light that occurs in nature?",
+      "options": {
+        "A": "It is weakest on water surfaces.",
+        "B": "It makes it difficult for animals to see.",
+        "C": "It is needed by many animals to survive.",
+        "D": "It is similar to light from streetlights."
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 37,
+      "prompt": "According to the professor, how do glass buildings affect wildlife?",
+      "options": {
+        "A": "They block animals’ view in their search of food.",
+        "B": "They may mislead animals in their search for water.",
+        "C": "Most animals cannot tolerate their light reflections.",
+        "D": "Many migrating birds fly into them."
+      },
+      "sourcePage": 68,
+      "part": "B"
+    },
+    {
+      "number": 38,
+      "prompt": "What does the professor mainly discuss?",
+      "options": {
+        "A": "Differences between longitudinal studies and cross-sectional studies",
+        "B": "Advantages of cohort studies over other research approaches",
+        "C": "Differences between child psychology and adult psychology",
+        "D": "Recent improvements in research methodologies"
+      },
+      "sourcePage": 70,
+      "part": "C"
+    },
+    {
+      "number": 39,
+      "prompt": "What question is investigated by the research studies that the professor describes?",
+      "options": {
+        "A": "Whether shyness is a learned behavior",
+        "B": "Whether shyness can affect children’s learning",
+        "C": "Whether many different factors contribute to shyness",
+        "D": "Whether shyness in children is related to age"
+      },
+      "sourcePage": 70,
+      "part": "C"
+    },
+    {
+      "number": 40,
+      "prompt": "What is one of the problems with longitudinal studies that the professor mentions?",
+      "options": {
+        "A": "Their results are difficult to analyze.",
+        "B": "They can be used only in studies of young children.",
+        "C": "Participants may not be available for the entire study.",
+        "D": "Researchers do not consider the results of such studies reliable."
+      },
+      "sourcePage": 70,
+      "part": "C"
+    },
+    {
+      "number": 41,
+      "prompt": "How would a cross-sectional study observe children?",
+      "options": {
+        "A": "By observing one group of children as they grow",
+        "B": "By observing groups of different-aged children at one point in time",
+        "C": "By comparing children’s behavior at home to their behavior at school",
+        "D": "By comparing children’s behavior to their parents’ behavior"
+      },
+      "sourcePage": 70,
+      "part": "C"
+    },
+    {
+      "number": 42,
+      "prompt": "What does the professor mainly discuss?",
+      "options": {
+        "A": "Ways in which human activities affect aquifers",
+        "B": "The formation of Earth’s gravitational field",
+        "C": "The impact of Earth’s gravitational anomalies on satellites",
+        "D": "Variations in Earth’s gravitational field"
+      },
+      "sourcePage": 70,
+      "part": "C"
+    },
+    {
+      "number": 43,
+      "prompt": "What does the professor emphasize about the instruments on the satellites he mentions?",
+      "options": {
+        "A": "They were recently replaced.",
+        "B": "They are extremely precise.",
+        "C": "Their settings are changed seasonally.",
+        "D": "Their data are used to make new maps on a daily basis."
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 44,
+      "prompt": "According to the professor, where is Earth’s gravitational force the strongest?",
+      "options": {
+        "A": "At sea level",
+        "B": "At the equator",
+        "C": "On mountaintops",
+        "D": "Over aquifers"
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 45,
+      "prompt": "What do gravity anomaly maps indicate about California’s agricultural region?",
+      "options": {
+        "A": "Water levels in aquifers there are declining.",
+        "B": "The region has more aquifers than previously thought.",
+        "C": "Water-conservation efforts there are effective.",
+        "D": "The region used to be covered by glaciers."
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 46,
+      "prompt": "What does the professor say about climate change?",
+      "options": {
+        "A": "It is already intensifying droughts in California.",
+        "B": "Its effects are more significant in areas with stronger gravity.",
+        "C": "It can cause measurable changes in gravity in certain areas.",
+        "D": "Its impact on sea levels has not been measured."
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 47,
+      "prompt": "What is the talk mainly about?",
+      "options": {
+        "A": "How people in rural areas preserved food",
+        "B": "The construction of icehouses",
+        "C": "An important industry in the nineteenth century",
+        "D": "How improvements in transportation affected industry"
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 48,
+      "prompt": "What does the speaker imply about springhouses?",
+      "options": {
+        "A": "Only wealthy families had them.",
+        "B": "They were important to the ice industry.",
+        "C": "They were built mostly on the east coast.",
+        "D": "They are no longer in common use."
+      },
+      "sourcePage": 71,
+      "part": "C"
+    },
+    {
+      "number": 49,
+      "prompt": "According to the speaker, what made the ice industry obsolete?",
+      "options": {
+        "A": "Modern technology for the kitchen",
+        "B": "Improved transportation systems",
+        "C": "Industrial use of streams and rivers",
+        "D": "Increased temperatures in many areas"
+      },
+      "sourcePage": 72,
+      "part": "C"
+    },
+    {
+      "number": 50,
+      "prompt": "What was the purpose of an icebox?",
+      "options": {
+        "A": "To keep train engines cool",
+        "B": "To preserve perishable food",
+        "C": "To store ice while it was being transported",
+        "D": "To lift blocks of ice from frozen lakes and ponds"
+      },
+      "sourcePage": 72,
+      "part": "C"
+    }
+  ],
+  "structure": {
+    "completion": [
+      {
+        "number": 1,
+        "prompt": "Rhymes result from sound rather than spelling, and words neither have to be spelled the same way _____ look alike in order to rhyme.",
+        "options": {
+          "A": "not",
+          "B": "and",
+          "C": "nor",
+          "D": "either"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 2,
+        "prompt": "The gardenia, about 200 species _____ to tropical and subtropical countries, was named in honor of eighteenth-century naturalist Alexander Garden.",
+        "options": {
+          "A": "native of which are",
+          "B": "are native of which",
+          "C": "which are native of",
+          "D": "of which are native"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 3,
+        "prompt": "Bioethics is _____ the moral and social implications of techniques resulting from advances in the biological sciences.",
+        "options": {
+          "A": "study",
+          "B": "studied",
+          "C": "the study of",
+          "D": "the study that"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 4,
+        "prompt": "When _____ from REM (Rapid Eye Movement) sleep, a state in which brain activity resembles the waking state, they usually report that they have been dreaming.",
+        "options": {
+          "A": "awakened people",
+          "B": "people awakening",
+          "C": "are people awakening",
+          "D": "people are awakened"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 5,
+        "prompt": "In their designs the Shakers always sought _____ to a problem, whether it was a rocking chair or a steam engine.",
+        "options": {
+          "A": "the simplest solution",
+          "B": "the solution of simplest",
+          "C": "the solution that simplification",
+          "D": "which solution simplest"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 6,
+        "prompt": "Carbohydrates, _____ of the three principal constituents of food, form the bulk of the average human diet.",
+        "options": {
+          "A": "are one",
+          "B": "one that",
+          "C": "one",
+          "D": "which one"
+        },
+        "sourcePage": 74
+      },
+      {
+        "number": 7,
+        "prompt": "Eva Gatling directed _____ in Huntington, New York, from 1962 until 1978.",
+        "options": {
+          "A": "the Heckscher Museum",
+          "B": "the Heckscher Museum was",
+          "C": "how the Heckscher Museum",
+          "D": "and the Heckscher Museum"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 8,
+        "prompt": "Geometrically, the hyperbolic functions are related to the hyperbola, _____ the trigonometric functions are related to the circle.",
+        "options": {
+          "A": "just as",
+          "B": "same",
+          "C": "similar to",
+          "D": "and similar"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 9,
+        "prompt": "United States aviation pioneer Amelia Earhart set _____ long-distance flight records.",
+        "options": {
+          "A": "of several",
+          "B": "several the",
+          "C": "several",
+          "D": "several of"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 10,
+        "prompt": "The brilliance of the Sun’s disk makes observations of the corona and nearby stars _____ with ordinary telescopes, except during an eclipse.",
+        "options": {
+          "A": "impossibility",
+          "B": "impossible",
+          "C": "they are impossible",
+          "D": "are impossible"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 11,
+        "prompt": "Distantly related to pigs, _____ the great Indian rhinoceros as the second largest living land animal.",
+        "options": {
+          "A": "rivaling the hippopotamus",
+          "B": "the rival of the hippopotamus",
+          "C": "which the hippopotamus rivals",
+          "D": "the hippopotamus rivals"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 12,
+        "prompt": "Psychologists who study information processing have found _____ to identify and describe several memory structures and control processes.",
+        "options": {
+          "A": "is instructive",
+          "B": "instructive",
+          "C": "it instructive",
+          "D": "as instructive"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 13,
+        "prompt": "Not until the 1820s _____ part of the curriculum of Harvard and Yale universities.",
+        "options": {
+          "A": "physical education became",
+          "B": "physical education had become",
+          "C": "did physical education become",
+          "D": "when physical education became"
+        },
+        "sourcePage": 75
+      },
+      {
+        "number": 14,
+        "prompt": "Perhaps even more important than the accuracy and reliability of a meteorological instrument _____.",
+        "options": {
+          "A": "that positioning it is correct",
+          "B": "is positioned correctly",
+          "C": "that its correct position",
+          "D": "is that it be positioned correctly"
+        },
+        "sourcePage": 76
+      },
+      {
+        "number": 15,
+        "prompt": "Ellis Island in Upper New York Bay was the principal reception center _____ the United States from 1892 to 1943.",
+        "options": {
+          "A": "immigrants entered",
+          "B": "which immigrants entered",
+          "C": "through which immigrants entered",
+          "D": "which immigrants who entered"
+        },
+        "sourcePage": 76
+      }
+    ],
+    "errorIdentification": [
+      {
+        "number": 16,
+        "tokens": [
+          {
+            "text": "The"
+          },
+          {
+            "text": "earliest",
+            "choice": "A"
+          },
+          {
+            "text": "known"
+          },
+          {
+            "text": "inhabitants"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "North"
+          },
+          {
+            "text": "America"
+          },
+          {
+            "text": "were"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "people"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "whose",
+            "choice": "B"
+          },
+          {
+            "text": "culture"
+          },
+          {
+            "text": "was"
+          },
+          {
+            "text": "highly oriented",
+            "choice": "C"
+          },
+          {
+            "text": "toward"
+          },
+          {
+            "text": "music"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "dance.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "earliest",
+          "B": "whose",
+          "C": "highly oriented",
+          "D": "dance."
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 17,
+        "tokens": [
+          {
+            "text": "Write",
+            "choice": "A"
+          },
+          {
+            "text": "poetry"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "craft"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "which",
+            "choice": "B"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "poet"
+          },
+          {
+            "text": "works",
+            "choice": "C"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "words"
+          },
+          {
+            "text": "as"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "carpenter"
+          },
+          {
+            "text": "works"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "wood.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "Write",
+          "B": "which",
+          "C": "works",
+          "D": "wood."
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 18,
+        "tokens": [
+          {
+            "text": "If",
+            "choice": "A"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "circumference"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "any",
+            "choice": "B"
+          },
+          {
+            "text": "circle"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "divided"
+          },
+          {
+            "text": "by"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "circle’s"
+          },
+          {
+            "text": "diameter,"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "result of",
+            "choice": "C"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "calculation"
+          },
+          {
+            "text": "will"
+          },
+          {
+            "text": "always the",
+            "choice": "D"
+          },
+          {
+            "text": "same."
+          }
+        ],
+        "options": {
+          "A": "If",
+          "B": "any",
+          "C": "result of",
+          "D": "always the"
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 19,
+        "tokens": [
+          {
+            "text": "The"
+          },
+          {
+            "text": "mountains,"
+          },
+          {
+            "text": "especially",
+            "choice": "A"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "Rocky"
+          },
+          {
+            "text": "Mountains,"
+          },
+          {
+            "text": "formerly"
+          },
+          {
+            "text": "constituted"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "seriously",
+            "choice": "B"
+          },
+          {
+            "text": "barrier",
+            "choice": "C"
+          },
+          {
+            "text": "to",
+            "choice": "D"
+          },
+          {
+            "text": "east-west"
+          },
+          {
+            "text": "trade"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "British"
+          },
+          {
+            "text": "Columbia."
+          }
+        ],
+        "options": {
+          "A": "especially",
+          "B": "seriously",
+          "C": "barrier",
+          "D": "to"
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 20,
+        "tokens": [
+          {
+            "text": "Earth’s"
+          },
+          {
+            "text": "atmosphere"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "in",
+            "choice": "A"
+          },
+          {
+            "text": "perpetual"
+          },
+          {
+            "text": "motion"
+          },
+          {
+            "text": "because differences",
+            "choice": "B"
+          },
+          {
+            "text": "in",
+            "choice": "C"
+          },
+          {
+            "text": "solar"
+          },
+          {
+            "text": "heating"
+          },
+          {
+            "text": "that"
+          },
+          {
+            "text": "occur"
+          },
+          {
+            "text": "between"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "equator"
+          },
+          {
+            "text": "and",
+            "choice": "D"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "poles."
+          }
+        ],
+        "options": {
+          "A": "in",
+          "B": "because differences",
+          "C": "in",
+          "D": "and"
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 21,
+        "tokens": [
+          {
+            "text": "Research on",
+            "choice": "A"
+          },
+          {
+            "text": "artificial"
+          },
+          {
+            "text": "intelligence"
+          },
+          {
+            "text": "began"
+          },
+          {
+            "text": "after"
+          },
+          {
+            "text": "soon",
+            "choice": "B"
+          },
+          {
+            "text": "the development of",
+            "choice": "C"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "modern"
+          },
+          {
+            "text": "digital"
+          },
+          {
+            "text": "computer"
+          },
+          {
+            "text": "in the",
+            "choice": "D"
+          },
+          {
+            "text": "1940s."
+          }
+        ],
+        "options": {
+          "A": "Research on",
+          "B": "soon",
+          "C": "the development of",
+          "D": "in the"
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 22,
+        "tokens": [
+          {
+            "text": "Among",
+            "choice": "A"
+          },
+          {
+            "text": "1963"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "1965"
+          },
+          {
+            "text": "United"
+          },
+          {
+            "text": "States"
+          },
+          {
+            "text": "manufacturers"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "detergents"
+          },
+          {
+            "text": "voluntarily",
+            "choice": "B"
+          },
+          {
+            "text": "changed",
+            "choice": "C"
+          },
+          {
+            "text": "their",
+            "choice": "D"
+          },
+          {
+            "text": "processes"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "produce"
+          },
+          {
+            "text": "only"
+          },
+          {
+            "text": "biodegradable,"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "soft,"
+          },
+          {
+            "text": "detergents."
+          }
+        ],
+        "options": {
+          "A": "Among",
+          "B": "voluntarily",
+          "C": "changed",
+          "D": "their"
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 23,
+        "tokens": [
+          {
+            "text": "In"
+          },
+          {
+            "text": "terms",
+            "choice": "A"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "its"
+          },
+          {
+            "text": "size,"
+          },
+          {
+            "text": "influence,"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "visible,",
+            "choice": "B"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "corporation"
+          },
+          {
+            "text": "has"
+          },
+          {
+            "text": "become"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "dominant business",
+            "choice": "C"
+          },
+          {
+            "text": "form"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "industrial countries.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "terms",
+          "B": "visible,",
+          "C": "dominant business",
+          "D": "industrial countries."
+        },
+        "sourcePage": 78
+      },
+      {
+        "number": 24,
+        "tokens": [
+          {
+            "text": "The"
+          },
+          {
+            "text": "painting"
+          },
+          {
+            "text": "style"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "photorealists,"
+          },
+          {
+            "text": "which they arose",
+            "choice": "A"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "the",
+            "choice": "B"
+          },
+          {
+            "text": "1960s,"
+          },
+          {
+            "text": "favored"
+          },
+          {
+            "text": "such"
+          },
+          {
+            "text": "subjects"
+          },
+          {
+            "text": "as",
+            "choice": "C"
+          },
+          {
+            "text": "neon"
+          },
+          {
+            "text": "signs,"
+          },
+          {
+            "text": "cafeterias,"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "common",
+            "choice": "D"
+          },
+          {
+            "text": "urban"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "suburban"
+          },
+          {
+            "text": "scenes."
+          }
+        ],
+        "options": {
+          "A": "which they arose",
+          "B": "the",
+          "C": "as",
+          "D": "common"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 25,
+        "tokens": [
+          {
+            "text": "The"
+          },
+          {
+            "text": "Music"
+          },
+          {
+            "text": "Division"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "Library"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "Congress"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "Washington,"
+          },
+          {
+            "text": "D.C.,"
+          },
+          {
+            "text": "was"
+          },
+          {
+            "text": "established",
+            "choice": "A"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "1897"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "has",
+            "choice": "B"
+          },
+          {
+            "text": "more"
+          },
+          {
+            "text": "than",
+            "choice": "C"
+          },
+          {
+            "text": "six"
+          },
+          {
+            "text": "million"
+          },
+          {
+            "text": "items"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "itself",
+            "choice": "D"
+          },
+          {
+            "text": "collections."
+          }
+        ],
+        "options": {
+          "A": "established",
+          "B": "has",
+          "C": "than",
+          "D": "itself"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 26,
+        "tokens": [
+          {
+            "text": "Scientists"
+          },
+          {
+            "text": "cannot"
+          },
+          {
+            "text": "agree"
+          },
+          {
+            "text": "on"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "single"
+          },
+          {
+            "text": "definition formal",
+            "choice": "A"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "life,"
+          },
+          {
+            "text": "although most",
+            "choice": "B"
+          },
+          {
+            "text": "people"
+          },
+          {
+            "text": "think"
+          },
+          {
+            "text": "that"
+          },
+          {
+            "text": "they"
+          },
+          {
+            "text": "can"
+          },
+          {
+            "text": "recognize"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "living",
+            "choice": "C"
+          },
+          {
+            "text": "thing"
+          },
+          {
+            "text": "when"
+          },
+          {
+            "text": "they",
+            "choice": "D"
+          },
+          {
+            "text": "see"
+          },
+          {
+            "text": "it."
+          }
+        ],
+        "options": {
+          "A": "definition formal",
+          "B": "although most",
+          "C": "living",
+          "D": "they"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 27,
+        "tokens": [
+          {
+            "text": "Success",
+            "choice": "A"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "acting"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "achieved"
+          },
+          {
+            "text": "only"
+          },
+          {
+            "text": "by"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "relatively"
+          },
+          {
+            "text": "few",
+            "choice": "B"
+          },
+          {
+            "text": "persons"
+          },
+          {
+            "text": "who"
+          },
+          {
+            "text": "combine",
+            "choice": "C"
+          },
+          {
+            "text": "natural"
+          },
+          {
+            "text": "talent"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "well-developed"
+          },
+          {
+            "text": "techniques,"
+          },
+          {
+            "text": "dedicate,",
+            "choice": "D"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "self-discipline."
+          }
+        ],
+        "options": {
+          "A": "Success",
+          "B": "few",
+          "C": "combine",
+          "D": "dedicate,"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 28,
+        "tokens": [
+          {
+            "text": "Traditionally,",
+            "choice": "A"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "trial"
+          },
+          {
+            "text": "jury"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "United"
+          },
+          {
+            "text": "States"
+          },
+          {
+            "text": "consists",
+            "choice": "B"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "twelve"
+          },
+          {
+            "text": "people,"
+          },
+          {
+            "text": "often",
+            "choice": "C"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "one"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "two"
+          },
+          {
+            "text": "additional"
+          },
+          {
+            "text": "jurors,"
+          },
+          {
+            "text": "nor",
+            "choice": "D"
+          },
+          {
+            "text": "alternates."
+          }
+        ],
+        "options": {
+          "A": "Traditionally,",
+          "B": "consists",
+          "C": "often",
+          "D": "nor"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 29,
+        "tokens": [
+          {
+            "text": "Like wood,",
+            "choice": "A"
+          },
+          {
+            "text": "paper"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "hygroscopic"
+          },
+          {
+            "text": "material;"
+          },
+          {
+            "text": "that is,",
+            "choice": "B"
+          },
+          {
+            "text": "it"
+          },
+          {
+            "text": "absorbs"
+          },
+          {
+            "text": "water"
+          },
+          {
+            "text": "from,"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "also",
+            "choice": "C"
+          },
+          {
+            "text": "release",
+            "choice": "D"
+          },
+          {
+            "text": "water"
+          },
+          {
+            "text": "into,"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "air."
+          }
+        ],
+        "options": {
+          "A": "Like wood,",
+          "B": "that is,",
+          "C": "also",
+          "D": "release"
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 30,
+        "tokens": [
+          {
+            "text": "Several"
+          },
+          {
+            "text": "factors"
+          },
+          {
+            "text": "responsible",
+            "choice": "A"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "Oklahoma"
+          },
+          {
+            "text": "Dust"
+          },
+          {
+            "text": "Bowl"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "1930s"
+          },
+          {
+            "text": "were",
+            "choice": "B"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "character"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "soil,"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "climatic",
+            "choice": "C"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "types"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "agriculture"
+          },
+          {
+            "text": "practiced.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "responsible",
+          "B": "were",
+          "C": "climatic",
+          "D": "practiced."
+        },
+        "sourcePage": 79
+      },
+      {
+        "number": 31,
+        "tokens": [
+          {
+            "text": "Dehydrated"
+          },
+          {
+            "text": "food"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "prepared"
+          },
+          {
+            "text": "by"
+          },
+          {
+            "text": "removing",
+            "choice": "A"
+          },
+          {
+            "text": "water"
+          },
+          {
+            "text": "from"
+          },
+          {
+            "text": "fresh"
+          },
+          {
+            "text": "food"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "yield",
+            "choice": "B"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "relatively"
+          },
+          {
+            "text": "dry,"
+          },
+          {
+            "text": "stable"
+          },
+          {
+            "text": "product"
+          },
+          {
+            "text": "in",
+            "choice": "C"
+          },
+          {
+            "text": "which"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "growth"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "microorganisms"
+          },
+          {
+            "text": "are",
+            "choice": "D"
+          },
+          {
+            "text": "inhibited."
+          }
+        ],
+        "options": {
+          "A": "removing",
+          "B": "yield",
+          "C": "in",
+          "D": "are"
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 32,
+        "tokens": [
+          {
+            "text": "Fireworks,"
+          },
+          {
+            "text": "combustible"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "explosive",
+            "choice": "A"
+          },
+          {
+            "text": "preparations"
+          },
+          {
+            "text": "using",
+            "choice": "B"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "entertainment,"
+          },
+          {
+            "text": "were"
+          },
+          {
+            "text": "probably"
+          },
+          {
+            "text": "first devised",
+            "choice": "C"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "ancient",
+            "choice": "D"
+          },
+          {
+            "text": "China."
+          }
+        ],
+        "options": {
+          "A": "explosive",
+          "B": "using",
+          "C": "first devised",
+          "D": "ancient"
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 33,
+        "tokens": [
+          {
+            "text": "As",
+            "choice": "A"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "dogfish"
+          },
+          {
+            "text": "swims,"
+          },
+          {
+            "text": "an"
+          },
+          {
+            "text": "S-shaped"
+          },
+          {
+            "text": "wave"
+          },
+          {
+            "text": "passes",
+            "choice": "B"
+          },
+          {
+            "text": "down"
+          },
+          {
+            "text": "its"
+          },
+          {
+            "text": "body",
+            "choice": "C"
+          },
+          {
+            "text": "toward"
+          },
+          {
+            "text": "its"
+          },
+          {
+            "text": "tail"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "provide"
+          },
+          {
+            "text": "many",
+            "choice": "D"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "its"
+          },
+          {
+            "text": "forward"
+          },
+          {
+            "text": "propulsion."
+          }
+        ],
+        "options": {
+          "A": "As",
+          "B": "passes",
+          "C": "body",
+          "D": "many"
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 34,
+        "tokens": [
+          {
+            "text": "Marshes,"
+          },
+          {
+            "text": "wetland"
+          },
+          {
+            "text": "areas characterized",
+            "choice": "A"
+          },
+          {
+            "text": "by"
+          },
+          {
+            "text": "plant grassy",
+            "choice": "B"
+          },
+          {
+            "text": "growth,"
+          },
+          {
+            "text": "are"
+          },
+          {
+            "text": "distinguished"
+          },
+          {
+            "text": "from",
+            "choice": "C"
+          },
+          {
+            "text": "swamps,"
+          },
+          {
+            "text": "wetlands"
+          },
+          {
+            "text": "where trees grow.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "areas characterized",
+          "B": "plant grassy",
+          "C": "from",
+          "D": "where trees grow."
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 35,
+        "tokens": [
+          {
+            "text": "A"
+          },
+          {
+            "text": "documentary film",
+            "choice": "A"
+          },
+          {
+            "text": "shapes"
+          },
+          {
+            "text": "factual material",
+            "choice": "B"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "interprets it",
+            "choice": "C"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "purposes"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "education"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "the entertainment.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "documentary film",
+          "B": "factual material",
+          "C": "interprets it",
+          "D": "the entertainment."
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 36,
+        "tokens": [
+          {
+            "text": "Native",
+            "choice": "A"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "South"
+          },
+          {
+            "text": "America"
+          },
+          {
+            "text": "and cultivated",
+            "choice": "B"
+          },
+          {
+            "text": "there"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "thousands"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "years,"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "peanut"
+          },
+          {
+            "text": "is said to",
+            "choice": "C"
+          },
+          {
+            "text": "have introduced",
+            "choice": "D"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "North"
+          },
+          {
+            "text": "America"
+          },
+          {
+            "text": "by"
+          },
+          {
+            "text": "early"
+          },
+          {
+            "text": "explorers."
+          }
+        ],
+        "options": {
+          "A": "Native",
+          "B": "and cultivated",
+          "C": "is said to",
+          "D": "have introduced"
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 37,
+        "tokens": [
+          {
+            "text": "The"
+          },
+          {
+            "text": "igloo,"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "temporarily",
+            "choice": "A"
+          },
+          {
+            "text": "winter"
+          },
+          {
+            "text": "home"
+          },
+          {
+            "text": "built by",
+            "choice": "B"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "Inuits"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "Canada"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "Greenland,"
+          },
+          {
+            "text": "is generally",
+            "choice": "C"
+          },
+          {
+            "text": "dome"
+          },
+          {
+            "text": "shaped"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "usually made",
+            "choice": "D"
+          },
+          {
+            "text": "from"
+          },
+          {
+            "text": "blocks"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "snow."
+          }
+        ],
+        "options": {
+          "A": "temporarily",
+          "B": "built by",
+          "C": "is generally",
+          "D": "usually made"
+        },
+        "sourcePage": 80
+      },
+      {
+        "number": 38,
+        "tokens": [
+          {
+            "text": "Boston"
+          },
+          {
+            "text": "began"
+          },
+          {
+            "text": "a"
+          },
+          {
+            "text": "series"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "urban"
+          },
+          {
+            "text": "renewal"
+          },
+          {
+            "text": "project",
+            "choice": "A"
+          },
+          {
+            "text": "during"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "1960s,"
+          },
+          {
+            "text": "emphasizing",
+            "choice": "B"
+          },
+          {
+            "text": "renovation"
+          },
+          {
+            "text": "and modern",
+            "choice": "C"
+          },
+          {
+            "text": "architectural"
+          },
+          {
+            "text": "styles harmonious",
+            "choice": "D"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "traditional"
+          },
+          {
+            "text": "buildings."
+          }
+        ],
+        "options": {
+          "A": "project",
+          "B": "emphasizing",
+          "C": "and modern",
+          "D": "styles harmonious"
+        },
+        "sourcePage": 81
+      },
+      {
+        "number": 39,
+        "tokens": [
+          {
+            "text": "Copper,"
+          },
+          {
+            "text": "a soft",
+            "choice": "A"
+          },
+          {
+            "text": "yellowish-red"
+          },
+          {
+            "text": "metal"
+          },
+          {
+            "text": "whose"
+          },
+          {
+            "text": "use"
+          },
+          {
+            "text": "dates back",
+            "choice": "B"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "prehistoric"
+          },
+          {
+            "text": "times,"
+          },
+          {
+            "text": "has been",
+            "choice": "C"
+          },
+          {
+            "text": "mined"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "over"
+          },
+          {
+            "text": "6,000"
+          },
+          {
+            "text": "years"
+          },
+          {
+            "text": "ago.",
+            "choice": "D"
+          }
+        ],
+        "options": {
+          "A": "a soft",
+          "B": "dates back",
+          "C": "has been",
+          "D": "ago."
+        },
+        "sourcePage": 81
+      },
+      {
+        "number": 40,
+        "tokens": [
+          {
+            "text": "In"
+          },
+          {
+            "text": "1999"
+          },
+          {
+            "text": "astronomers"
+          },
+          {
+            "text": "found evidence",
+            "choice": "A"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "six"
+          },
+          {
+            "text": "new"
+          },
+          {
+            "text": "planets"
+          },
+          {
+            "text": "orbiting"
+          },
+          {
+            "text": "distant"
+          },
+          {
+            "text": "stars,"
+          },
+          {
+            "text": "bringing to",
+            "choice": "B"
+          },
+          {
+            "text": "28"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "number"
+          },
+          {
+            "text": "of"
+          },
+          {
+            "text": "planets"
+          },
+          {
+            "text": "then known",
+            "choice": "C"
+          },
+          {
+            "text": "to"
+          },
+          {
+            "text": "exist"
+          },
+          {
+            "text": "out",
+            "choice": "D"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "solar"
+          },
+          {
+            "text": "system."
+          }
+        ],
+        "options": {
+          "A": "found evidence",
+          "B": "bringing to",
+          "C": "then known",
+          "D": "out"
+        },
+        "sourcePage": 81
+      }
+    ]
+  },
+  "reading": {
+    "passages": [
+      {
+        "id": "reading-1-10",
+        "questions": [
+          1,
+          10
+        ],
+        "sourcePage": 84,
+        "lines": [
+          {
+            "text": "The first maps of Venus were made using radar beams transmitted from Earth.",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "Radar was the only way to map its surface, because the clouds on Venus are so thick",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "that the surface cannot be seen through them. The results of these early attempts at",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "mapping were relatively crude and difficult to interpret, although the regions known as",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Alpha and Beta Regiones were discovered.",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "text": "The first direct view of the surface came from probes, which were landed on Venus",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "in 1975 by the spacecraft Venera 9 and 10, and showed a dry rock-strewn surface.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Maps of the surface improved dramatically in 1978, when the Pioneer-Venus 1",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "spacecraft went into orbit around Venus, equipped with a radar altimeter. It showed",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "huge rolling plains stretching right around the planet, some lowland areas, and",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "text": "two highland regions called Ishtar and Aphrodite. The peaks of the highest mountains,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Maxwell Montes, in the eastern part of Ishtar, were found to be 12,000 meters above",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the general surface level, so they are appreciably higher than the Himalayas. Aphrodite,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "which is larger than Ishtar, has a vast rift valley at its eastern end nearly 3,000 meters",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "deep, 2,200 kilometers long, and 280 kilometers wide. Two shield volcanoes, broad",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "text": "volcanoes formed of successive outpourings of lava, which are much larger than any",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "found on Earth, were also found isolated from the two upland areas. Six years later a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "great many impact craters and small volcanoes were found by Venera 15 and",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "16 orbiters.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Later yet, the Magellan spacecraft entered orbit around Venus in August 1990, and",
+            "line": 20,
+            "paragraphStart": true
+          },
+          {
+            "text": "over the next two years completed a detailed radar mapping of the surface. It found that",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the surface is mostly volcanic, with large lava-flooded plains and thousands of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "volcanoes. There are also signs of tectonic activity, which has caused, for example,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "multiple faulting and deep fractures. There are a number of rift valleys, some of which",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "have been partly flooded by molten lava, and a number of impact craters, the density of",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "text": "which has enabled the ages of various areas to be estimated. The absence of impact",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "craters in an area suggests an age of no more than a few tens of millions of years.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-11-19",
+        "questions": [
+          11,
+          19
+        ],
+        "sourcePage": 88,
+        "lines": [
+          {
+            "text": "In the United States, many social reformers in the late nineteenth century",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "demonstrated a concern for improved housing conditions for workers. George Pullman",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "(1831-1897), the wealthy industrialist who introduced luxury railway cars with beds,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "built his model city called Pullman in 1880 to address housing problems caused by",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Chicago’s industrialization. In constructing the town, Pullman hoped to produce an",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "text": "ideal environment that would help attract workers of a superior type to the railway car",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "industry and retain them. Pullman inhabitants were expected to embody values of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "thrift, industry, and morality. They were taught to develop propriety and good manners,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "cleanliness and neatness of appearance, diligence, and self-improvement through",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "education and savings. Like the brick clock tower that dominated the town center,",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "text": "Pullman kept a regulatory eye on his workers.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "In its first five years, this new experiment in industrial life received little criticism,",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "except from radical political groups. Crediting the town of Pullman with producing a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "new type of dependable and ambitious worker in a rationally ordered environment,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "reformers, at first, praised it as a successful model for modern industrial life. However,",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "text": "after 1885, with the high gloss of the experiment dulled, it became clear that the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "residents of Pullman had honest grievances about the overcharging of rent and other",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "services.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "In 1893, The World’s Columbian Exposition, an exhibition that aimed to promote",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "American cultural, economic, and technological development, and in which",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "text": "George Pullman was a major investor, was held in Chicago. The town of Pullman",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "became a popular tourist stop, attracting more than its share of curious travelers.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "There were 10,000 foreign visitors alone during the exposition year. In fact, the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "first Baedeker Travel Guide to the United States advised visitors to tour Pullman.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Frequent trains and trolley cars connected the fairgrounds of the exposition with the",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "text": "town, and on several occasions, George Pullman himself guided the tours. Constructing",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "a fantastic environment for the benefit of tourists, he made sure that any real tensions",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "between his office and the working inhabitants of the town were rendered invisible to",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the tourist gaze.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-20-29",
+        "questions": [
+          20,
+          29
+        ],
+        "sourcePage": 92,
+        "lines": [
+          {
+            "text": "In the 1820s, the exhaustion of commercial oyster beds along the northeastern coast",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "set the stage for the industry that would shift the Chesapeake Bay region located in",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the southern state of Maryland forever from an underdeveloped subsistence economy,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "and define its culture for the next 150 years. In the early nineteenth century, the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Chesapeake oyster beds, perhaps the world’s richest trove of the shellfish, were",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "text": "discovered. Following the Civil War in 1865, the exploitation built to the fever pitch",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "of a gold rush. More than 1,000 sail craft, including four-masted schooners, sloops,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "pungeys, and bugeyes, dragged heavy iron dredges ceaselessly across the “rocks,”",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "as the reeflike agglomerations of the shellfish were called, catching oysters by the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "hundreds of bushels a day.",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "text": "At the height of this activity, the Chesapeake region probably was less isolated than",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "at any time in its history, including present times. In 1886, the oyster harvest peaked",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "in Maryland at some 15 million bushels, an annual production of edible meat equal to",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the yield from 160,000 head of cattle. The oyster fleet employed a fifth of everyone",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "involved in fishing in the United States. Oyster captains ruled the waves, outgunning",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "text": "attempts to enforce even modest conservation by the Maryland Oyster Navy, charged",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "with policing the oyster beds. On the positive side, the oyster industry of this era used",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "its political clout to force the nearby city of Baltimore to construct the nation’s most",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "modern sewage treatment plant to protect the water quality of the bay. So intense was",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the oystering that it eventually altered the physical shape of the bay’s bottom, breaking",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "text": "apart the reefs in which oysters naturally grew. Studies comparing old charts of the bay",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "bottom to new bathymetric surveys have found a dramatic flattening of original bottom",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "contours. This made oysters more susceptible to silting over, and perhaps more",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "vulnerable to the diseases that now plague them—though this latter is still speculative.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "As harvests slid from the unsustainable peaks of the 1880s never to return, people",
+            "line": 25,
+            "paragraphStart": true
+          },
+          {
+            "text": "involved in harvesting oysters sought an easy-to-build, cheaper alternative to the big",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "sail dredge craft which would require fewer crew. What evolved was a beamy vessel,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "usually 38 to 55 feet long, the bottom made with simple crosswise planking. It could",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "be built by a good backyard carpenter, and hundreds were.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-30-40",
+        "questions": [
+          30,
+          40
+        ],
+        "sourcePage": 96,
+        "lines": [
+          {
+            "text": "Except for flies, all flying insects have two pairs of wings, one of which is attached",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "to the upper mesothorax and the other to the upper metathorax. It is likely that their",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "wings originated as flaps that could be extended from the thorax, allowing wingless",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "insects to escape danger by leaping from an elevated perch and gliding some distance",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "away. Insect wings are unique, having evolved specifically for flight, while the wings",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "text": "of birds and bats are merely modifications of preexisting limbs.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "The earliest insects known to be capable of true flight had two pairs of wings that",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "remained extended and did not fold, even when the creature was at rest. Each pair",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "flapped independently of the other pair, a contemporary parallel to this feature being",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "found in the wings of dragonflies, which are members of a primitive but common order",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "text": "of insects. Many advanced insects, such as beetles, butterflies, and wasps, have evolved",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "means to link their forewings and hind wings to form two coordinated flight surfaces",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "rather than four.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "Most insect wings are laced with veins. These are distinct ridges, the pattern of",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "which is often critical to the identification of individual species. The spaces between",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "text": "the veins are called cells; those extending to the wing margin are open cells, and those",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "enclosed by veins on all sides are closed cells. Adult insects that emerge from a pupa",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "have wings that at first look crumpled and useless. Extensions of the tracheal",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "respiratory system run through the veins, and blood circulates in the spaces around the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "tracheae. As air is pumped through the veins, the wings of these newly emerged insects",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "text": "unfurl and straighten. As the veins harden, they provide both strength and a degree of",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "flexibility, and the wings become capable of sustaining flight.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "The veins of the wings tend to be thicker and stronger near the body and along the",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "forward, or leading, edge and thinner and more flexible near the tip and along the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "trailing edge. The trailing edge curls on both the upstroke and the downstroke, pushing",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "text": "against the air behind it and producing not only lift but forward propulsion and reduced",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "drag.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      },
+      {
+        "id": "reading-41-50",
+        "questions": [
+          41,
+          50
+        ],
+        "sourcePage": 100,
+        "lines": [
+          {
+            "text": "Viewed from a formalist perspective, art is appreciated for the enlivening aesthetic",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "experience its visual form can provide. The name formalism stems from the primary",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "focus of this perspective on the artistic form of the work: its line, shape, color, texture,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "and composition. For the formalist, art is to be valued for its artistic qualities, separate",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "from its connection to the larger world. In the case of a film, the viewer would",
+            "line": 5,
+            "paragraphStart": false
+          },
+          {
+            "text": "concentrate on its formal qualities (for instance, camera compositions, editing rhythms,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "settings, lighting effects, dialogue, and sound track) while ignoring the film’s",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "contextual relationships to social and political issues. It is believed that such",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "“nonartistic” considerations only detract from the aesthetic experience the work’s",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "artistic form can provide. Although the formalist approach pares away history,",
+            "line": 10,
+            "paragraphStart": false
+          },
+          {
+            "text": "morality, and virtually everything other than color, shape, technique, and composition,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "this approach does get the viewer to look closely and respond with feeling to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "artwork’s sensuous qualities.",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "In contrast to formalism, contextualism is concerned with the appreciation of art",
+            "line": null,
+            "paragraphStart": true
+          },
+          {
+            "text": "“in context,” that is, in relation to the rest of life. Like a wide-angle camera shot,",
+            "line": 15,
+            "paragraphStart": false
+          },
+          {
+            "text": "contextualism takes in the big picture. Everything that surrounds and relates to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "artwork is relevant: the viewer; the artist; the physical setting of the work; and the art,",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "culture, and society that gave birth to it. For the contextualist, a full appreciation of a",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "film is impossible without information about its director and the director’s creative",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "process, as well as knowledge about the era and the culture of the country in which the",
+            "line": 20,
+            "paragraphStart": false
+          },
+          {
+            "text": "film was made. The strong point of the contextualist approach is its ability to expand",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "the viewer’s understanding of the work in relation to the larger world. In contrast to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "reductive focus of formalism, contextualism offers the viewer many ways of looking at",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "and giving meaning to the artwork. Its major limitation, the formalists say, stems from",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "its primary concern with facts and theories. They argue that contextualists can often",
+            "line": 25,
+            "paragraphStart": false
+          },
+          {
+            "text": "emphasize fact-finding and theorizing to the exclusion of any sensuous response to the",
+            "line": null,
+            "paragraphStart": false
+          },
+          {
+            "text": "work of art.",
+            "line": null,
+            "paragraphStart": false
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "prompt": "The passage mainly discusses how",
+        "options": {
+          "A": "radar technology improved over time",
+          "B": "the surface of Venus compares to Earth’s surface",
+          "C": "the age of Venus was determined scientifically",
+          "D": "knowledge about the surface of Venus was obtained"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 2,
+        "prompt": "The passage mentions that radar beams were used to obtain the first maps of Venus because they",
+        "options": {
+          "A": "allowed for mapping more than the two regions already familiar to scientists",
+          "B": "could penetrate the clouds that concealed the surface of Venus",
+          "C": "were the least expensive method of mapping at the time",
+          "D": "could be transmitted easily from Earth"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 3,
+        "prompt": "The word “equipped” in line 9 is closest in meaning to",
+        "options": {
+          "A": "selected",
+          "B": "adjusted",
+          "C": "inspected",
+          "D": "furnished"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 4,
+        "prompt": "The author discusses Maxwell Montes together with the Himalayas in the passage in order to",
+        "options": {
+          "A": "indicate their similar composition",
+          "B": "establish the height of Maxwell Montes",
+          "C": "indicate that the terrain on Earth resembles the terrain on Venus",
+          "D": "compare the origins of the two mountain ranges"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 5,
+        "prompt": "The word “appreciably” in line 13 is closest in meaning to",
+        "options": {
+          "A": "surprisingly",
+          "B": "probably",
+          "C": "noticeably",
+          "D": "consistently"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 6,
+        "prompt": "The word “vast” in line 14 is closest in meaning to",
+        "options": {
+          "A": "extensive",
+          "B": "remote",
+          "C": "obvious",
+          "D": "raised"
+        },
+        "sourcePage": 85
+      },
+      {
+        "number": 7,
+        "prompt": "The word “isolated” in line 17 is closest in meaning to",
+        "options": {
+          "A": "surrounded",
+          "B": "separated",
+          "C": "accumulated",
+          "D": "elevated"
+        },
+        "sourcePage": 86
+      },
+      {
+        "number": 8,
+        "prompt": "Pioneer-Venus 1 discovered that Venus had all of the following features EXCEPT",
+        "options": {
+          "A": "impact craters",
+          "B": "lowlands",
+          "C": "mountains",
+          "D": "shield volcanoes"
+        },
+        "sourcePage": 86
+      },
+      {
+        "number": 9,
+        "prompt": "The Magellan spacecraft discovered that most of the surface of Venus is covered with",
+        "options": {
+          "A": "faults and fractures",
+          "B": "rift valleys",
+          "C": "lava and volcanoes",
+          "D": "impact craters"
+        },
+        "sourcePage": 86
+      },
+      {
+        "number": 10,
+        "prompt": "It can be inferred from the passage that scientists use the density of impact craters on Venus to determine which of the following?",
+        "options": {
+          "A": "The cause of the faults and fractures",
+          "B": "The age of different areas of the planet’s surface",
+          "C": "The areas that are most geologically active",
+          "D": "The amount of flooding of rift valley areas"
+        },
+        "sourcePage": 86
+      },
+      {
+        "number": 11,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "The effect of industrialization on the city of Pullman",
+          "B": "The model city built by George Pullman",
+          "C": "The career of George Pullman",
+          "D": "Housing problems in the nineteenth century"
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 12,
+        "prompt": "According to the passage, which of the following led to the creation of the town of Pullman?",
+        "options": {
+          "A": "A surplus of railway workers in Chicago",
+          "B": "Housing problems caused by industrialization",
+          "C": "George Pullman’s decision to stop producing railway cars",
+          "D": "The opening of the World’s Columbian Exposition"
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 13,
+        "prompt": "According to the passage, George Pullman expected that the city of Pullman would",
+        "options": {
+          "A": "impress social reformers",
+          "B": "satisfy radical political groups",
+          "C": "soon develop housing problems",
+          "D": "draw workers to the railway car industry"
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 14,
+        "prompt": "The word “retain” in line 7 is closest in meaning to",
+        "options": {
+          "A": "house",
+          "B": "train",
+          "C": "keep",
+          "D": "reward"
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 15,
+        "prompt": "According to the passage, Pullman inhabitants were taught to do all of the following EXCEPT",
+        "options": {
+          "A": "have good manners",
+          "B": "become active in town politics",
+          "C": "value education",
+          "D": "save money"
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 16,
+        "prompt": "What does the author imply about George Pullman’s attitude toward his workers in line 11 ?",
+        "options": {
+          "A": "Pullman believed that his workers should follow a strict daily schedule.",
+          "B": "Pullman felt that his workers required careful monitoring and supervision.",
+          "C": "Pullman thought that individual workers could be taught to work together as a team.",
+          "D": "Pullman believed that his workers had trouble keeping track of the time they spent on a task."
+        },
+        "sourcePage": 89
+      },
+      {
+        "number": 17,
+        "prompt": "The word “grievances” in line 17 is closest in meaning to",
+        "options": {
+          "A": "stories",
+          "B": "opinions",
+          "C": "findings",
+          "D": "complaints"
+        },
+        "sourcePage": 90
+      },
+      {
+        "number": 18,
+        "prompt": "According to the passage, what did George Pullman do to promote tourism in the town of Pullman?",
+        "options": {
+          "A": "He personally showed tourists around the town.",
+          "B": "He published a travel guide to the town.",
+          "C": "He started to invest in the town’s cultural development.",
+          "D": "He built a new road connecting it to the World’s Columbian Exposition."
+        },
+        "sourcePage": 90
+      },
+      {
+        "number": 19,
+        "prompt": "The passage suggests that George Pullman worked to hide which of the following from tourists?",
+        "options": {
+          "A": "His role as an investor in the World’s Columbian Exposition",
+          "B": "His conflicts with the inhabitants of the town of Pullman",
+          "C": "His efforts to promote the town of Pullman",
+          "D": "His lack of knowledge about how the inhabitants of Pullman really lived"
+        },
+        "sourcePage": 90
+      },
+      {
+        "number": 20,
+        "prompt": "What does the passage mainly discuss?",
+        "options": {
+          "A": "The oyster industry in the Chesapeake Bay region",
+          "B": "The subsistence economy of the Chesapeake Bay region",
+          "C": "The exhaustion of commercial oyster beds along the northeastern coast",
+          "D": "Sail craft used in the fishing industry of the nineteenth century"
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 21,
+        "prompt": "The word “its” in line 4 refers to",
+        "options": {
+          "A": "the northeastern coast",
+          "B": "Maryland",
+          "C": "subsistence economy",
+          "D": "the Chesapeake Bay region"
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 22,
+        "prompt": "The author mentions “a gold rush” in line 7 in order to",
+        "options": {
+          "A": "illustrate that oysters were very expensive",
+          "B": "imply that oystering had a greater impact on Maryland’s economy than mining gold",
+          "C": "explain that the new oyster beds were discovered while deposits of gold were being studied",
+          "D": "compare the exploiting of the new oyster beds with the excitement of discovering gold"
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 23,
+        "prompt": "According to the passage, what year was the Chesapeake Bay oyster harvest the largest?",
+        "options": {
+          "A": "1820",
+          "B": "1865",
+          "C": "1880",
+          "D": "1886"
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 24,
+        "prompt": "The word “clout” in line 18 is closest in meaning to",
+        "options": {
+          "A": "belief",
+          "B": "influence",
+          "C": "information",
+          "D": "division"
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 25,
+        "prompt": "According to the second paragraph, which of the following was a beneficial effect of the oyster industry?",
+        "options": {
+          "A": "Oyster fleets increased pay for fishers by one-fifth.",
+          "B": "Baltimore constructed a modern sewage treatment plant to keep the Chesapeake Bay clean.",
+          "C": "Conservation measures were enforced to protect the reefs where oysters grew.",
+          "D": "The people of Maryland gained access to a more nutritious diet including a large quantity of oyster meat."
+        },
+        "sourcePage": 93
+      },
+      {
+        "number": 26,
+        "prompt": "According to the second paragraph, which of the following has been revealed by bathymetric surveys of the Chesapeake Bay?",
+        "options": {
+          "A": "The bottom of the bay has been radically altered by oyster harvesting.",
+          "B": "Oysters are still available, but current equipment is unable to harvest them.",
+          "C": "Oysters have adapted well to significant changes in their environment.",
+          "D": "New reefs have formed for oysters to grow in."
+        },
+        "sourcePage": 94
+      },
+      {
+        "number": 27,
+        "prompt": "The word “speculative” in line 24 is closest in meaning to",
+        "options": {
+          "A": "radical",
+          "B": "popular",
+          "C": "theoretical",
+          "D": "temporary"
+        },
+        "sourcePage": 94
+      },
+      {
+        "number": 28,
+        "prompt": "It can be inferred from the author’s description of the beamy vessel in the third paragraph that this boat was",
+        "options": {
+          "A": "made from planking recovered from old oyster boats",
+          "B": "relatively simple in design",
+          "C": "rarely used on Chesapeake Bay",
+          "D": "able to handle heavy dredges better than earlier boats had"
+        },
+        "sourcePage": 94
+      },
+      {
+        "number": 29,
+        "prompt": "It can be inferred from the passage that the Chesapeake Bay oyster beds were similar to the oyster beds along the northeastern coast in that they",
+        "options": {
+          "A": "were discovered following the Civil War",
+          "B": "were fished primarily by large sail craft that were operated by the state government",
+          "C": "eventually became less productive than they had been in the past",
+          "D": "gradually expanded in spite of diseases carried by polluted waters"
+        },
+        "sourcePage": 94
+      },
+      {
+        "number": 30,
+        "prompt": "The wings of insects are compared to the wings of birds and bats in terms of",
+        "options": {
+          "A": "their size",
+          "B": "the way they evolved",
+          "C": "their point of attachment to the thorax",
+          "D": "their role in the survival of the species"
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 31,
+        "prompt": "Which of the following is a characteristic of the earliest insects known to be capable of true flight?",
+        "options": {
+          "A": "They had one pair of wings.",
+          "B": "Their wings were only folded when at rest.",
+          "C": "Both pairs of wings moved at the same time.",
+          "D": "Their wings were always extended."
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 32,
+        "prompt": "The author mentions dragonflies in the second paragraph as an example of insects whose wings are",
+        "options": {
+          "A": "not symmetrical in design",
+          "B": "commonly found in advanced insects",
+          "C": "similar to those of the earliest insects",
+          "D": "capable of circular movements"
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 33,
+        "prompt": "The word “link” in line 12 is closest in meaning to",
+        "options": {
+          "A": "join",
+          "B": "stop",
+          "C": "reduce",
+          "D": "flatten"
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 34,
+        "prompt": "According to the passage, how do the veins of insect wings differ among species?",
+        "options": {
+          "A": "Some species do not have spaces between the veins.",
+          "B": "Veins are difficult to see in some species.",
+          "C": "Different species have different patterns of veins.",
+          "D": "Some species do not pump air through the veins."
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 35,
+        "prompt": "Where can open cells be found?",
+        "options": {
+          "A": "At the edge of the wings",
+          "B": "In the middle of the wings",
+          "C": "In the veins",
+          "D": "In the blood"
+        },
+        "sourcePage": 97
+      },
+      {
+        "number": 36,
+        "prompt": "The word “they” in line 21 refers to",
+        "options": {
+          "A": "spaces",
+          "B": "wings",
+          "C": "insects",
+          "D": "veins"
+        },
+        "sourcePage": 98
+      },
+      {
+        "number": 37,
+        "prompt": "How do the forward and trailing edges of insect wings differ?",
+        "options": {
+          "A": "There are fewer veins in the trailing edge.",
+          "B": "They have veins of different thicknesses.",
+          "C": "Only the forward edge produces forward movement.",
+          "D": "One curls on the upstroke and the other curls on the downstroke."
+        },
+        "sourcePage": 98
+      },
+      {
+        "number": 38,
+        "prompt": "The word “flexible” in line 24 is closest in meaning to",
+        "options": {
+          "A": "pointed",
+          "B": "weak",
+          "C": "able to expand",
+          "D": "able to bend"
+        },
+        "sourcePage": 98
+      },
+      {
+        "number": 39,
+        "prompt": "Which of the following can be inferred from the passage about the capabilities of an adult insect that has recently emerged from the pupa?",
+        "options": {
+          "A": "It cannot fly immediately.",
+          "B": "It has difficulty breathing.",
+          "C": "It uses its wings for balance.",
+          "D": "It cannot remain upright."
+        },
+        "sourcePage": 98
+      },
+      {
+        "number": 40,
+        "prompt": "Which of the following aspects of insects that can fly is NOT discussed in the passage?",
+        "options": {
+          "A": "The origin of their wings",
+          "B": "Their movements while in flight",
+          "C": "The physical structure of their wings",
+          "D": "The speed at which they can fly"
+        },
+        "sourcePage": 98
+      },
+      {
+        "number": 41,
+        "prompt": "What is the passage mainly about?",
+        "options": {
+          "A": "Formalist and contextualist issues reflected in visual art",
+          "B": "Appreciation of artistic qualities in film",
+          "C": "Formalist and contextualist points of view on art",
+          "D": "Limitations of modern theories of art"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 42,
+        "prompt": "According to the first paragraph, a formalist evaluates a work of art in terms of",
+        "options": {
+          "A": "“nonartistic” considerations that enhance the aesthetic experience of the artwork",
+          "B": "purely aesthetic aspects of the artwork",
+          "C": "the relationship of the artwork to social and political matters",
+          "D": "the historical accuracy of the artist’s treatment of the subject of the artwork"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 43,
+        "prompt": "The first paragraph mentions all of the following as examples of artistic form EXCEPT",
+        "options": {
+          "A": "texture",
+          "B": "color",
+          "C": "morality",
+          "D": "shape"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 44,
+        "prompt": "The phrase “concentrate on” in line 6 is closest in meaning to",
+        "options": {
+          "A": "memorize",
+          "B": "focus on",
+          "C": "experiment with",
+          "D": "criticize"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 45,
+        "prompt": "Which of the following would most likely be a topic of discussion in a formalist analysis of a painting?",
+        "options": {
+          "A": "The artistic techniques used in the painting",
+          "B": "The social background of the artist",
+          "C": "The place where the piece was painted",
+          "D": "The impact of the painting on society"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 46,
+        "prompt": "The author makes a comparison between a “wide-angle camera shot” (line 15) and the way that contextualists",
+        "options": {
+          "A": "utilize a large range of artistic styles",
+          "B": "interpret the formal aspects of art",
+          "C": "study various influences on a work of art",
+          "D": "emphasize aesthetic experience"
+        },
+        "sourcePage": 101
+      },
+      {
+        "number": 47,
+        "prompt": "The word “it” in line 18 refers to",
+        "options": {
+          "A": "artwork",
+          "B": "physical setting",
+          "C": "culture",
+          "D": "society"
+        },
+        "sourcePage": 102
+      },
+      {
+        "number": 48,
+        "prompt": "The word “era” in line 20 is closest in meaning to",
+        "options": {
+          "A": "character",
+          "B": "development",
+          "C": "period",
+          "D": "role"
+        },
+        "sourcePage": 102
+      },
+      {
+        "number": 49,
+        "prompt": "The phrase “stems from” in line 24 is closest in meaning to",
+        "options": {
+          "A": "grows out of",
+          "B": "turns into",
+          "C": "runs up against",
+          "D": "argues for"
+        },
+        "sourcePage": 102
+      },
+      {
+        "number": 50,
+        "prompt": "According to the second paragraph, formalists claim that the weakest aspect of contextualism is which of the following?",
+        "options": {
+          "A": "Its reductive focus",
+          "B": "Its concentration on appealing to the viewer’s senses",
+          "C": "Its inability to offer a viewer more than one way of looking at art",
+          "D": "Its primary concern with facts and theories"
+        },
+        "sourcePage": 102
+      }
+    ]
+  }
+}

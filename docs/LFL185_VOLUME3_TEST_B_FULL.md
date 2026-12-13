@@ -1,0 +1,99 @@
+# LFL-185 — ETS Volume 3 Practice Test B full diagnostic
+
+Status: source-complete; package verifier, typecheck, full tests and production
+build passed. Deployment and human classroom listening/key review are pending.
+
+## Identity
+
+- Package code: `ets-volume3-practice-test-b`
+- Directory: `apps/protefl-center/content/ets-volume3-practice-test-b-v1`
+- Form: Practice Test B
+- Sections: Listening 50, Structure 40, Reading 50
+- Candidate title: `TOEFL ITP Level 1 · Practice Test B Diagnostic`
+
+Practice Test A was already registered and published. Test B previously existed
+only as the immutable Listening checkpoint
+`ets-volume3-practice-test-b-listening`; this work adds the missing Structure
+and Reading sections and registers the complete form.
+
+## Source and content
+
+- Owner-authorized book: ETS TOEFL ITP Level 1 Practice Tests, Volume 3.
+  Source permission is the owner's 2026-11-08 confirmation recorded in the
+  existing Volume 3 package.
+- Book PDF retained once at
+  `content/ets-volume3-practice-test-a-v1/source/ets-toefl-itp-volume-3.pdf`;
+  this package records the adjacent location instead of duplicating the book.
+- Structure: book pages 73–81; Q1–15 completion, Q16–40 written expression.
+  Every completion prompt has exactly one `_____`; every written-expression
+  item carries four tokens with choices A–D and the exact printed underline.
+- Reading: book pages 82–103; five passages and Q1–50. Each passage is stored
+  line for line with printed margin numbers at 5, 10, 15, 20 and 25; all 140
+  passage lines were checked as exact normalized substrings of the source text.
+- Answer key: book page 105; 50/40/50 letters.
+- Score conversion: the shared source table is retained. Raw Structure 39–40
+  have no source row and therefore use the explicitly labelled Volume 1
+  Practice Test A crosswalk in the descriptor.
+- Listening audio: the existing complete Test B checkpoint recording
+  (`practice-test-b-listening.m4a`, 2,094.254 s, AAC); its 50 native answer
+  windows and group map are reused unchanged except for the first-item cue
+  correction below.
+
+## Listening transcript and timing
+
+- Local faster-whisper `small.en`, CPU `int8`, word timestamps, VAD; no external
+  STT service. Full run output: `stt-report.json` in the private working
+  directory. Audio duration matched 2,094,254 ms exactly.
+- Teacher transcript: 35 groups (30 Part A items, five Part B/C groups) and 50
+  question cues. All 85 spoken segments were checked as exact normalized
+  substrings of the published Listening script. This is the teacher-review
+  source; it is not exposed to candidates.
+- Timing map: all 50 answer windows retain the native acoustic map; package
+  verifier confirms every question's `answerWindowStartMs` matches its pause
+  record. The first question of each Part B/C group had
+  `questionAudioStartMs === contextStartMs`, which would make prompt-only
+  playback replay the whole passage. Added `spokenQuestionClipStartMs` for
+  Q31, Q35, Q38, Q42 and Q47, measured by targeted local STT (1,121,490;
+  1,294,340; 1,635,950; 1,823,700; 2,016,060 ms).
+- STT boundary audit: 43/50 question cues and 46/50 number markers were
+  detected within the 1,500 ms tolerance. The remaining seven cue misses are
+  ASR detection gaps (the recording has speech at those offsets), not silent
+  audio; the acoustic answer windows and the published script remain the
+  timing/source authority. Part A group-opening deltas in the raw report are
+  expected because Part A's map uses the section start as context; they are not
+  item offsets.
+
+## Integrity
+
+```
+questions  b046f447c7b6afea4714351559261e0409a42493ff0c2e0732f8d59360626fcb
+key        4fee1a4a9f2adec64988c85b7efb12411d57b385f7d6021fb90707c7efeea16d
+map        fd2b49837bab67048d3b761d2f55e9831cd082b8d0852a8b47203b109e0f518a
+transcript 5caca85a900578bc0931847dbc3b50eb75e4ebff98fbf02f3e540f6eb8629020
+audio      232924d9f6e6e2e3bb2f105f8fb75571eee1ff1704c1e3e8e0296608552266a8
+manifest   854e6d0fdc759066c21aa175adcc8ab4a63628afa4c5df08f0d1ee5a39c0de56
+```
+
+## Verification performed
+
+- `python3 apps/protefl-center/scripts/verify-diagnostic-package.py ...`:
+  `counts={'listening': 50, 'structure': 40, 'reading': 50}`.
+- Scoped ESLint on the descriptor and test: clean.
+- `pnpm typecheck`: clean.
+- `pnpm test`: 140 files passed, 2 skipped; 648 tests passed, 2 skipped.
+- `pnpm build`: production build succeeded; the built standalone tree contains
+  the full 33 MB package including audio and teacher transcript.
+- Full `pnpm lint` is blocked by an unrelated untracked
+  `.worktrees/t_8ce9429b/.next` tree producing 13,744 findings; scoped lint of
+  the changed source is clean. This is an existing workspace condition, not a
+  package finding.
+
+## Gates and rollback
+
+- Human source key review and all-boundary listening review: pending.
+- Authenticated teacher/candidate journey, audio range delivery, full/section
+  retake and reset: pending deployment.
+- Classroom verification: not claimed.
+- The resource is registered as `draft` by migration 063. It becomes visible
+  only after the publication migration is applied; rollback is to leave it
+  hidden and keep the previous image.
