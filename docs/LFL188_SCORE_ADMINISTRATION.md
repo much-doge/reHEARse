@@ -1,6 +1,8 @@
 # LFL-188 — Score administration and participant score history
 
-Status: source-complete; production deployment pending.
+Status: deployed on PCT128 as `rehearse-app:lfl189`; source checks, live SQL
+query and public route checks passed. Authenticated teacher-browser observation
+remains pending.
 
 ## What this adds
 
@@ -60,4 +62,22 @@ not as a score.
 - Converted scores are present in the underlying result summary but the table
   uses raw correct/total and percentage. Converted ranges remain available in
   the attempt result data for a later display.
-- Deployment and authenticated teacher-browser observation pending.
+- Authenticated teacher-browser observation remains pending.
+
+## Deployment
+
+- PCT128 release tree `/opt/rehearse/.releases/lfl189-a03f6b3`.
+- Image `rehearse-app:lfl189`, digest
+  `sha256:77783d225dc1f88d6b7311049bb9fe9069cdfcf33e5dd95723292ecc736d451d`.
+- No migration; database unchanged.
+- Public `/api/health` 200; `/test-center/scores` 307 to login when signed out;
+  `/api/test-center/scores` 401 when signed out. Container healthy.
+- The first deployed image (`lfl188`) contained the score workspace; `lfl189`
+  adds the active-retake state distinction.
+
+## Rollback
+
+Restore `/opt/rehearse/.env.production.pre-lfl189` and run the app service, or
+revert the score-administration commits. No migration or data change is
+involved.
+

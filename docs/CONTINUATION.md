@@ -31,13 +31,15 @@ commit; record checks actually run and outstanding gates before handoff.
 
 ## Current baseline — 2026-12-13
 
-- Latest Work ID: LFL-187 (teacher score visibility during retake).
-- Latest deployed app: `rehearse-app:lfl187`
-  (`sha256:325066b76ac6f3b1ecf381c3ed08b743f12409609f8ce887329cffcb0b06548a`)
+- Latest Work ID: LFL-188 (score administration and participant score history).
+- Latest deployed app: `rehearse-app:lfl189`
+  (`sha256:77783d225dc1f88d6b7311049bb9fe9069cdfcf33e5dd95723292ecc736d451d`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
-- LFL-187 keeps the last completed score visible in the teacher candidate row
-  while a section retake is active. The API already provided
-  `latestCompletedAttempt`; this was a rendering defect.
+- LFL-188 adds `/test-center/scores` and `GET /api/test-center/scores` for
+  teachers/admins: latest completed score, trend sparkline, attempt history,
+  section breakdown, SVG graph, filters and CSV export. The API is scoped to
+  issued assignments. `lfl189` distinguishes an active retake from a completed
+  score.
 - `ets-volume3-practice-test-b` is a registered full 50/40/50 package and its
   resource is published as `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
   Its audio is the external object
