@@ -9,7 +9,8 @@ system it borrows from.
 |---|---|
 | Agent onboarding, recorded baseline and continuation | `docs/CONTINUATION.md` |
 | Shared Codex/ChatGPT workflow and installed skills | `/home/miko/Documents/playground/AGENTS.md`; `/home/miko/Documents/playground/docs/DEVELOPMENT_WORKFLOW.md`; `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`; this repository's root `AGENTS.md` routes worktree sessions to them |
-| New Test Center package intake and publication | `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`; `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md` |
+| New Test Center package intake and publication | `apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` (mandatory); `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`; `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`; `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` |
+| Recording, handoff and state evidence | `docs/RECORDING_CONTRACT.md`; `docs/CHANGE_LEDGER.md`; relevant receipt |
 | Deployment procedure and dated evidence | `docs/DEPLOYMENT.md`; latest relevant deployment receipt in `docs/CHANGE_LEDGER.md` |
 | Product purpose and learning contract | `docs/PRODUCT_SPEC.md` |
 | Architecture and boundaries | `docs/ARCHITECTURE.md` |

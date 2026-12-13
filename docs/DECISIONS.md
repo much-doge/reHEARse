@@ -1392,3 +1392,48 @@ met for staff views as well as learners.
 ### D031 addendum — Authorized re-display of active access codes (LFL-176)
 
 Accepted 2026-12-06. New invites issued through the structured teacher form retain an authenticated encrypted copy of the code. The server derives a dedicated encryption key from the deployment session secret. Code validation continues to use the hash. Staff can retrieve active codes they issued. Administrators can retrieve active codes across issuers. Closed invites retain their history and claimant identities. History responses omit the code for closed invites. Private claims clear the encrypted copy in the claim transaction. Legacy invites retain their existing hashes and appear in history without a recoverable code. Rotating the session secret prevents re-display of previously encrypted codes and their hashes still support claims.
+
+## D073 — Test Center audio remains public-read and unlisted for now (LFL-186)
+
+Status: accepted by the owner on 2026-12-13 for the current delivery phase.
+
+### Context
+
+D071 moved Test Center listening audio out of the app image to
+`najala-dumpster/rehearse/media/test-center/`. D071's addendum changed the
+delivery route to authorize the candidate and answer a `302` to the object's
+public media URL, so audio bytes bypass the application host. The bucket is
+public-read. The storage key is an unguessable 32-hex token, but it is not an
+access-control boundary: anyone who obtains a URL can fetch that object.
+
+### Decision
+
+For now, the owner accepts public-read, unlisted delivery for Test Center
+listening audio. The authorization route remains mandatory; the app must not
+link the media URL from a public surface, log it, put it in a candidate payload,
+or expose it in documentation. Audio objects are addressed only by the
+descriptor's `listeningAudioObject.storageKey`, SHA-256 and byte count.
+
+This is a deliberate trade-off for the current phase, not a statement that the
+audio is private. D071 remains the delivery decision; this addendum records the
+owner's explicit acceptance of its residual risk.
+
+### Consequences
+
+- A leaked URL or key exposes that package's audio even to an unauthenticated
+  person. Revocation requires moving the object and updating the descriptor.
+- The candidate-facing authorization check still governs discoverability, not
+  the object itself.
+- No agent may describe the bucket or object as private, or use "private
+  bucket" as acceptance evidence.
+- The private bucket with a read-only key remains the intended end state.
+
+### Exit criteria
+
+Move to a private bucket with signed, short-lived URLs, update every listening
+descriptor's `listeningAudioObject.storageKey`, migrate the objects, verify
+ranged playback through the authenticated route, and record the cutover in a
+new decision and deployment receipt.
+
+This addendum supplements D071 and does not change D072's append-only package
+revision rule.

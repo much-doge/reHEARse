@@ -13,6 +13,7 @@ const ignoredDirectories = new Set([
   ".agents",
   ".codex-build",
   ".secrets",
+  ".worktrees",
   "node_modules",
   "output",
   "private",

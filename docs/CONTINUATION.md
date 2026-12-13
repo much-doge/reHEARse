@@ -1,6 +1,7 @@
 # Continuing reHEARse work
 
-Audit date: 2026-11-21. This is an entry point, not a live health report.
+Updated: 2026-12-13 after LFL-186. This is an entry point, not a live health
+report.
 
 ## Read first
 
@@ -13,23 +14,38 @@ Audit date: 2026-11-21. This is an entry point, not a live health report.
 2. `docs/CHANGE_LEDGER.md`: claim the next unused Work ID; read the receipts
    linked to the affected feature. Earlier receipts describe earlier revisions.
 3. `docs/DECISIONS.md`: D027 separates the assessment domain; D035/D036 govern
-   immutable diagnostic delivery; D029 and D050/D051 govern language and Clippy.
-4. For a new test, `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`, then
-   `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`, the mandatory
-   `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` gates, and the reference receipt.
+   immutable diagnostic delivery; D029 and D050/D051 govern language and Clippy;
+   D071/D073 govern Test Center audio delivery and the approved trade-off;
+   D072 governs append-only package revisions.
+4. For a new test, read
+   `apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` first, then
+   `NEW_PACKAGE_CHECKLIST.md`, `FULL_TEST_BOOTSTRAP.md`, the mandatory
+   `PACKAGE_ACCEPTANCE.md` gates, and the reference receipt.
+5. Every change must leave the record required by
+   `docs/RECORDING_CONTRACT.md`.
 
 Run `git status --short`, `git branch --show-current`, and `git log -5 --oneline`
 before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
-The LFL-126 shared skills are installed at `/home/miko/.agents/skills`.
-Their inventory, source commit, local safety adaptations, and invocation
-syntax are recorded in `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`
-and `docs/LFL126_AI_HERO_SKILLS_RECEIPT.md`. A detached reHEARse worktree
-should follow the shared absolute-path pointer in its root `AGENTS.md`.
+## Current baseline — 2026-12-13
 
-## Latest release — LFL-125, 2026-11-21
+- Latest Work ID: LFL-186 (package upload contract and gates).
+- Latest deployed app: `rehearse-app:lfl186`
+  (`sha256:71892e9c90eed2429861efdc5b6dfaf5f0c16fdce8bf7882dd71ff179140057a`)
+  on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
+- `ets-volume3-practice-test-b` is now a registered full 50/40/50 package and
+  its resource is published as `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
+  Its audio is the external object
+  `rehearse/media/test-center/232924d9f6e6f2e3bb2f105f8fb75571/practice-test-b-listening.m4a`
+  (33,870,029 bytes, SHA-256 `232924d9...8552266a8`).
+- Authenticated candidate playback, human key/listening review, dev1 propagation
+  and classroom verification remain pending.
+- `apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` is the mandatory package
+  upload entry point.
+
+## Historical release — LFL-125, 2026-11-21
 
 See `docs/LFL125_LISTENING_RECOVERY_PLAN.md` for the shared Listening disconnect/
 resume design and `docs/LFL125_LISTENING_RECOVERY_RECEIPT.md` for implementation,
@@ -68,11 +84,19 @@ The explicit diagnostic catalogue in
 |---|---|---|
 | `ets-volume1-practice-test-a` | Listening 50, Structure 40, Reading 50 | LFL-088 package receipt; LFL-114 completion compatibility; LFL-118 repair |
 | `ets-volume3-practice-test-a` | Listening 50, Structure 40, Reading 50 | LFL-035 full diagnostic; LFL-078–087 generic catalogue work |
+| `ets-volume3-practice-test-b` | Listening 50, Structure 40, Reading 50 | LFL-185 full diagnostic; deployed PCT128 lfl186 |
 | `ets-toefl-pbt-2005-05-listening` | Listening 50 only | LFL-111 package receipt; LFL-112 retry correction |
+
+The complete current code/directory/section registry, including the four
+TOEFL Exercise packages, is in
+`apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md`; the descriptor remains
+the source of truth.
 
 A source directory alone does not register or publish a package. The May 2005
 full-form PDF archive (LFL-113) does not implement its Structure/Reading test.
-Volume 3 Test B's Listening source checkpoint is not a registered complete test.
+Volume 3 Test B's old Listening-only checkpoint remains private and is not a
+registered complete test; the full `ets-volume3-practice-test-b` code is the
+published 50/40/50 form (LFL-185).
 
 Current delivery includes teacher resource discovery/access codes, additive
 assignments, full/section attempts, review, focused retries, teacher section

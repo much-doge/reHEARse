@@ -1,5 +1,10 @@
 # New test package: operator and agent checklist
 
+**MANDATORY ENTRYPOINT:** read
+[`PACKAGE_UPLOAD_CONTRACT.md`](PACKAGE_UPLOAD_CONTRACT.md) first. This checklist
+is the intake detail; the contract owns the audio-object, playback, recording
+and stop rules.
+
 LFL-122, audited against source `12f9453` on 2026-11-20. Use this checklist
 with `FULL_TEST_BOOTSTRAP.md` and the mandatory `PACKAGE_ACCEPTANCE.md` gates
 (LFL-123): local STT reconciliation, all-boundary listening review, per-question
@@ -66,7 +71,7 @@ alignment or end-to-end delivery. Document those checks separately.
 | Server loading and pinned evidence | `apps/protefl-center/src/adapters/postgres-diagnostic.ts`: validate new metadata/score/transcript shapes; preserve content/key/score/timing hashes and attempt lineage |
 | Delivery/scoring | `apps/protefl-center/src/application/diagnostic-delivery.ts` and relevant package/scoring tests; verify full or section-only completion, source conversion, labelled fallback estimates and exhaustive raw-score coverage |
 | Catalogue/publication | New additive migration in `migrations/`; follow 042/045 shapes, choose draft/hidden until acceptance. Publication creates a resource, never an assignment |
-| Build asset tracing | `next.config.ts` derives includes/exclusions from descriptors; confirm every required file exists in the built runner and raw private source is excluded |
+| Build asset tracing | `next.config.ts` derives includes/exclusions from descriptors; confirm package metadata exists in the built runner and raw private source is excluded. Audio is intentionally excluded; it must be delivered through `listeningAudioObject`, never bundled. |
 | Candidate route/media | `src/app/test-center/diagnostic/[packageCode]/` and `src/app/api/test-center/diagnostic/`; verify role, assignment, scope and review-state checks |
 | Teacher discovery | Published diagnostic resources appear in the authenticated teacher catalogue; verify access-code creation and assignment claims (LFL-089/092/095) |
 
@@ -100,10 +105,12 @@ re-bootstrap accounts, restart unrelated services, or recreate PostgreSQL.
 
 Check runtime asset hashes, health on the guest and public HTTPS path,
 authentication/authorization and authenticated teacher/candidate journeys.
-Diagnostic bundled audio needs authenticated playback/range checks; if a new
-object-storage adapter is introduced, separately verify its direct-delivery
-and privacy contract. Existing public activity-media canaries do not prove
-Test Center media delivery. Keep the prior image for app rollback and retain
+Diagnostic audio is **never bundled** in the image. The package must declare
+`listeningAudioObject` with an external object key, SHA-256 and byte count;
+upload the exact bytes outside the app server and verify the object with
+`pnpm package:audio-object -- ...` from the deployment environment. Authenticated
+playback/range checks are still required. See `PACKAGE_UPLOAD_CONTRACT.md` C-07
+and D073 for the approved public-read/unlisted trade-off. Keep the prior image for app rollback and retain
 additive migrations/attempt records. Record any database repair separately.
 
 ## Receipt to copy for the new form

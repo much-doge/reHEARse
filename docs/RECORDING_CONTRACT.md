@@ -1,0 +1,64 @@
+# Recording contract
+
+Status: **mandatory** for every repository change.
+Owner-approved: 2026-12-13.
+Work ID: LFL-186.
+
+Every development, including documentation-only, configuration, wording, test
+and follow-up changes, must leave an appropriate durable record. Chat messages
+and commit messages alone are not records. If a change cannot be recorded, stop
+and report the exact blocker; do not present the working tree as complete.
+
+## 1. Before editing
+
+1. Claim the next unused Work ID in `docs/CHANGE_LEDGER.md`.
+2. Add a ledger row with status `in_progress`, title and intended outcome.
+3. Read the controls and the relevant receipt for the area.
+4. Record any durable decision before implementation when the choice changes
+   behavior, data, security, publication or acceptance.
+
+## 2. Route each fact to its record
+
+| Fact or change | Required record |
+|---|---|
+| Work status, scope, checks, gaps, commit/image | `docs/CHANGE_LEDGER.md` row |
+| Package content, source, hashes, audio object, human gates | package receipt under `docs/LFL<ID>_*.md` |
+| Deployment, migration, image, rollback | deployment/package receipt + ledger |
+| Durable product, security, architecture or data decision | `docs/DECISIONS.md` ADR |
+| Domain term, preferred name or legacy mapping | `GLOSSARY.md` and/or `docs/NAMING_DICTIONARY.md` |
+| Code identifier change | regenerate `docs/NAMING_INVENTORY.tsv` |
+| Current release, registered package list or baseline | `docs/CONTINUATION.md` |
+| Source authorization or provenance | package receipt + `docs/SOURCE_REGISTER.md` where applicable |
+| Reusable procedure or pitfall | the matching skill/reference, with the repo contract as authority |
+| Verification evidence | receipt/ledger, naming the exact command and result |
+
+Do not put a durable decision only in a commit body, a chat message or a code
+comment. Do not put private source bytes, keys, credentials, learner data or raw
+authenticated captures in any shared record.
+
+## 3. After implementation
+
+1. Run the checks required by the contract and record exact commands/results,
+   including failures and checks not run.
+2. Update the ledger row from `in_progress` to the strongest truthful state
+   (`source_complete`, `container-verified`, `deployed`, etc.).
+3. Add or update the receipt with source, hashes, files, gates and rollback.
+4. If the baseline changed, update `CONTINUATION.md` and the package registry
+   table in `PACKAGE_UPLOAD_CONTRACT.md`.
+5. Stage only owned paths; commit with `type(scope): outcome` and a body naming
+   the Work ID, invariant/security effects, rollback and tests actually run.
+6. Leave unrelated dirty work untouched and report it.
+
+## 4. State language
+
+Use the states in `docs/PROJECT_CONTROL.md` exactly. A local test is not a
+container verification; a deployed image is not a classroom verification; a
+generated inventory is not owner approval; a structural verifier pass is not
+semantic key acceptance.
+
+## 5. Package work
+
+Package work must also follow
+`apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md`, including its external
+audio-object rule, playback/retake rule, stop conditions and receipt
+requirements. This recording contract does not replace those gates.

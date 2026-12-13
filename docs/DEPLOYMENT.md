@@ -55,6 +55,12 @@ Use OBJECT_STORAGE_* and MEDIA_DELIVERY_MODE=public. Confirm the exact public
 base with an anonymous canary before publishing activities. Verify type, length,
 SHA-256 and HTTP 206. A successful upload alone is not successful publication.
 
+Test Center listening audio follows
+`apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` C-07 and D073: upload the
+exact package bytes outside the app image, declare `listeningAudioObject`, and
+verify the object with `pnpm package:audio-object -- ...` before deployment
+acceptance. The object is public-read and unlisted, not private.
+
 ## Scoped rollback
 
 The operator removes only the reHEARse Cloudflare route. Then:

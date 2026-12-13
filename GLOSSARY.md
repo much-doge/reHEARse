@@ -70,6 +70,36 @@ assessment.
 **Assignment**: A teacher-issued grant that lets a candidate access a Test
 Center resource.
 
+**Test Center package**: The immutable directory of versioned question,
+instruction, key, score, timing and transcript files plus its manifest. A
+package is not the same thing as a catalogue resource or an assignment.
+
+**Package revision**: An append-only, immutable correction of the same
+learner-facing package identity. Existing attempts keep their pinned revision;
+a revision is not a duplicate package, reset or permission grant (D072).
+
+**Registration**: Adding a package descriptor and its loader/test wiring so the
+application can resolve a package code. Registration does not publish the
+package or create an assignment.
+
+**Publication**: The database resource/version status that makes a registered
+package visible to the authenticated catalogue. Publication does not create an
+assignment.
+
+**Delivery object**: The exact audio bytes stored outside the application image
+and addressed by `listeningAudioObject.storageKey`, SHA-256 and byte count.
+
+**Question timing map**: The versioned per-question record of context, spoken
+cue, answer-window and section-boundary milliseconds on the original audio
+clock.
+
+**Context start**: The shared conversation or talk start for a Part B/C group;
+`contextStartMs` in the timing map.
+
+**Spoken question cue**: The individual spoken prompt start for one question;
+`spokenQuestionClipStartMs`, falling back to `questionAudioStartMs` only when
+the item has no separate cue.
+
 **Attempt**: One immutable run of an assigned Test Center assessment, including
 its submitted responses and result.
 

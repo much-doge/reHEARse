@@ -1,5 +1,10 @@
 # Test package content and playback acceptance (LFL-123)
 
+**MANDATORY ENTRYPOINT:** read
+[`PACKAGE_UPLOAD_CONTRACT.md`](PACKAGE_UPLOAD_CONTRACT.md) first. This document
+is the acceptance matrix; the contract owns the external audio-object rule,
+recording rule and stop conditions.
+
 Owner requirements recorded 2026-11-20. Use with `NEW_PACKAGE_CHECKLIST.md`
 and `FULL_TEST_BOOTSTRAP.md` for every new form. Passing a structural importer
 or package verifier does not satisfy these gates. Record results in the form's
@@ -56,6 +61,12 @@ Record reviewed start/end offsets, any residual timing uncertainty, reviewer,
 date and corrections. Quiet-window detection and representative anchors alone
 are insufficient. Unresolved clipping, wrong context or cumulative drift blocks
 content acceptance. Do not label an automated map perfectly aligned.
+
+Audio delivery is part of this gate: the bytes must live in the external
+object store declared by `listeningAudioObject`, not in the app image, and the
+object must return the declared SHA-256 and byte count. The current bucket is
+public-read and unlisted by explicit owner approval (D073); do not describe it
+as private.
 
 ## 2. Per-question transcript for teacher and future AI use
 
@@ -121,6 +132,7 @@ For each supported section, verify these paths and retain sanitized evidence:
 | Whole-section playback | Correct directions/part transitions; ordered items; correct response windows and section end; examples never treated as scored questions |
 | Direct item playback | Exact full Part A exchange plus cue; no clipped first/last words or wrong preceding audio |
 | Direct B/C group playback | Complete correct conversation/talk and associated questions; first/middle/last direct question entry retains the required group context |
+| Focused retake group rule | One shared context per Part B/C group on the first selected item; later selected items in the same group play only their spoken prompt. Never restart the dialogue for each wrong item. If the first selected item is not the group's first question, record that earlier unselected prompts may fall inside the context clip. |
 | Autoplay and click modes | Teacher-pinned mode honored, active item follows its cue, answer windows/gates match the map |
 | Refresh/tab suspension/resume | Position and current group restore without skipped context, duplicated submissions, unlocked passed questions or lost saved answers; recovery grace remains bounded |
 | Full and section-only completion | Real saved answers reach the completed result and authorized review, including absent score conversion; no fully answered attempt stranded in progress |

@@ -1,5 +1,10 @@
 # Full TOEFL-like Test Center package bootstrap
 
+**MANDATORY ENTRYPOINT:** read
+[`PACKAGE_UPLOAD_CONTRACT.md`](PACKAGE_UPLOAD_CONTRACT.md) first. This guide is
+the structural bootstrap; the contract owns the external audio-object rule,
+playback/retake rule, recording rule and stop conditions.
+
 This is the repeatable operator/agent workflow for adding a full diagnostic or
 another form from an already approved source. It records the working Practice
 Test A process and the Listening Practice Test B importer. Read this before
@@ -170,7 +175,10 @@ For each Listening form:
 1. Match the correct source recording to the source transcript/question set;
    record why the recording is the right one and its provenance.
 2. Preserve the original audio asset when possible. Record codec/duration and
-   its digest; do not substitute clips from another form.
+   its digest; do not substitute clips from another form. The app image never
+   carries the bytes: upload the exact file to the external media object store
+   and declare `listeningAudioObject` (key, SHA-256, size). A package with only
+   `files.listeningAudio` is incomplete.
 3. Determine question/answer boundaries with a coarse transcript offset and
    quiet-window analysis. The established audit used `ffmpeg silencedetect` at
    `-42dB` for 4 seconds, then checked that the native answer windows are
@@ -185,8 +193,10 @@ For each Listening form:
    jump directly to that question without losing the associated dialogue/talk.
 6. Confirm the player advances the active question, returns the view to the
    active item after look-ahead, presents directions at part transitions,
-   and prevents revisiting audio-passed questions. Do not infer that a timing
-   map is classroom-verified without a human listening check.
+   and prevents revisiting audio-passed questions. A focused retake plays one
+   shared context per Part B/C group; later selected items in that group play
+   only their spoken prompt, never the dialogue again. Do not infer that a
+   timing map is classroom-verified without a human listening check.
 
 The current teacher invite controls pin autoplay versus click-per-question
 playback and whether Listening question text is shown. Autoplay uses the
@@ -237,6 +247,9 @@ that:
   semantics, not as page images;
 - Listening offsets, all answer windows, dialogue/talk groups, and direct
   question playback match the same form's audio;
+- the external `listeningAudioObject` returns the declared SHA-256 and byte
+  count through the app's object-store configuration, and the image contains
+  no raw audio bytes;
 - the candidate payload contains no keys or score conversion before review;
 - full and single-section assignments, timers, missed-only retakes, and
   immutable history use the pinned package version;
