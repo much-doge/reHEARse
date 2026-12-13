@@ -24,6 +24,11 @@ function deltaLabel(value: number | null): string {
   return value > 0 ? `+${value} pts` : value < 0 ? `${value} pts` : "0 pts";
 }
 
+function convertedLabel(values: number[] | null): string {
+  if (!values?.length) return "—";
+  return values.length === 1 ? String(values[0]) : `${values[0]}–${values.at(-1)}`;
+}
+
 function stateLabel(candidate: ManagedScoreCandidate, points: ScorePoint[]): string {
   const active = candidate.attempts.some((attempt) => !attempt.archivedAt && attempt.status === "in_progress");
   if (active) return points.length ? "Retake in progress" : "In progress";
@@ -36,12 +41,12 @@ function escapeCsv(value: string | number | null | undefined): string {
 }
 
 function downloadCsv(candidates: ManagedScoreCandidate[]) {
-  const header = ["Participant", "Email", "Resource code", "Package", "Assignment", "Attempt", "Completed at", "Correct", "Total", "Percent", "Change", "Listening", "Structure", "Reading", "State"];
+  const header = ["Participant", "Email", "Resource code", "Package", "Assignment", "Attempt", "Completed at", "Correct", "Total", "Percent", "Converted", "Change", "Listening", "Structure", "Reading", "State"];
   const rows: Array<Array<string | number | null>> = [];
   for (const candidate of candidates) {
     const points = scoreHistory(candidate.attempts);
     if (!points.length) {
-      rows.push([candidate.name, candidate.email, candidate.resourceCode, candidate.resourceTitle, candidate.assignmentTitle, "", "", "", "", "", "", "", "", "", stateLabel(candidate, points)]);
+      rows.push([candidate.name, candidate.email, candidate.resourceCode, candidate.resourceTitle, candidate.assignmentTitle, "", "", "", "", "", "", "", "", "", "", stateLabel(candidate, points)]);
       continue;
     }
     points.forEach((point, index) => {
@@ -57,6 +62,7 @@ function downloadCsv(candidates: ManagedScoreCandidate[]) {
         point.correct,
         point.total,
         point.percent,
+        convertedLabel(point.converted),
         previous ? point.percent - previous.percent : "",
         point.sections.listening ? `${point.sections.listening.correct}/${point.sections.listening.total}` : "",
         point.sections.structure ? `${point.sections.structure.correct}/${point.sections.structure.total}` : "",
@@ -202,7 +208,7 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
             return <tr className={isSelected ? "is-selected" : undefined} key={candidate.assignmentId}>
               <th scope="row"><strong>{candidate.name}</strong><small>{candidate.email}</small></th>
               <td><span>{candidate.assignmentTitle}</span><small>{candidate.resourceTitle}</small></td>
-              <td>{current ? <><strong>{current.correct} / {current.total}</strong><small>{current.percent}% correct</small></> : <span className="ptc-score-muted">—</span>}</td>
+              <td>{current ? <><strong>{current.correct} / {current.total}</strong><small>{current.percent}% correct{current.converted ? ` · converted ${convertedLabel(current.converted)}` : ""}</small></> : <span className="ptc-score-muted">—</span>}</td>
               <td><MiniSparkline points={points} /></td>
               <td className={delta === null ? "ptc-score-muted" : delta > 0 ? "is-up" : delta < 0 ? "is-down" : ""}>{deltaLabel(delta)}</td>
               <td><span className={`ptc-score-state is-${stateLabel(candidate, points).toLowerCase().replaceAll(" ", "-")}`}>{stateLabel(candidate, points)}</span></td>
@@ -216,15 +222,15 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
         {!selected ? <div className="ptc-score-empty"><strong>No participant selected</strong><p>Choose a participant from the table to inspect their score history.</p></div> : <>
           <header className="ptc-score-detail-heading"><div><p className="eyebrow">SCORE HISTORY</p><h2>{selected.name}</h2><p>{selected.assignmentTitle} · {selected.resourceTitle}</p></div><span>{selected.email}</span></header>
           <div className="ptc-score-detail-metrics">
-            <div><span>Latest completed</span><strong>{latest ? `${latest.correct} / ${latest.total}` : "—"}</strong><small>{latest ? `${latest.percent}% correct · ${shortDate(latest.completedAt)}` : "No completed attempt"}</small></div>
+            <div><span>Latest completed</span><strong>{latest ? `${latest.correct} / ${latest.total}` : "—"}</strong><small>{latest ? `${latest.percent}% correct${latest.converted ? ` · converted ${convertedLabel(latest.converted)}` : ""} · ${shortDate(latest.completedAt)}` : "No completed attempt"}</small></div>
             <div><span>Change</span><strong className={selectedDelta === null ? "" : selectedDelta > 0 ? "is-up" : selectedDelta < 0 ? "is-down" : ""}>{deltaLabel(selectedDelta)}</strong><small>Versus previous completed attempt</small></div>
             <div><span>Attempts</span><strong>{selectedHistory.length}</strong><small>{stateLabel(selected, selectedHistory)}</small></div>
           </div>
           <ScoreChart points={selectedHistory} />
           <div className="ptc-score-history-table-wrap"><table className="ptc-score-history-table">
             <caption>Completed attempts in order, including teacher-issued section retakes where recorded.</caption>
-            <thead><tr><th scope="col">Attempt</th><th scope="col">Completed</th><th scope="col">Score</th><th scope="col">Percent</th><th scope="col">Sections</th></tr></thead>
-            <tbody>{selectedHistory.map((point) => <tr key={point.attemptId}><th scope="row">Attempt {point.number}</th><td>{shortDate(point.completedAt)}</td><td>{point.correct} / {point.total}</td><td>{point.percent}%</td><td><SectionScores point={point} /></td></tr>)}</tbody>
+            <thead><tr><th scope="col">Attempt</th><th scope="col">Completed</th><th scope="col">Score</th><th scope="col">Percent</th><th scope="col">Converted</th><th scope="col">Sections</th></tr></thead>
+            <tbody>{selectedHistory.map((point) => <tr key={point.attemptId}><th scope="row">Attempt {point.number}</th><td>{shortDate(point.completedAt)}</td><td>{point.correct} / {point.total}</td><td>{point.percent}%</td><td>{convertedLabel(point.converted)}</td><td><SectionScores point={point} /></td></tr>)}</tbody>
           </table></div>
           {!selectedHistory.length && <p className="ptc-score-empty">This participant has no completed scored attempt yet. {stateLabel(selected, selectedHistory)} status is recorded in the table.</p>}
           {selected.attempts.some((attempt) => attempt.retakes.length > 0) && <p className="ptc-score-note">Teacher-issued section retakes are folded into the effective score for the parent attempt when available.</p>}

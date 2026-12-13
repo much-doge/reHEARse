@@ -7,6 +7,7 @@ export type ScorePoint = {
   correct: number;
   total: number;
   percent: number;
+  converted: number[] | null;
   sections: Record<string, { correct: number; total: number }>;
 };
 
@@ -18,7 +19,7 @@ export function scoreFromResult(result: ScoreResultData | null | undefined): Omi
   const sections = Object.fromEntries(
     Object.entries(result?.sections ?? {}).map(([section, value]) => [section, { correct: value.correct, total: value.total }]),
   );
-  return { correct: summary.correct, total, percent: Math.round((summary.correct / total) * 100), sections };
+  return { correct: summary.correct, total, percent: Math.round((summary.correct / total) * 100), converted: summary.converted ?? result?.total?.converted ?? null, sections };
 }
 
 export function scoreHistory(attempts: ManagedScoreAttempt[]): ScorePoint[] {

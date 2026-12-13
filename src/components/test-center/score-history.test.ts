@@ -13,6 +13,7 @@ describe("score history", () => {
       correct: 12,
       total: 50,
       percent: 24,
+      converted: null,
       sections: { listening: { correct: 6, total: 25 } },
     });
   });
