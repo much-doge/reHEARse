@@ -22,6 +22,22 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     connect.mockResolvedValue({ query: clientQuery, release: vi.fn() });
   });
 
+  it("keeps question bodies and reset children out of Teaching while preserving adjusted totals", async () => {
+    const summary = { correct: 1, incorrect: 1, omitted: 0, total: 2, converted: [40, 44] };
+    const privateData = { answers: { 1: "SENTINEL" }, review: [{ section: "reading", selected: "SENTINEL" }] };
+    poolQuery.mockResolvedValueOnce({ rows: [{ id: "r", created_at: new Date() }] }).mockResolvedValueOnce({ rows: [{
+      resource_id: "r", latest_attempt: { status: "in_progress", result: null },
+      latest_completed_attempt: {
+        result: { sections: { listening: summary, reading: summary, structure: summary }, total: { correct: 3 }, ...privateData },
+        retakes: [{ status: "completed", teacherIssuedRestart: true, section: "reading", result: { summary: { ...summary, correct: 2, incorrect: 0 }, ...privateData } }],
+      },
+    }] });
+    const data = await listManagedResources(staff, "teacher");
+    expect(JSON.stringify(data)).not.toContain("SENTINEL");
+    expect(data[0].candidates[0].latestCompletedAttempt).toMatchObject({ result: { total: { correct: 3 } }, effectiveResult: { total: { correct: 4 }, convertedTotal: [400, 440] }, retakes: [] });
+    expect(poolQuery.mock.calls[1][0]).not.toMatch(/'result',(?:completed|retry)_result\.result_data/);
+  });
+
   it("lets teachers see published diagnostic packages before the first code is issued", async () => {
     poolQuery.mockResolvedValueOnce({ rowCount: 0, rows: [] }).mockResolvedValueOnce({ rowCount: 0, rows: [] });
 

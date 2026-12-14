@@ -470,6 +470,13 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
      JOIN protefl_resource r ON r.id=a.resource_id
      LEFT JOIN protefl_diagnostic_legacy_resource legacy ON legacy.legacy_resource_id=a.resource_id
      LEFT JOIN LATERAL (
+       WITH roots AS MATERIALIZED (
+         SELECT d.id,d.attempt_number,d.status,d.scope,d.delivery_scope,d.created_at,d.completed_at,d.archived_at,
+           (SELECT count(*)::int FROM protefl_diagnostic_attempt retry WHERE retry.parent_attempt_id=d.id) AS retake_count,
+           (SELECT count(DISTINCT (e.section,e.question_number))::int FROM protefl_diagnostic_event e WHERE e.attempt_id=d.id AND e.event_type='answer') AS answered_count
+         FROM protefl_diagnostic_attempt d
+         WHERE d.assignment_id=a.id AND d.parent_attempt_id IS NULL
+       )
        SELECT count(*)::int AS attempt_count,
               COALESCE(sum(root.retake_count),0)::int AS retake_count,
               COALESCE(sum(root.answered_count),0)::int AS answered_count,
@@ -480,11 +487,8 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
                  'answeredCount',latest.answered_count,'retakeCount',latest.retake_count
                )
                FROM (
-                 SELECT d.id,d.attempt_number,d.status,d.scope,d.delivery_scope,d.created_at,d.completed_at,d.archived_at,
-                   (SELECT count(DISTINCT (e.section,e.question_number))::int FROM protefl_diagnostic_event e WHERE e.attempt_id=d.id AND e.event_type='answer') AS answered_count,
-                   (SELECT count(*)::int FROM protefl_diagnostic_attempt retry WHERE retry.parent_attempt_id=d.id) AS retake_count
-                 FROM protefl_diagnostic_attempt d
-                 WHERE d.assignment_id=a.id AND d.parent_attempt_id IS NULL AND d.archived_at IS NULL
+                 SELECT d.* FROM roots d
+                 WHERE d.archived_at IS NULL
                  ORDER BY d.attempt_number DESC LIMIT 1
                ) latest
                LEFT JOIN protefl_diagnostic_result latest_result ON latest_result.attempt_id=latest.id
@@ -492,36 +496,28 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
               (SELECT jsonb_build_object(
                  'id',completed.id,'number',completed.attempt_number,'status',completed.status,'scope',completed.scope,'deliveryScope',completed.delivery_scope,
                  'createdAt',completed.created_at,'completedAt',completed.completed_at,'archivedAt',completed.archived_at,
-                 'result',completed_result.result_data,'answeredCount',completed.answered_count,'retakeCount',completed.retake_count,
+                 'result',CASE WHEN completed_result.result_data IS NULL THEN NULL ELSE jsonb_build_object('total',completed_result.result_data->'total','sections',completed_result.result_data->'sections','summary',completed_result.result_data->'summary','convertedTotal',completed_result.result_data->'convertedTotal','convertedTotalConversion',completed_result.result_data->'convertedTotalConversion') END,'answeredCount',completed.answered_count,'retakeCount',completed.retake_count,
                  'retakes',COALESCE((
                    SELECT jsonb_agg(jsonb_build_object(
                      'id',retry.id,'section',retry.scope,'number',retry.section_retake_number,'status',retry.status,
                      'teacherIssuedRestart',(retry.teacher_restarted_by IS NOT NULL),'createdAt',retry.created_at,
-                     'completedAt',retry.completed_at,'archivedAt',retry.archived_at,'result',retry_result.result_data
+                     'completedAt',retry.completed_at,'archivedAt',retry.archived_at,'result',CASE WHEN retry_result.result_data IS NULL THEN NULL ELSE jsonb_build_object('summary',retry_result.result_data->'summary') END
                    ) ORDER BY retry.attempt_number)
                    FROM protefl_diagnostic_attempt retry
                    LEFT JOIN protefl_diagnostic_result retry_result ON retry_result.attempt_id=retry.id
-                   WHERE retry.parent_attempt_id=completed.id
+                   WHERE retry.parent_attempt_id=completed.id AND retry.teacher_restarted_by IS NOT NULL
+                     AND retry.status='completed' AND retry.archived_at IS NULL
                  ),'[]'::jsonb)
                )
                FROM (
-                 SELECT d.id,d.attempt_number,d.status,d.scope,d.delivery_scope,d.created_at,d.completed_at,d.archived_at,
-                   (SELECT count(DISTINCT (e.section,e.question_number))::int FROM protefl_diagnostic_event e WHERE e.attempt_id=d.id AND e.event_type='answer') AS answered_count,
-                   (SELECT count(*)::int FROM protefl_diagnostic_attempt retry WHERE retry.parent_attempt_id=d.id) AS retake_count
-                 FROM protefl_diagnostic_attempt d
+                 SELECT d.* FROM roots d
                  JOIN protefl_diagnostic_result completed_result ON completed_result.attempt_id=d.id
-                 WHERE d.assignment_id=a.id AND d.parent_attempt_id IS NULL AND d.status='completed' AND d.archived_at IS NULL
+                 WHERE d.status='completed' AND d.archived_at IS NULL
                  ORDER BY d.attempt_number DESC LIMIT 1
                ) completed
                LEFT JOIN protefl_diagnostic_result completed_result ON completed_result.attempt_id=completed.id
               ) AS latest_completed_attempt
-       FROM (
-         SELECT d.id,
-           (SELECT count(*)::int FROM protefl_diagnostic_attempt retry WHERE retry.parent_attempt_id=d.id) AS retake_count,
-           (SELECT count(DISTINCT (e.section,e.question_number))::int FROM protefl_diagnostic_event e WHERE e.attempt_id=d.id AND e.event_type='answer') AS answered_count
-         FROM protefl_diagnostic_attempt d
-         WHERE d.assignment_id=a.id AND d.parent_attempt_id IS NULL
-       ) root
+       FROM roots root
      ) stats ON true
      WHERE a.revoked_at IS NULL
        AND ($2='admin' OR a.assigned_by=$1)
@@ -535,11 +531,28 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
     assignedCount: Number(row.assigned_count),
     candidates: candidates.rows.filter((candidate) => String(candidate.resource_id) === String(row.id)).map((candidate) => {
       const latestCompletedAttempt = candidate.latest_completed_attempt ? { ...candidate.latest_completed_attempt } : null;
-      if (latestCompletedAttempt?.result && Array.isArray(latestCompletedAttempt.retakes)) {
-        const resets = latestCompletedAttempt.retakes
-          .filter((retry: { teacherIssuedRestart?: boolean; archivedAt?: string | null; status?: string; section?: string; result?: unknown }) => retry.teacherIssuedRestart && !retry.archivedAt && retry.status === "completed" && retry.result && (retry.section === "listening" || retry.section === "structure" || retry.section === "reading"))
-          .map((retry: { section: "listening" | "structure" | "reading"; result: unknown }) => ({ section: retry.section, result: retry.result })) as CompletedSectionReset[];
-        latestCompletedAttempt.effectiveResult = resets.length ? effectiveDiagnosticResult(latestCompletedAttempt.result as FullDiagnosticResult, resets) : null;
+      if (latestCompletedAttempt) {
+        const original: ScoreResultData | null = latestCompletedAttempt.result;
+        const resets = (latestCompletedAttempt.retakes ?? []).filter((retry: ManagedScoreAttempt["retakes"][number]) =>
+          retry.teacherIssuedRestart && !retry.archivedAt && retry.status === "completed" && retry.result?.summary &&
+          ["listening", "structure", "reading"].includes(retry.section));
+        latestCompletedAttempt.result = original ? {
+          total: original.total, sections: original.sections, summary: original.summary,
+          convertedTotal: original.convertedTotal, convertedTotalConversion: original.convertedTotalConversion,
+        } : null;
+        // Reuse the history calculation without fetching individual answers.
+        const compactResets = resets.map((retry: { section: string; result: ScoreResultData }) => ({
+          section: retry.section, result: { summary: retry.result.summary, review: [] },
+        }));
+        if (original?.sections && compactResets.length) {
+          const { sections, total, convertedTotal } = effectiveDiagnosticResult(
+            { ...latestCompletedAttempt.result, review: [] } as FullDiagnosticResult, compactResets as CompletedSectionReset[],
+          );
+          latestCompletedAttempt.effectiveResult = { sections, total, convertedTotal };
+        } else {
+          latestCompletedAttempt.effectiveResult = effectiveScoreResult(latestCompletedAttempt.result, compactResets);
+        }
+        latestCompletedAttempt.retakes = [];
       }
       return {
         assignmentId: String(candidate.assignment_id),

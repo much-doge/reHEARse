@@ -27,6 +27,8 @@ and explicit OpenAI provider/key/model. PostgreSQL waits for that gate.
 
 ### Ask Miko provider gate (mandatory)
 
+LFL-191: `pnpm build` now requires a real public production teaser reply after compilation. A cached Docker layer does not repeat it; run `node scripts/ask-miko-smoke.mjs` outside Docker for every release and after switching. The build tests the currently running site, not the candidate. No secrets in build layers. This probe uses a synthetic public turn and needs network access. The laptop watchdog runs the same script every two hours while Hermes is available; it cannot replace release checks.
+
 `/api/health` only proves the Next.js process is alive. It does not prove the
 configured OpenAI model still exists or can return Ask Miko's JSON schema. A
 retired model returns HTTP 404 from `/v1/responses`, so every learner turn says
