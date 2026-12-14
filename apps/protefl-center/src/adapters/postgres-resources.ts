@@ -27,7 +27,9 @@ export type TestCenterResource = {
 export type ScoreResultData = {
   total?: { correct: number; incorrect: number; omitted: number; questions: number; converted?: number[] };
   summary?: { correct: number; incorrect: number; omitted: number; total: number; converted?: number[] };
-  sections?: Record<string, { correct: number; incorrect: number; omitted: number; total: number }>;
+  sections?: Record<string, { correct: number; incorrect: number; omitted: number; total: number; converted?: number[] }>;
+  convertedTotal?: number[] | null;
+  convertedTotalConversion?: { basis?: string; source?: string; [key: string]: unknown } | null;
 };
 
 export type ManagedScoreAttempt = {
@@ -36,6 +38,9 @@ export type ManagedScoreAttempt = {
   status: string;
   scope: string;
   deliveryScope: "full" | "listening" | "structure" | "reading";
+  resourceId: string;
+  packageCode: string;
+  packageVersion: number;
   createdAt: string;
   completedAt: string | null;
   archivedAt: string | null;
@@ -291,9 +296,11 @@ const managedScoreHistoryQuery = `
   LEFT JOIN LATERAL (
     SELECT jsonb_agg(jsonb_build_object(
       'id',d.id,'number',d.attempt_number,'status',d.status,'scope',d.scope,'deliveryScope',d.delivery_scope,
+      'resourceId',d.resource_id,'packageCode',protefl_diagnostic_attempt_code(d.resource_id,d.package_version),'packageVersion',d.package_version,
       'createdAt',d.created_at,'completedAt',d.completed_at,'archivedAt',d.archived_at,
       'result',CASE WHEN result_row.result_data IS NULL THEN NULL ELSE jsonb_build_object(
-        'total',result_row.result_data->'total','sections',result_row.result_data->'sections','summary',result_row.result_data->'summary'
+        'total',result_row.result_data->'total','sections',result_row.result_data->'sections','summary',result_row.result_data->'summary',
+        'convertedTotal',result_row.result_data->'convertedTotal','convertedTotalConversion',result_row.result_data->'convertedTotalConversion'
       ) END,
       'retakes',COALESCE((
         SELECT jsonb_agg(jsonb_build_object(
@@ -301,7 +308,8 @@ const managedScoreHistoryQuery = `
           'teacherIssuedRestart',(retry.teacher_restarted_by IS NOT NULL),
           'createdAt',retry.created_at,'completedAt',retry.completed_at,'archivedAt',retry.archived_at,
           'result',CASE WHEN rr.result_data IS NULL THEN NULL ELSE jsonb_build_object(
-            'total',rr.result_data->'total','sections',rr.result_data->'sections','summary',rr.result_data->'summary'
+            'total',rr.result_data->'total','sections',rr.result_data->'sections','summary',rr.result_data->'summary',
+            'convertedTotal',rr.result_data->'convertedTotal','convertedTotalConversion',rr.result_data->'convertedTotalConversion'
           ) END
         ) ORDER BY retry.attempt_number)
         FROM protefl_diagnostic_attempt retry
@@ -328,7 +336,7 @@ function effectiveScoreResult(
   const sections = { ...result.sections };
   for (const [section, reset] of latest) {
     const summary = reset.summary;
-    if (summary) sections[section] = { correct: summary.correct, incorrect: summary.incorrect, omitted: summary.omitted, total: summary.total };
+    if (summary) sections[section] = { correct: summary.correct, incorrect: summary.incorrect, omitted: summary.omitted, total: summary.total, converted: summary.converted };
   }
   const values = Object.values(sections);
   return {
@@ -338,8 +346,9 @@ function effectiveScoreResult(
       incorrect: values.reduce((sum, item) => sum + item.incorrect, 0),
       omitted: values.reduce((sum, item) => sum + item.omitted, 0),
       questions: values.reduce((sum, item) => sum + item.total, 0),
-      converted: result.total?.converted,
     },
+    convertedTotal: null,
+    convertedTotalConversion: null,
   };
 }
 

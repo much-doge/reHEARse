@@ -1,6 +1,8 @@
 # Change ledger
 
 
+| LFL-189 | source_complete | Make score history account-centric with a longitudinal timeline | Adds the account projection, account-first API view, package/test counts, chronological timeline, gap-aware SVG chart, active-state handling, original/effective scores, converted ranges and account CSV. Spec approved by owner. No migration. Typecheck/unit/route checks pass; deployment pending. | `docs/LFL189_ACCOUNT_SCORE_HISTORY_SPEC.md`; `docs/LFL189_ACCOUNT_SCORE_HISTORY.md` |
+
 | LFL-188 | deployed | Add score administration with participant score history and graph | Adds `/test-center/scores` and `GET /api/test-center/scores` for teachers/admins: latest completed score, trend sparkline, delta, per-attempt history, section scores, converted ranges, SVG graph, filters and CSV export. Scoped to issued assignments; active retakes do not hide completed scores. 669 tests pass; live SQL query verified 393 assignments/330 attempts. PCT128 image `rehearse-app:lfl190` healthy, no migration; public health 200, scores 307 signed out, API 401. Authenticated teacher-browser observation pending. | `docs/LFL188_SCORE_ADMINISTRATION.md` |
 
 | LFL-187 | deployed | Show the latest completed score while a retake is in progress | Teacher candidate rows read only the newest attempt, so an active section retake hid the completed full score. Added a tested progress label that reads `latestCompletedAttempt`; highest-score sorting now uses the completed attempt. `pnpm check` passed; PCT128 image `rehearse-app:lfl187` healthy, no migration; public health/login 200 and teaching 307. Authenticated teacher-browser observation pending. | `docs/LFL187_TEACHER_SCORE_VISIBILITY.md` |

@@ -34,12 +34,16 @@
 .ptc-score-muted { color: #8b9993 !important; }
 .ptc-score-sparkline { display: block; width: 92px; height: 24px; overflow: visible; }
 .ptc-score-sparkline polyline { stroke: #2d8a72; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ptc-score-sparkline line { stroke: #2d8a72; stroke-width: 1.8; stroke-linecap: round; }
+.ptc-score-sparkline line.is-dashed { stroke-dasharray: 2 2; }
 .ptc-score-sparkline circle { fill: #2d8a72; }
 .ptc-score-sparkline circle:last-child { fill: #173f4b; }
 .ptc-score-state { display: inline-block; padding: 4px 7px; border-radius: 999px; background: #eef3f0; color: #597069; font-size: 9px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
 .ptc-score-state.is-completed { background: #e8f6ef; color: #1f7058; }
 .ptc-score-state.is-in-progress { background: #fff4df; color: #8a611d; }
 .ptc-score-state.is-retake-in-progress { background: #fff4df; color: #8a611d; }
+.ptc-score-state.is-active-retake { background: #fff4df; color: #8a611d; }
+.ptc-score-state.is-no-visible-tests { background: #f2f0e8; color: #796b48; }
 .ptc-score-state.is-not-started { background: #f2f0e8; color: #796b48; }
 .ptc-score-row-select { border: 0; border-radius: 7px; padding: 5px 8px; background: #edf6f2; color: #176b5d; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 .ptc-score-row-select.is-selected { background: #173f4b; color: white; }
@@ -62,7 +66,9 @@
 .ptc-score-axis-label { fill: #82918a; font-size: 10px; }
 .ptc-score-axis-label.is-date { fill: #9aa7a0; font-size: 8.5px; }
 .ptc-score-line { stroke: #2d8a72; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ptc-score-line.is-dashed { stroke-dasharray: 5 4; }
 .ptc-score-dot { fill: #fff; stroke: #2d8a72; stroke-width: 2.2; }
+.ptc-score-dot.is-section { fill: #fff4df; stroke: #b07a2a; stroke-dasharray: 2 2; }
 .ptc-score-history-table-wrap { overflow-x: auto; }
 .ptc-score-history-table { font-size: 11px; }
 .ptc-score-history-table thead th { color: #667975; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
