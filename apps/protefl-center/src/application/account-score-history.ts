@@ -220,7 +220,8 @@ export function buildAccountScoreHistory(candidates: ManagedScoreCandidate[]): A
       const packages = new Set(timeline.map((event) => event.packageCode));
       const latest = scored.at(-1) ?? null;
       const previous = scored.at(-2) ?? null;
-      const deltaPp = latest && previous && latest.deliveryScope === previous.deliveryScope
+      const lastEvent = timeline.at(-1);
+      const deltaPp = lastEvent?.scoreStatus === "available" && latest && previous && latest.deliveryScope === previous.deliveryScope
         ? latest.effective!.percent - previous.effective!.percent
         : null;
       return {

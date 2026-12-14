@@ -38,13 +38,16 @@ describe("account score history", () => {
 
   it("keeps missing results as completed tests without inventing a score", () => {
     const snapshot = buildAccountScoreHistory([candidate("assignment-a", "package-a", [
-      attempt("a1", 1, "full", "2026-01-01T00:00:00Z", null),
+      attempt("a1", 1, "full", "2026-01-01T00:00:00Z", result(84, 140)),
+      attempt("a2", 2, "full", "2026-01-02T00:00:00Z", null),
     ])]);
     const [account] = snapshot.accounts;
-    expect(account.testsTaken).toBe(1);
-    expect(account.scoredCount).toBe(0);
-    expect(account.timeline[0].scoreStatus).toBe("missing");
-    expect(account.timeline[0].effective).toBeNull();
+    expect(account.testsTaken).toBe(2);
+    expect(account.scoredCount).toBe(1);
+    expect(account.latestScoredAttemptId).toBe("a1");
+    expect(account.deltaPp).toBeNull();
+    expect(account.timeline[1].scoreStatus).toBe("missing");
+    expect(account.timeline[1].effective).toBeNull();
   });
 
   it("counts an active teacher reset on a completed root without hiding the score", () => {
