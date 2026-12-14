@@ -554,8 +554,40 @@ function CohortSnapshot({ resourceId, candidates }: { resourceId: string; candid
   </section>;
 }
 
+function PackageRosterLoader({ resourceId, onLoaded }: {
+  resourceId: string;
+  onLoaded: (resourceId: string, candidates: ManagedCandidate[]) => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const request = new AbortController();
+    async function load() {
+      try {
+        const params = new URLSearchParams({ view: "roster", resourceId });
+        const response = await fetch(`/api/test-center/teaching?${params}`, { cache: "no-store", signal: request.signal });
+        if (!response.ok) throw new Error();
+        const { candidates } = await response.json();
+        if (!Array.isArray(candidates)) throw new Error();
+        if (!request.signal.aborted) onLoaded(resourceId, candidates);
+      } catch {
+        if (!request.signal.aborted) setFailed(true);
+      }
+    }
+    void load();
+    return () => request.abort();
+  }, [resourceId, onLoaded, attempt]);
+  return failed ? <p role="alert">Could not load participants. <button type="button" className="ptc-invite-button"
+    onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>Retry</button></p>
+    : <p role="status">Loading participants…</p>;
+}
+
 export function ResourceManager({ resources: initial }: { resources: ManagedResource[] }) {
   const [resources, setResources] = useState(initial);
+  const receiveRoster = useCallback((resourceId: string, candidates: ManagedCandidate[]) => {
+    setResources(current => current.map(item => item.id === resourceId
+      ? { ...item, candidates, assignedCount: candidates.length } : item));
+  }, []);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [issuedCode, setIssuedCode] = useState<{ title: string; code: string; scope: DeliveryScope; listeningMode: "autoplay" | "question_click"; inviteKind: "private" | "classroom" } | null>(null);
@@ -628,14 +660,15 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
   const candidateTargets = useMemo(() => new Map(resources.flatMap(resource =>
     (resource.candidates ?? []).map(candidate => [candidate.assignmentId, resource.id] as const)
   )), [resources]);
+  const jumpReady = candidateJump && candidateTargets.has(candidateJump.assignmentId);
   useEffect(() => {
-    if (!candidateJump) return;
+    if (!candidateJump || !jumpReady) return;
     const row = document.getElementById(`assignment-${candidateJump.assignmentId}`) as HTMLDetailsElement | null;
     if (!row) return;
     row.open = true;
     row.querySelector("summary")?.focus({ preventScroll: true });
     row.scrollIntoView({ block: "start" });
-  }, [candidateJump]);
+  }, [candidateJump, jumpReady]);
   const [resourceVisibility, setResourceVisibility] = useState<Record<string, boolean>>({});
   const [tagDrafts, setTagDrafts] = useState<Record<string, string>>(() => Object.fromEntries(initial.map((resource) => [resource.id, resource.tags.join(", ")])));
   const [candidateQueries, setCandidateQueries] = useState<Record<string, string>>({});
@@ -940,7 +973,9 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
             <summary>{invite.claimants.length} claimed</summary>
             <ul className="ptc-claimant-list">{invite.claimants.map(claimant => {
               const assignmentId = claimant.assignmentId;
-              const target = assignmentId ? candidateTargets.get(assignmentId) : undefined;
+              const target = assignmentId ? candidateTargets.get(assignmentId) ?? resources.find(
+                item => item.id === invite.resourceId && !item.candidates,
+              )?.id : undefined;
               return <li key={claimant.actorId}>
                 {assignmentId && target ? <button type="button" className="ptc-claimant-link"
                   onClick={event => jumpToAssignment(assignmentId, target, event.currentTarget)}>
@@ -969,6 +1004,8 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       {showDetails && <>
       <section className="ptc-tag-editor"><label htmlFor={`tags-${resource.id}`}><strong>Activity tags</strong><small>Separate tags with commas · maximum 8 tags, 80 characters each.</small></label><input id={`tags-${resource.id}`} value={tagDrafts[resource.id] ?? ""} maxLength={647} placeholder="e.g. Full TOEFL Practice Test" onChange={(event) => setTagDrafts((current) => ({ ...current, [resource.id]: event.target.value }))} /><button disabled={busy !== null} onClick={() => void saveTags(resource)}>{busy === `tags:${resource.id}` ? "Saving…" : "Save tags"}</button></section>
       <div className="ptc-resource-actions">{(resource.status === "published" || resource.status === "hidden" || resource.status === "draft") && <button className="secondary" disabled={busy !== null} onClick={() => mutate(resource, "set_status")}>{resource.status === "published" ? "Hide resource" : "Publish resource"}</button>}</div>
+      {!resource.candidates && <PackageRosterLoader resourceId={resource.id} onLoaded={receiveRoster} />}
+      {resource.candidates?.length === 0 && <p>No active assignments.</p>}
       {resource.candidates?.length ? <section className="ptc-candidate-results">
         {(() => { const visibleCandidates = filteredCandidates(resource); return <>
         <div className="ptc-candidate-heading"><div><p className="eyebrow">ASSIGNED CANDIDATES</p><h3>Progress and answer review</h3><p className="ptc-candidate-flow">Filter the group first, scan the response summary, then open a learner for live answers, history, and reset controls.</p></div><span>{visibleCandidates.length} of {resource.candidates.length} candidates</span></div>

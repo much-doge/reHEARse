@@ -439,7 +439,7 @@ export async function getManagedQuestionAnalytics(
   return aggregateTeacherQuestionAnalytics(completedResults, packageCode);
 }
 
-export async function listManagedResources(staffActorId: string, staffRole: "teacher" | "admin") {
+export async function listManagedResources(staffActorId: string, staffRole: "teacher" | "admin", roster: string | null = null) {
   const result = await getPool().query(
     `SELECT r.id,r.code,COALESCE(p.current_version,r.version) AS version,r.kind,r.title,r.status,r.tags,r.created_at,
        (SELECT count(*)::int FROM protefl_resource_assignment a
@@ -457,7 +457,7 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
      ORDER BY r.created_at DESC`,
     [staffActorId, staffRole],
   );
-  const candidates = await getPool().query(
+  const candidates = roster === "catalog" ? null : await getPool().query(
     `SELECT a.id AS assignment_id,COALESCE(legacy.resource_id,a.resource_id) AS resource_id,a.actor_id,a.delivery_scope,COALESCE(a.assignment_title,r.title) AS assignment_title,u.display_name,u.email,
        ($2='admin' OR a.assigned_by=$1) AS can_reset_password,
        COALESCE(stats.attempt_count,0)::int AS attempt_count,
@@ -521,15 +521,16 @@ export async function listManagedResources(staffActorId: string, staffRole: "tea
      ) stats ON true
      WHERE a.revoked_at IS NULL
        AND ($2='admin' OR a.assigned_by=$1)
+       AND ($3::uuid IS NULL OR COALESCE(legacy.resource_id,a.resource_id)=$3)
      ORDER BY a.resource_id,u.display_name`,
-    [staffActorId, staffRole],
+    [staffActorId, staffRole, roster],
   );
   return result.rows.map((row) => ({
     id: String(row.id), code: row.code, version: Number(row.version), kind: row.kind,
     title: row.title, status: row.status, createdAt: new Date(row.created_at).toISOString(),
     tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
     assignedCount: Number(row.assigned_count),
-    candidates: candidates.rows.filter((candidate) => String(candidate.resource_id) === String(row.id)).map((candidate) => {
+    candidates: candidates?.rows.filter((candidate) => String(candidate.resource_id) === String(row.id)).map((candidate) => {
       const latestCompletedAttempt = candidate.latest_completed_attempt ? { ...candidate.latest_completed_attempt } : null;
       if (latestCompletedAttempt) {
         const original: ScoreResultData | null = latestCompletedAttempt.result;
@@ -776,7 +777,7 @@ export async function listManagedInvites(actorId: string, staffRole: "teacher" |
        FROM claimant_accounts c LEFT JOIN app_user u ON u.id=c.actor_id
        GROUP BY c.invite_id
      )
-     SELECT i.id,i.resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
+     SELECT i.id,COALESCE(legacy.resource_id,i.resource_id) AS resource_id,r.title,i.assignment_title,i.assignment_details,i.invite_kind,
        i.created_at,i.expires_at,i.claimed_at,i.revoked_at,
        CASE WHEN r.status='published' AND i.created_at<p.recovered_at THEN p.recovered_at END AS unavailable_at,
        COALESCE(claims.participants,'[]'::jsonb) AS participants,
@@ -787,6 +788,7 @@ export async function listManagedInvites(actorId: string, staffRole: "teacher" |
          ELSE 'Active' END AS status,i.encrypted_code
      FROM scoped_invites i JOIN protefl_resource r ON r.id=i.resource_id
      LEFT JOIN protefl_diagnostic_publication p ON p.resource_id=i.resource_id
+     LEFT JOIN protefl_diagnostic_legacy_resource legacy ON legacy.legacy_resource_id=i.resource_id
      LEFT JOIN claimant_names claims ON claims.invite_id=i.id
      ORDER BY i.created_at DESC,i.id DESC`,
     [actorId, staffRole],

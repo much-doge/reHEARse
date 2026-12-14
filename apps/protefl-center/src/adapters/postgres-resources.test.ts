@@ -22,6 +22,21 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     connect.mockResolvedValue({ query: clientQuery, release: vi.fn() });
   });
 
+  it("loads counts without a roster, then scopes a requested roster to the canonical package and teacher", async () => {
+    const catalog = { rows: [{ id: resource, created_at: new Date(), assigned_count: 5 }] };
+    poolQuery.mockResolvedValueOnce(catalog).mockResolvedValueOnce({ rows: [] });
+    const cards = await listManagedResources(staff, "teacher", "catalog");
+    expect(poolQuery).toHaveBeenCalledTimes(1);
+    expect(cards[0]).toMatchObject({ assignedCount: 5 });
+    expect(cards[0].candidates).toBeUndefined();
+    poolQuery.mockReset().mockResolvedValueOnce(catalog).mockResolvedValueOnce({ rows: [] });
+    const opened = await listManagedResources(staff, "teacher", resource);
+    expect(opened[0].candidates).toEqual([]);
+    expect(poolQuery.mock.calls[1][1]).toEqual([staff, "teacher", resource]);
+    expect(poolQuery.mock.calls[1][0]).toContain("COALESCE(legacy.resource_id,a.resource_id)=$3");
+    expect(poolQuery.mock.calls[1][0]).toContain("a.assigned_by=$1");
+  });
+
   it("keeps question bodies and reset children out of Teaching while preserving adjusted totals", async () => {
     const summary = { correct: 1, incorrect: 1, omitted: 0, total: 2, converted: [40, 44] };
     const privateData = { answers: { 1: "SENTINEL" }, review: [{ section: "reading", selected: "SENTINEL" }] };
@@ -34,7 +49,7 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     }] });
     const data = await listManagedResources(staff, "teacher");
     expect(JSON.stringify(data)).not.toContain("SENTINEL");
-    expect(data[0].candidates[0].latestCompletedAttempt).toMatchObject({ result: { total: { correct: 3 } }, effectiveResult: { total: { correct: 4 }, convertedTotal: [400, 440] }, retakes: [] });
+    expect(data[0].candidates?.[0].latestCompletedAttempt).toMatchObject({ result: { total: { correct: 3 } }, effectiveResult: { total: { correct: 4 }, convertedTotal: [400, 440] }, retakes: [] });
     expect(poolQuery.mock.calls[1][0]).not.toMatch(/'result',(?:completed|retry)_result\.result_data/);
   });
 

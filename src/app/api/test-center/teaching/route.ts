@@ -1,4 +1,4 @@
-import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listAssignmentSuggestions, listManagedInvites, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
+import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listAssignmentSuggestions, listManagedInvites, listManagedResources, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
 import { restartCandidateDiagnosticSection } from "@protefl/adapters/postgres-diagnostic";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
@@ -28,6 +28,18 @@ export async function GET(request: Request) {
     }
   }
   const resourceId = params.get("resourceId");
+  if (params.get("view") === "roster") {
+    if (!resourceId || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(resourceId))
+      return Response.json({ error: "invalid_request" }, { status: 400, headers });
+    try {
+      const resources = await listManagedResources(user.id, user.role as "teacher" | "admin", resourceId);
+      const selected = resources.find(resource => resource.id === resourceId.toLowerCase());
+      return selected ? Response.json({ candidates: selected.candidates }, { headers })
+        : Response.json({ error: "not_found" }, { status: 404, headers });
+    } catch {
+      return Response.json({ error: "roster_unavailable" }, { status: 503, headers });
+    }
+  }
   const assignmentId = params.get("assignmentId");
   const candidateActorId = params.get("candidateActorId");
   if (!resourceId || !assignmentId || !candidateActorId || !/^[0-9a-f-]{36}$/i.test(resourceId) || !/^[0-9a-f-]{36}$/i.test(assignmentId) || !/^[0-9a-f-]{36}$/i.test(candidateActorId))
