@@ -32,8 +32,8 @@ commit; record checks actually run and outstanding gates before handoff.
 ## Current baseline — 2026-12-14
 
 - Latest Work ID: LFL-189 (account-centric score history).
-- Latest deployed app: `rehearse-app:lfl191`
-  (`sha256:ccf7477d42b759d1f2ab2456fd4963cc0f1f9c2c5195b7af1dcc16dacc9443ad`)
+- Latest deployed app: `rehearse-app:lfl192`
+  (`sha256:7c2dc1be561a2b7c53f5cdb8a060e71dceb674327067ea35af03d57f246329d2`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
 - LFL-189 makes `/test-center/scores` account-first: one row per participant,
   one chronological timeline across assignments/packages, full/section test
