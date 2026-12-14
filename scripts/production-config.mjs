@@ -7,4 +7,11 @@ export function validateProductionConfig(env = process.env) {
   const origin = new URL(env.PUBLIC_APP_ORIGIN ?? "");
   if (origin.protocol !== "https:" || origin.origin !== env.PUBLIC_APP_ORIGIN) throw new Error("explicit_https_origin_required");
   if (env.FEEDBACK_PROVIDER !== "openai" || !env.OPENAI_API_KEY || !env.OPENAI_MODEL) throw new Error("explicit_openai_configuration_required");
+  // A retired model keeps /api/health green but every Ask Miko or Ask Clippy
+  // turn returns provider_http_404. The live provider gate is authoritative;
+  // this known-bad list prevents an accidental rollback to the models retired
+  // on 2026-12-14.
+  const retiredModels = new Set(["gpt-5-nano", "gpt-5-mini"]);
+  if (retiredModels.has(env.OPENAI_MODEL.trim())) throw new Error("retired_openai_model");
+  if (env.CLIPPY_OPENAI_MODEL && retiredModels.has(env.CLIPPY_OPENAI_MODEL.trim())) throw new Error("retired_openai_model");
 }

@@ -18,6 +18,7 @@
     "package:check": "node scripts/package-upload-check.mjs",
     "package:manifest": "node scripts/package-manifest.mjs",
     "package:audio-object": "node scripts/verify-test-center-audio-object.mjs",
+    "provider:check": "node scripts/verify-ask-miko-provider.mjs",
     "compose:config": "docker compose config --quiet",
     "compose:up": "docker compose up --build",
     "compose:down": "docker compose down",
