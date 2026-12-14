@@ -1,6 +1,8 @@
 # LFL-189 — Account-centric score history implementation
 
-Status: source-complete; production deployment pending.
+Status: deployed on PCT128 as `rehearse-app:lfl191`; source checks, unit/route
+tests and public route checks passed. Authenticated teacher-browser observation
+remains pending.
 
 Spec: `docs/LFL189_ACCOUNT_SCORE_HISTORY_SPEC.md` (owner-approved 2026-12-14).
 
@@ -65,4 +67,17 @@ chronological timeline across all visible assignments and packages.
 
 ## Deployment
 
-Pending. No image tag or ledger deployment claim yet.
+- PCT128 release tree `/opt/rehearse/.releases/lfl191-b47f360`.
+- Image `rehearse-app:lfl191`, digest
+  `sha256:ccf7477d42b759d1f2ab2456fd4963cc0f1f9c2c5195b7af1dcc16dacc9443ad`.
+- No migration; database unchanged.
+- Public `/api/health` 200; `/test-center/scores` 307 to login when signed out;
+  `/api/test-center/scores?view=accounts-v1` 401 when signed out. Container
+  healthy.
+- Authenticated account timeline observation remains pending because no test
+  teacher credential was used.
+
+## Rollback
+
+Restore `/opt/rehearse/.env.production.pre-lfl191` and run the app service, or
+revert the LFL-189 commit. No migration or data change is involved.

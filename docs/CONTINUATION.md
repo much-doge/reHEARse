@@ -29,17 +29,18 @@ before edits. Preserve existing dirty files and other agents' worktrees. Stage
 only owned paths. Every discrete change needs a Work ID, documentation and a
 commit; record checks actually run and outstanding gates before handoff.
 
-## Current baseline — 2026-12-13
+## Current baseline — 2026-12-14
 
-- Latest Work ID: LFL-188 (score administration and participant score history).
-- Latest deployed app: `rehearse-app:lfl190`
-  (`sha256:a490309577bcd8494dd8c10d132ba516bfb91d51f583ee0caf58515cc686ff9b`)
+- Latest Work ID: LFL-189 (account-centric score history).
+- Latest deployed app: `rehearse-app:lfl191`
+  (`sha256:ccf7477d42b759d1f2ab2456fd4963cc0f1f9c2c5195b7af1dcc16dacc9443ad`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
-- LFL-188 adds `/test-center/scores` and `GET /api/test-center/scores` for
-  teachers/admins: latest completed score, trend sparkline, attempt history,
-  section breakdown, converted ranges, SVG graph, filters and CSV export. The
-  API is scoped to issued assignments. `lfl189` distinguishes an active retake
-  from a completed score; `lfl190` shows converted ranges.
+- LFL-189 makes `/test-center/scores` account-first: one row per participant,
+  one chronological timeline across assignments/packages, full/section test
+  counts, latest completed score, active root/reset state, original/effective
+  scores, converted ranges and account CSV. `?view=accounts-v1` exposes the
+  versioned snapshot; the unversioned `{ candidates }` response remains for
+  older callers.
 - `ets-volume3-practice-test-b` is a registered full 50/40/50 package and its
   resource is published as `TOEFL ITP Level 1 · Practice Test B Diagnostic`.
   Its audio is the external object
