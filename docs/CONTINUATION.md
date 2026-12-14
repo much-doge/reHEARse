@@ -31,7 +31,14 @@ commit; record checks actually run and outstanding gates before handoff.
 
 ## Current baseline — 2026-12-14
 
-- Latest Work ID: LFL-189 (account-centric score history).
+- Latest Work ID: LFL-190 (Ask Miko provider recovery).
+- Ask Miko provider is `FEEDBACK_PROVIDER=openai`,
+  `OPENAI_MODEL=gpt-5.4-nano`, medium reasoning. The retired `gpt-5-nano`
+  produced `provider_http_404` on 2026-12-14; never restore it. Ask Clippy is
+  `CLIPPY_OPENAI_MODEL=gpt-5.4-mini`; `gpt-5-mini` is retired too. Run
+  `node scripts/verify-ask-miko-provider.mjs --live` from the release
+  environment before/after any app switch; `/api/health` is not provider
+  verification. See `docs/LFL190_ASK_MIKO_PROVIDER_RECOVERY.md`.
 - Latest deployed app: `rehearse-app:lfl192`
   (`sha256:7c2dc1be561a2b7c53f5cdb8a060e71dceb674327067ea35af03d57f246329d2`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.

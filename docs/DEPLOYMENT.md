@@ -25,6 +25,32 @@ Production startup checks
 strong generated database/session secrets, secure cookies, an HTTPS origin,
 and explicit OpenAI provider/key/model. PostgreSQL waits for that gate.
 
+### Ask Miko provider gate (mandatory)
+
+`/api/health` only proves the Next.js process is alive. It does not prove the
+configured OpenAI model still exists or can return Ask Miko's JSON schema. A
+retired model returns HTTP 404 from `/v1/responses`, so every learner turn says
+`Ask Miko is temporarily unavailable` while health and public routes stay green.
+
+Before switching the app image or declaring a deployment, run the live schema
+canary from the release environment:
+
+```sh
+set -a; . /opt/rehearse/.env.production; set +a
+node scripts/verify-ask-miko-provider.mjs --live
+```
+
+The check fails on a missing/deprecated model or an invalid schema reply. A
+successful app health check is not a substitute. If the provider check fails,
+do not call the deployment successful; fix `OPENAI_MODEL` (or the key/base URL)
+and rerun it. After the switch, send one public homepage Ask Miko teaser from a
+browser or a synthetic request and confirm a real Indonesian `ask_miko` reply.
+
+On 2026-12-14 the retired `gpt-5-nano` model produced two
+`ask_miko_generation_failed provider_http_404` events while `/api/health` was
+200. See `docs/LFL190_ASK_MIKO_PROVIDER_RECOVERY.md`; the current production
+model is `gpt-5.4-nano`.
+
 Production has no demo seed. Its one-shot bootstrap refuses to run when any
 administrator already exists, never overwrites accounts and omits credentials.
 Use the tools profile and bootstrap-admin service once. Preserve generated
