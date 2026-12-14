@@ -1,6 +1,6 @@
 # Continuing reHEARse work
 
-Updated: 2026-12-13 after LFL-186. This is an entry point, not a live health
+Updated: 2026-12-14 after LFL-191 (hosted lfl193, see `docs/LFL191_TEACHING_AND_MIKO.md`; authenticated Teaching latency still open). This is an entry point, not a live health
 report.
 
 ## Read first

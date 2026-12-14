@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-191 | source_complete | Restore LFL-068 summary-only Teaching and check Ask Miko at build and periodically | Preserve staff ownership, LFL-083/084 scores and on-demand history; test payload, live failure and recovery. | `docs/LFL191_TEACHING_AND_MIKO.md` |
+| LFL-191 | deployed | Restore LFL-068 summary-only Teaching and check Ask Miko at build and periodically | Preserve staff ownership, LFL-083/084 scores and on-demand history; test payload, live failure and recovery. | `docs/LFL191_TEACHING_AND_MIKO.md` |
 
 
 | LFL-190 | deployed | Restore Ask Miko after the configured OpenAI model was retired | Two `provider_http_404` events at 08:16 UTC; direct provider call reported `gpt-5-nano` deprecated. Changed production `OPENAI_MODEL` to `gpt-5.4-nano` and the shared-account `CLIPPY_OPENAI_MODEL` from retired `gpt-5-mini` to `gpt-5.4-mini`; app recreated from unchanged `rehearse-app:lfl192`; no migration or data change. Live schema canary 200/completed, Clippy schema probe completed, public homepage teaser returned an Indonesian Ask Miko reply. Added `pnpm provider:check`, retired-model startup guards and the mandatory provider gate in `docs/DEPLOYMENT.md`. Authenticated Test Center retry remains unobserved. | `docs/LFL190_ASK_MIKO_PROVIDER_RECOVERY.md`; `docs/DEPLOYMENT.md` |
