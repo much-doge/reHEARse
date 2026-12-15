@@ -5,7 +5,7 @@ import { AskMikoChatTimeline, type AskMikoChatMessage } from "@/components/ask-m
 
 type Message = { messageId: string; clientMessageId?: string; messageRole: "learner" | "teacher" | "ask_miko"; messageText: string; createdAt: string };
 type Conversation = { conversationId: string; packageVersion: number; messages: Message[] };
-type Props = { resourceId: string; candidateActorId: string; attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number; initiallyOpen?: boolean; savedDraft?: {text:string; id:string | null}; onDraft?: (text:string,id:string|null) => void; onReply?: () => void };
+type Props = { refreshRevision?: number; resourceId: string; candidateActorId: string; attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number; initiallyOpen?: boolean; savedDraft?: {text:string; id:string | null}; onDraft?: (text:string,id:string|null) => void; onReply?: () => void };
 const labels = { learner: "Learner", visitor: "Visitor", teacher: "You · Teacher", ask_miko: "Miko" } as const;
 
 function resizeComposer(element: HTMLTextAreaElement | null) {
@@ -24,6 +24,7 @@ export function TeacherAskMikoThread(props: Props) {
   const [clientMessageId, setClientMessageId] = useState<string | null>(props.savedDraft?.id ?? null);
   const [optimisticMessage, setOptimisticMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const loadedRevision = useRef<number | undefined>(undefined);
   const messagesRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const stickToLatestRef = useRef(true);
@@ -36,14 +37,23 @@ export function TeacherAskMikoThread(props: Props) {
   }, []);
 
   useEffect(() => {
-    if (!opened || conversation) return;
+    if (!opened || busy || (conversation && loadedRevision.current === props.refreshRevision)) return;
+    const controller = new AbortController();
     const query = new URLSearchParams({ resourceId: props.resourceId, candidateActorId: props.candidateActorId, attemptId: props.attemptId, section: props.section, questionNumber: String(props.questionNumber) });
-    void fetch("/api/test-center/teaching/ask-miko?" + query, { cache: "no-store" }).then(async (response) => {
+    void fetch("/api/test-center/teaching/ask-miko?" + query, { cache: "no-store", signal: controller.signal }).then(async (response) => {
       const data = await response.json() as { conversation?: Conversation };
       if (!response.ok || !data.conversation) throw new Error("unavailable");
+      if (controller.signal.aborted) return;
+      loadedRevision.current = props.refreshRevision;
       setConversation(data.conversation);
-    }).catch(() => setNotice("This assigned conversation could not be loaded. Close and reopen it to retry."));
-  }, [opened, conversation, props.resourceId, props.candidateActorId, props.attemptId, props.section, props.questionNumber]);
+      setNotice("");
+    }).catch(() => {
+      if (controller.signal.aborted) return;
+      setConversation(null);
+      setNotice("This assigned conversation could not be loaded. Close and reopen it to retry.");
+    });
+    return () => controller.abort();
+  }, [opened, busy, props.refreshRevision, conversation, props.resourceId, props.candidateActorId, props.attemptId, props.section, props.questionNumber]);
 
   useEffect(() => {
     if (!opened || !conversation) return;

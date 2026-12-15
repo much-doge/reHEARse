@@ -27,12 +27,12 @@ function Diagram({ source }: { source: string }) {
       setImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(event.data));
       cleanup();
     }
-    if (source.length > 3500 || source.split(/\n|;/).length > 70 || /%%|---|[<>](?![-=])(?<![-=.]>)|\b(?:click|href|linkStyle|classDef|style|callback|icon|image|url|javascript|data)\b|:\/\//i.test(source)) {
+    if (source.length > 3500 || source.split(/\n|;/).length > 70 || /%%|---|[<>]|\b(?:click|href|linkStyle|classDef|style|callback|icon|image|url|javascript|data)\b|:\/\//i.test(source.replace(/->>|[-=.]>/g, ""))) {
       queueMicrotask(fail);
       return cleanup;
     }
     window.addEventListener("message", receive);
-    frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><body><script nonce="${nonce}" src="/miko-diagram.js"></script><script nonce="${nonce}">
+    frame.srcdoc = String.raw`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><body><script nonce="${nonce}" src="/miko-diagram.js"></script><script nonce="${nonce}">
       addEventListener('message', async e => {
         if(e.source !== parent) return;
         try {
@@ -41,6 +41,7 @@ function Diagram({ source }: { source: string }) {
           const root=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
           if(root.localName!=='svg'||root.querySelector('foreignObject,script,image,a,animate,set')) throw Error();
           const box=root.getAttribute('viewBox').split(/\s+/).map(Number);
+          if(box.length!==4||!box.every(Number.isFinite)||box[2]<=0||box[3]<=0) throw Error();
           root.setAttribute('width',box[2]);root.setAttribute('height',box[3]);
           parent.postMessage(new XMLSerializer().serializeToString(root),'*');
         } catch {parent.postMessage('error','*')}

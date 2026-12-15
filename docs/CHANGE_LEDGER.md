@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-193 | in_progress | Consistent Ask Miko formatting | Rounds 1–4 accepted; timely answers and long-wait notices added. Empty composer only for instant send; protect drafts. Scope: visual formatting and history, zoomable Mermaid, multiple inline threads, admin source view and contextual quick replies. Local browser journeys and build passed; resilience acceptance, hosted migration 065 and switch pending. Full chat redesign deferred. | `docs/LFL193_ASK_MIKO_FORMATTING.md` |
+| LFL-193 | in_progress | Consistent Ask Miko formatting | Rounds 1–4 accepted; timely answers and long-wait notices added. Empty composer only for instant send; protect drafts. Scope: visual formatting and history, zoomable Mermaid, multiple inline threads, admin source view and contextual quick replies. Local standalone restart, 98 s wait, session loss, diagram and forum refresh checks recorded. Release acceptance, hosted migration 065 and switch pending. Full chat redesign deferred. | `docs/LFL193_ASK_MIKO_FORMATTING.md` |
 
 | LFL-192 | deployed | Lazy Teaching rosters | Catalog counts first; fetch only expanded packages under staff scope, preserve claimant jumps, retry and score summaries. | `docs/LFL192_LAZY_TEACHING.md` |
 

@@ -15,7 +15,7 @@ export function TeacherAskMikoForum() {
   const [drafts] = useState(() => new Map<string, { text: string; id: string | null }>());
 
   const [result, setResult] = useState<{ key: string; topics: TeacherAskMikoTopic[]; hasNext: boolean; failed: boolean } | null>(null);
-  const key = `${order}:${page}:${revision}`;
+  const key = `${order}:${page}`;
   const visible = result?.key === key ? result : null;
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export function TeacherAskMikoForum() {
         if (!controller.signal.aborted) setResult({ key, topics: [], hasNext: false, failed: true });
       });
     return () => controller.abort();
-  }, [key, opened, order, page]);
+  }, [key, opened, order, page, revision]);
 
   return <section className="ptc-ask-miko-forum" aria-labelledby="ptc-forum-title">
     <header className="ptc-desk-heading">
@@ -51,7 +51,7 @@ export function TeacherAskMikoForum() {
       {visible?.failed && <p role="alert">Threads could not be loaded. Try Refresh.</p>}
       {visible && !visible.failed && visible.topics.length === 0 && <p>No question threads on this page.</p>}
       {visible?.topics.length ? <ul className="ptc-forum-topics">{visible.topics.map(topic =>
-        <ForumCard key={topic.conversationId} topic={topic} drafts={drafts} />)}</ul> : null}
+        <ForumCard key={topic.conversationId} topic={topic} drafts={drafts} revision={revision} />)}</ul> : null}
       <nav className="ptc-forum-pages" aria-label="Thread pages">
         <button type="button" className="ptc-invite-button" disabled={page === 1 || !visible} onClick={() => setPage(value => value - 1)}>Previous</button>
         <span>Page {page}</span>
@@ -61,9 +61,10 @@ export function TeacherAskMikoForum() {
   </section>;
 }
 
-export function ForumCard({ topic, drafts }: { topic: TeacherAskMikoTopic; drafts?: Map<string, {text:string; id:string | null}> }) {
+export function ForumCard({ topic, drafts, revision }: { revision?: number; topic: TeacherAskMikoTopic; drafts?: Map<string, {text:string; id:string | null}> }) {
   const [open, toggle] = useState(false);
-  const [posted, setPosted] = useState(false);
+  const [postedAt, setPosted] = useState<string | null>(null);
+  const posted = postedAt === topic.lastActivity;
   const origin = useRef<HTMLButtonElement>(null);
   const id = `thread-${topic.conversationId}`;
   return <li>
@@ -81,7 +82,7 @@ export function ForumCard({ topic, drafts }: { topic: TeacherAskMikoTopic; draft
               <dt>Attempt ID</dt><dd><code>{topic.attemptId}</code></dd>
               <dt>Thread ID</dt><dd><code>{topic.conversationId}</code></dd></dl>
           </details>
-        <TeacherAskMikoThread resourceId={topic.resourceId} candidateActorId={topic.candidateActorId} attemptId={topic.attemptId} section={topic.section} questionNumber={topic.questionNumber} initiallyOpen onReply={() => setPosted(true)} savedDraft={drafts?.get(topic.conversationId)} onDraft={(text, key) => { if (text) drafts?.set(topic.conversationId, {text, id:key}); else drafts?.delete(topic.conversationId); }} />
+        <TeacherAskMikoThread refreshRevision={revision} resourceId={topic.resourceId} candidateActorId={topic.candidateActorId} attemptId={topic.attemptId} section={topic.section} questionNumber={topic.questionNumber} initiallyOpen onReply={() => setPosted(topic.lastActivity)} savedDraft={drafts?.get(topic.conversationId)} onDraft={(text, key) => { if (text) drafts?.set(topic.conversationId, {text, id:key}); else drafts?.delete(topic.conversationId); }} />
         <button type="button" className="ptc-invite-button" onClick={() => { toggle(false); origin.current?.focus({preventScroll:true}); }}>Close thread</button>
       </article>}
     </div>
