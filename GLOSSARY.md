@@ -23,6 +23,9 @@ explanation; links must come from approved learning resources.
 current conversation, such as trying a related example or comparing two forms.
 It is distinct from a further-reading recommendation.
 
+**Quick reply**: A suggested response to a specific Miko message that a learner
+or homepage visitor can select. The suggestion itself is not a sent message.
+
 **Teaser exchange**: One visitor prompt paired with the corresponding Ask Miko
 reply in the public homepage experience, including a generated scope redirect.
 

@@ -1,6 +1,6 @@
 # LFL-193 — Ask Miko formatting
 
-Draft, 15 December 2026 · grill round 3. Planning only; no implementation or deployment approval.
+Draft, 15 December 2026 · rounds 1–3 recorded; pending quick-reply behavior and owner review. Planning only; no implementation or deployment approval.
 
 ## Owner request
 Make replies readable and consistent on the homepage, in learner question review and in teacher views. Teach Miko how to use formatting, not only how to display it. Explore Markdown and Mermaid. Do not assume either a mandatory template or a chart per answer.
@@ -32,5 +32,16 @@ After reviewing the first phase on desktop and mobile, revisit the full chat exp
 - 5A: The private admin reader shows formatted messages and an original-text toggle for audit. Keep source literal. Never share private archive content across viewers.
 - Opening a thread must expand the corresponding card in place, not a panel at the top. Apply to both the teacher forum and admin archive list. The forum currently mounts selected above topics and focuses its heading; the archive links to a detail route. Keep existing direct URLs usable. Do not jump on open, async load, diagram completion or close. Preserve a keyboard-accessible trigger and visible position. Never silently discard an unsent teacher reply or move the active card while the user is reading it.
 
-## Visual review and remaining choices
-Compare compact chat with a more prominent correction, example and visual grouping. Compare single vs multiple open cards. Test from a lower card in a long list, including after a reply changes sort order. Confirm owner preference and review the final written plan before any application work.
+## Owner decisions — round 3, 15 December 2026
+
+- 1B: Use the visual bubble design across surfaces, not a switch between compact and visual. Emphasize corrections, English examples, grouping and legible inline emphasis. Keep answer length adaptive; a short answer need not contain a diagram. The A/B controls were for the mockup only.
+- 2B: Multiple cards can remain open simultaneously without an artificial cap. Opening another card must not close others or lose drafts. Keep panels, drafts, loading, errors, retries and reply targets keyed by conversation. Opening is lazy; do not fetch every thread on page load.
+- 3A: Show diagrams inline; activate to enlarge with zoom and pan. Support touch, keyboard-accessible controls, reset and close. Return focus and reading position to the original diagram.
+- 4C: Natural follow-up invitations with occasional contextual quick replies. For example, after contrasting long and length: “Coba kasih contoh”, “Aku mau coba sendiri”, “Kasih soal serupa”. Do not bolt the same three choices onto every answer. This is a scoped exception to deferring the composer redesign, not approval for 4C from round 1.
+
+## Acceptance additions and open choice
+Test lower cards in a long list with two drafts open, slow loads, a failed send and a successful reply that changes the sort key. Verify no jump or cross-thread send, including when a diagram closes. Confirm mobile enlarged diagrams remain legible without widening the chat. The earlier mockup tested layout only, not Mermaid or real sends.
+
+Proposed: actionable suggestions only on the latest eligible visitor/learner turn following Miko, never on behalf of the learner from staff views. Suppress during pending sends, retries and exhausted sessions. No automatic sends on render or reload, no lost drafts or duplicate exchanges. Optional suggestions must fail independently of the answer. Check the existing strict provider schema before choosing a representation.
+
+Owner decision pending: tap to send immediately or insert editable text for explicit send? Review the complete plan before application changes.
