@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-192 | source_complete | Lazy Teaching rosters | Catalog counts first; fetch only expanded packages under staff scope, preserve claimant jumps, retry and score summaries. | `docs/LFL192_LAZY_TEACHING.md` |
+| LFL-192 | deployed | Lazy Teaching rosters | Catalog counts first; fetch only expanded packages under staff scope, preserve claimant jumps, retry and score summaries. | `docs/LFL192_LAZY_TEACHING.md` |
 
 | LFL-191 | deployed | Restore LFL-068 summary-only Teaching and check Ask Miko at build and periodically | Preserve staff ownership, LFL-083/084 scores and on-demand history; test payload, live failure and recovery. | `docs/LFL191_TEACHING_AND_MIKO.md` |
 

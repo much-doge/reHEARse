@@ -1,6 +1,6 @@
 # Continuing reHEARse work
 
-LFL-192: lazy Teaching rosters tested locally only. See `docs/LFL192_LAZY_TEACHING.md`. Hosted baseline remains lfl193; hold GitHub push.
+LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only; hold GitHub push.
 
 Updated: 2026-12-14 after LFL-191 (hosted lfl193, see `docs/LFL191_TEACHING_AND_MIKO.md`; authenticated Teaching latency still open). This is an entry point, not a live health
 report.
