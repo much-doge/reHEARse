@@ -1,5 +1,7 @@
 # Continuing reHEARse work
 
+LFL-193 planning: `docs/LFL193_ASK_MIKO_FORMATTING.md`. After bubble polish, revisit the owner-requested full chat redesign (composer, toolbar, navigation) as separate work. Not authorized for implementation yet.
+
 LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only; hold GitHub push.
 
 Updated: 2026-12-14 after LFL-191 (hosted lfl193, see `docs/LFL191_TEACHING_AND_MIKO.md`; authenticated Teaching latency still open). This is an entry point, not a live health

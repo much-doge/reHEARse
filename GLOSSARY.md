@@ -19,6 +19,10 @@ as further reading for a course profile.
 **Further reading**: A suggested concept or link that extends an Ask Miko
 explanation; links must come from approved learning resources.
 
+**Follow-up invitation**: A specific next step Miko offers a learner in the
+current conversation, such as trying a related example or comparing two forms.
+It is distinct from a further-reading recommendation.
+
 **Teaser exchange**: One visitor prompt paired with the corresponding Ask Miko
 reply in the public homepage experience, including a generated scope redirect.
 
