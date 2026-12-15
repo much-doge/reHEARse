@@ -1,6 +1,6 @@
 # LFL-193 — Ask Miko formatting
 
-Draft, 15 December 2026 · grill round 2. Planning only; no implementation or deployment approval.
+Draft, 15 December 2026 · grill round 3. Planning only; no implementation or deployment approval.
 
 ## Owner request
 Make replies readable and consistent on the homepage, in learner question review and in teacher views. Teach Miko how to use formatting, not only how to display it. Explore Markdown and Mermaid. Do not assume either a mandatory template or a chart per answer.
@@ -21,11 +21,16 @@ After reviewing the first phase on desktop and mobile, revisit the full chat exp
 ## Proposed implementation and acceptance (not approved)
 1. Define one supported Markdown subset and examples for both prompts. Prefer a direct answer when asked, short explanations, emphasis for corrections and lists for genuine alternatives. Hints stay hints. No mandatory headings. Example: **A. length** → *long*. Use the adjective *long* to describe duration in *a long career*. Offer: “Kalau pakai *length*, bagaimana susunan frasanya?” On “gimana?”, show *the length of her career* and contrast the two meanings.
 2. Share message rendering and typography, not conversation data. Keep stored source, IDs, schema, retrieval, retries and permissions unchanged. Preserve test blanks, literal punctuation, line breaks and English quotes. Do not execute raw HTML, fetch images or widen approved link policy. Preserve author labels and teacher guidance. No model switch, grading changes or Clippy redesign.
-3. Render Mermaid locally, isolated and on demand; start with flowcharts, including clause trees. No remote diagram service, active links, user configuration or external assets. Bound size, complexity and render time. Provide an equivalent explanation as text; malformed syntax or a missing renderer must not fail a turn, expose internal errors or hide surrounding text.
+3. Render Mermaid locally, isolated and on demand; cover all diagram families that pass safety, accessibility and mobile readability checks, not a flowchart-only allowlist. No remote diagram service, active links, user configuration or external assets. Bound size, complexity and render time. Provide an equivalent explanation as text; malformed syntax or a missing renderer must not fail a turn, expose internal errors or hide surrounding text.
 4. Prove parity using the same de-identified example on homepage, learner, teacher forum and teacher review at desktop and phone widths. Test old and new messages, incorrect Markdown, unsafe input, retry, scroll, copy, keyboard access, diagram failure and absence of diagram downloads for plain chat. Verify both prompts and real provider responses independently; run pnpm check and existing live gates before release. Keep rollout reversible without rewriting history.
 
-## Open choices — round 2
-- Invitation frequency and exceptions (closure, explicit brevity, exhausted public turns).
-- Diagram vocabulary and first teaching example; whether teachers can author diagrams.
-- Apply safe formatting to historical Miko/teacher replies without rewriting them? Include separate admin reader?
-- Visual examples and owner acceptance before implementation.
+## Owner decisions — round 2, 15 December 2026
+
+- 1A: Normally offer one specific next step related to the explanation. Skip when brevity is requested, the exchange is ending or the public quota is exhausted. Do not withhold the answer. Test “yes” and “gimana?” as follow-ups.
+- 2C and 3A: Support every Mermaid family that passes security and readability checks, including teacher-authored blocks typed manually. No toolbar this phase. Record tested support and fallbacks rather than promising every syntax works.
+- 4A: Include all historical Miko and teacher messages, not just future ones. Always carry history forward, append never overwrite. Render stored source in place; if a migration becomes necessary, use additive, reversible records, not destructive conversion. Preserve identities, ordering, permissions, original text and retention. Never resurrect expired public chats.
+- 5A: The private admin reader shows formatted messages and an original-text toggle for audit. Keep source literal. Never share private archive content across viewers.
+- Opening a thread must expand the corresponding card in place, not a panel at the top. Apply to both the teacher forum and admin archive list. The forum currently mounts selected above topics and focuses its heading; the archive links to a detail route. Keep existing direct URLs usable. Do not jump on open, async load, diagram completion or close. Preserve a keyboard-accessible trigger and visible position. Never silently discard an unsent teacher reply or move the active card while the user is reading it.
+
+## Visual review and remaining choices
+Compare compact chat with a more prominent correction, example and visual grouping. Compare single vs multiple open cards. Test from a lower card in a long list, including after a reply changes sort order. Confirm owner preference and review the final written plan before any application work.

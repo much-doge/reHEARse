@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-193 | planning | Consistent Ask Miko formatting | Round 1 agreed: Miko/teacher formatting, adaptive tutoring with follow-up invitations, Mermaid, bubble polish. Full chat redesign deferred. No implementation authorized. | `docs/LFL193_ASK_MIKO_FORMATTING.md` |
+| LFL-193 | planning | Consistent Ask Miko formatting | Rounds 1–2 agreed: formatted history, teacher and Miko diagrams, contextual follow-ups, in-card threads, admin source view. Full chat redesign deferred. No implementation authorized. | `docs/LFL193_ASK_MIKO_FORMATTING.md` |
 
 | LFL-192 | deployed | Lazy Teaching rosters | Catalog counts first; fetch only expanded packages under staff scope, preserve claimant jumps, retry and score summaries. | `docs/LFL192_LAZY_TEACHING.md` |
 
