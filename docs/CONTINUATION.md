@@ -1,6 +1,6 @@
 # Continuing reHEARse work
 
-LFL-193 planning: `docs/LFL193_ASK_MIKO_FORMATTING.md`. After bubble polish, revisit the owner-requested full chat redesign (composer, toolbar, navigation) as separate work. Not authorized for implementation yet.
+LFL-193 consolidated draft awaiting owner review: `docs/LFL193_ASK_MIKO_FORMATTING.md`. After bubble polish, revisit the owner-requested full chat redesign (composer, toolbar, navigation) as separate work. Not authorized for implementation yet.
 
 LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only; hold GitHub push.
 

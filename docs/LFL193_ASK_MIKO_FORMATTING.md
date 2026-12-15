@@ -1,6 +1,6 @@
 # LFL-193 — Ask Miko formatting
 
-Draft, 15 December 2026 · rounds 1–3 recorded; pending quick-reply behavior and owner review. Planning only; no implementation or deployment approval.
+Draft, 15 December 2026 · all four rounds recorded; consolidated draft for owner review. Planning only; no implementation or deployment approval.
 
 ## Owner request
 Make replies readable and consistent on the homepage, in learner question review and in teacher views. Teach Miko how to use formatting, not only how to display it. Explore Markdown and Mermaid. Do not assume either a mandatory template or a chart per answer.
@@ -39,9 +39,18 @@ After reviewing the first phase on desktop and mobile, revisit the full chat exp
 - 3A: Show diagrams inline; activate to enlarge with zoom and pan. Support touch, keyboard-accessible controls, reset and close. Return focus and reading position to the original diagram.
 - 4C: Natural follow-up invitations with occasional contextual quick replies. For example, after contrasting long and length: “Coba kasih contoh”, “Aku mau coba sendiri”, “Kasih soal serupa”. Do not bolt the same three choices onto every answer. This is a scoped exception to deferring the composer redesign, not approval for 4C from round 1.
 
-## Acceptance additions and open choice
+## Owner decision — round 4, 15 December 2026
+
+C: Send a selected quick reply immediately only when the composer is empty. Never overwrite an existing draft. Proposed guard: disable quick replies while any draft is present, including whitespace or ongoing text composition. Keep the draft editable; re-enable only when empty and otherwise eligible.
+
+## Consolidated acceptance for review
+
+- Same visual rendering for Miko and teacher content across homepage, learner review, both teacher entry points and private admin archive. Proposed Markdown subset: emphasis, strong, strikethrough, headings, quotes, lists, tables and code. Scope author-label styles separately from inline bold. Verify that learner and visitor text stays literal.
+- On a single eligible tap, send exactly the selected text through the normal submission path once. Rapid double taps, stale buttons, pending requests, reloads and retry recovery must not duplicate turns. With a draft present, verify zero sends, zero quota consumption and unchanged text. Confirm one successful public exchange counts once. Staff cannot act as learners.
+- Verify the prompt, preservation, access, fallback and performance checks above. Separate local test evidence from live provider, authenticated browser and deployment evidence.
+
 Test lower cards in a long list with two drafts open, slow loads, a failed send and a successful reply that changes the sort key. Verify no jump or cross-thread send, including when a diagram closes. Confirm mobile enlarged diagrams remain legible without widening the chat. The earlier mockup tested layout only, not Mermaid or real sends.
 
 Proposed: actionable suggestions only on the latest eligible visitor/learner turn following Miko, never on behalf of the learner from staff views. Suppress during pending sends, retries and exhausted sessions. No automatic sends on render or reload, no lost drafts or duplicate exchanges. Optional suggestions must fail independently of the answer. Check the existing strict provider schema before choosing a representation.
 
-Owner decision pending: tap to send immediately or insert editable text for explicit send? Review the complete plan before application changes.
+Next gate: owner acceptance of this consolidated plan before implementation. No release is authorized by this document.
