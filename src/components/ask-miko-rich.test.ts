@@ -1,0 +1,29 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { it, expect } from "vitest";
+import { AskMikoChatTimeline } from "./ask-miko-chat-timeline";
+
+it("formats teacher and Miko only and blocks remote images and HTML", () => {
+  const roles = ["teacher", "ask_miko", "visitor", "learner"] as const;
+  const html = renderToStaticMarkup(createElement(AskMikoChatTimeline, {
+    labels: {teacher:"Teacher", ask_miko:"Miko", visitor:"Guest", learner:"You"}, locale:"id", ariaLabel:"Chat",
+    messages: roles.map(messageRole => ({messageRole, messageId: messageRole, messageText:"**long** ~~length~~ ____ ![x](https://example.org/x) <script>alert(1)</script>"}))
+  }));
+  expect(html.match(/<strong>long<\/strong>/g)).toHaveLength(2);
+  expect(html.match(/\*\*long\*\*/g)).toHaveLength(2);
+  expect(html).not.toMatch(/<img|<script/);
+});
+
+it("offers only contextual next steps and protects drafts", async () => {
+  const { nextSteps } = await import("./ask-miko-chat-timeline");
+  expect(nextSteps("Mau coba soal serupa?", "")).toContain("Kasih soal serupa");
+  expect(nextSteps("Mau coba soal serupa?", " ")).toEqual([]);
+  expect(nextSteps("Itu saja.", "")).toEqual([]);
+});
+
+it("keeps each forum opener tied to the corresponding inline region", async () => {
+  const { ForumCard } = await import("./test-center/teacher-ask-miko-forum");
+  const html = renderToStaticMarkup(createElement(ForumCard, { topic: { conversationId:"second", section:"reading" } as never }));
+  expect(html).toContain('aria-controls="thread-second"');
+  expect(html).toContain('id="thread-second"');
+});

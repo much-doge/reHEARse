@@ -7,7 +7,7 @@ const testCenterRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "test_center_question_review",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-test-center.2026-11-24.v9",
+  promptVersion: "ask-miko-test-center.2026-12-15.v10",
   messageText: "berikan aku klue nya",
   conversationHistory: [{ messageRole: "teacher", messageText: "Look at the word after were." }],
   questionContext: {
@@ -87,7 +87,7 @@ describe("OpenAIAskMikoProvider", () => {
       contractVersion: "ask-miko-provider-request.v1",
       contextKind: "homepage_teaser",
       courseProfileId: "toefl_itp_level_1",
-      promptVersion: "ask-miko-homepage.2026-11-23.v4",
+      promptVersion: "ask-miko-homepage.2026-12-15.v5",
       messageText: "How do I find the main idea?",
       conversationHistory: [],
     };
@@ -146,4 +146,16 @@ describe("OpenAIAskMikoProvider", () => {
     await expect(new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation }).answer(request)).rejects.toMatchObject({ safeCode: "review_input_too_large" });
     expect(fetchImplementation).not.toHaveBeenCalled();
   });
+});
+
+it("requests high effort only for complex analysis and shares visual guidance", async () => {
+  const calls: string[] = [];
+  const tutor = new OpenAIAskMikoProvider({apiKey:"test", model:"gpt-5.4-nano", reasoningEffort:"medium", fetchImplementation: async (_,init) => {
+    calls.push(String(init?.body));
+    return Response.json({status:"completed",output:[{content:[{type:"output_text",text:JSON.stringify({contractVersion:"ask-miko-provider-reply.v1",replyText:"OK"})}]}]});
+  }});
+  await tutor.answer(testCenterRequest);
+  await tutor.answer({...testCenterRequest,messageText:"Buat diagram Mermaid"});
+  expect(calls.map(c => JSON.parse(c).reasoning.effort)).toEqual(["medium","high"]);
+  expect(JSON.parse(calls[0]).input[0].content).toContain("Markdown");
 });

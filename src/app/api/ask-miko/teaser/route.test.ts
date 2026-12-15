@@ -39,6 +39,13 @@ describe("public Ask Miko teaser session expiry", () => {
     mocks.turn.mockReset();
   });
 
+  it("establishes the anonymous cookie before a first POST can disconnect", async () => {
+    mocks.cookie = "";
+    mocks.read.mockResolvedValueOnce(emptyView);
+    await GET();
+    expect(mocks.setCookie).toHaveBeenCalledOnce();
+    expect(mocks.turn).not.toHaveBeenCalled();
+  });
   it("rotates an expired cookie to a fresh empty chat on read", async () => {
     mocks.read.mockResolvedValueOnce({ ...emptyView, sessionExpired: true }).mockResolvedValueOnce(emptyView);
 

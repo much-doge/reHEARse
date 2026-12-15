@@ -24,11 +24,11 @@ type AskMikoProviderRequestBase = {
 };
 export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
   contextKind: "test_center_question_review";
-  promptVersion: "ask-miko-test-center.2026-11-24.v9";
+  promptVersion: "ask-miko-test-center.2026-12-15.v10";
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
-  promptVersion: "ask-miko-homepage.2026-11-23.v4";
+  promptVersion: "ask-miko-homepage.2026-12-15.v5";
 });
 export type AskMikoProviderReply = {
   contractVersion: "ask-miko-provider-reply.v1";

@@ -1,0 +1,79 @@
+"use client";
+import Markdown from "react-markdown";
+import gfm from "remark-gfm";
+import { useState, useRef, useEffect, memo } from "react";
+
+// Keep all parsing inside an opaque, network-restricted document. The parent
+// only displays the result as a non-interactive image, never as DOM markup.
+function Diagram({ source }: { source: string }) {
+  const [image, setImage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [scale, zoom] = useState(1);
+  const host = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const frame = document.createElement("iframe");
+    frame.sandbox.add("allow-scripts");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:absolute;left:-9999px;width:900px;visibility:hidden";
+    const nonce = crypto.randomUUID().replaceAll("-", "");
+    const cleanup = () => { clearTimeout(timer); window.removeEventListener("message", receive); frame.remove(); };
+    const fail = () => { cleanup(); setFailed(true); };
+    const timer = window.setTimeout(fail, 8000);
+    function receive(event: MessageEvent) {
+      if (event.source !== frame.contentWindow || event.origin !== "null") return;
+      if (event.data === "ready") return frame.contentWindow?.postMessage(source, "*");
+      if (typeof event.data !== "string" || !event.data.startsWith("<svg") || event.data.length > 600000) return fail();
+      setImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(event.data));
+      cleanup();
+    }
+    if (source.length > 3500 || source.split(/\n|;/).length > 70 || /%%|---|[<>](?![-=])(?<![-=.]>)|\b(?:click|href|linkStyle|classDef|style|callback|icon|image|url|javascript|data)\b|:\/\//i.test(source)) {
+      queueMicrotask(fail);
+      return cleanup;
+    }
+    window.addEventListener("message", receive);
+    frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><body><script nonce="${nonce}" src="/miko-diagram.js"></script><script nonce="${nonce}">
+      addEventListener('message', async e => {
+        if(e.source !== parent) return;
+        try {
+          mermaid.initialize({startOnLoad:false,securityLevel:'strict',htmlLabels:false,flowchart:{htmlLabels:false},maxEdges:80,maxTextSize:3500,suppressErrorRendering:true});
+          const {svg}=await mermaid.render('miko',e.data);
+          const root=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
+          if(root.localName!=='svg'||root.querySelector('foreignObject,script,image,a,animate,set')) throw Error();
+          const box=root.getAttribute('viewBox').split(/\s+/).map(Number);
+          root.setAttribute('width',box[2]);root.setAttribute('height',box[3]);
+          parent.postMessage(new XMLSerializer().serializeToString(root),'*');
+        } catch {parent.postMessage('error','*')}
+      },{once:true}); parent.postMessage('ready','*');</script>`;
+    host.current?.append(frame);
+    return cleanup;
+  }, [source]);
+  return <figure ref={host}>
+    {!image || failed ? <pre><code>{source}</code></pre> : <>
+      <button type="button" onClick={() => { zoom(1); dialog.current?.showModal(); }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image} alt="Diagram" onError={() => setFailed(true)} /> ↗ Zoom
+      </button>
+      <dialog ref={dialog} aria-label="Diagram">
+        <button type="button" onClick={() => zoom(Math.max(.5, scale-.5))}>−</button>
+        <button type="button" onClick={() => zoom(1)}>Reset</button>
+        <button type="button" onClick={() => zoom(Math.min(5, scale+.5))}>+</button>
+        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+        <div tabIndex={0} style={{overflow:"auto",maxHeight:"75dvh"}}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img style={{width:`${scale*100}%`,maxWidth:"none"}} src={image} alt={source} />
+        </div>
+      </dialog>
+      <details><summary>Mermaid</summary><pre>{source}</pre></details>
+    </>}
+  </figure>;
+}
+
+export const MikoRich = memo(function MikoRich({ text }: { text: string }) {
+  return <div className="miko-rich"><Markdown remarkPlugins={[gfm]} skipHtml components={{
+    img: ({alt}) => <span>{alt}</span>, a: ({children}) => <span>{children}</span>,
+    input: () => null, table: ({children}) => <div className="miko-table"><table>{children}</table></div>,
+    pre: ({children}) => <div className="miko-code">{children}</div>,
+    code: ({className,children}) => className === "language-mermaid" ? <Diagram key={String(children)} source={String(children)} /> : <code>{children}</code>,
+  }}>{text}</Markdown></div>;
+});

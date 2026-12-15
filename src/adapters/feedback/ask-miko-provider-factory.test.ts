@@ -7,7 +7,7 @@ const request: AskMikoProviderRequest = {
   contractVersion: "ask-miko-provider-request.v1",
   contextKind: "homepage_teaser",
   courseProfileId: "toefl_itp_level_1",
-  promptVersion: "ask-miko-homepage.2026-11-23.v4",
+  promptVersion: "ask-miko-homepage.2026-12-15.v5",
   messageText: "Explain the sentence clue.",
   conversationHistory: [],
 };

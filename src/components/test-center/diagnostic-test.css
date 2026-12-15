@@ -258,7 +258,7 @@
 .ptd-ask-miko .ask-miko-chat-message.learner { align-self: flex-end; border-color: #d6e6d9; background: #edf5ef; }
 .ptd-ask-miko .ask-miko-chat-message.ask_miko { align-self: flex-start; max-width: 100%; }
 .ptd-ask-miko .ask-miko-chat-message.teacher { align-self: flex-start; border-color: #dfd2b4; background: #fffaf0; }
-.ptd-ask-miko .ask-miko-chat-message strong { color: #315943; font-size: 11px; }
+.ptd-ask-miko .ask-miko-chat-message > strong { color: #315943; font-size: 11px; }
 .ptd-ask-miko .ask-miko-chat-message p { margin: 5px 0 0; color: #31463a; font-size: 14px; line-height: 1.7; }
 .ptd-ask-miko-message { width: min(88%, 44rem); padding: .7rem .85rem; border: 1px solid #d4e0e5; border-radius: 15px 15px 15px 5px; background: #fff; color: #344b51; box-shadow: 0 2px 8px #29464d0a; }
 .ptd-ask-miko-message.learner { align-self: flex-end; border-color: #c6dbc8; border-radius: 15px 15px 5px 15px; background: #e8f1e7; color: #2f4a3b; }

@@ -1,3 +1,4 @@
+import { generationView } from "@/adapters/feedback/ask-miko-jobs";
 import { z } from "zod";
 
 import { askMikoLearnerTurn, readAskMikoConversation } from "@protefl/adapters/postgres-diagnostic";
@@ -25,7 +26,7 @@ export async function GET(request: Request) {
   const parsed = schema.pick({ attemptId: true, section: true, questionNumber: true }).safeParse({ attemptId: params.get("attemptId"), section: params.get("section"), questionNumber: Number(params.get("questionNumber")) });
   if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
   const conversation = await readAskMikoConversation(user.id, parsed.data.attemptId, parsed.data.section, parsed.data.questionNumber);
-  return conversation ? Response.json({ conversation }, { headers }) : Response.json({ error: "not_found" }, { status: 404, headers });
+  return conversation ? Response.json({ conversation: await generationView(conversation, () => readAskMikoConversation(user.id, parsed.data.attemptId, parsed.data.section, parsed.data.questionNumber)) }, { headers }) : Response.json({ error: "not_found" }, { status: 404, headers });
 }
 
 export async function POST(request: Request) {
@@ -42,9 +43,11 @@ export async function POST(request: Request) {
     const parsed = schema.safeParse(value);
     if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
     const { attemptId, section, questionNumber, messageText, retryMessageId, clientMessageId } = parsed.data;
+    const background = request.headers.get("prefer") === "respond-async";
     const model = process.env.OPENAI_MODEL?.trim() ?? "";
-    const conversation = await askMikoLearnerTurn(user.id, attemptId, section, questionNumber, messageText, createAskMikoProvider, model, retryMessageId, clientMessageId);
+    const conversation = await askMikoLearnerTurn(user.id, attemptId, section, questionNumber, messageText, createAskMikoProvider, model, retryMessageId, clientMessageId, background);
     if ("errorCode" in conversation) return Response.json({ conversation, error: conversation.errorCode }, { status: 503, headers });
+    if (background) return Response.json({ conversation: await generationView(conversation, () => readAskMikoConversation(user.id, attemptId, section, questionNumber)) }, { status: 202, headers });
     return Response.json({ conversation }, { headers });
   } catch (error) {
     const code = error instanceof Error ? error.message : "";

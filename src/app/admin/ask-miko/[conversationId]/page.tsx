@@ -1,3 +1,4 @@
+import { ArchiveMessages } from "@/components/ask-miko-archive";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -17,6 +18,6 @@ export default async function AskMikoTeaserConversationPage({ params }: { params
   return <main className="admin-page-shell">
     <nav className="admin-ask-miko-nav" aria-label="Ask Miko archive navigation"><Link href="/admin/ask-miko">← Conversation archive</Link><Link href="/">Homepage Ask Miko</Link></nav>
     <header className="admin-page-header"><p>ADMIN · PRIVATE QUALITY REVIEW</p><h1>Ask Miko conversation</h1><span>Created {new Date(conversation.createdAt).toLocaleString()} · Expires {new Date(conversation.retentionExpiresAt).toLocaleString()} · {conversation.exchangeCount} successful exchanges</span></header>
-    <section className="admin-ask-miko-conversation" aria-label="Anonymous Ask Miko conversation">{conversation.messages.map((message) => <article key={message.messageId} className={`admin-ask-miko-message ${message.messageRole}`}><strong>{message.messageRole === "visitor" ? "Visitor" : "Ask Miko"}</strong><p>{message.messageText}</p><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString()}</time></article>)}</section>
+    <ArchiveMessages messages={conversation.messages} />
   </main>;
 }

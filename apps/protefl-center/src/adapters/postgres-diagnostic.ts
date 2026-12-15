@@ -1,3 +1,4 @@
+import { queueMiko } from "@/adapters/feedback/ask-miko-jobs";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -295,6 +296,7 @@ export async function askMikoLearnerTurn(
   providerModel: string,
   retryMessageId?: string,
   clientMessageId?: string,
+  background = false,
 ) {
   const questionContext = await askMikoQuestionContext(actorId, attemptId, section, questionNumber);
   if (!questionContext) throw new Error("question_unavailable");
@@ -356,17 +358,19 @@ export async function askMikoLearnerTurn(
         history = messages.map((row) => ({ messageRole: row.message_role as AskMikoProviderTurn["messageRole"], messageText: String(row.message_text) }));
       }
     }
+    if (background && !alreadyAnswered) await queueMiko(client, learnerMessageId, false);
     await client.query("COMMIT");
   } catch (error) { await client.query("ROLLBACK"); throw error; }
   finally { client.release(); }
 
+  if (background && !alreadyAnswered) return { ...await loadAskMikoConversation(conversationId, packageVersion), retryMessageId: learnerMessageId };
   if (alreadyAnswered) return loadAskMikoConversation(conversationId, packageVersion);
 
   const request = {
     contractVersion: "ask-miko-provider-request.v1" as const,
     contextKind: "test_center_question_review" as const,
     courseProfileId: "toefl_itp_level_1" as const,
-    promptVersion: "ask-miko-test-center.2026-11-24.v9" as const,
+    promptVersion: "ask-miko-test-center.2026-12-15.v10" as const,
     messageText,
     conversationHistory: history,
     questionContext,
@@ -390,7 +394,7 @@ export async function askMikoLearnerTurn(
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM ask_miko_conversation_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO ask_miko_conversation_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-11-24.v9','openai',$4)`,
+           VALUES($1,$2,'ask_miko',$3,'ask-miko-message.v1','ask-miko-test-center.2026-12-15.v10','openai',$4)`,
           [conversationId, sequence, reply.replyText, providerModel],
         );
       }

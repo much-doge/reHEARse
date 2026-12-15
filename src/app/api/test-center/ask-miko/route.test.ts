@@ -57,6 +57,13 @@ describe("learner Ask Miko API", () => {
     expect(askMikoLearnerTurn).not.toHaveBeenCalled();
   });
 
+  it("opts into durable generation for the browser", async () => {
+    await POST(new Request("http://localhost/api/test-center/ask-miko", {
+      method: "POST", headers: { Prefer: "respond-async" },
+      body: JSON.stringify({ attemptId, section: "reading", questionNumber: 1, messageText: "Help", clientMessageId }),
+    }));
+    expect(askMikoLearnerTurn.mock.calls.at(-1)?.[9]).toBe(true);
+  });
   it("passes the stable retry id and server-owned attempt context to the tutor operation", async () => {
     const response = await POST(new Request("http://localhost/api/test-center/ask-miko", {
       method: "POST",
@@ -64,7 +71,7 @@ describe("learner Ask Miko API", () => {
       body: JSON.stringify({ attemptId, section: "reading", questionNumber: 1, messageText: "Help me reason this out.", clientMessageId }),
     }));
     expect(response.status).toBe(200);
-    expect(askMikoLearnerTurn).toHaveBeenCalledWith("learner-id", attemptId, "reading", 1, "Help me reason this out.", createAskMikoProvider, "", undefined, clientMessageId);
+    expect(askMikoLearnerTurn).toHaveBeenCalledWith("learner-id", attemptId, "reading", 1, "Help me reason this out.", createAskMikoProvider, "", undefined, clientMessageId, false);
     await expect(response.json()).resolves.toEqual({ conversation });
   });
 });

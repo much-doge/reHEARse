@@ -5,7 +5,7 @@ import { AskMikoChatTimeline, type AskMikoChatMessage } from "@/components/ask-m
 
 type Message = { messageId: string; clientMessageId?: string; messageRole: "learner" | "teacher" | "ask_miko"; messageText: string; createdAt: string };
 type Conversation = { conversationId: string; packageVersion: number; messages: Message[] };
-type Props = { resourceId: string; candidateActorId: string; attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number; initiallyOpen?: boolean; onReply?: () => void };
+type Props = { resourceId: string; candidateActorId: string; attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number; initiallyOpen?: boolean; savedDraft?: {text:string; id:string | null}; onDraft?: (text:string,id:string|null) => void; onReply?: () => void };
 const labels = { learner: "Learner", visitor: "Visitor", teacher: "You · Teacher", ask_miko: "Miko" } as const;
 
 function resizeComposer(element: HTMLTextAreaElement | null) {
@@ -19,9 +19,9 @@ function resizeComposer(element: HTMLTextAreaElement | null) {
 export function TeacherAskMikoThread(props: Props) {
   const [opened, setOpened] = useState(props.initiallyOpen ?? false);
   const [conversation, setConversation] = useState<Conversation | null>(null);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(props.savedDraft?.text ?? "");
   const [busy, setBusy] = useState(false);
-  const [clientMessageId, setClientMessageId] = useState<string | null>(null);
+  const [clientMessageId, setClientMessageId] = useState<string | null>(props.savedDraft?.id ?? null);
   const [optimisticMessage, setOptimisticMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const messagesRef = useRef<HTMLDivElement>(null);
@@ -57,13 +57,13 @@ export function TeacherAskMikoThread(props: Props) {
     if (!draft.trim() || busy) return;
     setBusy(true); setNotice("");
     const activeClientMessageId = clientMessageId ?? crypto.randomUUID();
-    setClientMessageId(activeClientMessageId);
+    setClientMessageId(activeClientMessageId); props.onDraft?.(draft, activeClientMessageId);
     setOptimisticMessage(draft.trim());
     try {
       const response = await fetch("/api/test-center/teaching/ask-miko", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resourceId: props.resourceId, candidateActorId: props.candidateActorId, attemptId: props.attemptId, section: props.section, questionNumber: props.questionNumber, messageText: draft.trim(), clientMessageId: activeClientMessageId }) });
       const data = await response.json() as { conversation?: Conversation };
       if (!response.ok || !data.conversation) throw new Error("unavailable");
-      setConversation(data.conversation); setDraft(""); setClientMessageId(null); setOptimisticMessage(null); props.onReply?.();
+      setConversation(data.conversation); setDraft(""); setClientMessageId(null); setOptimisticMessage(null); props.onDraft?.("", null); props.onReply?.();
     } catch { setOptimisticMessage(null); setNotice("Your reply may have been saved. Retry safely; duplicate replies will not be added."); }
     finally { setBusy(false); }
   }
@@ -81,7 +81,7 @@ export function TeacherAskMikoThread(props: Props) {
     {opened && <>
       {loadingConversation && <p className="ptc-ask-miko-shared-status" role="status">Loading the saved conversation…</p>}
       <AskMikoChatTimeline messages={visibleMessages} labels={labels} locale="en" pendingKind={busy ? "teacher" : undefined} emptyMessage="No messages yet. You can start the shared conversation with a reply." containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Shared conversation messages" className="ptc-ask-miko-shared-messages" />
-      <div className="ptc-ask-miko-shared-composer"><label className="ptc-ask-miko-shared-label"><span>Reply to the learner <small>Enter for a new line · Shift+Enter to send</small></span><textarea ref={composerRef} rows={1} maxLength={4000} value={draft} onChange={(event) => { setDraft(event.target.value); resizeComposer(event.currentTarget); }} onKeyDown={handleComposerKeyDown} aria-keyshortcuts="Shift+Enter" disabled={loadingConversation || busy || Boolean(clientMessageId)} /></label>
+      <div className="ptc-ask-miko-shared-composer"><label className="ptc-ask-miko-shared-label"><span>Reply to the learner <small>Enter for a new line · Shift+Enter to send</small></span><textarea ref={composerRef} rows={1} maxLength={4000} value={draft} onChange={(event) => { setDraft(event.target.value); props.onDraft?.(event.target.value, null); resizeComposer(event.currentTarget); }} onKeyDown={handleComposerKeyDown} aria-keyshortcuts="Shift+Enter" disabled={loadingConversation || busy || Boolean(clientMessageId)} /></label>
       <button type="button" className="ptc-primary" disabled={loadingConversation || busy || !draft.trim()} onClick={() => void send()}>{busy ? "Adding your note…" : clientMessageId ? "Retry learner-visible reply" : "Send learner-visible reply"}</button></div>
       {notice && <p className="ptc-ask-miko-shared-notice" role="status">{notice}</p>}
     </>}

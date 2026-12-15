@@ -3,8 +3,8 @@ div.ask-miko-chat-timeline { display:flex; flex-direction:column; gap:.65rem; mi
 .ask-miko-chat-message.learner,.ask-miko-chat-message.visitor { align-self:flex-end; border-color:#c6dbc8; border-radius:15px 15px 5px 15px; background:#e8f1e7; color:#2f4a3b; }
 .ask-miko-chat-message.ask_miko { align-self:flex-start; background:#f7fcfa; }
 .ask-miko-chat-message.teacher { align-self:flex-start; border-color:#dfd2b4; background:#fffaf0; }
-.ask-miko-chat-message strong { display:block; color:#315d52; font-size:.78rem; letter-spacing:.01em; }
-.ask-miko-chat-message.teacher strong { color:#795f2c; }
+.ask-miko-chat-message > strong { display:block; color:#315d52; font-size:.78rem; letter-spacing:.01em; }
+.ask-miko-chat-message.teacher > strong { color:#795f2c; }
 .ask-miko-chat-message p { white-space:pre-wrap; overflow-wrap:anywhere; margin:.35rem 0 0; line-height:1.58; }
 .ask-miko-chat-progress { width:max-content; max-width:94%; min-width:min(19rem,94%); transform-origin:left bottom; }
 .ask-miko-chat-progress p { display:flex; align-items:center; gap:.65rem; min-height:1.6rem; }
@@ -21,3 +21,22 @@ div.ask-miko-chat-timeline { display:flex; flex-direction:column; gap:.65rem; mi
 @keyframes ask-miko-chat-copy-in { from { opacity:.35; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
 @media(max-width:560px) { .ask-miko-chat-message { width:94%; } .ask-miko-chat-progress { width:auto; } }
 @media(prefers-reduced-motion:reduce) { .ask-miko-chat-timeline { scroll-behavior:auto; } .ask-miko-chat-message,.ask-miko-chat-progress-copy { animation:none; } .ask-miko-chat-dots i { animation:none; opacity:.7; } }
+
+.miko-rich { min-width:0; overflow-wrap:anywhere; line-height:1.6; font-size:1rem; }
+.miko-rich :is(h1,h2,h3,h4,h5,h6) { font-size:1.05em; margin:.85em 0 .3em; color:#174c42; }
+.miko-rich :is(ul,ol) { padding-inline-start:1.35em; margin:.55em 0; }
+.miko-rich blockquote { margin:.75em 0; padding:.25em .8em .6em; border-left:3px solid #39987d; background:#eaf5ee; }
+.miko-rich strong { display:inline; font-size:inherit; color:#105b43; }
+.miko-rich del { color:#963c35; background:#ffefea; }
+.miko-table,.miko-code,.miko-rich pre { max-width:100%; overflow:auto; margin:.6em 0; }
+.miko-code code { white-space:pre-wrap; }
+.miko-rich table { width:100%; border-collapse:collapse; font-size:.93em; }
+.miko-rich :is(td,th) { padding:.4em .6em; border:1px solid #bfd7ce; text-align:left; }
+.miko-rich th { background:#e1f2e9; }
+.miko-rich figure { margin:.6em 0; }
+.miko-rich button,.miko-choices button { background:white; color:#155748; padding:.5rem .8rem; border:1px solid #99bdaf; border-radius:.8em; cursor:pointer; max-width:100%; }
+.miko-rich img { display:block; max-width:100%; margin:auto; }
+.miko-rich dialog { width:min(94vw,68rem); max-width:95vw; border:0; border-radius:1rem; }
+.miko-rich dialog::backdrop { background:#102c30aa; }
+.miko-choices { display:flex; gap:.4rem; flex-wrap:wrap; }
+.miko-choices button:disabled { opacity:.55; cursor:default; }

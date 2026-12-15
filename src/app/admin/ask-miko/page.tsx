@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { readAskMikoTeaserArchive } from "@/adapters/feedback/ask-miko-teaser-store";
+import { ArchiveCard } from "@/components/ask-miko-archive";
+import { readAskMikoTeaserTranscript, readAskMikoTeaserArchive } from "@/adapters/feedback/ask-miko-teaser-store";
 import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
+
+async function readArchive(id: string) {
+  "use server";
+  if ((await currentUser())?.role !== "admin") notFound();
+  const record = await readAskMikoTeaserTranscript(id);
+  if (!record) notFound();
+  return record.messages;
+}
 
 export default async function AskMikoTeaserArchivePage() {
   const user = await currentUser();
@@ -16,7 +25,8 @@ export default async function AskMikoTeaserArchivePage() {
     {!conversations.length ? <p>No unexpired Ask Miko conversations are available.</p> : <div className="admin-ask-miko-list">{conversations.map((conversation) => <article key={conversation.conversationId}>
       <div><strong>Conversation {conversation.conversationId.slice(0, 8)}</strong><span>{conversation.exchangeCount} successful exchanges · {conversation.messageCount} messages</span></div>
       <small>Created {new Date(conversation.createdAt).toLocaleString()} · Expires {new Date(conversation.retentionExpiresAt).toLocaleString()}</small>
-      <Link href={`/admin/ask-miko/${conversation.conversationId}`}>Open conversation</Link>
+      <Link href={`/admin/ask-miko/${conversation.conversationId}`}>Permalink</Link>
+      <ArchiveCard load={readArchive.bind(null, conversation.conversationId)} />
     </article>)}</div>}
   </main>;
 }

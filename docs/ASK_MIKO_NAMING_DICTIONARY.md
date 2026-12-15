@@ -279,3 +279,9 @@ copy is elapsed-time UX, not provider progress. `ASK_MIKO_TIMEOUT_MS` controls
 only the Ask Miko provider adapter, defaults to `90000`, and is independent of
 `OPENAI_TIMEOUT_MS` used by general feedback and Clippy providers. Set its
 documented maximum to `300000`.
+
+## LFL-193 — pending generation and presentation
+
+- `ask_miko_generation` is a transient work record referencing exactly one saved visitor or learner message. `accepted_at` starts the waiting clock; `available_at` is the next claim time or lease expiry, not a completion estimate. `tries` counts claims, not billable exchanges.
+- `Prefer: respond-async` opts a POST into durable acceptance. `generatingSince` is the ISO timestamp of an active job returned with the authorized transcript. A pending saved message without an active job exposes `retryMessageId` instead. The reply schema remains `ask-miko-provider-reply.v1`.
+- `ask-miko-homepage.2026-12-15.v5` and `ask-miko-test-center.2026-12-15.v10` identify the new prompt instructions. `MikoRich` presents approved roles, not stored HTML. `nextSteps` derives optional local actions from a final offer, not from executable model output.
