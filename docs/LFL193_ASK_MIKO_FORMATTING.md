@@ -1,6 +1,12 @@
 # LFL-193 — Ask Miko formatting
 
-15 December 2026 · Owner accepted the four-round consolidated plan. Additional latency requirements below. Production switch not authorized by this record.
+15 December 2026 · Owner accepted the four-round consolidated plan. Additional latency requirements below. Separate owner authorization to deploy immediately followed; see receipt below.
+
+## Hosted deployment · 15 December 2026, 21:13:42 WIB
+
+- PCT128 `/opt/rehearse/.releases/lfl195-8a3a620`: copied lfl194 and verified all 33 changed source paths against the approved `8a3a620ca84e230cee4eedb100d22dc768436ac4` archive. App `sha256:238acc470f29d4fb7550f8ce8ceeba79087e5b10fd0513d519c6d2bbbbf4e15e`, tools `sha256:b21eece79e55f72a1e01576a06a1df47a24e5c56941832a6cb6fb1ebfce5589b`. Candidate isolated DB reached 065 via mounted release migrator and previous tools runtime; live 202 → formatted Indonesian reply 6.205 s. New tools image carried matching SQL and applied only 065 to production.
+- Pre-switch `/opt/rehearse/.backups/pre-lfl195-8a3a620-2110.dump` (0600, 6,601,978 bytes, SHA sidecar verified, full pg_restore decode). One recent in-progress attempt, last signal 21:07:10 WIB; owner explicitly requested immediate deployment after being informed of activity. Classroom impact unknown. First switch rolled back automatically because I probed the wrong guest loopback binding. Confirmed `docker port` and HTTP 200 at 192.168.8.63:3001 before repeating only app recreation. PostgreSQL and retention scheduler IDs/start times unchanged. Rollback: retained `/opt/rehearse/.releases/lfl194-c298e9e`, explicit lfl194 app only, retain additive 065. No dev1 or GitHub changes.
+- Healthy lfl195, live gpt-5.4-nano and hosted teaser passed. Public health/root/login/diagram 200, Teaching 307, private APIs 401, admin 404 signed out. Chromium 390 px: 202 and bold response after reload 31.004 s; separate no-reload 202 in 1.057 s, reply in 5.409 s. Both fit viewport. Samples include browser/network time, not provider percentiles. No pending job at queue check. Authenticated hosted journeys, participant continuity and sustained timing not verified.
 
 ## Owner request
 Make replies readable and consistent on the homepage, in learner question review and in teacher views. Teach Miko how to use formatting, not only how to display it. Explore Markdown and Mermaid. Do not assume either a mandatory template or a chart per answer.

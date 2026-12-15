@@ -1,6 +1,6 @@
 # Continuing reHEARse work
 
-LFL-193 local implementation, no production cutover. Before release back up the DB, apply migration 065 and verify browser async generation on the candidate. See `docs/LFL193_ASK_MIKO_FORMATTING.md`. After bubble polish, revisit the owner-requested full chat redesign (composer, toolbar, navigation) as separate work. Full redesign deferred; hosted reasoning remains medium.
+LFL-193 deployed on PCT128, lfl195 / 8a3a620, migration 065. See `docs/LFL193_ASK_MIKO_FORMATTING.md` for rollback, live browser timings and remaining authenticated acceptance. Default medium with adaptive high. Full composer/toolbar/navigation redesign deferred. GitHub push remains held.
 
 LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only; hold GitHub push.
 
