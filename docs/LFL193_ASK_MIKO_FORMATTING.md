@@ -1,6 +1,6 @@
 # LFL-193 — Ask Miko formatting
 
-Draft, 15 December 2026 · all four rounds recorded; consolidated draft for owner review. Planning only; no implementation or deployment approval.
+15 December 2026 · Owner accepted the four-round consolidated plan. Additional latency requirements below. Production switch not authorized by this record.
 
 ## Owner request
 Make replies readable and consistent on the homepage, in learner question review and in teacher views. Teach Miko how to use formatting, not only how to display it. Explore Markdown and Mermaid. Do not assume either a mandatory template or a chart per answer.
@@ -18,7 +18,7 @@ The reported teacher thread displays literal emphasis and list markers. `src/com
 ### Deferred by owner — 4C, not dropped
 After reviewing the first phase on desktop and mobile, revisit the full chat experience as a separate plan: composer, formatting toolbar and conversation navigation. No delivery date, ticket or implementation approval implied.
 
-## Proposed implementation and acceptance (not approved)
+## Implementation and acceptance baseline
 1. Define one supported Markdown subset and examples for both prompts. Prefer a direct answer when asked, short explanations, emphasis for corrections and lists for genuine alternatives. Hints stay hints. No mandatory headings. Example: **A. length** → *long*. Use the adjective *long* to describe duration in *a long career*. Offer: “Kalau pakai *length*, bagaimana susunan frasanya?” On “gimana?”, show *the length of her career* and contrast the two meanings.
 2. Share message rendering and typography, not conversation data. Keep stored source, IDs, schema, retrieval, retries and permissions unchanged. Preserve test blanks, literal punctuation, line breaks and English quotes. Do not execute raw HTML, fetch images or widen approved link policy. Preserve author labels and teacher guidance. No model switch, grading changes or Clippy redesign.
 3. Render Mermaid locally, isolated and on demand; cover all diagram families that pass safety, accessibility and mobile readability checks, not a flowchart-only allowlist. No remote diagram service, active links, user configuration or external assets. Bound size, complexity and render time. Provide an equivalent explanation as text; malformed syntax or a missing renderer must not fail a turn, expose internal errors or hide surrounding text.
@@ -53,4 +53,10 @@ Test lower cards in a long list with two drafts open, slow loads, a failed send 
 
 Proposed: actionable suggestions only on the latest eligible visitor/learner turn following Miko, never on behalf of the learner from staff views. Suppress during pending sends, retries and exhausted sessions. No automatic sends on render or reload, no lost drafts or duplicate exchanges. Optional suggestions must fail independently of the answer. Check the existing strict provider schema before choosing a representation.
 
-Next gate: owner acceptance of this consolidated plan before implementation. No release is authorized by this document.
+## Response time and reliability — owner amendment, 15 December 2026
+
+Prioritize a timely answer, allow more reasoning where useful, and explicitly notify the learner when a reply takes longer. Aim for a completed answer per accepted turn. Do not imply guaranteed availability or fabricate a successful response when the provider fails.
+
+Observed on hosted lfl194: gpt-5.4-nano, medium, ASK_MIKO_TIMEOUT_MS=90000. Timeline already changes phrases after 10/30/60 seconds. Four synthetic direct calls from the app container using homepage instructions, strict reply schema and store:false: short long/length explanation medium 3697 ms, high 3292 ms; clause analysis plus Mermaid medium 2614 ms, high 3542 ms. All HTTP 200 completed with nonempty text. Both diagram answers contained a Mermaid fence, not a rendering test. Single samples per case/setting, not user-visible timings or quality evidence. No runtime configuration changed.
+
+Proposed engineering targets, not measured guarantees: medium default, trial high for complex analysis only. Compare correctness, completion rate and end-to-end p50/p95 on matched questions before rollout. Aim for ordinary answers within 10 s and complex within 30 s. Add explicit in-chat delay notices at 30/60 s rather than only playful phrases, without asserting unverified progress. Preserve submitted text, prevent duplicate sends, and distinguish waiting from a confirmed failure. For waits beyond the HTTP window, evaluate persistent pending turns with bounded retries, deduplication, reattachment on reload and a terminal recoverable error. Do not silently extend production timeouts or change unrelated providers. Validate disconnect, retry, session expiry, authorization and single quota charge before claiming resilience.
