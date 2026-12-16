@@ -1,5 +1,9 @@
 # LFL-193 — Ask Miko formatting
 
+## 2026-12-16 16:19 WIB — hosted Mermaid follow-up
+
+PCT128 via tailscale0, app only: /opt/rehearse/.releases/lfl196-25d0a43, commit 25d0a43, image sha256:c6c8d267a4fbdb0e3e20c299c7dd59b26e6468de5f42ed013b84a742dd4b0d06. Source SHA-256 cee855539ff3a3d4190e751dc99edc08b7f16b5eece8b45984ff522fc85fcc89. Rollback: /opt/rehearse/.releases/lfl195-8a3a620, explicit lfl195. Pre-switch dump .backups/pre-lfl196-25d0a43.dump decoded and checksum verified. No schema change (065); recent activity 0, PostgreSQL and scheduler unchanged. Isolated DB async 202 → one pair, queue empty. Live provider and public teaser passed before/after. Public health/home/login/diagram JS 200, signed-out Teaching 307/API 401. Chromium synthetic response on public home: raw code before, 213×1045 image after. Real anonymous Listening Part B request: 202, reload, image height 370, no raw code fallback. Private roles/classroom not retested.
+
 15 December 2026 · Owner accepted the four-round consolidated plan. Additional latency requirements below. Separate owner authorization to deploy immediately followed; see receipt below.
 
 ## Hosted deployment · 15 December 2026, 21:13:42 WIB
