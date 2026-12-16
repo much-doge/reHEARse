@@ -3,6 +3,15 @@ import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import { useState, useRef, useEffect, memo } from "react";
 
+// Only propose a repair for plain boxes, not cylinders, subroutines or quoted text.
+export function quoteFlowchartLabels(source: string) {
+  if (!/^\s*(?:graph|flowchart)\s+(?:TD|TB|LR|RL|BT)\b/i.test(source)) return source;
+  return source.replace(/(\w)\[([^\[\]"]+)\]/g, (box, id, label) => {
+    if (!/[()]/.test(label) || /^[(/\\]/.test(label.trimStart())) return box;
+    return `${id}["${label}"]`;
+  });
+}
+
 // Keep all parsing inside an opaque, network-restricted document. The parent
 // only displays the result as a non-interactive image, never as DOM markup.
 function Diagram({ source }: { source: string }) {
@@ -22,7 +31,7 @@ function Diagram({ source }: { source: string }) {
     const timer = window.setTimeout(fail, 8000);
     function receive(event: MessageEvent) {
       if (event.source !== frame.contentWindow || event.origin !== "null") return;
-      if (event.data === "ready") return frame.contentWindow?.postMessage(source, "*");
+      if (event.data === "ready") return frame.contentWindow?.postMessage({ source, repaired: quoteFlowchartLabels(source) }, "*");
       if (typeof event.data !== "string" || !event.data.startsWith("<svg") || event.data.length > 600000) return fail();
       setImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(event.data));
       cleanup();
@@ -37,7 +46,12 @@ function Diagram({ source }: { source: string }) {
         if(e.source !== parent) return;
         try {
           mermaid.initialize({startOnLoad:false,securityLevel:'strict',htmlLabels:false,flowchart:{htmlLabels:false},maxEdges:80,maxTextSize:3500,suppressErrorRendering:true});
-          const {svg}=await mermaid.render('miko',e.data);
+          const {source,repaired}=e.data;
+          let input=source;
+          if(repaired!==source && repaired.length<=3500 && !(await mermaid.parse(source,{suppressErrors:true}))) {
+            input=repaired;
+          }
+          const {svg}=await mermaid.render('miko',input);
           const root=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
           if(root.localName!=='svg'||root.querySelector('foreignObject,script,image,a,animate,set')) throw Error();
           const box=root.getAttribute('viewBox').split(/\s+/).map(Number);

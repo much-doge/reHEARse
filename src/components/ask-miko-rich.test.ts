@@ -1,4 +1,13 @@
 import { createElement } from "react";
+import { quoteFlowchartLabels } from "./ask-miko-rich";
+
+it("quotes punctuation in plain flowchart boxes without changing other shapes or diagrams", () => {
+  const graph = 'flowchart TD\n A[Baca (opsi)] --> B[Catat:\n1) siapa\n2) topik] --> C["Sudah (aman)"]';
+  expect(quoteFlowchartLabels(graph)).toBe('flowchart TD\n A["Baca (opsi)"] --> B["Catat:\n1) siapa\n2) topik"] --> C["Sudah (aman)"]');
+  for (const text of ['sequenceDiagram\n A->>B: C[hello (test)]', 'graph LR\n A[(Database)] --> B[[Call (x)]]']) {
+    expect(quoteFlowchartLabels(text)).toBe(text);
+  }
+});
 import { renderToStaticMarkup } from "react-dom/server";
 import { it, expect } from "vitest";
 import { AskMikoChatTimeline } from "./ask-miko-chat-timeline";
