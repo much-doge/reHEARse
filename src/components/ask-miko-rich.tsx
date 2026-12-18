@@ -6,9 +6,13 @@ import { useState, useRef, useEffect, memo } from "react";
 // Only propose a repair for plain boxes, not cylinders, subroutines or quoted text.
 export function quoteFlowchartLabels(source: string) {
   if (!/^\s*(?:graph|flowchart)\s+(?:TD|TB|LR|RL|BT)\b/i.test(source)) return source;
-  return source.replace(/(\w)\[([^\[\]"]+)\]/g, (box, id, label) => {
-    if (!/[()]/.test(label) || /^[(/\\]/.test(label.trimStart())) return box;
-    return `${id}["${label}"]`;
+  return source.replace(/(\w)\[([^\[\]]+)\]/g, (box, id, label: string) => {
+    if (/^[(/\\]/.test(label.trimStart())) return box;
+    const wrapped = label.startsWith('"') && label.endsWith('"');
+    const text = wrapped ? label.slice(1, -1) : label;
+    const repaired = text.replace(/"([^"\n]+)"/g, "“$1”");
+    if (repaired.includes('"') || (repaired === text && (wrapped || !/[()]/.test(text)))) return box;
+    return `${id}["${repaired}"]`;
   });
 }
 
@@ -45,7 +49,12 @@ function Diagram({ source }: { source: string }) {
       addEventListener('message', async e => {
         if(e.source !== parent) return;
         try {
-          mermaid.initialize({startOnLoad:false,securityLevel:'strict',htmlLabels:false,flowchart:{htmlLabels:false},maxEdges:80,maxTextSize:3500,suppressErrorRendering:true});
+          const flow=/^\s*(?:graph|flowchart)\s/i.test(e.data.source);
+          const rose=flow ? {
+            theme:'base',themeVariables:{fontFamily:'Arial, sans-serif',fontSize:'16px'},
+            themeCSS:'text,tspan{font-weight:800!important}'
+          } : {};
+          mermaid.initialize({...rose,startOnLoad:false,securityLevel:'strict',htmlLabels:false,flowchart:{htmlLabels:false},maxEdges:80,maxTextSize:3500,suppressErrorRendering:true});
           const {source,repaired}=e.data;
           let input=source;
           if(repaired!==source && repaired.length<=3500 && !(await mermaid.parse(source,{suppressErrors:true}))) {
@@ -56,6 +65,18 @@ function Diagram({ source }: { source: string }) {
           if(root.localName!=='svg'||root.querySelector('foreignObject,script,image,a,animate,set')) throw Error();
           const box=root.getAttribute('viewBox').split(/\s+/).map(Number);
           if(box.length!==4||!box.every(Number.isFinite)||box[2]<=0||box[3]<=0) throw Error();
+          if(flow){
+            const nodes=root.querySelectorAll('g.node');
+            let step=0;
+            nodes.forEach((node,index)=>{
+              const diamond=node.querySelector(':scope > polygon')?.points.length===4;
+              const tone=diamond?'choice':index===0?'start':index===nodes.length-1?'end':step++%2?'berry':'iris';
+              node.setAttribute('data-rose',tone);
+            });
+            const style=document.createElementNS(root.namespaceURI,'style');
+            style.textContent="#miko{background:#fffaf9}#miko .node{--c:#48203e;--t:white}#miko [data-rose=choice]{--c:#ffab86;--t:#43152c}#miko [data-rose=iris]{--c:#6444aa}#miko [data-rose=berry]{--c:#b52159}#miko [data-rose=end]{--c:#007568}#miko .node :is(rect,path,polygon){fill:var(--c)!important;stroke:var(--c)!important;stroke-width:2px!important;filter:none!important}#miko .node rect{rx:15px}#miko .node :is(text,tspan){fill:var(--t)!important}#miko tspan{font:800 16px Arial!important}#miko .flowchart-link{stroke:#48203e!important;stroke-width:2.6px!important}#miko marker path{fill:#48203e!important;stroke:#48203e!important}#miko .edgeLabel rect{fill:white!important;opacity:1!important}#miko .edgeLabel :is(text,tspan){fill:#48203e!important}";
+            root.append(style);
+          }
           root.setAttribute('width',box[2]);root.setAttribute('height',box[3]);
           parent.postMessage(new XMLSerializer().serializeToString(root),'*');
         } catch {parent.postMessage('error','*')}

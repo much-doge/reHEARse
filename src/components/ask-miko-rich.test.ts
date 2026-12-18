@@ -1,6 +1,12 @@
 import { createElement } from "react";
 import { quoteFlowchartLabels } from "./ask-miko-rich";
 
+it("repairs embedded quotes alongside parentheses without rewriting valid boxes", () => {
+  const source = 'flowchart TD\n A[Baca (dulu)] --> G[Cocokkan opsi dengan "bukti" di teks] --> H["Valid"]';
+  expect(quoteFlowchartLabels(source)).toBe('flowchart TD\n A["Baca (dulu)"] --> G["Cocokkan opsi dengan “bukti” di teks"] --> H["Valid"]');
+  expect(quoteFlowchartLabels('graph LR\n A["Sudah ada "bukti" di teks"]')).toBe('graph LR\n A["Sudah ada “bukti” di teks"]');
+});
+
 it("quotes punctuation in plain flowchart boxes without changing other shapes or diagrams", () => {
   const graph = 'flowchart TD\n A[Baca (opsi)] --> B[Catat:\n1) siapa\n2) topik] --> C["Sudah (aman)"]';
   expect(quoteFlowchartLabels(graph)).toBe('flowchart TD\n A["Baca (opsi)"] --> B["Catat:\n1) siapa\n2) topik"] --> C["Sudah (aman)"]');
