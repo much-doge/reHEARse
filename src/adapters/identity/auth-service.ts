@@ -58,7 +58,9 @@ export async function authenticate(email: string, password: string): Promise<Aut
     [normalizeEmail(email)],
   );
   const row = result.rows[0];
-  if (!row || !(await verifyPassword(password, row.password_hash))) return null;
+  // Perform the same scrypt work for unknown addresses.
+  const valid = await verifyPassword(password, row?.password_hash ?? `scrypt$${"00".repeat(16)}$${"00".repeat(64)}`);
+  if (!row || !valid) return null;
   return toUser(row);
 }
 

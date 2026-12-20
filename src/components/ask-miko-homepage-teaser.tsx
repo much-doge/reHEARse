@@ -69,6 +69,12 @@ export function AskMikoHomepageTeaser() {
       const data = await response.json() as { teaser?: Teaser; error?: string };
       if (data.teaser) { setTeaser(data.teaser); setOptimisticMessage(null); }
       if (!response.ok) {
+        if (response.status === 429 && data.error === "rate_limited") {
+          setOptimisticMessage(null);
+          setDraft(retry ? "" : submittedText);
+          setNotice("Too many requests. Try again in five minutes.");
+          return;
+        }
         if (data.error === "session_expired") {
           if (data.teaser) setTeaser(data.teaser);
           setOptimisticMessage(null);

@@ -69,3 +69,53 @@ A local third-party page embedding `<iframe src="https://rehearse.najala.org/log
 
 - `clickjacking.png` — live `/login` rendered in a cross-origin iframe from `file://`.
 - Request/response observations were made with `User-Agent: security-review/1.0` on 2026-12-20 and are summarized above; no credentials, session cookies, or participant data are stored in this report.
+
+## LFL-194 local remediation, 20 December 2026
+
+Apply migration 066 before switching the app. Roll back by switching back to
+the previous app and leaving the additive table and function in place.
+No hosted change or production retest is recorded here.
+
+- SEC-01. PostgreSQL serializes admission per action across replicas. Login
+  and registration each allow six valid submissions per normalized address
+  and 600 overall in a rolling five minutes. Successful submissions count too.
+  Denials do not extend the window. Unknown addresses also incur scrypt work.
+  Server actions redirect with a retry notice. Existing sessions are unaffected.
+- SEC-02. All routes deny framing via CSP and X-Frame-Options. Keep existing
+  private cache controls. No site-wide script restriction was introduced.
+- SEC-03. Anonymous POSTs including retries share 100 admissions per five
+  minutes regardless of cookies. A denial returns 429 with Retry-After 300
+  before session or provider work. Reads and the ten-exchange cap remain.
+- SEC-04. Both registration outcomes proceed to the same sign-in page with
+  the safe destination and no new session. Existing credentials remain intact.
+  This removes direct disclosure. Without mailbox verification, a subsequent
+  successful sign-in can still distinguish a newly created account.
+
+Use a shared random PUBLIC_LIMIT_SECRET across replicas (defaults to the
+database connection string). Only enable TRUST_CF_CONNECTING_IP=true after
+confirming all ingress paths overwrite CF-Connecting-IP and direct origin
+access is blocked. This adds limits of 150 per IP per auth action and 20
+per IP for teaser in five minutes. Missing or invalid IPs retain global
+limits. Admission records hold keyed digests and timestamps, purged on the
+next same-action request after expiry. No raw addresses or prompts are stored
+in the limiter. Database failure stops admission.
+
+These are initial thresholds. Check classroom bursts and shared networks
+before rollout. Global exhaustion can temporarily deny legitimate requests.
+Provider spending limits, edge challenges, alerting and mailbox verification
+remain separate follow-ups.
+
+### Verification
+
+- pnpm check passed lint, typecheck, 697 tests (4 skipped) and Next build.
+  The final hosted smoke failed transport in sandbox. Standalone retry of
+  node scripts/ask-miko-smoke.mjs passed against the existing deployment.
+- Disposable PostgreSQL 17 with migration 066 admitted six login attempts,
+  denied seven, recovered after simulated expiry, and enforced 20 network
+  plus 80 other teaser admissions before global denial.
+- Local Next dev and Chromium with synthetic data and migrations 001 and 066
+  verified anti-framing headers, new and duplicate registration at 1280 and
+  390 px respectively, identical redirects, no session until sign-in and
+  successful sign-in back to /. Screenshots in /tmp/lfl194-qa/{1280,390}.png.
+  The minimal schema excluded background jobs. Teaser denial was route-tested
+  with mocks. Browser retry UX, full container and hosted acceptance remain open.

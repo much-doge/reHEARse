@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  admit: vi.fn().mockResolvedValue(true),
   cookie: "a".repeat(43),
   setCookie: vi.fn(),
   read: vi.fn(),
   turn: vi.fn(),
 }));
 
+vi.mock("@/adapters/identity/public-limit", () => ({ admitPublicRequest: mocks.admit }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: () => (mocks.cookie ? { value: mocks.cookie } : undefined),
@@ -73,4 +75,18 @@ describe("public Ask Miko teaser session expiry", () => {
     expect(mocks.turn).not.toHaveBeenCalled();
     expect(mocks.setCookie).toHaveBeenCalledOnce();
   });
+});
+
+it("rejects a fresh cookie-free request before any provider work", async () => {
+  mocks.cookie = "";
+  mocks.turn.mockClear();
+  mocks.admit.mockResolvedValueOnce(false);
+  const response = await POST(new Request("https://rehearse.example/api/ask-miko/teaser", {
+    method: "POST",
+    headers: { origin: "https://rehearse.example", host: "rehearse.example" },
+    body: JSON.stringify({ contractVersion: "ask-miko-teaser-request.v1", messageText: "Help" }),
+  }));
+  expect(response.status).toBe(429);
+  expect(response.headers.get("retry-after")).toBe("300");
+  expect(mocks.turn).not.toHaveBeenCalled();
 });

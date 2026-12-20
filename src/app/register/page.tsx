@@ -15,8 +15,8 @@ export default async function RegisterPage({
   const destination = safeReturnTo(next);
   if (await currentUser()) redirect(destination);
   const message =
-    error === "exists"
-      ? "That email is already registered. Please sign in."
+    error === "limited"
+      ? "Too many requests. Try again in five minutes."
       : error === "invalid"
         ? "Check your name and email. Use a password of at least 10 characters."
         : null;

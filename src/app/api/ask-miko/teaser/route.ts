@@ -1,3 +1,4 @@
+import { admitPublicRequest } from "@/adapters/identity/public-limit";
 import { generationView } from "@/adapters/feedback/ask-miko-jobs";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
@@ -69,6 +70,8 @@ export async function POST(request: Request) {
     try { value = JSON.parse(raw); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
     const parsed = messageSchema.safeParse(value);
     if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
+    if (!await admitPublicRequest("teaser", request.headers))
+      return Response.json({ error: "rate_limited" }, { status: 429, headers: { ...headers, "Retry-After": "300" } });
     const teaserRequest: AskMikoTeaserRequest = parsed.data;
     const cookieStore = await cookies();
     let token = cookieStore.get(teaserCookieName)?.value;

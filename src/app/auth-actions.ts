@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+import { admitPublicRequest } from "@/adapters/identity/public-limit";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -32,13 +34,10 @@ export async function registerAction(formData: FormData) {
       `/register?${new URLSearchParams({ error: "invalid", next: destination })}`,
     );
 
-  const user = await registerLearner(parsed.data);
-  if (!user)
-    redirect(
-      `/register?${new URLSearchParams({ error: "exists", next: destination })}`,
-    );
-  await beginSession(user.id);
-  redirect(destination);
+  if (!await admitPublicRequest("register", await headers(), parsed.data.email))
+    redirect(`/register?${new URLSearchParams({ error: "limited", next: destination })}`);
+  await registerLearner(parsed.data);
+  redirect(`/login?${new URLSearchParams({ reason: "registered", next: destination })}`);
 }
 
 export async function loginAction(formData: FormData) {
@@ -55,6 +54,8 @@ export async function loginAction(formData: FormData) {
       `/login?${new URLSearchParams({ error: "invalid", next: destination })}`,
     );
 
+  if (!await admitPublicRequest("login", await headers(), parsed.data.email))
+    redirect(`/login?${new URLSearchParams({ error: "limited", next: destination })}`);
   const user = await authenticate(parsed.data.email, parsed.data.password);
   if (!user)
     redirect(

@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
       { key: "Vary", value: "Cookie" },
     ];
     return [
+      { source: "/:path*", headers: [
+        { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), geolocation=()" },
+      ] },
       ...["/dashboard", "/test-center", "/legacy"]
         .map((source) => ({ source, headers: privateNoStore })),
       ...["/dashboard/:path*", "/test-center/:path*", "/legacy/:path*"]

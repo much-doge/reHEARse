@@ -15,6 +15,7 @@ export default async function LoginPage({
   const destination = safeReturnTo(next);
   if (await currentUser()) redirect(destination);
   const message =
+    error === "limited" ? "Too many requests. Try again in five minutes." :
     error === "credentials"
       ? "The email or password is incorrect."
       : error === "invalid"
@@ -33,6 +34,9 @@ export default async function LoginPage({
           <div className="auth-error" role="alert">
             {message}
           </div>
+        )}
+        {reason === "registered" && (
+          <p role="status">Registration request received. Sign in to continue. If you already had an account, use your existing password.</p>
         )}
         {reason === "expired" && (
           <p role="status">Your session ended. Sign in to continue your activity.</p>
