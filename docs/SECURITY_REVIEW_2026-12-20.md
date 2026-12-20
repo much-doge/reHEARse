@@ -206,3 +206,34 @@ The `rehearse_session` cookie was `Secure`, `HttpOnly`, `SameSite=Lax`.
   write/issue-invite flows, and real cross-account IDOR tests require a staff
   test account or a staging clone. No answers were submitted and no state was
   changed during these checks.
+
+
+## Authenticated teacher-role checks — 2026-12-20
+
+The owner supplied a dedicated teacher test account. Credentials were read from
+stdin; no records were exported and no write action was performed.
+
+- **Login and workspace:** login reached `/dashboard` as a teacher. Teacher
+  workspaces loaded at `/test-center/teaching` and `/test-center/scores`, and
+  the teaching APIs returned metadata for managed resources, score history,
+  invites, assignment suggestions, and vocabulary assignments. Only response
+  shapes and status codes were inspected.
+- **Role boundary:** teacher could not use the admin-only policy mutation:
+  `POST /api/test-center/playback-policy` returned `403 admin_required`, and
+  `/admin/ask-miko` returned `404`. Teacher access to score administration and
+  legacy visibility is consistent with the shipped teacher workspace.
+- **CSRF/origin enforcement:** cross-origin `Origin: https://evil.example`
+  POSTs returned `403 origin_rejected` on `/api/test-center/teaching`,
+  `/api/test-center/teaching/clippy`, `/api/test-center/teaching/question`,
+  `/api/test-center/teaching/ask-miko`, `/api/vocabulary/teaching`,
+  `/api/legacy/visibility`, and `/api/test-center/resources`.
+- **Ownership and IDOR probes:** synthetic resource/run UUIDs returned `404`
+  on teaching roster and diagnostic-run endpoints. SQL review of score
+  history, question analytics, candidate history, rosters, and attempt/media
+  lookups shows `assigned_by`/`actor_id` scoping for teacher roles, with
+  `admin` as the explicit cross-scope role. No real other-teacher or
+  other-learner records were requested.
+- **Not covered:** invite issuance, candidate email changes, score resets,
+  section restarts, archiving, resource publishing, and other mutating teacher
+  workflows were not executed. A separate staging clone is the right place for
+  those write-path tests.
