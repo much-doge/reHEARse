@@ -145,3 +145,34 @@ both frame protections. Post-switch live schema canary and synthetic public
 teaser passed, one teaser admission observed. No production threshold exercise,
 registration mutation or classroom verification. Per-IP trust remains off.
 Rollback with explicit lfl197 in lfl197-b5d96aa, app only, retaining 066.
+
+
+## Stack-specific dependency audit — 2026-12-20 (live image lfl198)
+
+Ran `pnpm audit --prod --json` against the repository lockfile and inspected the
+running container. The audit reported 20 production advisories (3 critical,
+3 high, 13 moderate, 1 low), mostly inherited from Next.js 16.3.4. Not every
+advisory applies to this deployment; applicability was checked against source
+and live container state. No destructive DoS or exploit payload was run.
+
+| Advisory | Installed / requirement | Applicability here | Priority and fix |
+|---|---|---|---|
+| `GHSA-p3m5-59mp-jv5r` (High) — Next.js App Router Server Actions DoS | `next@16.3.4`; affected `>=16.0.0 <=16.4.0` | **Applies.** App Router with public Server Actions (`src/app/auth-actions.ts`, `"use server"` login/register). Crafted requests can consume CPU and block requests in the same Next process. Not exercised because it is a DoS vector. | Upgrade Next to `>=16.4.1`; latest published at review time `16.5.3` clears the audit set. |
+| `GHSA-2464-fhr4-w9xw` (Critical) — Image Optimization RCE via SVGs | `next@16.3.4`; advisory says glibc Linux and `sharp <0.35.5` | **Not applicable to current image:** live container is `node:24-alpine` (`glibcVersionRuntime` null, musl) and has `sharp@0.35.5` with musl binaries (meets stated workaround). `/_next/image` is active but rejects external URLs with 400 `"url" parameter is not allowed`. | Still upgrade Next to clear the advisory and keep sharp updated. |
+| `GHSA-vcvr-r3jv-pc5j` (Critical) — Node `next/og` ImageResponse RCE | `next@16.3.4`; affected `<16.3.6` | **Not applicable:** no `next/og` or `ImageResponse` usage in runtime source. | Upgrade Next. |
+| `GHSA-673q-mjm6-r5xr` (Critical) — `use cache` RCE via typed arrays | `next@16.3.4`; affected `<=16.4.0` | **Not applicable:** no `"use cache"` functions or Cache Components configuration in the app. | Upgrade Next. |
+| `GHSA-cjq9-62q9-8jv4` (High) — SSRF in Image Optimization | `next@16.3.4`; affected `<16.3.8` | **Not applicable:** no `images.remotePatterns` configured; only local image paths are accepted and a remote URL probe returned 400. | Upgrade Next. |
+| `GHSA-mrhx-c7xc-m3w5` (High per audit) — Zod oversized collection memory exhaustion | `zod@4.4.3`; fixed `>=4.6.6` | **Applicability limited:** public schemas are object parsers with short scalar fields; teaser enforces a 12 KB raw body cap before Zod. Array-heavy package schemas are authenticated and generally bounded by `.max()`. Still a real dependency issue and worth upgrading. | Upgrade Zod to `>=4.6.6`; latest published `4.6.7`. |
+| Remaining Next.js moderate/low advisories (`GHSA-3w37-wq28-93x7`, `4jqv-mc3x-m676`, `f87g-xv8r-7p7x`, `mcj8-r9mp-w47p`, `h694-7cp9-m8p3`, `mfr8-8qww-v76h`, `vc7v-qv4w-wrv8`, `7qx7-33qx-rqx2`, `f3mh-rxg3-f5g2`, `pc58-hwjq-p385`, `rhh4-g77r-r9qj`, `39w2-rjm5-chcv`) | `next@16.3.4` | Mostly Cache Components / `use cache` / SSG-ISR / Edge runtime / metadata-image paths. App pages are `force-dynamic`, no `use cache`, no ISR/revalidate, no Edge runtime, and no metadata-image routes were found. Treat as not observed applicable, not as proof of immunity. | Bundle into the Next.js upgrade. |
+| `GHSA-rfgr-cjwv-66j6` (Moderate, two semver branches) | `semver@6.3.1` / `7.8.5` | Tooling/transitive paths (Babel, ESLint, styled-jsx); no user-controlled semver range parsing endpoint found. | Refresh on next dependency update. |
+
+**Container evidence:** running `rehearse-app-1` reports `next` version `16.3.4`,
+Node `v24.24.0`, `glibcVersionRuntime: null` (Alpine/musl), `sharp@0.35.5` from
+the lockfile and `/app/node_modules/.pnpm/sharp@0.35.5_...` with musl binaries.
+Live `/api/health` 200 at review time. The current live app is `lfl198`, which
+already includes the earlier SEC-01–SEC-04 controls.
+
+**Recommendation:** schedule a dependency-only release bumping `next` to
+`16.5.3` and `zod` to `4.6.7`, then run the full checks, live provider canary,
+and the public smoke suite. The Server Actions DoS advisory is the strongest
+stack-specific finding and the reason not to leave `next@16.3.4` in production.
