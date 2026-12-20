@@ -119,3 +119,29 @@ remain separate follow-ups.
   successful sign-in back to /. Screenshots in /tmp/lfl194-qa/{1280,390}.png.
   The minimal schema excluded background jobs. Teaser denial was route-tested
   with mocks. Browser retry UX, full container and hosted acceptance remain open.
+
+### LFL-194 deployment · 20 December 2026, 17:48:36 WIB
+
+Owner requested migration and deployment after local verification. PCT128
+/opt/rehearse/.releases/lfl198-6dbb0ca uses the lfl197-b5d96aa tree with
+the 6dbb0ca runtime, tests, Next config and migration delta. Existing hosted
+differences in Test Center and scripts were retained. This is not a clean
+Git export. Use explicit REHEARSE_IMAGE_TAG=lfl198 with the production
+Compose file and project rehearse. The shared env default remains lfl192.
+
+Both Compose configs, production validation, provider canary and public
+smoke passed. Protected backup /opt/rehearse/.backups/pre-lfl198-6dbb0ca-20261220-174227.dump
+(0600, 6,779,326 bytes) passed SHA sidecar and pg_restore decode. No in-progress
+diagnostic attempts started in the previous four hours at switch gate.
+Applied only 066 via rehearse-tools:lfl198-migration built on the running
+scheduler image with candidate scripts, src and checksum-matched migrations
+while the standard tools export was slow. Both standard images finished.
+Admission returned true in a rolled-back transaction. App only recreated,
+image sha256:358ef7d234162944922652566846a912593a2170b96d035c3b003a37d5276a16.
+Postgres and scheduler IDs unchanged, 179 unexpired sessions before and after.
+
+App healthy. Public login, register and api/health returned HTTP 200 and
+both frame protections. Post-switch live schema canary and synthetic public
+teaser passed, one teaser admission observed. No production threshold exercise,
+registration mutation or classroom verification. Per-IP trust remains off.
+Rollback with explicit lfl197 in lfl197-b5d96aa, app only, retaining 066.
