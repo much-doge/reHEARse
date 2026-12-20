@@ -1,33 +1,56 @@
 .session-notice::backdrop { background: var(--canvas); }
 .session-notice {
-  width: min(42rem, calc(100% - 2rem));
+  --lock: #ffbf42;
+  --signal: #824407;
+  --tint: #fff0cc;
+  width: min(43rem, calc(100% - 1.5rem));
   max-width: none;
-  max-height: calc(100dvh - 2rem);
-  padding: clamp(1.5rem, 5vw, 3.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.25rem, 5vw, 3.25rem);
   border: 1px solid var(--line);
-  border-top: .45rem solid var(--blue);
   border-radius: 1.5rem;
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow);
-  font: 1.2rem/1.5 var(--font-sans);
+  font: clamp(1.0625rem, 2vw, 1.25rem)/1.45 var(--font-sans);
+  text-align: center;
+  text-wrap: pretty;
+  overscroll-behavior: contain;
 }
-.session-notice p { margin: 0; }
-.session-notice .session-label {
-  font-size: .95rem;
-  font-weight: 750;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--blue-deep);
+.session-notice[data-state="expired"] {
+  --lock: #ff796a;
+  --signal: #942a26;
+  --tint: #ffe5df;
+}
+.session-art {
+  display: block;
+  width: min(13rem, 58%, 31dvh);
+  margin: 0 auto;
+  color: var(--signal);
 }
 .session-notice h2 {
-  font: 700 clamp(2rem, 5vw, 3rem)/1.08 var(--font-display);
+  font: 700 clamp(2rem, 5vw, 3rem)/1.05 var(--font-display);
   margin: 1rem 0;
   text-wrap: balance;
 }
-.session-notice .session-hint, .session-notice .button {
-  margin-top: 1.5rem;
-  font-size: 1.1rem;
+.session-notice p { margin: 0; }
+.session-notice #session-hint {
+  margin-top: 1.25rem;
+  padding: .8rem 1rem;
+  background: var(--tint);
+  color: var(--signal);
+  border-radius: .85rem;
+  font-weight: 700;
+  text-wrap: balance;
 }
-.session-notice .session-hint { color: var(--blue-deep); font-weight: 650; }
-.session-notice .button { min-height: 3.5rem; white-space: normal; }
+.session-notice .button {
+  margin-top: 1.25rem;
+  min-height: 3.5rem;
+  width: min(100%, 20rem);
+  white-space: normal;
+  font-size: 1.125rem;
+}
+@media (max-height: 520px) {
+  .session-art { width: 6rem; }
+  .session-notice h2 { font-size: 1.75rem; margin: .5rem 0; }
+}

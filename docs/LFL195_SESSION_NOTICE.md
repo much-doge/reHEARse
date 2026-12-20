@@ -37,3 +37,28 @@ allowlist together. No migration, session changes or provider changes.
   Screenshots in /tmp/lfl195-qa/{checking,retry,learner,teacher,admin}.png.
 - No hosted rollout, hidden mobile app lifecycle, live classroom, or full
   sign-in form journey in this check. Recovery used restored session cookies.
+
+## LFL-196 · Illustrated lock explanations
+
+The learner return dialog now explains why switching windows leads to a
+temporary lock and asks the learner to stay on the page. The retry action
+uses its own pending explanation so it does not imply a window switch.
+Failed verification and confirmed sign-out have distinct instructions and
+buttons. Inline SVG pairs a lock with switch arrows, connection status or
+an account. The text conveys the full meaning without color or imagery.
+No new requests, tracking, session fields, timers or database changes.
+Staff still verify in the background. Revert this presentation change alone
+to restore LFL-195 wording and styling.
+
+Local Chromium with synthetic accounts and disposable PostgreSQL 17 verified
+focus return on the learner dashboard, teacher/admin dashboard and Teaching,
+Escape protection, automatic unlock, simulated HTTP 503, retry, signed-out
+state, session restoration and reload. Desktop and 360 × 720 screenshots
+were inspected under /tmp/lfl196-qa/ (checking.png, mobile.png, retry.png,
+learner.png). Focus moved between browser pages. Native mobile app switching
+and classroom use remain unverified.
+
+The production build also passed the Chromium journeys including the separate
+pending retry message. pnpm check passed lint, typecheck, 701 tests (4 skipped)
+and Next build. Its final hosted smoke failed transport inside sandbox and
+passed on standalone retry. No deployment.
