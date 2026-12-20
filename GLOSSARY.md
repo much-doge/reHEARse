@@ -145,3 +145,11 @@ an attached message composer.
 
 **Message composer**: The text-entry area and send control used to append a
 message to an Ask Miko chat. Enter creates a new line; Shift+Enter submits.
+
+## Learning Station
+
+**Learning Station**: A learning activity for practicing one specific skill at
+a time, independently or with a teacher.
+
+**Station**: A single topic within Learning Station. A learner performs one
+observable action across varied examples and receives guidance on that action.
