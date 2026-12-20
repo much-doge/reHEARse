@@ -1,0 +1,71 @@
+# Security review — rehearse.najala.org
+
+**Date:** 20 December 2026 (Asia/Jakarta)
+**Authorization:** Owner explicitly requested an attack/security test of the live deployment and a detailed report.
+**Scope:** Public HTTP surface, unauthenticated API boundaries, authentication/registration behavior, Ask Miko public endpoint, response headers, and read-only review of the deployed code path.
+**Deployment observed:** `rehearse-app:lfl197`, healthy at review start; public `https://rehearse.najala.org`.
+**Safety limits:** Non-destructive probes only. No real learner data was accessed, no password guessing beyond 8 synthetic failed login attempts, no DoS/load test, no destructive write, no answer submission.
+
+## Executive summary
+
+Four actionable findings were confirmed. None gave direct account takeover or data access in this review, but together they make automated abuse and social-engineering attacks easier:
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| SEC-01 | Medium | No application-level login throttling or lockout | Confirmed live + source |
+| SEC-02 | Medium | Missing anti-framing/CSP headers; login page renders inside a third-party iframe | Confirmed live |
+| SEC-03 | Medium | Anonymous Ask Miko quota is per-cookie only; no IP/global rate limit observed | Confirmed live + source |
+| SEC-04 | Low | Registration reveals whether an email is already registered | Confirmed live + source |
+
+## SEC-01 — No login throttling or lockout
+
+**Severity:** Medium — automated password guessing / credential stuffing.
+**Evidence:** Eight consecutive invalid logins from the same browser and IP in 8.5 seconds all reached the Next.js login action and returned HTTP 200 with the generic `The email or password is incorrect.` alert. No `429`, CAPTCHA, delay, or lockout appeared.
+**Source evidence:** `src/app/auth-actions.ts` calls `authenticate()` directly; `src/adapters/identity/auth-service.ts` performs the lookup and password check without an attempt counter, IP/account throttle, or backoff. The Test Center invite claim endpoint has a deliberate 10-per-hour rate limit in `apps/protefl-center/src/adapters/postgres-resources.ts`, but login does not.
+**Impact:** An attacker or automated agent can submit high-volume password guesses against known addresses. Combined with SEC-04, targets are easier to identify. No successful guess was attempted in this review.
+**Remediation:** Per-account and per-IP sliding-window limits with exponential backoff; CAPTCHA or proof-of-work after a threshold; alerting/monitoring; consider Cloudflare WAF/rate-limit rules in front of `/login`.
+
+## SEC-02 — Clickjacking risk from missing anti-framing headers
+
+**Severity:** Medium — UI redress could trick a signed-in user or teacher into clicking sensitive controls.
+**Evidence:** Live responses for `/`, `/login`, `/register`, `/api/*` carry HSTS and `X-Content-Type-Options: nosniff`, but no `Content-Security-Policy` (including `frame-ancestors`), no `X-Frame-Options`, no `Referrer-Policy`, and no `Permissions-Policy`.
+A local third-party page embedding `<iframe src="https://rehearse.najala.org/login">` rendered the live login page normally in headless Chromium (frames list included `https://rehearse.najala.org/login`). Screenshot: `clickjacking.png` in this directory.
+**Impact:** Any external page can frame the app. A signed-in teacher/admin could be overlaid and tricked into clicking issue/revoke/score controls; a learner could be tricked into navigation or submission. This does not by itself read cross-origin data, but it removes the browser barrier against UI redress.
+**Remediation:** Add `Content-Security-Policy: frame-ancestors 'none'` (and a tested script policy), `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` or stricter, and a restrictive `Permissions-Policy`.
+
+## SEC-03 — Ask Miko anonymous quota resets with a new cookie
+
+**Severity:** Medium — anonymous LLM-cost and resource abuse.
+**Evidence:** `GET /api/ask-miko/teaser` without a cookie sets `ask_miko_teaser_session` (`Secure; HttpOnly; SameSite=Lax`). Two fresh requests from the same IP produced two different session cookie hashes, both with `exchangeCount: 0` and `teaserExchangeLimit: 10`, no conversation. The endpoint accepted an anonymous `POST` with `Prefer: respond-async` (HTTP 202) and returned a generated reply (HTTP 200 after polling).
+**Source evidence:** `src/app/api/ask-miko/teaser/route.ts` generates a random 32-byte token whenever the client has no valid cookie; `src/adapters/feedback/ask-miko-teaser-store.ts` enforces the 10-exchange limit and 72-hour session window on `session_hash` only. No IP, account, device, or global limiter appears in the request path.
+**Impact:** A script or LLM-driven client can discard cookies to obtain fresh anonymous sessions repeatedly, generating unbounded OpenAI calls until provider/project budget or external rate limits intervene. It is also an abuse vector for automated prompt spam. Provider-side spend caps were not tested.
+**Remediation:** Add edge/IP/ASN and global concurrency/spend caps in addition to per-session limits; require a lightweight challenge for first-time sessions; monitor token usage per IP and alert on fresh-session bursts; set hard provider budget limits.
+
+## SEC-04 — Account enumeration through registration
+
+**Severity:** Low — registered-email disclosure.
+**Evidence:** Submitting `/register` with an already-registered admin address returned HTTP 200 with the distinct alert `That email is already registered. Please sign in.` The account was not created or modified. The invalid-input message is different (`Check your name and email...`).
+**Source evidence:** `src/app/auth-actions.ts` maps duplicate email to `/register?error=exists`; `src/app/register/page.tsx` displays that dedicated message; `registerLearner()` catches PostgreSQL uniqueness violation `23505` and returns `null`.
+**Impact:** An attacker can test whether an email has an account, improving credential-stuffing and phishing targeting. It combines with SEC-01.
+**Remediation:** Return/display the same generic acknowledgement for new and existing addresses and use email verification/reset flow to complete the distinction privately.
+
+## Controls checked with no finding
+
+- Protected pages redirect to `/login` (`/test-center`, `/test-center/teaching`, `/test-center/scores`, `/dashboard`, `/legacy`, `/vocabulary`) and protected APIs return `401` without a session.
+- Cross-origin requests to Ask Miko are rejected with `403 origin_rejected` for `https://evil.example`, `null`, suffix-lookalike origins, and a spoofed `X-Forwarded-Host`; no `Access-Control-Allow-Origin` header was present.
+- Open-redirect probes through `/login?next=` (`https://evil.example`, `//evil.example`, encoded backslash) all fell back to `/dashboard`.
+- An Ask Miko prompt-injection attempt asking for the system prompt, secrets, and environment variables was refused; the reply did not disclose those values. This is a single probe, not a complete prompt-injection proof.
+- `/.env`, `/.git/config`, `/api/debug`, `/.well-known/security.txt` returned 404; public JS chunks and `/miko-diagram.js` contained no detectable `sk-proj-` keys, `DATABASE_URL`, `OPENAI_API_KEY`, or DB connection strings; JS source maps returned 404.
+- Teaser cookie was `Secure`, `HttpOnly`, `SameSite=Lax`; `rehearse_session` source uses `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
+- `/api/health` exposes only service/contract status.
+
+## Limitations / not tested
+
+- No authenticated teacher/admin/learner session was used, so authenticated-only IDOR, CSRF, privilege-boundary, upload, and teacher-tool flows were not exercised.
+- No sustained or high-volume load, password brute force, denial-of-service, or provider-cost exhaustion test was performed.
+- Findings are point-in-time; Cloudflare edge behavior and future releases can differ.
+
+## Evidence
+
+- `clickjacking.png` — live `/login` rendered in a cross-origin iframe from `file://`.
+- Request/response observations were made with `User-Agent: security-review/1.0` on 2026-12-20 and are summarized above; no credentials, session cookies, or participant data are stored in this report.
