@@ -1,0 +1,33 @@
+.session-notice::backdrop { background: var(--canvas); }
+.session-notice {
+  width: min(42rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-top: .45rem solid var(--blue);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font: 1.2rem/1.5 var(--font-sans);
+}
+.session-notice p { margin: 0; }
+.session-notice .session-label {
+  font-size: .95rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+.session-notice h2 {
+  font: 700 clamp(2rem, 5vw, 3rem)/1.08 var(--font-display);
+  margin: 1rem 0;
+  text-wrap: balance;
+}
+.session-notice .session-hint, .session-notice .button {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+.session-notice .session-hint { color: var(--blue-deep); font-weight: 650; }
+.session-notice .button { min-height: 3.5rem; white-space: normal; }
