@@ -237,3 +237,44 @@ stdin; no records were exported and no write action was performed.
   section restarts, archiving, resource publishing, and other mutating teacher
   workflows were not executed. A separate staging clone is the right place for
   those write-path tests.
+
+
+## Controlled exploit-style probes — 2026-12-20
+
+Per the owner's request, the review moved from boundary checks to controlled
+attack-style probes. All probes were read-only or used invalid/synthetic input;
+no DoS payload, password reset, invite issuance, answer submission, or data
+mutation was performed.
+
+- **Auth bypass headers and path normalization:** unauthenticated GETs to
+  `/dashboard`, `/test-center/teaching`, `/admin/ask-miko`,
+  `/api/test-center/resources`, and `/api/test-center/scores` with
+  `x-middleware-subrequest` (both `src/proxy` and `middleware` forms),
+  `X-Original-URL`, `X-Rewrite-URL`, and spoofed `X-Forwarded-Host` did not
+  bypass authentication. `/dashboard` and `/test-center/teaching` still
+  returned 307 to login, APIs returned 401, and `/admin/ask-miko` returned
+  404. Encoded slash/dot traversal variants returned 404, not another API's
+  response; `/api/test-center//resources` returned a 308 canonical redirect
+  to the same protected route.
+- **Server Action origin enforcement:** a login form Server Action was posted
+  with a synthetic/invalid account and four malicious origins
+  (`https://evil.example`, suffix-lookalike origin, prefix-lookalike origin,
+  and `null`). Each returned HTTP 500 Internal Server Error and did not run the
+  login action; the same-origin control returned 303
+  `/login?error=credentials`, proving the action path was live. No session was
+  created. The 500 is undesirable error semantics/log noise, not an auth
+  bypass or an executed action.
+- **SQL-injection-style input:** quote/`OR 1=1` payloads in media slug and
+  ladder `runId` were rejected by authentication/validation (401/400/404),
+  with no SQL error or altered response. Query construction uses parameterized
+  SQL; no time-based or destructive payloads were sent.
+- **Reflected XSS/open redirect:** `<script>` in the login `error` parameter
+  was not reflected; `javascript:`, protocol-relative `//evil.example`, and
+  backslash variants in `next` did not produce an external redirect.
+- **Dependency exploitability:** the applicable high-risk issue remains the
+  Next.js App Router Server Actions DoS (`GHSA-p3m5-59mp-jv5r`) on
+  `next@16.3.4`. It was not triggered against production by policy; version,
+  public Server Actions (`auth-actions.ts`), and the vendor advisory are the
+  evidence. The critical Image Optimization RCE conditions are not met
+  (Alpine/musl, `sharp@0.35.5`, no remote image patterns), and `next/og` /
+  `use cache` features are absent.
