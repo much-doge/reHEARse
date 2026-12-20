@@ -176,3 +176,33 @@ already includes the earlier SEC-01–SEC-04 controls.
 `16.5.3` and `zod` to `4.6.7`, then run the full checks, live provider canary,
 and the public smoke suite. The Server Actions DoS advisory is the strongest
 stack-specific finding and the reason not to leave `next@16.3.4` in production.
+
+
+## Authenticated learner-role checks — 2026-12-20
+
+The owner supplied a dedicated learner test account. Credentials were read from
+stdin, never written to files or logs. Login succeeded and reached `/dashboard`.
+The `rehearse_session` cookie was `Secure`, `HttpOnly`, `SameSite=Lax`.
+
+- **Role boundaries:** authenticated learner requests to staff APIs returned
+  `404 not_found` on `/api/test-center/teaching` (catalogue/roster/invites),
+  `/api/test-center/teaching/clippy`, `/api/test-center/teaching/question`,
+  `/api/test-center/teaching/ask-miko`, `/api/legacy/visibility`,
+  `/api/vocabulary/teaching` (GET), `/api/test-center/scores`, and staff
+  `/admin/ask-miko` pages. `POST /api/test-center/playback-policy` returned
+  `403 admin_required`. Learner page navigation to `/test-center/teaching`,
+  `/test-center/manage`, and `/test-center/scores` rendered the learner
+  `/test-center` page; `/vocabulary/teaching` rendered `/vocabulary`.
+- **CSRF/origin enforcement:** cross-origin `Origin: https://evil.example`
+  POSTs returned `403 origin_rejected` on `/api/test-center/resources`,
+  `/api/workshop`, `/api/ladder`, `/api/feedback`, `/api/ask-miko/teaser`, and
+  `/api/test-center/ask-miko` with harmless/invalid bodies.
+- **IDOR/ownership probes:** authenticated requests using synthetic UUIDs for
+  diagnostic run, audio, item, and `/api/test-center/media/...` returned `404`
+  (`not_found` / `media_not_found`). Source queries for attempts, playback,
+  media, and candidate history include `actor_id`/assignment scope; no real
+  other-user records were read during the probe.
+- **Not covered:** teacher/admin role boundaries, authenticated teacher
+  write/issue-invite flows, and real cross-account IDOR tests require a staff
+  test account or a staging clone. No answers were submitted and no state was
+  changed during these checks.
