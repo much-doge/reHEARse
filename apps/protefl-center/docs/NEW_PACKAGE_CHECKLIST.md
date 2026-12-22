@@ -38,10 +38,17 @@ compatibility, and May 2005 for Listening-only without a converted score.
   the approved Volume 1 Practice Test A crosswalk. Use the fallback only for a
   compatible TOEFL ITP section shape and label its output as estimated.
   Preserve numbering/wording, options, blanks, underlined spans and passage lines.
-- Map the same recording's response windows and Part A/B/C boundaries. Part B/C
-  question maps need both full conversation/talk context and individual cues.
-  Listen to transitions and beginning/middle/end anchors; silence detection is
-  only an alignment aid. Record exceptions to 12-second windows.
+- Derive part starts (including Q38 versus Q39 for Part C) and every response,
+  directions, sample, Part A/B/C transition, and closing boundary from the same
+  recording. Part B/C maps need shared context and exact individual cues. Verify
+  every cue/boundary by human listening to the browser asset. Silence detection,
+  nominal 12-second windows, and estimated offsets are locating aids only, never
+  accepted timing evidence.
+- Exhaustively automate each B/C group’s subsets and cross-group jumps and assert selected-only
+  prompts, context-once playback, dedicated non-question states, click-stop
+  until explicit replay, and exact recovery of the persisted authoritative
+  timeline. Automation cannot replace the required human listening and
+  independent authenticated UX acceptance gates.
 - Include the descriptor's teacher transcript file, with every Listening item
   and complete shared B/C groups; follow LFL-115 and
   `scripts/build-teacher-listening-transcripts.py`. Do not expose it to candidates.
@@ -81,7 +88,9 @@ completion, review, retry and section reset where supported; check signed-out,
 wrong-role, wrong-scope, unassigned and pre-review access denials. Use synthetic
 accounts for destructive/complete journey checks. Do not manipulate real
 student attempts to prove a path works. Record desktop/mobile visual checks
-and any missing human listening acceptance explicitly.
+and any missing human listening or independent authenticated UX acceptance
+explicitly. The author, implementer and automation cannot self-accept these
+required gates.
 
 The package catalogue test must resolve every integer raw score from zero to
 the supported section maximum through either the package source table or its

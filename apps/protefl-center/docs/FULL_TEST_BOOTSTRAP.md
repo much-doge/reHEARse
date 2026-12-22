@@ -179,28 +179,33 @@ For each Listening form:
    carries the bytes: upload the exact file to the external media object store
    and declare `listeningAudioObject` (key, SHA-256, size). A package with only
    `files.listeningAudio` is incomplete.
-3. Determine question/answer boundaries with a coarse transcript offset and
-   quiet-window analysis. The established audit used `ffmpeg silencedetect` at
-   `-42dB` for 4 seconds, then checked that the native answer windows are
-   approximately 12 seconds. This is a locating aid, not proof of audible
-   alignment by itself.
-4. Check representative transcript anchors near the beginning, middle, and
-   end, plus every Part A/B/C transition. Record source offset, acoustic
-   boundaries, and any exceptions in a machine-readable alignment audit.
+3. Use transcript offsets and quiet-window analysis only to locate candidate
+   boundaries. The established audit used `ffmpeg silencedetect` at `-42dB`
+   for 4 seconds; neither that method nor a nominal response duration establishes
+   a package boundary or substitutes for exact human verification.
+4. Use transcript anchors and quiet-window analysis only to locate candidate
+   boundaries. Verify every question cue and every directions, sample,
+   transition, answer-window and closing boundary by listening to the exact
+   browser asset. Record exact original-clock offsets, acoustic evidence and
+   any exceptions in a machine-readable alignment audit; do not estimate.
 5. Model Part A as single-question audio. Model each Part B conversation and
    Part C talk as a group: every dependent question must carry its full group
    context start and its own question-audio start/end, so a candidate can
    jump directly to that question without losing the associated dialogue/talk.
-6. Confirm the player advances the active question, returns the view to the
-   active item after look-ahead, presents directions at part transitions,
-   and prevents revisiting audio-passed questions. A focused retake plays one
-   shared context per Part B/C group; later selected items in that group play
-   only their spoken prompt, never the dialogue again. Do not infer that a
-   timing map is classroom-verified without a human listening check.
+6. Derive exact question counts and all boundaries from the package; for example,
+   Part C may begin at Q38 or Q39. Show only eligible questions. Play Part B/C shared context once per
+   group, then later selected questions at their exact individual cue. In
+   click-per-question mode, stop until an explicit replay action. Give each
+   section/part its own directions, sample where supplied, transition and
+   closing state, with no active question or countdown in those states.
+   Restore the active item after look-ahead and keep passed windows closed.
+   Persist one authoritative timeline and restore it exactly after recovery.
+   Automated subset checks cannot replace human all-boundary listening or
+   authenticated UX acceptance.
 
 The current teacher invite controls pin autoplay versus click-per-question
 playback and whether Listening question text is shown. Autoplay uses the
-source-mapped 12-second response interval. Do not change settings on an
+exactly verified package response interval. Do not change settings on an
 existing attempt; settings for a new access code are immutable on claim.
 
 ## 4. Wire the package to the application

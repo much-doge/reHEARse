@@ -100,6 +100,19 @@ and addressed by `listeningAudioObject.storageKey`, SHA-256 and byte count.
 cue, answer-window and section-boundary milliseconds on the original audio
 clock.
 
+**Authoritative playback timeline**: The single persisted original-audio-clock
+state for a Listening attempt, including its active selected question, group,
+position, mode, and stopped/playing state. Recovery restores this state exactly.
+
+**Selected question**: A question in the attempt’s eligible set. A focused
+retake can select several questions. A shared preview includes only eligible
+items. Audio for any other item, including its spoken number, is excluded.
+
+**Listening boundary evidence**: Human-verified exact original-clock offsets
+for every question cue, group, response window, directions, sample, transition,
+and closing on the same audio asset used by the browser. Estimates and
+representative sampling do not satisfy this evidence requirement.
+
 **Context start**: The shared conversation or talk start for a Part B/C group;
 `contextStartMs` in the timing map.
 

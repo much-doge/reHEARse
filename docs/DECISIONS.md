@@ -1437,3 +1437,33 @@ new decision and deployment receipt.
 
 This addendum supplements D071 and does not change D072's append-only package
 revision rule.
+
+
+## D074 — Exact, selected-only Listening playback and acceptance (LFL-199)
+
+Required design, 2026-12-22. Sprint acceptance remains open. Every Test Center Listening form derives question counts,
+all question and response boundaries, and section/part states from its own
+versioned package. Part C can start at Q38 or Q39. No generic fixed
+count or nominal 12-second interval may replace the package evidence.
+
+Playback exposes only eligible items. Never play an unselected prompt, even in a gap. Part B/C shared
+conversation or talk context plays once for a group's first selected question;
+later selected questions play only their own exact spoken cue. Click-per-question
+mode stops after the selected question/response window until the learner
+explicitly requests replay. Section and part directions, supplied samples,
+transitions, and closing states have no active question or countdown.
+
+One persisted authoritative timeline on the original audio clock governs
+playback and recovery. Recovery restores its exact question, group, position,
+mode, and stopped/playing state. Resume only on authorized user intent. A second clock or inferred position cannot
+supersede it. Every cue and boundary requires exact human verification against
+the browser's audio asset. Estimated timing is not acceptable evidence.
+
+Exhaustive automation within each group plus cross-group cases is required to check these
+invariants, but it cannot accept them. Human listening review must cover every
+boundary, and an independent reviewer must verify the authenticated UX with
+appropriate role and responsive layouts. Authors, implementers, and automation
+cannot self-accept. Missing evidence leaves acceptance pending. This decision
+applies to all new and corrected Listening packages and supersedes conflicting
+Listening playback exceptions; it does not alter D072's package revision and
+attempt-pinning rules.

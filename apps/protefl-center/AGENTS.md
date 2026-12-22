@@ -40,3 +40,19 @@ the owner, and enumerate all identifiers before continuing.
 Keep source-complete, container-verified, deployed, proctor-verified and
 course-verified states distinct. A locally completed synthetic test is not a
 validated placement instrument.
+
+## Listening playback and package acceptance
+
+Every Listening package, correction and playback change must satisfy
+`docs/PACKAGE_UPLOAD_CONTRACT.md` C-06 and the exhaustive matrix in
+`docs/PACKAGE_ACCEPTANCE.md`. Derive all prompts and boundaries from the exact
+package, including whether Part C begins at Q38 or Q39. Never display or play
+a prompt outside the selected set. In autoplay play shared Part B/C context once per group;
+click mode remains stopped until an explicit replay action. Show dedicated
+section/part directions, samples, transitions and closing states with no active
+question or countdown. Spoken cues must be exact and human-verified, never
+estimated. Persist one authoritative timeline and restore it exactly after
+recovery. Exhaustive within-group subset automation is necessary but never sufficient:
+human all-boundary listening and authenticated UX review are required, and the
+author/implementer/automation cannot accept their own work. A missing human or
+independent reviewer leaves acceptance pending.

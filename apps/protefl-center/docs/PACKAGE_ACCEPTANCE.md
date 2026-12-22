@@ -47,16 +47,18 @@ retain the assembly order, inserted pauses and source-to-final offsets.
 
 Create and check a boundary register containing:
 
-- section directions, sample/example spans and Part A/B/C transitions;
+- each section and part's dedicated directions, sample/example spans,
+  Part A/B/C transitions, and closing state;
 - each complete short exchange and its spoken question in Part A;
 - each complete Part B conversation and Part C talk, its question range and
   shared context start/end, plus each dependent spoken-question start/end;
-- each response-window start/end, observed duration and exception; and
+- each response-window start/end, exact observed duration and exception; and
 - the section's actual end, excluding unrelated trailing/landing-page media.
 
-Listen to **every** mapped item and group boundary, using the same asset used
-by the browser. Check speech starts and ends are intact, no prompt/context is
-missing, and no preceding answer window, sample or unrelated talk is included.
+Listen to **every** mapped item, group, directions, sample, transition,
+answer-window and closing boundary, using the same asset used by the browser.
+Check speech starts and ends are intact, no prompt/context is missing, and no
+preceding answer window, sample or unrelated talk is included.
 Record reviewed start/end offsets, any residual timing uncertainty, reviewer,
 date and corrections. Quiet-window detection and representative anchors alone
 are insufficient. Unresolved clipping, wrong context or cumulative drift blocks
@@ -129,17 +131,36 @@ For each supported section, verify these paths and retain sanitized evidence:
 
 | Path | Required observation |
 |---|---|
-| Whole-section playback | Correct directions/part transitions; ordered items; correct response windows and section end; examples never treated as scored questions |
-| Direct item playback | Exact full Part A exchange plus cue; no clipped first/last words or wrong preceding audio |
-| Direct B/C group playback | Complete correct conversation/talk and associated questions; first/middle/last direct question entry retains the required group context |
-| Focused retake group rule | One shared context per Part B/C group on the first selected item; later selected items in the same group play only their spoken prompt. Never restart the dialogue for each wrong item. If the first selected item is not the group's first question, record that earlier unselected prompts may fall inside the context clip. |
-| Autoplay and click modes | Teacher-pinned mode honored, active item follows its cue, answer windows/gates match the map |
-| Refresh/tab suspension/resume | Position and current group restore without skipped context, duplicated submissions, unlocked passed questions or lost saved answers; recovery grace remains bounded |
+| Whole-section playback | Exact package-derived question count and boundaries (Part C may start at Q38 or Q39); dedicated section/part directions, samples, transitions and closing; no active question/countdown during non-question states; correct response windows and section end |
+| Direct item playback | Exact verified cue, including complete Part A exchange; no clipped words, estimated offset, or unrelated preceding/following audio |
+| Direct B/C group playback | Complete shared context exactly once, then each selected question's own exact cue; no unselected prompt becomes active or is exposed |
+| Focused retake group rule | One shared context per Part B/C group on its first selected item; later selected items in that group play only their spoken prompt. Sparse subsets never expose or activate an unselected prompt. |
+| Autoplay and click modes | Teacher-pinned mode honored; click mode stops after the selected question/window and stays stopped until explicit replay; no implicit advance or restart |
+| Refresh/tab suspension/resume | One persisted authoritative timeline restores exact question, group, clock position, mode, and stopped/playing state, without skipped context, duplicated submissions, unlocked questions, or lost answers |
 | Full and section-only completion | Real saved answers reach the completed result and authorized review, including absent score conversion; no fully answered attempt stranded in progress |
 | Learner retake | Full retake is separate; focused section retry selects only incorrect/omitted items from the applicable latest completed review, preserves B/C context and saves its own result; test a second focused retry and the zero-missed state |
 | Teacher section reset | For each supported section of full and section-only assignments, reset creates a separate child; learner sees/opens the intended queued reset, completes it and returns to the effective result; parent evidence stays unchanged |
 | Reset conflicts and history | Multiple independent section resets remain selectable; duplicate requests do not create conflicting children; active retake/reset conflicts and completion history follow existing policy |
 | Access/privacy | Wrong actor/role/assignment/scope and pre-review access denied, including transcript/key/media; settings and historical hashes stay pinned |
+
+For each selected subset, record the expected and observed ordered media
+intervals and visible states, including spoken numbers. For a group 31–34
+with only 32 and 34 selected, require the passage, prompt 32, its answer
+window, prompt 34 and its answer window. Reject any sound from 31 or 33.
+During the passage preview only the eligible cards. In click mode test both
+prompt-only and explicit passage-plus-prompt. Wait beyond the last checkpoint
+and verify silence until another intentional click. Test slow checkpoint
+responses, a suspended tab, and recovery on either side of a seek.
+
+Run exhaustive automated coverage over every subset within each B/C group,
+including empty, singleton, sparse, contiguous, first/middle/last, and
+cross-group selections; assert exact selected prompts, context-once behavior,
+non-question states, click-stop/replay, and exact recovery. This automation is
+necessary and insufficient: a qualified human must listen to every boundary on
+the browser asset, and a reviewer must exercise the authenticated UX with the
+appropriate role on desktop and narrow layouts. The author, implementer, and
+automation cannot self-accept these gates. Missing human listening or reviewer
+UX evidence leaves package acceptance pending, regardless of test results.
 
 Use LFL-095/096, LFL-102–109, LFL-112 and LFL-114/118 as regression references.
 Do not assume a full-form path proves a Listening-only or other section-only

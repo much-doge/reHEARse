@@ -156,6 +156,20 @@ Never claim deployed or live classroom verification from local tests.
 
 ## Test Center assessment package workflow
 
+Every Listening package and Listening playback change follows the exact
+package-derived sequence and boundaries defined in
+`apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` C-06 and
+`apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md`. The player must never expose
+an unselected prompt as active; Part B/C shared context is presented once per
+group; click mode stays stopped until an explicit replay action; each section
+and part has its own directions, sample, transition, and closing state, with no
+active question or countdown during those states. Derive question count and
+boundaries from the package (Part C may start at Q38 or Q39), use exact
+verified spoken cues without estimates, and persist one authoritative timeline
+that recovery restores exactly. Exhaustive within-group subset automation is required but
+cannot replace human review of every audio boundary or authenticated UX
+acceptance. Automation, author, and implementer cannot self-accept these gates.
+
 Before importing or publishing a TOEFL-like Test Center assessment, read
 [`apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`](apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md)
 and `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` (LFL-123), plus the active

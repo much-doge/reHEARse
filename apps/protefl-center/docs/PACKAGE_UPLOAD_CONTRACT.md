@@ -96,16 +96,34 @@ Every Listening form needs a reviewed timing map and teacher transcript:
   disagreements and reviewed corrections privately.
 - Use milliseconds on the original audio clock. Record clip offsets if clips
   are assembled; preserve silence or provide a reversible time map.
-- Cover every item, complete Part B conversation and Part C talk, every
-  spoken-question cue, section directions, samples and transitions.
-- Listen to every item and group boundary, not representative anchors. A
-  pending human listening review blocks content acceptance.
+- Derive the complete question set and every section, part, directions, sample,
+  transition, answer-window, and closing boundary from the exact package. Part C
+  starts at Q39 on Volume 1 A and May 2005, Q38 on Volume 3 A/B and Exercise
+  1/2. All six forms have 50 items. Never infer part starts from the count.
+- Record each spoken-question cue at its exact verified position on the original
+  audio clock. Estimates, nominal offsets, representative anchors, silence
+  detection, and automated alignment cannot establish a cue or pass a boundary.
+- Listen to every question, group, directions, sample, transition, answer-window,
+  and closing boundary. A pending human review blocks acceptance.
+- Expose only questions in the attempt’s selected set. A question hidden by the
+  teacher-pinned visibility setting remains hidden; playback must not make an
+  unselected prompt active or visible.
+- In click-per-question mode, stop at the end of the selected cue/response
+  window and wait for an explicit replay action. Do not advance into another
+  question or restart audio on its own.
+- Give every section and part dedicated directions, a sample when present in
+  the package, explicit transitions, and a closing state. Directions, samples,
+  transitions, and closing have no active question or answer countdown.
+- Persist one authoritative playback timeline for the attempt. Recovery restores
+  its exact question, group, clock position, playback mode, and stopped/playing
+  state; do not reconstruct it from a second clock, client guess, or approximate
+  elapsed time.
 
 Map fields:
 
 ```text
 question, groupId, groupType (question|conversation|talk),
-contextStartMs, questionAudioStartMs, spokenQuestionClipStartMs,
+contextStartMs, sharedEndMs, questionAudioStartMs, spokenQuestionClipStartMs,
 questionAudioEndMs, answerWindowStartMs, answerWindowEndMs
 ```
 
@@ -114,16 +132,18 @@ Rules:
 - `contextStartMs` is the shared conversation/talk start.
 - `spokenQuestionClipStartMs` is the individual spoken prompt start. Use it when
   `questionAudioStartMs` equals `contextStartMs` for a Part B/C item.
-- A direct question entry uses
-  `spokenQuestionClipStartMs ?? questionAudioStartMs`.
-- The first selected item in a group plays from `contextStartMs`; later selected
+- Play the whole Part A exchange. For B/C, bound the shared passage before
+  the first number cue. Join it to the selected prompt by a seek across
+  skipped prompts. A missing individual boundary blocks acceptance.
+- In focused autoplay the first selected item in a group plays from `contextStartMs`; later selected
   items in the same group play only their own prompt. The shared dialogue/talk
   is never restarted for each wrong item.
 - This applies on both sides: the client (`listeningPlaybackStartMs`) and the
   server (`advancePlayback`). A fix on one side is incomplete.
-- If the first selected item is not the group's first question, the context clip
-  may include earlier unselected prompts; the dialogue itself is still played
-  once. Record this in the playback matrix.
+- The shared context is played exactly once for the selected group's first
+  question, while no unselected prompt becomes active or is exposed. A package
+  boundary must split context from spoken-question cues precisely enough to
+  preserve this rule for sparse selections.
 
 ### C-07 — Audio lives outside the server image
 
