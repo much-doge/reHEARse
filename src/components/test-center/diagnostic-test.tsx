@@ -8,7 +8,7 @@ import { AskMikoThread } from "./ask-miko-thread";
 import type { PlaybackSession } from "@protefl/application/listening-session";
 
 import { serverNowAt } from "./server-clock";
-import { listeningContextQuestionsAtPosition, listeningPlaybackStartMs, listeningQuestionAtPosition, listeningRecoveryPosition, type ListeningTimingQuestion } from "./listening-playback";
+import { listeningContextQuestionsAtPosition, listeningDisplay, listeningPart, listeningQuestionAtPosition, listeningRecoveryPosition, playbackClips, type ListeningTimingQuestion } from "./listening-playback";
 
 type Section = "listening" | "structure" | "reading";
 type DeliveryScope = "full" | Section;
@@ -16,7 +16,7 @@ type Assignment = { id: string; code: string; version: number; title: string; as
 type Timing = {
   audioDurationMs: number;
   pauses: Array<{ question: number; answerWindowStartMs: number; answerWindowEndMs: number; durationMs: number }>;
-  questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }>;
+  questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs?: number; sharedEndMs?: number; instructions?: { startMs: number; exampleStartMs?: number; exampleEndMs?: number }; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }>;
 };
 type SectionResult = { correct: number; incorrect: number; omitted: number; total: number; converted: [number, number] | null };
 type ScoreConversionEvidence = { basis: "source" | "estimated"; source: string };
@@ -68,18 +68,7 @@ type ErrorItem = { number: number; exactTokenSpacing?: boolean; tokens: Array<{ 
 type Passage = { id: string; questions: [number, number]; lines: Array<{ text: string; line: number | null; paragraphStart: boolean }> };
 type StructuredPayload = { section: Section; part?: "completion" | "errorIdentification"; item: StandardItem | ErrorItem; passage?: Passage };
 
-const counts: Record<Section, number> = { listening: 50, structure: 40, reading: 50 };
 const labels: Record<Section, string> = { listening: "Listening Comprehension", structure: "Structure and Written Expression", reading: "Reading Comprehension" };
-
-function listeningDirectionStarts(state: DiagnosticState | null) {
-  if (state?.scope !== "listening" || !state.selectedQuestions?.length) return [1, 31, 38];
-  const starts = new Map<number, number>();
-  for (const question of state.selectedQuestions) {
-    const part = question <= 30 ? 1 : question <= 37 ? 31 : 38;
-    if (!starts.has(part)) starts.set(part, question);
-  }
-  return [...starts.values()];
-}
 
 function answerKey(section: Section, question: number) { return section + ":" + question; }
 function reviewAttemptIdForQuestion(state: DiagnosticState, section: Section) {
@@ -102,6 +91,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   const initialState = initial as DiagnosticState | null;
   const [state, setState] = useState<DiagnosticState | null>(initialState);
   const { instructions, timing } = state?.delivery ?? { instructions: currentInstructions, timing: currentTiming };
+  const counts: Record<Section, number> = { listening: timing.questions.length, structure: 40, reading: 50 };
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [saveStatus, setSaveStatus] = useState("Saved");
@@ -114,14 +104,15 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   const [focusedSequencePosition, setFocusedSequencePosition] = useState(0);
   const [focusedAnswerQuestion, setFocusedAnswerQuestion] = useState<number | null>(null);
   const [focusedAnswerDeadline, setFocusedAnswerDeadline] = useState<number | null>(null);
-  const [focusedPausedAnswerRemaining, setFocusedPausedAnswerRemaining] = useState(12_000);
+  const [focusedPausedAnswerRemaining, setFocusedPausedAnswerRemaining] = useState(0);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<"incorrect" | "all">("incorrect");
   const [activePart, setActivePart] = useState<"A" | "B">("A");
   const audioRef = useRef<HTMLAudioElement>(null);
   const segmentRef = useRef<{ endMs: number; question: number } | null>(null);
+  const segmentClipsRef = useRef<Array<{ startMs: number; endMs: number }>>([]);
   const focusedSequenceIndex = useRef(0);
-  const focusedAnswerRemaining = useRef(12_000);
+  const focusedAnswerRemaining = useRef(0);
   const focusedAdvanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snappedListeningQuestion = useRef(0);
   const heardRef = useRef(new Set(state?.heardListeningQuestions ?? []));
@@ -216,8 +207,11 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   const recovery = useListeningRecovery({
     attemptId: state?.id, enabled: !!state && section === "listening" && !!state.listeningStartedAt && controlled,
     audioRef, durationMs: timing.audioDurationMs, segmented: !!focusedAutoplay || state?.listeningMode === "question_click", boundaries: timing.questions.flatMap(item => [item.questionAudioStartMs, item.spokenQuestionClipStartMs, item.answerWindowStartMs, item.answerWindowEndMs]).filter((ms): ms is number => typeof ms === "number"),
-    onSession: (next) => {
-      setQuestion(next.question); setAudioNow(next.positionMs); setPlaying(next.playing);
+    onSession: (next, previous) => {
+      if (previous?.question !== next.question || next.phase === "answer") {
+        setQuestion(next.question);
+      }
+      setAudioNow(next.positionMs); setPlaying(next.playing);
       setState(prev => prev ? { ...prev, heardListeningQuestions: next.heard, playback: next } : prev);
       heardRef.current = new Set(next.heard);
     },
@@ -237,8 +231,8 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
       const opened = await refresh(data.attemptId);
       setQuestion(opened?.selectedQuestions?.[0] ?? 1); setReviewOpen(false);
       if (focusedAdvanceTimer.current) clearTimeout(focusedAdvanceTimer.current);
-      focusedSequenceIndex.current = 0; focusedAnswerRemaining.current = 12_000;
-      setFocusedSequenceRunning(false); setFocusedSequencePosition(0); setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null); setFocusedPausedAnswerRemaining(12_000);
+      focusedSequenceIndex.current = 0; focusedAnswerRemaining.current = 0;
+      setFocusedSequenceRunning(false); setFocusedSequencePosition(0); setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null); setFocusedPausedAnswerRemaining(0);
     } catch (error) {
       setMessage(error instanceof Error && error.message === "no_missed_questions"
         ? "There are no missed questions in this section to retry."
@@ -254,34 +248,6 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     return () => window.clearInterval(timer);
   }, [serverTime]);
 
-  // Deadlines are server-owned. Re-sync when a tab is restored so a throttled
-  // background timer can never pause Structure or Reading time on the client.
-  useEffect(() => {
-    if (!state?.id || state.listeningRecoveryPolicy) return;
-    const sync = async () => {
-      if (document.visibilityState !== "visible") {
-        persistListeningPosition();
-        recoveryPending.current = true;
-        return;
-      }
-      const restored = await refresh(state.id);
-      if (restored) restoreListeningPosition(restored);
-    };
-    const markPageRecovery = () => {
-      persistListeningPosition();
-      recoveryPending.current = true;
-    };
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pageshow", sync);
-    window.addEventListener("pagehide", markPageRecovery);
-    return () => {
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pageshow", sync);
-      window.removeEventListener("pagehide", markPageRecovery);
-    };
-    // Keep one visibility listener per attempt; the callbacks read the latest refs/state when invoked.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refresh, state?.id]);
 
   useEffect(() => {
     if (section === "listening") document.querySelector(".ptd-question-content")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -319,6 +285,32 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     () => timing.pauses.find((pause) => audioNow >= pause.answerWindowStartMs && audioNow < pause.answerWindowEndMs),
     [audioNow, timing.pauses],
   );
+  const selectedListeningTiming = useMemo(() => {
+    const selected = state?.selectedQuestions?.length ? new Set(state.selectedQuestions) : null;
+    return timing.questions.filter(item => !selected || selected.has(item.question));
+  }, [state, timing.questions]);
+  const listeningScreen = useMemo(() => {
+    const firstSelectedQuestion = state?.selectedQuestions?.[0] ?? 1;
+    if (state?.listeningMode === "question_click" && audioNow === 0) {
+      const item = timing.questions.find(candidate => candidate.question === question) ?? timing.questions.find(candidate => candidate.question === firstSelectedQuestion);
+      if (item) return { kind: "question" as const, part: listeningPart(item as ListeningTimingQuestion), question: item.question };
+    }
+    const display = listeningDisplay(timing.questions as ListeningTimingQuestion[], audioNow);
+    if (state?.listeningMode === "question_click" && controlled && recovery.session?.phase === "ready") {
+      const item = timing.questions.find(candidate => candidate.question === question);
+      if (item) return { kind: "question" as const, part: listeningPart(item as ListeningTimingQuestion), question: item.question };
+    }
+    const firstSelected = selectedListeningTiming[0];
+    if (focusedAutoplay && firstSelected && audioNow < firstSelected.contextStartMs) {
+      return { kind: "directions" as const, part: listeningPart(firstSelected as ListeningTimingQuestion), question: null };
+    }
+    if (!state?.selectedQuestions?.length || display.question === null || state.selectedQuestions.includes(display.question)) return display;
+    if (firstSelected && audioNow < firstSelected.contextStartMs) return { kind: "directions" as const, part: listeningPart(firstSelected as ListeningTimingQuestion), question: null };
+    const current = timing.questions.find(item => item.question === display.question);
+    const replacement = current && selectedListeningTiming.find(item => item.groupId === current.groupId && item.question >= current.question);
+    return replacement ? { ...display, kind: "context" as const, question: replacement.question } : { ...display, kind: "transition" as const, question: null };
+  }, [audioNow, controlled, focusedAutoplay, question, recovery.session, selectedListeningTiming, state, timing.questions]);
+  const listeningPartText = listeningScreen.part === "A" ? instructions.listening.partA : listeningScreen.part === "B" ? instructions.listening.partB : instructions.listening.partC;
   const passedListeningQuestion = useMemo(
     () => timing.pauses.reduce((last, pause) => audioNow >= pause.answerWindowEndMs ? pause.question : last, 0),
     [audioNow, timing.pauses],
@@ -375,6 +367,35 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     setQuestion(listeningQuestionAtPosition(timing.questions, targetMs, next.selectedQuestions) ?? listeningContextQuestionsAtPosition(timing.questions, targetMs, next.selectedQuestions)[0] ?? next.selectedQuestions?.[0] ?? 1);
   }
 
+  // Deadlines are server-owned. Re-sync when a tab is restored so a throttled
+  // background timer can never pause Structure or Reading time on the client.
+  useEffect(() => {
+    if (!state?.id || state.listeningRecoveryPolicy) return;
+    const sync = async () => {
+      if (document.visibilityState !== "visible") {
+        persistListeningPosition();
+        recoveryPending.current = true;
+        return;
+      }
+      const restored = await refresh(state.id);
+      if (restored) restoreListeningPosition(restored);
+    };
+    const markPageRecovery = () => {
+      persistListeningPosition();
+      recoveryPending.current = true;
+    };
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pageshow", sync);
+    window.addEventListener("pagehide", markPageRecovery);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pageshow", sync);
+      window.removeEventListener("pagehide", markPageRecovery);
+    };
+    // Keep one visibility listener per attempt; the callbacks read the latest refs/state when invoked.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refresh, state?.id]);
+
   async function openAttempt(attemptId: string) {
     recoveryPending.current = true;
     const opened = await refresh(attemptId);
@@ -389,7 +410,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     }
     const saved = await act({ type: "answer", section: name, question: number, choice, ...(controlled && name === "listening" ? { playbackOwner: recovery.owner() } : {}) });
     if (saved && name === "listening" && state.listeningMode === "question_click") {
-      const eligible = state.selectedQuestions?.length ? state.selectedQuestions : Array.from({ length: 50 }, (_, i) => i + 1);
+      const eligible = state.selectedQuestions?.length ? state.selectedQuestions : Array.from({ length: counts.listening }, (_, index) => index + 1);
       const next = eligible[eligible.indexOf(number) + 1];
       if (next) setQuestion(next);
     }
@@ -404,7 +425,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   }
 
   async function finishListening() {
-    await act({ type: "audio_played", question: 50, positionMs: timing.audioDurationMs });
+    await act({ type: "audio_played", question: counts.listening, positionMs: timing.audioDurationMs });
     await act({ type: "finish_section" });
     setQuestion(1);
   }
@@ -436,14 +457,21 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     setPlaying(true);
   }
 
+  async function playClipSequence(clips: Array<{ startMs: number; endMs: number }>, forQuestion: number) {
+    const audio = audioRef.current;
+    if (!audio || clips.length === 0) return;
+    segmentClipsRef.current = clips.slice(1);
+    await playRange(clips[0].startMs, clips[0].endMs, forQuestion);
+  }
+
   function focusedQuestions() {
     return state?.selectedQuestions?.length ? state.selectedQuestions : [];
   }
 
   async function completeFocusedAutoplay() {
     setFocusedSequenceRunning(false); setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null);
-    focusedAnswerRemaining.current = 12_000;
-    setFocusedPausedAnswerRemaining(12_000);
+    focusedAnswerRemaining.current = 0;
+    setFocusedPausedAnswerRemaining(0);
     await act({ type: "finish_section" });
   }
 
@@ -455,16 +483,16 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     focusedSequenceIndex.current = index;
     setFocusedSequencePosition(index);
     setQuestion(number); setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null);
-    const previous = index > 0 ? timing.questions[sequence[index - 1] - 1] : null;
+    const previous = index > 0 ? timing.questions.find(item => item.question === sequence[index - 1]) : null;
     const firstSelectedInGroup = !previous || previous.groupId !== segment.groupId;
-    const startMs = listeningPlaybackStartMs(segment, segment.groupType !== "question" && firstSelectedInGroup);
-    segmentRef.current = { endMs: segment.questionAudioEndMs, question: number };
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.readyState < 1) await new Promise<void>((resolve) => audio.addEventListener("loadedmetadata", () => resolve(), { once: true }));
-    audio.currentTime = startMs / 1000;
-    await audio.play();
-    setPlaying(true); setFocusedSequenceRunning(true);
+    try {
+      const clips = playbackClips(timing.questions as ListeningTimingQuestion[], segment as ListeningTimingQuestion, segment.groupType !== "question" && firstSelectedInGroup);
+      await playClipSequence(clips, number);
+      setFocusedSequenceRunning(true);
+    } catch {
+      setFocusedSequenceRunning(false);
+      setMessage("This question's audio timing is unavailable. Choose another question or contact your teacher.");
+    }
   }
 
   function scheduleFocusedAdvance(durationMs: number) {
@@ -475,8 +503,8 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     focusedAdvanceTimer.current = setTimeout(() => {
       focusedAdvanceTimer.current = null;
       setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null);
-      focusedAnswerRemaining.current = 12_000;
-      setFocusedPausedAnswerRemaining(12_000);
+      focusedAnswerRemaining.current = 0;
+      setFocusedPausedAnswerRemaining(0);
       const nextIndex = focusedSequenceIndex.current + 1;
       if (nextIndex >= focusedQuestions().length) void completeFocusedAutoplay();
       else void playFocusedQuestion(nextIndex);
@@ -489,7 +517,8 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     const saved = await reportAudio(number, segment.answerWindowStartMs);
     if (!saved) { setFocusedSequenceRunning(false); return; }
     setQuestion(number); setFocusedAnswerQuestion(number);
-    scheduleFocusedAdvance(12_000);
+    const duration = Math.max(0, segment.answerWindowEndMs - segment.answerWindowStartMs);
+    scheduleFocusedAdvance(duration);
   }
 
   function finishFocusedAudioSegment() {
@@ -506,7 +535,13 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     if (!audio || !segment) return;
     const position = audio.currentTime * 1000;
     setAudioNow(position);
-    if (position >= segment.endMs) finishFocusedAudioSegment();
+    if (position >= segment.endMs) {
+      const nextClip = segmentClipsRef.current.shift();
+      if (nextClip) {
+        audio.currentTime = nextClip.startMs / 1000;
+        segmentRef.current = { endMs: nextClip.endMs, question: segment.question };
+      } else finishFocusedAudioSegment();
+    }
   }
 
   function toggleFocusedAutoplay() {
@@ -523,7 +558,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     }
     setFocusedSequenceRunning(true);
     if (focusedAnswerQuestion !== null) {
-      scheduleFocusedAdvance(focusedAnswerRemaining.current || 12_000);
+      scheduleFocusedAdvance(focusedAnswerRemaining.current);
       return;
     }
     if (segmentRef.current && audioRef.current) { void audioRef.current.play(); return; }
@@ -540,8 +575,12 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     }
     const segment = timing.questions.find((item) => item.question === question);
     if (!segment) return;
-    const startMs = listeningPlaybackStartMs(segment, withContext);
-    await playRange(startMs, segment.questionAudioEndMs, question);
+    try {
+      const clips = playbackClips(timing.questions as ListeningTimingQuestion[], segment as ListeningTimingQuestion, withContext);
+      await playClipSequence(clips, question);
+    } catch {
+      setMessage("This question's audio timing is unavailable. Choose another question or contact your teacher.");
+    }
   }
 
   function onSegmentTime() {
@@ -551,8 +590,14 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     const position = audio.currentTime * 1000;
     setAudioNow(position);
     if (position >= segment.endMs) {
-      audio.pause(); setPlaying(false); segmentRef.current = null;
-      void reportAudio(segment.question, segment.endMs);
+      const nextClip = segmentClipsRef.current.shift();
+      if (nextClip) {
+        audio.currentTime = nextClip.startMs / 1000;
+        segmentRef.current = { endMs: nextClip.endMs, question: segment.question };
+      } else {
+        audio.pause(); setPlaying(false); segmentRef.current = null;
+        void reportAudio(segment.question, segment.endMs);
+      }
     }
   }
 
@@ -568,22 +613,21 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     const allNumbers = Array.from({ length: counts[name] }, (_, i) => i + 1);
     const numbers = state?.scope === name && state.selectedQuestions?.length ? state.selectedQuestions : allNumbers;
     const answers = state?.answers ?? {};
+    const panelQuestion = question;
     const answerDisabled = busy || (name === "listening" ? !canAnswerListening : remaining === 0);
     const contextQuestions = name === "listening" ? listeningContextQuestions() : [];
-    const firstListeningAudio = name === "listening" ? timing.questions.find((item) => item.question === numbers[0]) : undefined;
-    const listeningDirectionsOnly = name === "listening" && state?.listeningMode === "autoplay" && !!firstListeningAudio && audioNow < firstListeningAudio.questionAudioStartMs;
     return <div className="ptd-workspace">
       <section className="ptd-question-content">
-        {listeningDirectionsOnly ? <section className="ptd-listening-directions-live" aria-live="polite"><span>LISTENING DIRECTIONS</span><h2>Listen to the directions before Question {numbers[0]}</h2><p>The first question will appear when the recording reaches its question cue.</p></section> : contextQuestions.length > 0 ? <section className="ptd-listening-context-preview" aria-label="Questions in this conversation or talk">
+        {listeningScreen.kind === "context" && contextQuestions.length > 0 ? <section className="ptd-listening-context-preview" aria-label="Questions in this conversation or talk">
           <header><span>LISTENING CONTEXT</span><strong>Review the questions while the recording plays</strong></header>
           <div>{contextQuestions.map((number) => <StructuredQuestionCard key={number} attemptId={state!.id} section="listening" question={number} selected={answers[answerKey("listening", number)]} disabled={true} onChoose={() => undefined} />)}</div>
-        </section> : <StructuredQuestionCard attemptId={state!.id} section={name} question={question} selected={answers[answerKey(name, question)]} disabled={answerDisabled} onChoose={(choice) => void chooseAnswer(name, question, choice)} />}
+        </section> : <StructuredQuestionCard attemptId={state!.id} section={name} question={panelQuestion} selected={answers[answerKey(name, panelQuestion)]} disabled={answerDisabled} onChoose={(choice) => void chooseAnswer(name, panelQuestion, choice)} />}
       </section>
       <aside className="ptd-answer-panel">
-        <div className="ptd-current-question"><span>QUESTION</span><strong>{String(question).padStart(2, "0")}</strong><small>of {counts[name]}</small></div>
+        <div className="ptd-current-question"><span>{listeningScreen.kind === "context" && name === "listening" ? "CONTEXT" : "QUESTION"}</span>{listeningScreen.kind !== "context" || name !== "listening" ? <><strong>{String(panelQuestion).padStart(2, "0")}</strong><small>of {counts[name]}</small></> : <strong>{listeningScreen.part}</strong>}</div>
         {name === "listening" && state?.listeningMode === "question_click" && <div className="ptd-audio-controls">
-          <button onClick={() => void playQuestionAudio(false)} disabled={busy || playing}>Play this question</button>
-          {timing.questions[question - 1]?.groupType !== "question" && <button className="ptd-subtle-button" onClick={() => void playQuestionAudio(true)} disabled={busy || playing}>Play conversation or talk + question</button>}
+          <button onClick={() => void playQuestionAudio(false)} disabled={busy || playing || (controlled && (!recovery.connected || !!recovery.session?.playing))}>Play this question</button>
+          {timing.questions[question - 1]?.groupType !== "question" && <button className="ptd-subtle-button" onClick={() => void playQuestionAudio(true)} disabled={busy || playing || (controlled && (!recovery.connected || !!recovery.session?.playing))}>Play conversation or talk + question</button>}
         </div>}
         {name === "listening" && state?.listeningMode === "autoplay" && <div className="ptd-audio-window">
           {controlled ? recovery.session?.phase === "answer" && recovery.session.question === question ? <>Answer window · <strong>{(recovery.remainingMs / 1000).toFixed(1)}s</strong></> : "Listen for the selected question" : focusedAutoplay
@@ -612,7 +656,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     <p className="ptd-kicker">{assignment.deliveryScope === "full" ? "FULL TOEFL ITP DIAGNOSTIC" : `${labels[assignment.deliveryScope].toUpperCase()} · ASSIGNED SECTION`}</p><h1>{assignment.assignmentTitle}</h1><p className="ptd-lead">{assignment.title}</p>
     <p className="ptd-lead">{assignment.deliveryScope === "full" ? "Work through all three sections in order. Your answers are saved as you go, and the complete result appears after you submit the Reading section." : `Complete the assigned ${labels[assignment.deliveryScope]} section. Your result, answer review, and a focused retry of missed questions will be available when you finish.`}</p>
     <div className="ptd-section-cards">
-      {assignedSections.includes("listening") && <article><span>01</span><h2>Listening</h2><p>50 questions · follows the complete audio sequence</p><small>{assignment.listeningMode === "autoplay" ? "Autoplay with answer pauses" : "Play each question when ready"}</small></article>}
+      {assignedSections.includes("listening") && <article><span>01</span><h2>Listening</h2><p>{counts.listening} questions · follows the complete audio sequence</p><small>{assignment.listeningMode === "autoplay" ? "Autoplay with answer pauses" : "Play each question when ready"}</small></article>}
       {assignedSections.includes("structure") && <article><span>02</span><h2>Structure and Written Expression</h2><p>40 questions · 25 minutes</p><small>Complete sentences, then identify underlined errors</small></article>}
       {assignedSections.includes("reading") && <article><span>03</span><h2>Reading</h2><p>50 questions · 55 minutes</p><small>Five passages with preserved line references</small></article>}
     </div>
@@ -655,7 +699,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     <p className="ptd-kicker">{state.scope !== "full" ? state.teacherIssuedRestart ? `TEACHER-ISSUED SECTION RESET ${state.sectionRetakeNumber}` : `SECTION RETAKE ${state.sectionRetakeNumber}` : state.deliveryScope === "full" ? `SECTION ${section === "listening" ? "1" : section === "structure" ? "2" : "3"}` : "ASSIGNED SECTION"} · {labels[section]}</p>
     <h1>{section === "listening" ? "Listen carefully and answer as you go." : section === "structure" ? "Read the directions, then begin when ready." : "Read each passage and answer its questions."}</h1>
     {section === "listening" ? <div className="ptd-directions">
-      <p>{instructions.listening.overview}</p>{(state.scope === "listening" && state.selectedQuestions?.length ? [...new Set(state.selectedQuestions.map((number) => number <= 30 ? "A" : number <= 37 ? "B" : "C"))] : ["A"]).map((part) => <article key={part}><span>PART {part} · QUESTIONS {part === "A" ? "1–30" : part === "B" ? "31–37" : "38–50"}</span><p>{part === "A" ? instructions.listening.partA : part === "B" ? instructions.listening.partB : instructions.listening.partC}</p></article>)}
+      <p>{instructions.listening.overview}</p>{(state.scope === "listening" && state.selectedQuestions?.length ? [...new Set(state.selectedQuestions.map(number => { const item = timing.questions.find(candidate => candidate.question === number); return item ? listeningPart(item as ListeningTimingQuestion) : null; }).filter((part): part is "A" | "B" | "C" => !!part))] : [...new Set(timing.questions.map(item => listeningPart(item as ListeningTimingQuestion)))]).map((part) => <article key={part}><span>PART {part}</span><p>{part === "A" ? instructions.listening.partA : part === "B" ? instructions.listening.partB : instructions.listening.partC}</p></article>)}
     </div> : section === "structure" ? <div className="ptd-directions">
       <p>{instructions.structure.overview}</p><article><span>PART A · QUESTIONS 1–15 · {instructions.structure.time}</span><p>{instructions.structure.partA}</p></article>
       <article><span>PART B · QUESTIONS 16–40</span><p>{instructions.structure.partB}</p></article>
@@ -671,28 +715,21 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     <AttemptHistoryPanel history={history} currentId={state.id} onOpen={(id) => void openAttempt(id)} />
     <audio ref={audioRef} src={"/api/test-center/diagnostic/run/" + state.id + "/audio"} preload="auto" onTimeUpdate={controlled ? () => { const position = (audioRef.current?.currentTime ?? 0) * 1000; setAudioNow(position); } : focusedAutoplay ? onFocusedAutoplayTime : state.listeningMode === "autoplay" ? onAutoplayTime : onSegmentTime} onLoadedMetadata={() => { if (!controlled && !focusedAutoplay) restoreListeningPosition(state); }} onPlay={() => setPlaying(true)} onPause={() => { setPlaying(false); if (!controlled) persistListeningPosition(); }} onEnded={() => { if (controlled) return; setPlaying(false); persistListeningPosition(); if (focusedAutoplay && segmentRef.current) finishFocusedAudioSegment(); else if (state.listeningMode === "autoplay") void finishListening(); }} />
     {controlled && <div className="ptd-player-bar" aria-live="polite">
-      <span>{recovery.status}</span>
-      {!recovery.connected ? <button className="ptd-primary" disabled={recovery.status === "Preparing audio…"} onClick={() => void recovery.recover()}>{recovery.status === "Preparing audio…" ? "Preparing audio…" : "Continue here / reconnect"}</button> : (!recovery.session?.playing || state.playbackPauseEnabled !== false) && <button className="ptd-primary" disabled={busy} onClick={() => void recovery.send(recovery.session?.playing ? "pause" : "play", { reason: "user" })}>{recovery.session?.playing ? "Pause audio" : recovery.session?.positionMs === 0 ? "Play audio" : "Resume question " + (recovery.session?.question ?? question)}</button>}
+      <span>{recovery.connected && state.listeningMode === "question_click" && recovery.session?.phase === "ready" ? "Audio stopped. Select a question and press Play." : recovery.connected && !recovery.session?.playing && recovery.session?.phase !== "completed" && listeningScreen.kind !== "question" ? "Audio ready" : recovery.status}</span>
+      {!recovery.connected ? recovery.status !== "Preparing audio…" && <button className="ptd-primary" onClick={() => void recovery.recover()}>Retry / continue here</button> : (state.listeningMode !== "question_click" || recovery.session?.phase === "audio") && (!recovery.session?.playing || state.playbackPauseEnabled !== false) && <button className="ptd-primary" disabled={busy} onClick={() => void recovery.send(recovery.session?.playing ? "pause" : "play", { reason: "user" })}>{recovery.session?.playing ? "Pause audio" : recovery.session?.positionMs === 0 ? "Play audio" : listeningScreen.kind === "question" ? "Resume question " + (recovery.session?.question ?? question) : "Resume audio"}</button>}
       <span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>
       {recovery.session?.phase === "completed" && <button disabled={busy} onClick={() => void act({ type: "finish_section" })}>Continue</button>}
     </div>}
-    {!controlled && focusedAutoplay && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={toggleFocusedAutoplay}>{focusedSequenceRunning ? "Pause sequence" : "Play / resume sequence"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span><span>Question {focusedSequencePosition + 1} of {state.selectedQuestions?.length ?? 0} missed questions</span></div>}
+    {!controlled && focusedAutoplay && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={toggleFocusedAutoplay}>{focusedSequenceRunning ? "Pause sequence" : "Play / resume sequence"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>{(listeningScreen.kind === "question" || listeningScreen.kind === "context") && <span>Question {focusedSequencePosition + 1} of {state.selectedQuestions?.length ?? 0} missed questions</span>}</div>}
     {!controlled && !focusedAutoplay && state.listeningMode === "autoplay" && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={() => {
       if (!audioRef.current) return;
       if (playing) audioRef.current.pause();
       else { void audioRef.current.play().then(() => setPlaying(true)); }
-    }}>{playing ? "Pause audio" : "Play / resume audio"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span><span>Question {activeListeningWindow?.question ?? question} of 50</span></div>}
-    {state.listeningMode === "question_click" && <div className="ptd-player-bar"><span>Audio heard · {state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length} of {state.selectedQuestions?.length ?? 50} questions</span>{state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length >= (state.selectedQuestions?.length ?? 50) && <button className="ptd-primary" disabled={busy} onClick={() => void act({ type: "finish_section" })}>{state.scope !== "full" ? "Finish Listening retake" : state.deliveryScope === "full" ? "Continue to Structure" : "Finish Listening"}</button>}</div>}
-    {(() => {
-      const contextQuestions = listeningContextQuestions();
-      const firstAudio = timing.questions.find((item) => item.question === (state.selectedQuestions?.[0] ?? 1));
-      const isInitialDirections = !!firstAudio && audioNow < firstAudio.questionAudioStartMs;
-      const isGroupTransition = contextQuestions.length > 0;
-      return listeningDirectionStarts(state).includes(question) && (isInitialDirections || isGroupTransition) ? <div className="ptd-part-direction"><span>PART {question <= 30 ? "A" : question <= 37 ? "B" : "C"} · DIRECTIONS</span><p>{question <= 30 ? instructions.listening.partA : question <= 37 ? instructions.listening.partB : instructions.listening.partC}</p></div> : null;
-    })()}
+    }}>{playing ? "Pause audio" : "Play / resume audio"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>{(listeningScreen.kind === "question" || listeningScreen.kind === "context") && <span>Question {activeListeningWindow?.question ?? question} of {counts.listening}</span>}</div>}
+    {state.listeningMode === "question_click" && <div className="ptd-player-bar"><span>Audio heard · {state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length} of {state.selectedQuestions?.length ?? counts.listening} questions</span>{state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length >= (state.selectedQuestions?.length ?? counts.listening) && <button className="ptd-primary" disabled={busy} onClick={() => void act({ type: "finish_section" })}>{state.scope !== "full" ? "Finish Listening retake" : state.deliveryScope === "full" ? "Continue to Structure" : "Finish Listening"}</button>}</div>}
     <p role="status">{saveStatus}</p>
     {message && <p className="ptd-error" role="alert">{message} {saveStatus === "Not saved" && <button disabled={busy} onClick={() => { if (pendingAction.current) void act(pendingAction.current.action); }}>Retry save</button>}</p>}
-    {renderQuestionPanel("listening")}
+    {listeningScreen.kind === "question" || listeningScreen.kind === "context" ? renderQuestionPanel("listening") : <section className="ptd-listening-directions-live" aria-live="polite"><span>PART {listeningScreen.part} · {listeningScreen.kind === "example" ? "SAMPLE" : listeningScreen.kind === "transition" ? "NEXT PART" : listeningScreen.kind === "closing" ? "END OF LISTENING" : "DIRECTIONS"}</span><h2>{listeningScreen.kind === "closing" ? "The Listening section is complete." : listeningScreen.kind === "transition" ? `Part ${listeningScreen.part} is next.` : listeningScreen.kind === "example" ? "Listen to the example." : `Part ${listeningScreen.part} directions`}</h2><p>{listeningScreen.kind === "closing" ? "Continue when the audio sequence has finished." : listeningPartText}</p></section>}
   </section>;
 
   if (section === "structure" || section === "reading") return <section className="ptd-test-section">

@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { PLAYBACK_CONTRACT, type PlaybackCommand, type PlaybackSession } from "@protefl/application/listening-session";
 
-type Inputs = { attemptId: string | undefined; enabled: boolean; audioRef: RefObject<HTMLAudioElement | null>; durationMs: number; segmented: boolean; boundaries: number[]; onSession: (session: PlaybackSession) => void; onFinish: () => Promise<unknown> };
+type Inputs = { attemptId: string | undefined; enabled: boolean; audioRef: RefObject<HTMLAudioElement | null>; durationMs: number; segmented: boolean; boundaries: number[]; onSession: (session: PlaybackSession, previous: PlaybackSession | null) => void; onFinish: () => Promise<unknown> };
+export function shouldContinueListeningClips(before: PlaybackSession | null, after: PlaybackSession) {
+  return !!before && before.phase === "audio" && before.playing && after.phase === "audio" && after.playing &&
+    ((before.clipIndex ?? 0) !== (after.clipIndex ?? 0) || before.endMs !== after.endMs);
+}
 /** One serialized writer per mounted attempt. Network failures preserve the exact request. */
 export function useListeningRecovery(input: Inputs) {
   const [session, setSession] = useState<PlaybackSession | null>(null);
@@ -25,10 +29,19 @@ export function useListeningRecovery(input: Inputs) {
     let trustedPosition = 0, sampledAt = performance.now(), lastTick = 0, wanted = false;
     let failed = false, finishSent = false, acceptedAt = performance.now();
     const position = () => Math.max(0, Math.round(audio.currentTime * 1000));
+    // A pending network checkpoint must never extend the audible interval.
+    let stopTimer: number | undefined;
+    const guardClip = () => {
+      window.clearTimeout(stopTimer);
+      if (disposed || failed || !latest.current.segmented || !current?.playing || current.phase !== "audio" || audio.paused) return;
+      const remaining = current.endMs - position();
+      if (remaining <= 0) audio.pause();
+      else stopTimer = window.setTimeout(guardClip, remaining);
+    };
     const journal = () => { try { localStorage.setItem(storageKey, JSON.stringify({ contract: PLAYBACK_CONTRACT, accepted: current, pending, observedPositionMs: trustedPosition })); } catch { /* Server checkpoints remain available. */ } };
     const seek = (ms: number) => {
       trustedPosition = ms; sampledAt = performance.now();
-      if (Math.abs(position() - ms) < 100) return;
+      if (position() === ms) return;
       allowSeek = true; audio.currentTime = ms / 1000;
     };
     const stop = (text: string) => {
@@ -40,10 +53,11 @@ export function useListeningRecovery(input: Inputs) {
     };
     const accept = (next: PlaybackSession, restore: boolean) => {
       if (disposed) return;
-      current = next; setSessionAttempt(attemptId); acceptedAt = performance.now(); setRemainingMs(next.remainingMs); setSession(next); latest.current.onSession(next); journal();
-      if (restore || Math.abs(position() - next.positionMs) > 1000) seek(next.positionMs);
+      const before = current;
+      current = next; setSessionAttempt(attemptId); acceptedAt = performance.now(); setRemainingMs(next.remainingMs); setSession(next); latest.current.onSession(next, before); journal();
+      if (restore || shouldContinueListeningClips(before, next) || (!next.playing && Math.abs(position() - next.positionMs) > 1000)) seek(next.positionMs);
       if (!next.playing || (next.phase === "answer" && latest.current.segmented)) audio.pause();
-      setConnected(true); failed = false;
+      setConnected(true); failed = false; guardClip();
       if (next.phase === "completed" && !finishSent) { finishSent = true; void latest.current.onFinish(); }
       setStatus(next.phase === "completed" ? "Listening finished" : next.playing ? next.phase === "answer" ? "Answer window" : "Playing" : "Ready to resume question " + next.question);
     };
@@ -71,6 +85,12 @@ export function useListeningRecovery(input: Inputs) {
     };
     const recover = async () => {
       audio.pause(); wanted = false;
+      if (audio.error || !Number.isFinite(audio.duration)) {
+        failed = false;
+        setStatus("Preparing audio…");
+        audio.load();
+        return;
+      }
       // Resolve a possibly accepted request before claiming. Never replace its UUID.
       if (pending) { failed = false; await send(pending.type); }
       if (pending || disposed) return;
@@ -103,10 +123,22 @@ export function useListeningRecovery(input: Inputs) {
       wanted = false; audio.pause(); void send("pause", { positionMs: position(), reason: "interruption" });
       setStatus("Audio interrupted. Resume when ready.");
     };
+    // Native seeks emit waiting before the target range can be decoded.
+    // Only a stall after playback has actually started is an interruption.
+    let starting = false;
+    const waiting = () => { if (!starting) interruption(); };
+    const startMedia = async () => {
+      starting = true;
+      try { await audio.play(); }
+      catch { if (!disposed && wanted) { allowSeek = false; interruption(); } }
+      finally { starting = false; }
+    };
+    const mediaError = () => stop("Audio could not load. Retry to continue from your saved position.");
     const offline = () => stop("Connection lost. Your saved answers are safe. Reconnect to resume.");
     const hidden = () => { if (document.visibilityState === "hidden") interruption(); };
     const timer = window.setInterval(async () => {
       sample();
+      guardClip();
       if (current) setRemainingMs(Math.max(0, current.remainingMs - (current.playing ? performance.now() - acceptedAt : 0)));
       if (!current || failed || disposed || inFlight) return;
       // Native pauses and stalls must not keep answer or playback clocks running.
@@ -115,22 +147,29 @@ export function useListeningRecovery(input: Inputs) {
         lastTick = performance.now();
         const atSegmentEnd = current.phase === "audio" && position() >= current.endMs;
         if (atSegmentEnd) audio.pause();
+        const before = current;
         const next = await send("tick", { positionMs: Math.min(position(), current.endMs) });
         if (!next) return;
         if (next.phase === "completed" && !finishSent) { finishSent = true; await latest.current.onFinish(); }
-        else if (next.phase === "ready" && wanted) {
+        else if (shouldContinueListeningClips(before, next) && wanted) {
+          seek(next.positionMs);
+          await startMedia();
+        } else if (next.phase === "ready" && before.phase === "answer" && wanted) {
           const running = await send("play");
-          if (running?.phase === "audio") { seek(running.positionMs); await audio.play().catch(() => interruption()); }
+          if (running?.phase === "audio") { seek(running.positionMs); await startMedia(); }
         }
       }
       if (current?.playing && current.phase === "audio" && position() >= current.endMs) audio.pause();
     }, 200);
     const onEnded = () => { void send("tick", { positionMs: Math.round(latest.current.durationMs) }).then(async next => { if (next?.phase === "completed" && !finishSent) { finishSent = true; await latest.current.onFinish(); } }); };
+    audio.addEventListener("playing", guardClip);
+    audio.addEventListener("timeupdate", guardClip);
     audio.addEventListener("loadedmetadata", prepare);
     audio.addEventListener("seeking", seeking); audio.addEventListener("seeked", seeked);
-    audio.addEventListener("ratechange", rate); audio.addEventListener("waiting", interruption); audio.addEventListener("error", interruption); audio.addEventListener("ended", onEnded);
+    audio.addEventListener("ratechange", rate); audio.addEventListener("waiting", waiting); audio.addEventListener("error", mediaError); audio.addEventListener("ended", onEnded);
     window.addEventListener("offline", offline); window.addEventListener("pagehide", interruption); document.addEventListener("visibilitychange", hidden);
-    if (audio.readyState >= 1) void prepare();
+    if (audio.error) mediaError();
+    else if (audio.readyState >= 1) void prepare();
     const mediaActions: MediaSessionAction[] = ["seekto", "seekforward", "seekbackward", "previoustrack", "nexttrack"];
     if ("mediaSession" in navigator) for (const action of mediaActions) { try { navigator.mediaSession.setActionHandler(action, () => seek(trustedPosition)); } catch { /* Optional browser capability. */ } }
     // The UI owns intent; OS play cannot start an unacknowledged session.
@@ -143,11 +182,7 @@ export function useListeningRecovery(input: Inputs) {
         wanted = true;
         if (next.phase === "audio" || (!latest.current.segmented && next.phase === "answer")) {
           seek(next.positionMs);
-          // A short playable cushion avoids immediately starting into a known gap.
-          const at = next.positionMs / 1000;
-          const buffered = Array.from({ length: audio.buffered.length }, (_, i) => [audio.buffered.start(i), audio.buffered.end(i)]).some(([start, end]) => start <= at + .1 && end >= Math.min(audio.duration, at + 2));
-          if (!buffered && audio.readyState < 3) { interruption(); setStatus("Buffering audio. Resume when ready."); return next; }
-          await audio.play().catch(() => interruption());
+          await startMedia();
         }
         return next;
       }
@@ -156,7 +191,10 @@ export function useListeningRecovery(input: Inputs) {
     };
     return () => {
       disposed = true; audio.pause(); window.clearInterval(timer); api.current = null;
-      audio.removeEventListener("loadedmetadata", prepare); audio.removeEventListener("seeking", seeking); audio.removeEventListener("seeked", seeked); audio.removeEventListener("ratechange", rate); audio.removeEventListener("waiting", interruption); audio.removeEventListener("error", interruption); audio.removeEventListener("ended", onEnded);
+      window.clearTimeout(stopTimer);
+      audio.removeEventListener("playing", guardClip);
+      audio.removeEventListener("timeupdate", guardClip);
+      audio.removeEventListener("loadedmetadata", prepare); audio.removeEventListener("seeking", seeking); audio.removeEventListener("seeked", seeked); audio.removeEventListener("ratechange", rate); audio.removeEventListener("waiting", waiting); audio.removeEventListener("error", mediaError); audio.removeEventListener("ended", onEnded);
       window.removeEventListener("offline", offline); window.removeEventListener("pagehide", interruption); document.removeEventListener("visibilitychange", hidden);
       if ("mediaSession" in navigator) for (const action of [...mediaActions, "play", "pause"] as MediaSessionAction[]) { try { navigator.mediaSession.setActionHandler(action, null); } catch { /* Optional browser capability. */ } }
     };

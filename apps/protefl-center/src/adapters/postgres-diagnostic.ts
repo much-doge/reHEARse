@@ -11,6 +11,7 @@ import { convertedTotalRange, projectMissingScoreConversions, resolvedSectionSco
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor } from "../application/diagnostic-package";
 import { AskMikoProviderError, type AskMikoMessageRole, type AskMikoProvider, type AskMikoProviderTurn, type AskMikoQuestionContext } from "@/application/ask-miko";
 
+import { listeningTimelineV1 } from "../application/listening-landmarks";
 import { advancePlayback, initialPlayback, playbackAnswerAllowed, type PlaybackCommand, type PlaybackConfig, type PlaybackSession } from "../application/listening-session";
 
 const defaultPackageCode = "ets-volume3-practice-test-a";
@@ -28,6 +29,7 @@ type ListeningMapItem = {
   groupType: "question" | "conversation" | "talk";
   questionAudioStartMs: number;
   spokenQuestionClipStartMs?: number;
+  sharedEndMs?: number;
   questionAudioEndMs: number;
   contextStartMs: number;
   answerWindowStartMs: number;
@@ -521,13 +523,24 @@ export async function diagnosticInstructions(requestedPackageCode: string) {
   return packageJson<DiagnosticInstructions>(descriptor.code, descriptor.files.instructions);
 }
 
-export async function diagnosticListeningTiming(requestedPackageCode: string) {
+export async function diagnosticListeningTiming(requestedPackageCode: string, version = 1) {
   const descriptor = packageDescriptor(requestedPackageCode);
-  const [timing, questionMap] = await Promise.all([
+  const [timing, raw] = await Promise.all([
     packageJson<{ audioDurationMs: number; pauses: Array<{ question: number; answerWindowStartMs: number; answerWindowEndMs: number; durationMs: number }> }>(descriptor.code, descriptor.files.listeningPauses),
-    packageJson<{ questions: Array<{ question: number; groupId: string; groupType: string; questionAudioStartMs: number; spokenQuestionClipStartMs?: number; questionAudioEndMs: number; contextStartMs: number; answerWindowStartMs: number; answerWindowEndMs: number }> }>(descriptor.code, descriptor.files.listeningQuestionMap),
+    readFile(join(/*turbopackIgnore: true*/ packageRoot(descriptor.code), descriptor.files.listeningQuestionMap)),
   ]);
-  return { ...timing, questions: questionMap.questions };
+  const map = JSON.parse(raw.toString("utf8")) as { questions: PlaybackConfig["items"] };
+  // Historical attempts retain their source map and original windows. Only add
+  // safety cuts for selective playback, so a saved range cannot leak a prompt.
+  if (version === 0) {
+    const cuts = listeningTimelineV1(map.questions, createHash("sha256").update(raw).digest("hex"));
+    return { ...timing, questions: map.questions.map((item, index) => ({
+      ...item, sharedEndMs: cuts[index].sharedEndMs,
+      spokenQuestionClipStartMs: item.spokenQuestionClipStartMs ?? cuts[index].spokenQuestionClipStartMs,
+    })) };
+  }
+  if (version !== 1) throw new Error("listening_timeline_unregistered");
+  return { ...timing, questions: listeningTimelineV1(map.questions, createHash("sha256").update(raw).digest("hex")) };
 }
 
 export async function protectedDiagnosticItem(actorId: string, attemptId: string, sectionValue: string, questionValue: string) {
@@ -563,7 +576,7 @@ export async function teacherDiagnosticReviewItem(
   const section = sectionValue as Section;
   const question = Number(questionValue);
   const result = await getPool().query(
-    `SELECT d.id,d.package_version,d.status,d.archived_at,d.selected_questions,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code,dr.result_data
+    `SELECT d.id,d.package_version,d.status,d.archived_at,d.selected_questions,d.listening_timeline_version,protefl_diagnostic_attempt_code(d.resource_id,d.package_version) AS code,dr.result_data
      FROM protefl_diagnostic_attempt d
      JOIN protefl_resource r ON r.id=d.resource_id
      JOIN protefl_resource_assignment a ON a.id=d.assignment_id
@@ -597,7 +610,9 @@ export async function teacherDiagnosticReviewItem(
   const content = await packageJson<ItemPackage>(code, descriptor.files.questions);
   if (section === "listening") {
     const [map, transcriptFile] = await Promise.all([
-      packageJson<{ questions: ListeningMapItem[] }>(code, descriptor.files.listeningQuestionMap),
+      row.listening_timeline_version === 0
+        ? packageJson<{ questions: ListeningMapItem[] }>(code, descriptor.files.listeningQuestionMap)
+        : diagnosticListeningTiming(code, row.listening_timeline_version) as Promise<{ questions: ListeningMapItem[] }>,
       packageJson<ListeningTranscriptFile>(code, descriptor.files.teacherTranscript),
     ]);
     const timing = map.questions[question - 1];
@@ -614,7 +629,7 @@ export async function teacherDiagnosticReviewItem(
         groupId: timing.groupId,
         groupType: timing.groupType,
         contextStartMs: timing.contextStartMs,
-        contextEndMs: Math.max(...group.map((entry) => entry.questionAudioEndMs)),
+        contextEndMs: group[0].sharedEndMs ?? Math.max(...group.map((entry) => entry.questionAudioEndMs)),
         questionStartMs: timing.spokenQuestionClipStartMs ?? timing.questionAudioStartMs,
         questionEndMs: timing.questionAudioEndMs,
       },
@@ -1163,9 +1178,9 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string,
     listeningRecoveryPolicy: attempt.listening_recovery_policy ?? "legacy", playbackPauseEnabled: attempt.playback_pause_enabled !== false,
     answers: Object.fromEntries(answers), heardListeningQuestions: [...heard].sort((a, b) => a - b), lastListeningPositionMs,
   };
-  if (includeDelivery && attempt.revision_identity_id) {
+  if (includeDelivery && (attempt.revision_identity_id || attempt.listening_timeline_version === 0)) {
     const [instructions, timing] = await Promise.all([
-      diagnosticInstructions(attempt.resource_code), diagnosticListeningTiming(attempt.resource_code),
+      diagnosticInstructions(attempt.resource_code), diagnosticListeningTiming(attempt.resource_code, attempt.listening_timeline_version),
     ]);
     state.delivery = { instructions, timing };
   }
@@ -1252,13 +1267,9 @@ export async function diagnosticAttemptState(actorId: string, attemptId: string,
 }
 
 /** LFL-125: the attempt lock is shared with answer/finish actions. */
-async function playbackConfig(code: string, attempt: { listening_mode: "autoplay" | "question_click"; selected_questions: unknown; playback_pause_enabled?: boolean }): Promise<PlaybackConfig> {
-  const descriptor = packageDescriptor(code);
-  const [map, pauses] = await Promise.all([
-    packageJson<{ questions: PlaybackConfig["items"] }>(code, descriptor.files.listeningQuestionMap),
-    packageJson<{ audioDurationMs: number }>(code, descriptor.files.listeningPauses),
-  ]);
-  return { durationMs: pauses.audioDurationMs, pauseEnabled: attempt.playback_pause_enabled !== false, items: map.questions, selected: Array.isArray(attempt.selected_questions) ? attempt.selected_questions.map(Number) : null, mode: attempt.listening_mode };
+async function playbackConfig(code: string, attempt: { listening_mode: "autoplay" | "question_click"; selected_questions: unknown; playback_pause_enabled?: boolean; listening_timeline_version?: number }): Promise<PlaybackConfig> {
+  const timing = await diagnosticListeningTiming(code, attempt.listening_timeline_version);
+  return { durationMs: timing.audioDurationMs, pauseEnabled: attempt.playback_pause_enabled !== false, items: timing.questions, selected: Array.isArray(attempt.selected_questions) ? attempt.selected_questions.map(Number) : null, mode: attempt.listening_mode };
 }
 
 export async function updateDiagnosticPlayback(actorId: string, attemptId: string, command: PlaybackCommand) {
@@ -1277,7 +1288,7 @@ export async function updateDiagnosticPlayback(actorId: string, attemptId: strin
     const code = String(attempt.resource_code), hashes = await pinnedPackageHashes(code);
     if (attempt.content_hash !== hashes.contentHash || attempt.timing_map_hash !== hashes.timingMapHash) throw new Error("playback_package_changed");
     const config = await playbackConfig(code, attempt), now = new Date(attempt.server_now).getTime();
-    const configurationHash = createHash("sha256").update(JSON.stringify({ mode: config.mode, selected: config.selected, pauseEnabled: config.pauseEnabled, policy: attempt.listening_recovery_policy })).digest("hex");
+    const configurationHash = createHash("sha256").update(JSON.stringify({ mode: config.mode, selected: config.selected, pauseEnabled: config.pauseEnabled, policy: attempt.listening_recovery_policy, timeline: attempt.listening_timeline_version || undefined })).digest("hex");
     const row = (await client.query("SELECT * FROM protefl_diagnostic_playback WHERE attempt_id=$1 FOR UPDATE", [attemptId])).rows[0];
     if (row && (row.content_hash !== attempt.content_hash || row.timing_map_hash !== attempt.timing_map_hash || row.configuration_hash !== configurationHash)) throw new Error("playback_package_changed");
     const acks: Array<{ id: string; fingerprint: string; state: PlaybackSession }> = row?.acknowledgements ?? [];
@@ -1298,7 +1309,7 @@ export async function updateDiagnosticPlayback(actorId: string, attemptId: strin
       await client.query("INSERT INTO protefl_diagnostic_event(attempt_id,event_type,section,question_number,event_data,idempotency_key) VALUES($1,'audio_played','listening',$2,$3,$4)", [attemptId, question, { positionMs }, randomUUID()]);
     }
     if (next.phase === "completed" && prior.phase !== "completed" && attempt.listening_recovery_policy === "legacy" && !config.selected?.length && config.mode === "autoplay") {
-      await client.query("INSERT INTO protefl_diagnostic_event(attempt_id,event_type,section,question_number,event_data,idempotency_key) VALUES($1,'audio_played','listening',50,$2,$3)", [attemptId, { positionMs: config.durationMs, final: true }, randomUUID()]);
+      await client.query("INSERT INTO protefl_diagnostic_event(attempt_id,event_type,section,question_number,event_data,idempotency_key) VALUES($1,'audio_played','listening',$4,$2,$3)", [attemptId, { positionMs: config.durationMs, final: true }, randomUUID(), config.items.at(-1)!.question]);
     }
     acks.push({ id: command.requestId, fingerprint, state: next });
     await client.query(`INSERT INTO protefl_diagnostic_playback(attempt_id,content_hash,timing_map_hash,session_data,acknowledgements,configuration_hash)

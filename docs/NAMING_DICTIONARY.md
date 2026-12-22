@@ -95,3 +95,10 @@ code; link a focused extension only when it keeps a large domain-specific
 contract clearer. New projects follow the same process: review the starter
 code, grill the owner, and create the glossary and complete naming inventory
 before feature work.
+
+## Test Center Listening playback (LFL-199, D074)
+
+- `listening_timeline_version` pins the attempt's playback policy separately from the immutable package timing hash.
+- `sharedEndMs` is the exclusive end of shared speech on the original media clock. `spokenQuestionClipStartMs` locates the individual cue. The gap may contain excluded audio.
+- `clips` lists ordered, half-open media intervals. `clipIndex` addresses an interval in the current item. `index` addresses a question in the eligible sequence.
+- `listeningDisplay` resolves the screen on the media clock. A directions, example, transition or closing screen has no question.

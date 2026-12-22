@@ -1,3 +1,5 @@
+import { listeningDisplay, listeningPart, playbackClips, promptStart, type ListeningCue } from "@protefl/application/listening-timeline";
+
 export type ListeningTimingQuestion = {
   question: number;
   groupId: string;
@@ -7,18 +9,22 @@ export type ListeningTimingQuestion = {
   answerWindowEndMs: number;
   contextStartMs: number;
   answerWindowStartMs: number;
+  questionAudioEndMs?: number;
+  sharedEndMs?: number;
+  instructions?: { startMs: number; exampleStartMs?: number; exampleEndMs?: number };
 };
+
+export { listeningDisplay, listeningPart, playbackClips, promptStart };
+export type { ListeningCue };
 
 export const LISTENING_RECOVERY_GRACE_MS = 3_000;
 
 export function listeningQuestionCueMs(item: ListeningTimingQuestion) {
-  const isGroupLead = item.groupType !== "question" && item.questionAudioStartMs === item.contextStartMs;
-  return isGroupLead ? Math.max(item.questionAudioStartMs, item.answerWindowStartMs - 7_000) : item.questionAudioStartMs;
+  return item.spokenQuestionClipStartMs === undefined && item.sharedEndMs !== undefined ? item.sharedEndMs : promptStart(item);
 }
 
 export function listeningPlaybackStartMs(item: ListeningTimingQuestion, withContext = false) {
-  if (withContext) return item.contextStartMs;
-  return item.spokenQuestionClipStartMs ?? item.questionAudioStartMs;
+  return withContext && item.groupType !== "question" ? item.contextStartMs : promptStart(item);
 }
 
 function eligibleGroupItems(timing: ListeningTimingQuestion[], item: ListeningTimingQuestion, selectedQuestions?: number[] | null) {
