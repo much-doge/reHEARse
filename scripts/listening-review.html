@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Listening boundary review</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#173a31;font:16px/1.5 system-ui;max-width:800px;margin:5vh auto;padding:0 18px}h1,h2{font-family:Georgia,serif;line-height:1.15}section{padding:22px;background:white;border:1px solid #cadbd2;border-radius:16px;margin:16px 0}button,input,select,textarea{font:inherit;padding:10px;border:1px solid #aec2b9;border-radius:9px;color:inherit;background:white;max-width:100%}label{display:block;margin:12px 0}button{cursor:pointer;margin:4px 0}button:disabled{opacity:.5;cursor:default}button.primary{background:#185b47;color:white}audio,textarea,select{width:100%}small{font-weight:700;letter-spacing:.08em}output{display:block;margin:12px 0}p{margin:8px 0}#clock{font-variant-numeric:tabular-nums}
+</style>
+<main><small>TEST CENTER · PRIVATE REVIEW</small><h1>Listening boundary review</h1>
+<p>Listen across each cut. Check for clipped words, stray prompts, missing context and early or late response windows. Use the player to hear longer passages.</p>
+<label>Reviewer initials <input id="who" maxlength="32" autocomplete="off"></label>
+<label>Recording <select id="form"></select></label>
+<audio controls preload="metadata"></audio>
+<section><small>RETAKE PREVIEW</small>
+<h2>Check a single missed question</h2>
+<label>Selected question <select id="target"></select></label>
+<button class="primary" id="jump">Last 3 seconds of context + prompt</button>
+<button id="whole">Full context + prompt</button> <button id="prompt">Prompt only</button>
+<p id="plan" role="status"></p>
+<p>Listen for any other question during the jump. This preview uses the package clip plan and never saves an attempt.</p>
+</section>
+<section><small id="progress"></small><h2 id="title"></h2><select id="point" aria-label="Boundary"></select>
+<p id="clock"></p>
+<button id="prev">Previous</button> <button class="primary" id="play">Hear ±3 seconds</button> <button id="more">Hear ±10 seconds</button> <button id="next">Next</button>
+<label>Corrected position in ms, if needed <input id="offset" type="number" min="0" step="1"></label>
+<label>Notes or remaining uncertainty <textarea id="notes" rows="2" maxlength="600"></textarea></label>
+<button id="pass" class="primary">Confirm this cut</button> <button id="flag">Flag for correction</button> <button id="clear">Reset this cut</button>
+<output id="status" role="status"></output></section>
+<button id="download">Export review JSON</button> <button id="pending">Next unreviewed cut</button>
+<p>Saved in this browser when available. Export before closing. A flagged or unreviewed cut keeps acceptance open. No automatic acceptance.</p></main>
+<script>
+const assets=/*ASSETS*/[], el=id=>document.getElementById(id), audio=document.querySelector("audio");
+const form=el("form"), point=el("point"), statusLine=el("status");
+let preview=null,rows={},heard=false,limit=null,begin=null,stopTimer;
+const active=()=>assets[form.selectedIndex], cut=()=>active().points[point.selectedIndex], key=()=>active().hash+":"+active().policy+":"+cut()[0];
+const storage="lfl199-review-v1";
+try{rows=JSON.parse(localStorage.getItem(storage)||"{}")}catch{}
+function stop(){preview=null;clearTimeout(stopTimer);audio.pause();limit=null;begin=null}
+function render(){
+ stop();heard=false;
+ const row=rows[key()], [ms,labels]=cut();
+ el("title").textContent=labels.join(" · ");
+ el("clock").textContent=ms+" ms on the source recording";
+ el("offset").value=row?.correctedMs??"";el("notes").value=row?.notes??"";
+ el("pass").disabled=el("flag").disabled=true;
+ el("prev").disabled=point.selectedIndex===0;el("next").disabled=point.selectedIndex===point.length-1;
+ statusLine.textContent=row?row.verdict+" · "+row.reviewer+" · "+row.date:"Awaiting review";
+ const entries=active().points.map(([t])=>rows[active().hash+":"+active().policy+":"+t]);
+ el("progress").textContent=entries.filter(Boolean).length+" / "+entries.length+" reviewed · "+entries.filter(r=>r?.verdict==="flagged").length+" flagged";
+}
+function load(){
+ stop();audio.src=active().src;point.replaceChildren(...active().points.map(([ms,labels])=>new Option(ms+" ms · "+labels.join(" / "))));
+ el("target").replaceChildren(...active().retakes.map(r=>new Option("Part "+r.part+" · Q"+r.question,r.question)));
+ el("target").value="32";showPlan();
+}
+const target=()=>active().retakes[el("target").selectedIndex];
+function showPlan(){
+ const q=target();point.selectedIndex=active().points.findIndex(([ms])=>ms===q.prompt);render();
+ el("plan").textContent=q.clips.map(c=>(c.startMs/1000).toFixed(3)+"–"+(c.endMs/1000).toFixed(3)+" s").join(" → ");
+}
+async function playClip(){
+ const clip=preview.shift();audio.pause();limit=clip.endMs;audio.currentTime=clip.startMs/1000;
+ try{await audio.play();monitor()}catch{stop();el("plan").textContent="Unable to start recording."}
+}
+function playRetake(mode){
+ showPlan();const q=target();preview=q.clips.map(c=>({...c}));
+ if(mode==="prompt")preview=[{startMs:q.prompt,endMs:q.end}];
+ if(mode==="jump")preview[0].startMs=Math.max(preview[0].startMs,(preview.length===1?q.prompt:preview[0].endMs)-3000);
+ void playClip();
+}
+el("target").onchange=showPlan;
+for(const mode of ["jump","whole","prompt"])el(mode).onclick=()=>playRetake(mode);
+function monitor(){
+ clearTimeout(stopTimer);if(limit===null||audio.paused||audio.seeking)return;
+ const ms=audio.currentTime*1000;
+ if(ms>=limit-5){if(preview){if(preview.length)void playClip();else stop();return}stop();heard=true;el("pass").disabled=el("flag").disabled=false;return}
+ stopTimer=setTimeout(monitor,Math.max(10,Math.min(100,limit-ms)));
+}
+async function listen(radius){
+ stop();const ms=cut()[0];begin=Math.max(0,ms-radius);
+ limit=Math.min(ms+radius,Math.round(audio.duration*1000)-10);
+ if(!Number.isFinite(limit)){statusLine.textContent="Recording unavailable. Check the local file.";stop();return}
+ audio.currentTime=begin/1000;
+ try{await audio.play();monitor()}catch{statusLine.textContent="Unable to start recording."}
+}
+audio.onplaying=audio.onseeked=audio.ontimeupdate=monitor;
+audio.onended=()=>{if(!preview&&limit!==null&&Math.abs(audio.currentTime*1000-limit)<100){stop();heard=true;el("pass").disabled=el("flag").disabled=false}};
+audio.onerror=()=>{statusLine.textContent="Recording unavailable. Regenerate the local worksheet."};
+function save(verdict){
+ const reviewer=el("who").value.trim(),notes=el("notes").value.trim(),value=el("offset").value;
+ if(verdict){
+ if(!heard||!reviewer){statusLine.textContent="Enter initials and play the boundary first.";return}
+ if(verdict==="flagged"&&!notes){statusLine.textContent="Describe the problem before flagging.";return}
+ if(value&&(!el("offset").checkValidity()||Number(value)>audio.duration*1000||verdict!=="flagged")){statusLine.textContent="Use a valid recording offset and flag the correction.";return}
+ rows[key()]={reviewer,date:new Date().toISOString(),verdict,notes,correctedMs:value?Number(value):null};
+ }else delete rows[key()];
+ render();try{localStorage.setItem(storage,JSON.stringify(rows))}catch{statusLine.textContent+=" · Browser storage unavailable. Export now."}
+}
+assets.forEach(a=>form.add(new Option(a.code)));form.onchange=load;point.onchange=render;
+el("prev").onclick=()=>{point.selectedIndex--;render()};el("next").onclick=()=>{point.selectedIndex++;render()};
+el("play").onclick=()=>listen(3000);el("more").onclick=()=>listen(10000);
+el("pass").onclick=()=>save("confirmed");el("flag").onclick=()=>save("flagged");el("clear").onclick=()=>save(null);
+el("pending").onclick=()=>{for(let i=1;i<=point.length;i++){const j=(point.selectedIndex+i)%point.length;if(!rows[active().hash+":"+active().policy+":"+active().points[j][0]]){point.selectedIndex=j;render();return}}statusLine.textContent="All cuts in this recording have entries. Check flagged items."};
+el("download").onclick=()=>{const report=assets.map(({code,hash,map,policy,points})=>({code,hash,map,policy,points:points.map(([ms,labels])=>({ms,labels,review:rows[hash+":"+policy+":"+ms]??null}))}));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));a.download="listening-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+if(assets.length)load();
+</script></html>

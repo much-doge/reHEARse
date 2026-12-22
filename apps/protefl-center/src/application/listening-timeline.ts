@@ -43,7 +43,14 @@ type Display = {
   question: number | null;
 };
 
-export function listeningDisplay(items: readonly ListeningCue[], positionMs: number): Display {
+export function listeningDisplay(items: readonly ListeningCue[], positionMs: number, completedQuestion?: number): Display {
+  // A focused attempt ends on its own response window, often before the
+  // recording's closing announcement. Never seek through the remaining items.
+  if (completedQuestion !== undefined) {
+    const last = items.find(item => item.question === completedQuestion);
+    if (!last) throw new Error("playback_invalid");
+    return { kind: "closing", part: listeningPart(last), question: null };
+  }
   const item = items.find(candidate => positionMs < candidate.answerWindowEndMs);
   if (!item) return { kind: "closing", part: items.length ? listeningPart(items[items.length - 1]) : "A", question: null };
   const part = listeningPart(item);

@@ -85,6 +85,13 @@ for (const code of diagnosticPackageCodes()) describe(code, () => {
       expect(listeningDisplay(items, promptStart(item))).toMatchObject({kind:"question", question:item.question});
       if (item.sharedEndMs) expect(listeningDisplay(items, item.contextStartMs).kind).toBe("context");
     }
+    for (const number of [1, 32, startC.question + 1]) {
+      const final = items[number - 1];
+      expect(listeningDisplay(items, final.answerWindowStartMs, number)).toEqual({
+        kind: "closing", part: listeningPart(final), question: null,
+      });
+      expect(listeningDisplay(items, final.answerWindowStartMs).kind).toBe("question");
+    }
     expect(listeningDisplay(items, durationMs - 1)).toMatchObject({ kind:"closing", question:null });
   });
   for (const mode of ["autoplay", "question_click"] as const) {

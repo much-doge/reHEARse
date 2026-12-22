@@ -1467,3 +1467,15 @@ cannot self-accept. Missing evidence leaves acceptance pending. This decision
 applies to all new and corrected Listening packages and supersedes conflicting
 Listening playback exceptions; it does not alter D072's package revision and
 attempt-pinning rules.
+
+### D074 owner exception for the LFL-199 legacy cohort · 2026-12-23
+
+The owner explicitly waived retrospective human listening at every boundary
+for the six previously used recordings in [the LFL-199 register](lfl199/boundaries.tsv).
+The basis was classroom use without complaints reported to the owner, combined
+with technical checks on the local revision. This is an exception to the
+retrospective evidence requirement only. It is not a record that a reviewer
+heard every cut, that the new code has been used in class, or that known
+defects can be ignored. The owner reserved personal review of the revised
+experience before final sign-off. No automatic acceptance or deployment.
+All other forms, replacements and future revisions retain the full D074 gate.

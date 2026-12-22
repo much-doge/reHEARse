@@ -65,6 +65,15 @@ export function useListeningRecovery(input: Inputs) {
       if (disposed || inFlight) return null;
       if (failed && type !== "claim" && type !== "takeover") return null;
       inFlight = true;
+      // A slow previous request can bunch two samples together at the server.
+      // Bound only new reports, never a retry or the actual media clock. A later
+      // tick can report the remaining progress once the server can credit it.
+      if (!pending && current?.playing && (type === "tick" || type === "pause") &&
+          extras.positionMs !== undefined && (current.phase === "audio" || !latest.current.segmented)) {
+        const elapsed = Math.max(0, Math.floor(performance.now() - acceptedAt));
+        const ceiling = Math.min(current.endMs, current.positionMs + elapsed + 450);
+        extras = { ...extras, positionMs: Math.max(current.positionMs, Math.min(extras.positionMs, ceiling)) };
+      }
       const command: PlaybackCommand = pending ?? { contract: PLAYBACK_CONTRACT, requestId: crypto.randomUUID(), owner, revision: current?.revision ?? 0, type, ...extras };
       pending = command; journal();
       try {
@@ -73,6 +82,10 @@ export function useListeningRecovery(input: Inputs) {
         if (disposed) return null;
         if (!response.ok) {
           pending = null;
+          if (data.error === "playback_expired") {
+            stop("Audio paused because this tab took too long to save your position. Choose Retry, then resume from the last saved point.");
+            return null;
+          }
           throw new Error(data.error === "playback_owned" ? "This Listening attempt is open elsewhere. Choose Continue here to resume on this screen." : data.error === "not_found" ? "This attempt is unavailable. Sign in again or contact your teacher." : "Playback needs to reconnect. Your saved answers are safe.");
         }
         pending = null;

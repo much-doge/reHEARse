@@ -100,6 +100,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   const [now, setNow] = useState(() => new Date(serverTime).getTime());
   const [audioNow, setAudioNow] = useState(initialState?.playback?.positionMs ?? initialState?.lastListeningPositionMs ?? 0);
   const [playing, setPlaying] = useState(false);
+  const [finishedFocusedAttempt, setFinishedFocusedAttempt] = useState<string | null>(null);
   const [focusedSequenceRunning, setFocusedSequenceRunning] = useState(false);
   const [focusedSequencePosition, setFocusedSequencePosition] = useState(0);
   const [focusedAnswerQuestion, setFocusedAnswerQuestion] = useState<number | null>(null);
@@ -290,6 +291,9 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     return timing.questions.filter(item => !selected || selected.has(item.question));
   }, [state, timing.questions]);
   const listeningScreen = useMemo(() => {
+    if (focusedAutoplay && state && (controlled ? recovery.session?.phase === "completed" : finishedFocusedAttempt === state.id)) {
+      return listeningDisplay(timing.questions, audioNow, state.selectedQuestions?.at(-1));
+    }
     const firstSelectedQuestion = state?.selectedQuestions?.[0] ?? 1;
     if (state?.listeningMode === "question_click" && audioNow === 0) {
       const item = timing.questions.find(candidate => candidate.question === question) ?? timing.questions.find(candidate => candidate.question === firstSelectedQuestion);
@@ -309,7 +313,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     const current = timing.questions.find(item => item.question === display.question);
     const replacement = current && selectedListeningTiming.find(item => item.groupId === current.groupId && item.question >= current.question);
     return replacement ? { ...display, kind: "context" as const, question: replacement.question } : { ...display, kind: "transition" as const, question: null };
-  }, [audioNow, controlled, focusedAutoplay, question, recovery.session, selectedListeningTiming, state, timing.questions]);
+  }, [audioNow, controlled, finishedFocusedAttempt, focusedAutoplay, question, recovery.session, selectedListeningTiming, state, timing.questions]);
   const listeningPartText = listeningScreen.part === "A" ? instructions.listening.partA : listeningScreen.part === "B" ? instructions.listening.partB : instructions.listening.partC;
   const passedListeningQuestion = useMemo(
     () => timing.pauses.reduce((last, pause) => audioNow >= pause.answerWindowEndMs ? pause.question : last, 0),
@@ -469,6 +473,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
   }
 
   async function completeFocusedAutoplay() {
+    setFinishedFocusedAttempt(state?.id ?? null);
     setFocusedSequenceRunning(false); setFocusedAnswerQuestion(null); setFocusedAnswerDeadline(null);
     focusedAnswerRemaining.current = 0;
     setFocusedPausedAnswerRemaining(0);
@@ -716,11 +721,11 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     <audio ref={audioRef} src={"/api/test-center/diagnostic/run/" + state.id + "/audio"} preload="auto" onTimeUpdate={controlled ? () => { const position = (audioRef.current?.currentTime ?? 0) * 1000; setAudioNow(position); } : focusedAutoplay ? onFocusedAutoplayTime : state.listeningMode === "autoplay" ? onAutoplayTime : onSegmentTime} onLoadedMetadata={() => { if (!controlled && !focusedAutoplay) restoreListeningPosition(state); }} onPlay={() => setPlaying(true)} onPause={() => { setPlaying(false); if (!controlled) persistListeningPosition(); }} onEnded={() => { if (controlled) return; setPlaying(false); persistListeningPosition(); if (focusedAutoplay && segmentRef.current) finishFocusedAudioSegment(); else if (state.listeningMode === "autoplay") void finishListening(); }} />
     {controlled && <div className="ptd-player-bar" aria-live="polite">
       <span>{recovery.connected && state.listeningMode === "question_click" && recovery.session?.phase === "ready" ? "Audio stopped. Select a question and press Play." : recovery.connected && !recovery.session?.playing && recovery.session?.phase !== "completed" && listeningScreen.kind !== "question" ? "Audio ready" : recovery.status}</span>
-      {!recovery.connected ? recovery.status !== "Preparing audio…" && <button className="ptd-primary" onClick={() => void recovery.recover()}>Retry / continue here</button> : (state.listeningMode !== "question_click" || recovery.session?.phase === "audio") && (!recovery.session?.playing || state.playbackPauseEnabled !== false) && <button className="ptd-primary" disabled={busy} onClick={() => void recovery.send(recovery.session?.playing ? "pause" : "play", { reason: "user" })}>{recovery.session?.playing ? "Pause audio" : recovery.session?.positionMs === 0 ? "Play audio" : listeningScreen.kind === "question" ? "Resume question " + (recovery.session?.question ?? question) : "Resume audio"}</button>}
+      {!recovery.connected ? recovery.status !== "Preparing audio…" && <button className="ptd-primary" onClick={() => void recovery.recover()}>Retry / continue here</button> : recovery.session?.phase !== "completed" && (state.listeningMode !== "question_click" || recovery.session?.phase === "audio") && (!recovery.session?.playing || state.playbackPauseEnabled !== false) && <button className="ptd-primary" disabled={busy} onClick={() => void recovery.send(recovery.session?.playing ? "pause" : "play", { reason: "user" })}>{recovery.session?.playing ? "Pause audio" : recovery.session?.positionMs === 0 ? "Play audio" : listeningScreen.kind === "question" ? "Resume question " + (recovery.session?.question ?? question) : "Resume audio"}</button>}
       <span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>
       {recovery.session?.phase === "completed" && <button disabled={busy} onClick={() => void act({ type: "finish_section" })}>Continue</button>}
     </div>}
-    {!controlled && focusedAutoplay && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={toggleFocusedAutoplay}>{focusedSequenceRunning ? "Pause sequence" : "Play / resume sequence"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>{(listeningScreen.kind === "question" || listeningScreen.kind === "context") && <span>Question {focusedSequencePosition + 1} of {state.selectedQuestions?.length ?? 0} missed questions</span>}</div>}
+    {!controlled && focusedAutoplay && listeningScreen.kind !== "closing" && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={toggleFocusedAutoplay}>{focusedSequenceRunning ? "Pause sequence" : "Play / resume sequence"}</button><span>{Math.floor(audioNow / 60_000)}:{String(Math.floor(audioNow / 1000) % 60).padStart(2, "0")}</span>{(listeningScreen.kind === "question" || listeningScreen.kind === "context") && <span>Question {focusedSequencePosition + 1} of {state.selectedQuestions?.length ?? 0} missed questions</span>}</div>}
     {!controlled && !focusedAutoplay && state.listeningMode === "autoplay" && <div className="ptd-player-bar"><button className="ptd-primary" disabled={busy} onClick={() => {
       if (!audioRef.current) return;
       if (playing) audioRef.current.pause();
@@ -729,7 +734,7 @@ export function DiagnosticTest({ assignment, instructions: currentInstructions, 
     {state.listeningMode === "question_click" && <div className="ptd-player-bar"><span>Audio heard · {state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length} of {state.selectedQuestions?.length ?? counts.listening} questions</span>{state.heardListeningQuestions.filter((number) => !state.selectedQuestions?.length || state.selectedQuestions.includes(number)).length >= (state.selectedQuestions?.length ?? counts.listening) && <button className="ptd-primary" disabled={busy} onClick={() => void act({ type: "finish_section" })}>{state.scope !== "full" ? "Finish Listening retake" : state.deliveryScope === "full" ? "Continue to Structure" : "Finish Listening"}</button>}</div>}
     <p role="status">{saveStatus}</p>
     {message && <p className="ptd-error" role="alert">{message} {saveStatus === "Not saved" && <button disabled={busy} onClick={() => { if (pendingAction.current) void act(pendingAction.current.action); }}>Retry save</button>}</p>}
-    {listeningScreen.kind === "question" || listeningScreen.kind === "context" ? renderQuestionPanel("listening") : <section className="ptd-listening-directions-live" aria-live="polite"><span>PART {listeningScreen.part} · {listeningScreen.kind === "example" ? "SAMPLE" : listeningScreen.kind === "transition" ? "NEXT PART" : listeningScreen.kind === "closing" ? "END OF LISTENING" : "DIRECTIONS"}</span><h2>{listeningScreen.kind === "closing" ? "The Listening section is complete." : listeningScreen.kind === "transition" ? `Part ${listeningScreen.part} is next.` : listeningScreen.kind === "example" ? "Listen to the example." : `Part ${listeningScreen.part} directions`}</h2><p>{listeningScreen.kind === "closing" ? "Continue when the audio sequence has finished." : listeningPartText}</p></section>}
+    {listeningScreen.kind === "question" || listeningScreen.kind === "context" ? renderQuestionPanel("listening") : <section className="ptd-listening-directions-live" aria-live="polite"><span>PART {listeningScreen.part} · {listeningScreen.kind === "example" ? "SAMPLE" : listeningScreen.kind === "transition" ? "NEXT PART" : listeningScreen.kind === "closing" ? "END OF LISTENING" : "DIRECTIONS"}</span><h2>{listeningScreen.kind === "closing" ? "The Listening section is complete." : listeningScreen.kind === "transition" ? `Part ${listeningScreen.part} is next.` : listeningScreen.kind === "example" ? "Listen to the example." : `Part ${listeningScreen.part} directions`}</h2><p>{listeningScreen.kind === "closing" ? focusedAutoplay ? "You have reached the end of your selected questions." : "Continue when the audio sequence has finished." : listeningPartText}</p></section>}
   </section>;
 
   if (section === "structure" || section === "reading") return <section className="ptd-test-section">

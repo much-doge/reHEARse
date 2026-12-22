@@ -102,3 +102,11 @@ before feature work.
 - `sharedEndMs` is the exclusive end of shared speech on the original media clock. `spokenQuestionClipStartMs` locates the individual cue. The gap may contain excluded audio.
 - `clips` lists ordered, half-open media intervals. `clipIndex` addresses an interval in the current item. `index` addresses a question in the eligible sequence.
 - `listeningDisplay` resolves the screen on the media clock. A directions, example, transition or closing screen has no question.
+
+### LFL-199 boundary review
+
+`completedQuestion` identifies the last eligible item of a completed
+playback sequence. It does not move the media clock. A review `point` is
+one distinct millisecond offset in a recording, with all coincident boundary
+labels. A reviewer marks a point `confirmed` or `flagged`. A missing review
+is pending. A point confirmation never changes an attempt or publishes a form.

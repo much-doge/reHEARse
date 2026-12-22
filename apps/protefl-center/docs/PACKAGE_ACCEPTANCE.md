@@ -177,3 +177,35 @@ source commit, runtime artifact and verification environment. Run `pnpm check`
 and relevant database/browser checks for implementation changes. A pending
 required gate means package acceptance is pending. No historical package or
 student attempt may be silently replaced to satisfy a check.
+
+### Local playback worksheet for LFL-199
+
+From the repository root, run `node --import tsx scripts/listening-review.ts`
+with the approved local assets. Open `.secrets/listening-review/index.html`
+in a local browser. Do not publish the worksheet or expose its directory.
+The generator verifies the declared size and digest of each recording and
+resolves the registered timing policy. Compare the delivered object's digest
+separately. One point can represent several labels at the same millisecond.
+
+Enter reviewer initials. Play each cut with its surrounding speech and use
+the full recording for context. Inspect every label, including both sides
+of a transition. Confirm only when the complete utterance and adjoining
+window are intact. Otherwise flag the issue and record a corrected source
+offset if known, plus the uncertainty or evidence. A missing cue must be
+reported even if it has no point on the supplied map. Follow the complete
+recording and the package register, including unmapped narration.
+
+Export JSON before closing and retain it with private review evidence.
+Local browser storage is best effort. The export binds entries to media,
+map and point-list digests and omits audio and file paths. Reviewer initials,
+notes and corrections are private. A new policy requires review of the
+corresponding boundary list. Unreviewed or flagged cuts, missing boundaries,
+and missing independent UX evidence block sign-off. The worksheet does not
+publish content or automatically approve any gate.
+
+For the six existing LFL-199 recordings only, see the dated owner exception
+under D074 in `../../../docs/DECISIONS.md`. Personal owner review remains
+pending. The worksheet's retake preview defaults to Q32. Use the short jump
+to hear the end of the conversation followed by only the selected prompt.
+The full-context and prompt-only controls use the same ordered intervals as
+the application. They do not record reviewer judgments or run an attempt.

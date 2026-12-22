@@ -169,6 +169,8 @@ verified spoken cues without estimates, and persist one authoritative timeline
 that recovery restores exactly. Exhaustive within-group subset automation is required but
 cannot replace human review of every audio boundary or authenticated UX
 acceptance. Automation, author, and implementer cannot self-accept these gates.
+For LFL-199 only, see the [dated D074 owner exception](docs/DECISIONS.md)
+for the six legacy recordings. The owner retains final personal review.
 
 Before importing or publishing a TOEFL-like Test Center assessment, read
 [`apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`](apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md)

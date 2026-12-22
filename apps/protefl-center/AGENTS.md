@@ -56,3 +56,5 @@ recovery. Exhaustive within-group subset automation is necessary but never suffi
 human all-boundary listening and authenticated UX review are required, and the
 author/implementer/automation cannot accept their own work. A missing human or
 independent reviewer leaves acceptance pending.
+For LFL-199 only, see the [dated D074 owner exception](../../docs/DECISIONS.md)
+for the six legacy recordings. The owner retains final personal review.

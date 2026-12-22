@@ -1,6 +1,12 @@
 # LFL-199 · Listening precision
 
-Sprint acceptance pending independent review. LS-01 to LS-07 cover explicit click intent,
+**Local technical checks completed. Final approval reserved for the owner.**
+The [dated D074 decision](DECISIONS.md) waives retrospective exhaustive
+listening only for the six previously used assets. Prior classroom use
+does not establish review of the new playback code. The December 23
+follow-up below supersedes the initial evidence gaps where indicated.
+
+LS-01 to LS-07 cover explicit click intent,
 selected-only clips, dedicated directions, package boundaries, missing prompt starts,
 clock alignment and mandatory evidence. Scope includes the candidate player, recovery
 hook, authenticated playback commands, saved session, teacher-pinned mode, historical
@@ -65,7 +71,7 @@ countdown on both layouts. The context preview appeared by 919.51 seconds
 after the 918.851-second boundary. This does not verify production media
 delivery. Local evidence stays outside Git under `/tmp/lfl199-qa/`.
 
-**Sprint acceptance is withheld.** Human listening against each actual browser
+**Initial review before follow-up.** Human listening against each actual browser
 asset remains open, as do independent authenticated review across the six
 forms, teacher reset and history journeys, and production delivery checks.
 No deployment, production migration, publication or learner data changes.
@@ -94,3 +100,95 @@ lint, type checking, 737 tests (4 skipped, including worktree discovery in
 the run), and the Next production build. The final hosted Ask Miko smoke
 could not connect in the sandbox and passed separately with network access.
 The final click-ready status wording was checked separately after the build.
+
+## Acceptance follow-up, 23 December 2026
+
+Reopen LFL-199 for all-form Chromium runs, delivery hash checks, teacher
+reset/history and a local, private boundary review player. Check that the
+final focused response transitions to a question-free closing state while
+submission is pending, without playing unrelated closing audio. Preserve
+retry controls, server authority and existing result navigation. The review
+player must bind its worksheet to verified source files, retain explicit
+reviewer judgments and leave unreviewed rows pending.
+
+### Review outcome
+
+The owner reported that all six forms had been used without complaints
+and approved a cohort-specific exception to retrospective all-boundary
+listening. The owner will personally review the revised experience. This
+is a local technical handoff, not authorization to deploy, migrate production
+or treat a new recording as reviewed.
+
+- Delivery. Streamed each declared object from the public archive and
+  compared byte length and SHA-256 with its package descriptor. All six
+  matched the corresponding local browser fixtures. Production login,
+  redirection and classroom playback of the new code were not exercised.
+- Teacher and ownership. Luna tested the six forms against disposable
+  PostgreSQL through migration 067. The lead inspected the script and the
+  results. An unrelated teacher could not reset or read history, and an
+  unrelated learner could not read the attempt. The owner could issue a reset
+  twice without duplication. Teacher and admin history reflected synthetic
+  completion while preserving the original result separately. These are
+  adapter checks with synthetic records, not a teacher browser walkthrough.
+- Player. The lead used authenticated Chromium and synthetic attempts with
+  1440 and 390 px viewports, serving matching local bytes through a bounded
+  range fixture. Early attempts exposed missing fixture files, timeouts and
+  rejected checkpoints under load. A new checkpoint is now bounded by time
+  since the previous acknowledgement without modifying retries, the media
+  clock, lease duration, or server validation. An intentionally delayed
+  request produced a real expired response. The player paused, explained
+  the delay, and resumed from the saved prompt only after an explicit retry
+  and resume.
+- Focused ending. The final eligible item determines the closing part while
+  saving. No extra audio is played. A delayed finish request verified that
+  question controls and countdown disappear before results replace the page.
+  The six fresh Q32 autoplay sessions ran concurrently from the full shared
+  passage through the selected prompt, answer window and closing screen.
+  All six attempts and playback sessions reached completed in PostgreSQL.
+  Separate Q32 tests covered prompt-only click and recovery from a synthetic
+  checkpoint 4.3 seconds before the group cut.
+- [Acoustic observations](lfl199/acoustic.tsv) cover 300 starts, 300 ends
+  and 30 shared ends. FFmpeg decoded each recording to mono signed 16-bit
+  PCM at 16 kHz. The columns report RMS dBFS for 20 ms before and 20 and
+  100 ms after each cut, with a one-unit floor. These are signal levels,
+  not proof of silence or speech identity. On the final full-context run,
+  observed stop positions were 1–48 ms after the target. Do not describe
+  the browser as sample-accurate.
+
+### Personal review
+
+Open the generated local worksheet at `.secrets/listening-review/index.html`.
+Select a form and Q32 or Q40, then choose **Last 3 seconds of context + prompt**.
+Check that the preview jumps straight to the selected spoken question.
+Use **Full context + prompt** to check completeness and **Prompt only** to
+test replay. These controls preview the same clip plan without opening an
+attempt. Use the boundary player to flag corrections and export private JSON.
+The worksheet lists 810 unique mapped offsets across six recordings. A
+single offset can represent several coincident events. No review rows are
+pre-approved. Regeneration instructions are in the package acceptance guide.
+
+### Browser observations by package
+
+Values are the paused browser media time minus the mapped prompt end,
+in milliseconds. Each row used only the requested item in the navigator.
+The autoplay column starts at the shared passage. Recovery starts at the
+synthetic checkpoint. Click columns request only the spoken question.
+All 24 runs stopped within the 100 ms test observation tolerance. This
+tolerance does not authorize audible leakage.
+
+| Package | Q32 autoplay | Q32 recovery | Q32 click | Q40 click |
+| --- | ---: | ---: | ---: | ---: |
+| ets-toefl-pbt-2005-05-listening | 48 | 2 | 6 | 1 |
+| ets-volume1-practice-test-a | 4 | 2 | 0 | 17 |
+| ets-volume3-practice-test-a | 2 | 2 | 9 | 32 |
+| ets-volume3-practice-test-b | 1 | 6 | 11 | 1 |
+| toefl-exercise-package-1 | 38 | 13 | 5 | 8 |
+| toefl-exercise-package-2 | 5 | 4 | 5 | 16 |
+
+The final `pnpm check` passed lint, type checking, 737 tests (4 skipped),
+production build and hosted smoke. Local Chromium also played the Q32 and
+Q40 short-jump previews in all six forms. In disposable browser profiles,
+a synthetic flag survived reload and appeared in an exported report with
+no local file paths. No human decisions were prefilled. The temporary
+database and server have been stopped. The offline worksheet remains
+available on the review machine.
