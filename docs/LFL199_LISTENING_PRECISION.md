@@ -1,6 +1,7 @@
 # LFL-199 · Listening precision
 
-**Local technical checks completed. Final approval reserved for the owner.**
+**Deployed to PCT128 on 23 December 2026. Personal review remains open.**
+See the deployment receipt at the end. Earlier sections describe the local review before deployment.
 The [dated D074 decision](DECISIONS.md) waives retrospective exhaustive
 listening only for the six previously used assets. Prior classroom use
 does not establish review of the new playback code. The December 23
@@ -192,3 +193,41 @@ a synthetic flag survived reload and appeared in an exported report with
 no local file paths. No human decisions were prefilled. The temporary
 database and server have been stopped. The offline worksheet remains
 available on the review machine.
+
+## Deployment receipt · 23 December 2026
+
+Owner authorized deployment following the local handoff. The active Compose
+project is `rehearse` on PCT128. Use explicit `REHEARSE_IMAGE_TAG=lfl199`
+with `/opt/rehearse/.releases/lfl199-52d0daf/compose.production.yaml` and
+`/opt/rehearse/.env.production`. The shared environment was not edited.
+
+This is the lfl198-6dbb0ca hosted tree with the Listening source, tests
+and migration delta from dbc9a0c to 52d0daf, not a full branch export.
+The seven existing source/test paths matched the base before patching.
+All twelve changed paths matched the target afterward. Session notice
+changes and the offline reviewer were excluded. Patch SHA-256
+`4b589f12227bb9e601a4355668aad195b6fe6f2ed9222b72032cd4421758602d`.
+Both Compose checks, app and tools builds, production configuration,
+eight registered map checks inside the image and live provider canaries
+before and after the switch passed.
+
+Backup `/opt/rehearse/.backups/pre-lfl199-52d0daf-20261223-124935.dump`
+was 6,832,095 bytes, mode 0600. SHA sidecar, listing and full pg_restore
+decode passed. No recent active diagnostic attempts at switch gate.
+Only 067_listening_timeline_policy.sql applied. Existing 722 attempts stayed
+on policy 0. The non-null default is 1 for new attempts. Counts before and
+after were 182 unexpired sessions, 722 attempts, 550 completed. Six distinct
+published revisions remained available. Only the app was recreated. Database
+and retention scheduler container IDs were unchanged.
+
+App image `sha256:49eb701fb671e4ddeae74d512f46e9ab2e56e5d97ebb7b5bce2c41e813fcf5dc`.
+Container and public health passed. Public login and registration returned
+200, anonymous Exercise 1 returned 307 and the hosted teaser passed.
+Public `/_next/static/chunks/1iqguypsfac76.js` matched the active Listening
+bundle SHA-256 `94261d07bf960d530244fe5477357241a5cbdc33af6845d5abdcc64f53b44afc`.
+No live timed attempt was started. Personal classroom verification remains open.
+
+Rollback target is lfl198 in lfl198-6dbb0ca, app only. Retain migration 067
+and the database. Before rolling back, check for new policy-1 attempts and
+reconcile their checkpoint configuration and clip plans with the previous
+player. Do not discard active sessions or rewrite historical evidence.
