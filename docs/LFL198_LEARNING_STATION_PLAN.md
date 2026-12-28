@@ -7,7 +7,16 @@ time. A learner who can find *walking* but misses *was* in 鈥淣ina was walking鈥
 can go straight to that distinction. A teacher can open the same example,
 keep the explanation hidden and invite the class to reason about it.
 
-**Recommended pilot** 路 Try two stations before producing the wider catalog.
+**Body without Organs 路 paused at 01.01**
+
+Keep [Find the complete subject](LFL200_SENTENCE_FOUNDATIONS.md) as a
+working draft at `e0c777a`. Leave its arrangement open. A class might start
+with a sentence someone brings in, turn to the diagram when a question
+arises, then return to that sentence. The illustrated example, clues and
+practice can take different roles as the encounter unfolds. Keep one clear
+grammar decision in focus. Revisit the form before expanding the catalog.
+
+**Earlier pilot proposal** 路 Try two stations before producing the wider catalog.
 Start with matching subjects to verbs, then try finding the finite verb in
 a progressive statement. These tasks test whether the format works for both
 a simple relationship and a less obvious grammatical distinction.
@@ -17,7 +26,7 @@ a simple relationship and a less obvious grammatical distinction.
 | What is agreed? | One skill per station, basic through advanced coverage, independent practice and teacher-led use. |
 | What is proposed? | 320 station ideas in 32 groups, a common lesson sequence, two pilot lessons and the delivery stages below. |
 | What needs a decision? | Access, classroom interaction, audio production and how learners resume work. |
-| What exists today? | A curriculum proposal with examples. Lesson production, implementation and classroom validation remain ahead. |
+| What exists today? | 01.01 is a locally verified prototype. Deployment and classroom review remain open. |
 
 [Learning design](#design) 路 [Lesson format](#format) 路 [Pilot 01.04](#pilot-one) 路 [Pilot 04.04](#pilot-two) 路 [Delivery plan](#delivery) 路 [Full curriculum](#catalog)
 
