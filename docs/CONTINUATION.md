@@ -1,22 +1,17 @@
 # Continuing reHEARse work
 
-## Start here · LFL-201
+## Start here · LFL-202 · 28 December 2026
 
-D075 supersedes historical push holds. Push and verify every commit using
-[the recording contract](RECORDING_CONTRACT.md). Follow the
-[release gate](DEPLOYMENT.md) before a production switch.
+D075 supersedes all push holds. [Verify GitHub after every commit](RECORDING_CONTRACT.md)
+and follow the [release gate](DEPLOYMENT.md). Recheck the actual runtime first.
 
-Last inspected PCT128 app was lfl199 with migration 067. The directory
-suffix 52d0daf identifies a partial rollout. See the
-[rollout receipt](LFL199_LISTENING_PRECISION.md). Recheck live state.
-
-| Outstanding item | Disposition before the next release |
-|---|---|
-| Session notices 97fb0f9 and 209559d | On GitHub, absent from lfl199. Pending authorized deployment. |
-| Listening e1436d5 and 52d0daf | Runtime deployed. Offline reviewer excluded. Preserve migration 067 and pinned attempts. |
-| Learning Station e0c777a and 4feba12 | Owner paused the prototype. Keep it off production. Resolve exposure before deploying main. |
-| Hosted diagnostic-effective-result.ts | Review server-only summary helper and reconcile in Git before replacing the tree. |
-| Package checks 42eb199, scripts and tests | Reconcile build inputs and document tooling differences. |
+[Production receipt](LFL202_RELEASE.md) covers app and retention scheduler
+on PCT128, release lfl202-73e89d2, migration 067 unchanged. Use the explicit
+image tag and Compose path in the receipt. All 1,010 release files matched
+the GitHub commit before the receipt-only update. Staff routine focus checks
+and illustrated locks are live. Owner Listening review remains open.
+Learning Station stays off main and production. Its prototype is on
+`draft/learning-station` at 6294eef. The curriculum plan remains on main.
 
 ## Historical checkpoints
 
