@@ -1479,3 +1479,13 @@ heard every cut, that the new code has been used in class, or that known
 defects can be ignored. The owner reserved personal review of the revised
 experience before final sign-off. No automatic acceptance or deployment.
 All other forms, replacements and future revisions retain the full D074 gate.
+
+## D075 — Push every commit and reconcile every release (LFL-201)
+
+The owner requires every reHEARse commit to be pushed immediately to its
+matching GitHub branch, including docs, tests, worktrees and release receipts.
+This supersedes all earlier push holds. Confirm the remote SHA before further
+commits or handoff. A push does not authorize a merge or production change.
+Production must be reproducible from a reviewed GitHub commit. Reconcile
+server-only edits and every outstanding change before switching releases.
+Follow AGENTS.md, RECORDING_CONTRACT.md and DEPLOYMENT.md.

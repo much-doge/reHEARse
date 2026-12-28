@@ -7,6 +7,7 @@ system it borrows from.
 
 | Subject | Authority |
 |---|---|
+| Mandatory push and release alignment | D075, root AGENTS.md, docs/RECORDING_CONTRACT.md and docs/DEPLOYMENT.md |
 | Agent onboarding, recorded baseline and continuation | `docs/CONTINUATION.md` |
 | Shared Codex/ChatGPT workflow and installed skills | `/home/miko/Documents/playground/AGENTS.md`; `/home/miko/Documents/playground/docs/DEVELOPMENT_WORKFLOW.md`; `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`; this repository's root `AGENTS.md` routes worktree sessions to them |
 | New Test Center package intake and publication | `apps/protefl-center/docs/PACKAGE_UPLOAD_CONTRACT.md` (mandatory); `apps/protefl-center/docs/NEW_PACKAGE_CHECKLIST.md`; `apps/protefl-center/docs/FULL_TEST_BOOTSTRAP.md`; `apps/protefl-center/docs/PACKAGE_ACCEPTANCE.md` |

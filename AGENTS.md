@@ -134,6 +134,22 @@ the use case.
   and leave UX acceptance open until the browser journey is verified. See the
   project design system and the active feature requirements.
 
+## Mandatory GitHub and production alignment (D075)
+
+- Every commit MUST be pushed immediately to the matching branch on GitHub
+  (much-doge/reHEARse). This includes documentation, fixes, tests, receipts,
+  agent work and linked worktrees. All previous push holds are superseded.
+- At entry verify the branch and origin, fetch and compare local and remote
+  history. Resolve outstanding work before adding commits. Preserve unrelated
+  changes. Never force-push, rewrite shared history or silently drop work.
+- After each commit verify the live remote SHA per docs/RECORDING_CONTRACT.md.
+  On failure stop further commits, deployment and completion claims until
+  resolved. Report the branch, pending SHA and blocker. Never batch pushes.
+- GitHub push, merge, deployment and classroom acceptance are separate.
+  Before deployment follow docs/DEPLOYMENT.md. No server-only patches or
+  selective copies. Reconcile drift and explicitly account for held features.
+  Report GitHub and production status separately at handoff.
+
 ## Workflow and commits
 
 1. Claim or create a Work ID in `docs/CHANGE_LEDGER.md` before implementation.

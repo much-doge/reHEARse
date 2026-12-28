@@ -1,8 +1,28 @@
 # Continuing reHEARse work
 
-LFL-193 deployed on PCT128, lfl195 / 8a3a620, migration 065. See `docs/LFL193_ASK_MIKO_FORMATTING.md` for rollback, live browser timings and remaining authenticated acceptance. Default medium with adaptive high. Full composer/toolbar/navigation redesign deferred. GitHub push remains held.
+## Start here · LFL-201
 
-LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only; hold GitHub push.
+D075 supersedes historical push holds. Push and verify every commit using
+[the recording contract](RECORDING_CONTRACT.md). Follow the
+[release gate](DEPLOYMENT.md) before a production switch.
+
+Last inspected PCT128 app was lfl199 with migration 067. The directory
+suffix 52d0daf identifies a partial rollout. See the
+[rollout receipt](LFL199_LISTENING_PRECISION.md). Recheck live state.
+
+| Outstanding item | Disposition before the next release |
+|---|---|
+| Session notices 97fb0f9 and 209559d | On GitHub, absent from lfl199. Pending authorized deployment. |
+| Listening e1436d5 and 52d0daf | Runtime deployed. Offline reviewer excluded. Preserve migration 067 and pinned attempts. |
+| Learning Station e0c777a and 4feba12 | Owner paused the prototype. Keep it off production. Resolve exposure before deploying main. |
+| Hosted diagnostic-effective-result.ts | Review server-only summary helper and reconcile in Git before replacing the tree. |
+| Package checks 42eb199, scripts and tests | Reconcile build inputs and document tooling differences. |
+
+## Historical checkpoints
+
+LFL-193 deployed on PCT128, lfl195 / 8a3a620, migration 065. See `docs/LFL193_ASK_MIKO_FORMATTING.md` for rollback, live browser timings and remaining authenticated acceptance. Default medium with adaptive high. Full composer/toolbar/navigation redesign deferred.
+
+LFL-192: hosted lfl194 (c298e9e), see `docs/LFL192_LAZY_TEACHING.md`. Authenticated browser evidence local only.
 
 Updated: 2026-12-14 after LFL-191 (hosted lfl193, see `docs/LFL191_TEACHING_AND_MIKO.md`; authenticated Teaching latency still open). This is an entry point, not a live health
 report.
@@ -35,7 +55,7 @@ commit; record checks actually run and outstanding gates before handoff.
 
 ## Current baseline — 2026-12-14
 
-- Latest Work ID: LFL-190 (Ask Miko provider recovery).
+- Historical Work ID: LFL-190 (Ask Miko provider recovery).
 - Ask Miko provider is `FEEDBACK_PROVIDER=openai`,
   `OPENAI_MODEL=gpt-5.4-nano`, medium reasoning. The retired `gpt-5-nano`
   produced `provider_http_404` on 2026-12-14; never restore it. Ask Clippy is
@@ -43,7 +63,7 @@ commit; record checks actually run and outstanding gates before handoff.
   `node scripts/verify-ask-miko-provider.mjs --live` from the release
   environment before/after any app switch; `/api/health` is not provider
   verification. See `docs/LFL190_ASK_MIKO_PROVIDER_RECOVERY.md`.
-- Latest deployed app: `rehearse-app:lfl192`
+- Historical deployed app: `rehearse-app:lfl192`
   (`sha256:7c2dc1be561a2b7c53f5cdb8a060e71dceb674327067ea35af03d57f246329d2`)
   on PCT128; migration `064_publish_volume3_practice_test_b.sql`.
 - LFL-189 makes `/test-center/scores` account-first: one row per participant,
@@ -89,7 +109,7 @@ The baseline below is historical; recheck runtime before further operations.
 ## Recorded implementation and release baseline
 
 At this audit, source HEAD before documentation edits was `12f9453` on `main`.
-The latest deployment receipt is LFL-121: PCT128 app image
+The deployment receipt at that audit was LFL-121: PCT128 app image
 `rehearse-app:536176723f79bf86628ccedcbb40c8abff17205f`. That receipt records
 health/access checks and a provider canary; authenticated teacher visual
 inspection is still pending. Recheck runtime read-only before deployment;

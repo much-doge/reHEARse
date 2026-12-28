@@ -47,7 +47,35 @@ authenticated captures in any shared record.
    table in `PACKAGE_UPLOAD_CONTRACT.md`.
 5. Stage only owned paths; commit with `type(scope): outcome` and a body naming
    the Work ID, invariant/security effects, rollback and tests actually run.
-6. Leave unrelated dirty work untouched and report it.
+6. Immediately push and verify each commit (D075). Leave unrelated dirty
+   work untouched and report it.
+
+### Mandatory GitHub check
+
+Before work confirm the fetch and push targets are much-doge/reHEARse.
+Fetch origin and inspect divergence from the matching branch and main.
+Use a named branch. Review outgoing paths for secrets, private evidence,
+unrelated commits and generated artifacts before committing. After every
+commit run the following from that checkout and require success.
+
+```sh
+(
+  set -eu
+  branch=$(git symbolic-ref --quiet --short HEAD)
+  ref="refs/heads/$branch"
+  sha=$(git rev-parse HEAD)
+  git push origin "$sha:$ref"
+  remote=$(git ls-remote --exit-code origin "$ref")
+  test "${remote%%[[:space:]]*}" = "$sha"
+  printf 'Verified %s %s\n' "$ref" "$sha"
+)
+```
+
+Report the verified branch and SHA in handoff. Avoid a recursive receipt
+commit for its own SHA. On failure check the remote again, fetch and
+inspect divergence. Resolve safely within authorization and retry. If
+blocked, report the unverified commit immediately. Never bypass protection,
+overwrite remote work or substitute a local tracking ref as proof.
 
 ## 4. State language
 

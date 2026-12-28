@@ -1,5 +1,33 @@
 # Production deployment (LFL-006)
 
+## Mandatory release gate (D075, LFL-201)
+
+1. Verify the working branch on GitHub per RECORDING_CONTRACT.md. Fetch
+   main and pin the full reviewed release SHA reachable from GitHub main.
+   Record local HEAD, remote main, selected SHA and the authorized scope.
+2. Inspect the running Compose project, image digest, release directory,
+   migration state and previous receipt read-only. Compare actual build
+   inputs with the recorded Git tree, including extra and missing files.
+   Exclude secrets, data and build output from source comparison. A tag or
+   ancestry check alone cannot establish parity.
+3. Block on unexplained drift. Preserve and review server-only differences,
+   reconcile them in Git, push and verify before replacing the live tree.
+   Account for every intervening commit in the release receipt as included,
+   already live, non-runtime, or explicitly held with owner, reason and
+   follow-up. Review both commit history and the resulting file diff.
+4. Build from a clean checkout of the pinned SHA. No copied deltas, edited
+   release directories or unrecorded exclusions. Keep drafts on pushed
+   branches or disabled behind reviewed defaults. If a held feature is
+   exposed by the candidate, stop and resolve in source before release.
+5. Require deployment authorization, project checks, migration review,
+   backup and rollback plan before switching. Verify the running digest,
+   migration state, smoke checks and affected journeys after switching.
+   Record the source SHA, image digest, migration, checks, gaps and rollback
+   in the receipt. Update CONTINUATION.md and CHANGE_LEDGER.md, commit,
+   push and verify. Report any remaining delta against GitHub main.
+
+## Original installation
+
 This is the original installation baseline. For an existing production stack,
 read `docs/CONTINUATION.md` and the latest deployment receipt in
 `docs/CHANGE_LEDGER.md` first. Current releases use named app images and release
