@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { safeReturnTo, signInUrl } from "./auth-navigation";
 describe("authentication destinations", () => {
   it("preserves permitted activity destinations and validated PINs", () => {
-    expect(safeReturnTo("/dashboard/learning-station")).toBe("/dashboard/learning-station");
     expect(safeReturnTo("/test-center/teaching")).toBe("/test-center/teaching");
     expect(safeReturnTo("/test-center/scores")).toBe("/test-center/scores");
     expect(safeReturnTo("/ladder/host?pin=632581")).toBe(

@@ -12,7 +12,7 @@ export function safeReturnTo(value: unknown): string {
     const url = new URL(value, "https://rehearse.invalid");
     if (
       url.origin !== "https://rehearse.invalid" ||
-      !/^(?:\/|\/dashboard(?:\/learning-station)?|\/workshop|\/ladder(?:\/host)?|\/classroom|\/play|\/test-center(?:\/manage|\/teaching|\/scores|\/listening\/2000-10|\/diagnostic\/[a-z0-9-]+)?|\/learn\/[a-z0-9]+(?:-[a-z0-9]+)*|\/legacy(?:\/(?:workshop(?:\/join)?|ladder(?:\/host)?|classroom|play|learn\/[a-z0-9]+(?:-[a-z0-9]+)*))?)$/.test(
+      !/^(?:\/|\/dashboard|\/workshop|\/ladder(?:\/host)?|\/classroom|\/play|\/test-center(?:\/manage|\/teaching|\/scores|\/listening\/2000-10|\/diagnostic\/[a-z0-9-]+)?|\/learn\/[a-z0-9]+(?:-[a-z0-9]+)*|\/legacy(?:\/(?:workshop(?:\/join)?|ladder(?:\/host)?|classroom|play|learn\/[a-z0-9]+(?:-[a-z0-9]+)*))?)$/.test(
         url.pathname,
       )
     )
