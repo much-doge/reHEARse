@@ -6,8 +6,8 @@ CREATE TABLE protefl_attempt_followup_event (
   reason text CHECK (reason IN ('awaiting_result', 'check_later', 'result_unavailable', 'reset_due', 'unfinished')),
   next_check_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
-  CHECK ((action = 'wait' AND reason IN ('awaiting_result','check_later') AND next_check_at IS NOT NULL)
-      OR (action = 'resolve' AND reason IN ('result_unavailable','reset_due','unfinished') AND next_check_at IS NULL)
+  CHECK ((action = 'wait' AND reason IS NOT NULL AND reason IN ('awaiting_result','check_later') AND next_check_at IS NOT NULL)
+      OR (action = 'resolve' AND reason IS NOT NULL AND reason IN ('result_unavailable','reset_due','unfinished') AND next_check_at IS NULL)
       OR (action = 'open' AND reason IS NULL AND next_check_at IS NULL))
 );
 CREATE INDEX protefl_attempt_followup_latest_idx

@@ -80,7 +80,7 @@ function Status({ row }: { row: AttemptRow }) {
 
 function AttemptCells({ row, view }: { row: AttemptRow; view: AttemptView }) {
   const statusDetail = row.status === "in_progress" ? titleCase(row.currentSection)
-    : row.scoreLabel ? `Original ${row.scoreLabel}` : row.status === "completed" ? "Result unavailable" : "";
+    : row.scoreLabel ?? (row.status === "completed" ? "Result unavailable" : "");
   return <>
     {view === "package" ? <span>{row.resourceTitle}<small>{count(row.assignmentCount, "assignment")}</small></span>
       : <span>{row.name}<small>{row.email}</small></span>}
@@ -127,7 +127,7 @@ function Detail({ row, onChange, browse }: {
       <small>{row.assignmentTitle} · {scopes[row.scope]} · Attempt {row.number}</small>
       <small>{row.packageCode} · Version {row.packageVersion}</small>
       {row.status === "in_progress" && <small>Current section · {titleCase(row.currentSection)}</small>}
-      {row.scoreLabel && <small>Original result · {row.scoreLabel}</small>}
+      {row.scoreLabel && <small>{row.scoreLabel}</small>}
       <small>Last activity · {row.activityAt ? `${titleCase(row.activitySource)} · ${clock(row.activityAt)} WIB` : "Unknown"}</small>
     </div>
     <AttemptResultBreakdown resourceId={row.assignedResourceId} assignmentId={row.assignmentId} actorId={row.actorId} attemptId={row.id} />

@@ -102,12 +102,17 @@ breakdowns in Attempt History, Score History, and Account Score History.
 Attempt lists and score histories compare only the latest and prior attempts
 with a matching package revision and delivery scope. Question groups are
 read from the package revision whose content and answer-key hashes match the
-root attempt. Full suite run: 156 files passed, 3 skipped; 750 tests passed, 4
-skipped. Final-state lint, TypeScript, and the three focused breakdown/route
-tests passed. A direct Next production build compiled and generated routes.
+root attempt. Attempt History now shows a compact current summary when the
+root and completed resets provide reconciled counts, keeps legacy correct/total
+without inferring incorrect or unanswered, and omits missing scores. Latest
+full suite: 157 files passed, 3 skipped; 753 tests passed, 4 skipped. Final-state
+lint and TypeScript checks passed. A direct Next
+production build compiled and generated routes.
 `pnpm check` then failed only in its hosted Ask Miko smoke request with
 `ask_miko_hosted_teaser_failed transport_or_invalid_response`; no live provider
 call was initiated by this feature. No browser was available for visual
-capture. Migration 068 remains unapplied; local Docker access was denied and
-there is no `psql`, so the migration has not received database-backed
-verification. No production write or deployment was run.
+capture. The full migration runner applied 001–068 to a fresh disposable local
+PostgreSQL 17 database. Migration 068’s valid follow-up states, explicit NULL
+reason rejection, and append-only update/delete triggers passed. The database
+adapter query also surfaced a seeded unfinished item, and its null-safe resolved
+state filter was corrected. The disposable container was removed. No production write or deployment was run.

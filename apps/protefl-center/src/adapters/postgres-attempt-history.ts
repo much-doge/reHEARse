@@ -5,7 +5,7 @@ import { getPool } from "@/adapters/db/client";
 import { diagnosticPackage, diagnosticPackagePath, type DiagnosticPackageDescriptor, type DiagnosticSection } from "@protefl/application/diagnostic-package";
 import { effectiveDiagnosticResult, type CompletedSectionReset, type FullDiagnosticResult } from "@protefl/application/diagnostic-effective-result";
 import { buildAttemptResultBreakdown, type AttemptResultBreakdown, type DiagnosticSectionName, type PinnedQuestionGroup } from "@protefl/application/attempt-result-breakdown";
-import type { AttemptPage, AttemptQuery } from "@/lib/attempt-history";
+import type { AttemptPage, AttemptQuery, AttemptRow } from "@/lib/attempt-history";
 
 // All views, counts, filters and CSV share a single authorized snapshot.
 // Assignment visibility matches the package roster. Expiry additionally
@@ -107,7 +107,19 @@ WITH grants AS MATERIALIZED (
       WHERE c.attempt_id=f.id AND m.message_role='learner'),
       'scoreLabel', CASE WHEN dr.result_data->'total' ? 'questions'
         THEN (dr.result_data#>>'{total,correct}') || ' / ' || (dr.result_data#>>'{total,questions}')
-        ELSE (dr.result_data#>>'{summary,correct}') || ' / ' || (dr.result_data#>>'{summary,total}') END
+        ELSE (dr.result_data#>>'{summary,correct}') || ' / ' || (dr.result_data#>>'{summary,total}') END,
+      'resultFacts', jsonb_build_object(
+        'total',dr.result_data->'total','summary',dr.result_data->'summary',
+        'sections',dr.result_data->'sections','section',dr.result_data->>'section',
+        'scope',f.scope,
+        'resets',coalesce((SELECT jsonb_agg(jsonb_build_object('section',reset.scope,'summary',reset_result.result_data->'summary') ORDER BY reset.completed_at,reset.id)
+          FROM protefl_diagnostic_attempt reset JOIN protefl_diagnostic_result reset_result ON reset_result.attempt_id=reset.id
+          JOIN protefl_diagnostic_attempt root ON root.id=f.id
+          WHERE reset.parent_attempt_id=f.id AND reset.teacher_restarted_by IS NOT NULL AND reset.status='completed'
+            AND reset.archived_at IS NULL AND reset.package_version=f."packageVersion"
+            AND reset.content_hash=root.content_hash AND reset.answer_key_hash=root.answer_key_hash
+            AND reset_result.package_version=f."packageVersion"),'[]'::jsonb)
+      )
     ) AS item, g.latest, g.id
   FROM paged g JOIN flagged f USING(id)
   LEFT JOIN protefl_diagnostic_result dr ON dr.attempt_id=g.id
@@ -130,7 +142,81 @@ export async function listAttemptHistory(staffId: string, role: "teacher" | "adm
     query.q?.trim() || "", query.from || null, query.to || null, query.csv ? "attempt" : query.view,
     query.attention || "", query.csv ? null : pageSize, query.csv ? 0 : (query.page-1)*pageSize,
   ]);
-  return { contractVersion: "attempt-history.v1", page: query.page, pageSize, ...result.rows[0] };
+  const rawPage = result.rows[0] as Omit<AttemptPage, "rows" | "contractVersion" | "page" | "pageSize"> & { rows: Array<Record<string, unknown>> };
+  const rows = rawPage.rows.map((item) => {
+    const facts = item.resultFacts;
+    const scoreLabel = compactCurrentScoreLabel(facts);
+    const safe = { ...item };
+    delete safe.resultFacts;
+    delete safe.scoreLabel;
+    return { ...safe, scoreLabel } as unknown as AttemptRow;
+  });
+  return { contractVersion: "attempt-history.v1", page: query.page, pageSize, ...rawPage, rows };
+}
+
+type ResultSummaryFacts = { correct?: unknown; incorrect?: unknown; omitted?: unknown; total?: unknown; questions?: unknown };
+type AttemptSummaryFacts = { total?: unknown; summary?: unknown; sections?: unknown; section?: unknown; scope?: unknown; resets?: unknown };
+type CompactCounts = { correct: number; incorrect: number | null; unanswered: number | null; total: number };
+const isCount = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= 0;
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+function compactCounts(raw: unknown): CompactCounts | null {
+  if (!isObject(raw)) return null;
+  const summary = raw as ResultSummaryFacts;
+  const total = isCount(summary.questions) ? summary.questions : summary.total;
+  if (!isCount(summary.correct) || !isCount(total) || summary.correct > total) return null;
+  const incorrect = isCount(summary.incorrect) ? summary.incorrect : null;
+  const unanswered = isCount(summary.omitted) ? summary.omitted : null;
+  if (incorrect !== null && incorrect > total || unanswered !== null && unanswered > total) return null;
+  if (incorrect !== null && unanswered !== null && summary.correct + incorrect + unanswered !== total) return null;
+  return { correct: summary.correct, incorrect, unanswered, total };
+}
+
+function compactCurrentScoreLabel(raw: unknown): string | null {
+  if (!isObject(raw)) return null;
+  const facts = raw as AttemptSummaryFacts;
+  const sectionCounts = new Map<string, CompactCounts>();
+  if (isObject(facts.sections)) {
+    for (const [section, value] of Object.entries(facts.sections)) {
+      const counts = compactCounts(value);
+      if (counts) sectionCounts.set(section, counts);
+    }
+  }
+  if (!sectionCounts.size && typeof facts.section === "string") {
+    const counts = compactCounts(facts.summary);
+    if (counts) sectionCounts.set(facts.section, counts);
+  }
+  const resetCounts = new Map<string, CompactCounts>();
+  if (Array.isArray(facts.resets)) {
+    for (const value of facts.resets) {
+      if (!isObject(value) || typeof value.section !== "string") continue;
+      const counts = compactCounts(value.summary);
+      if (counts) resetCounts.set(value.section, counts);
+    }
+  }
+  const completeRootSections = facts.scope !== "full" || sectionCounts.size === 3;
+  if (!completeRootSections) sectionCounts.clear();
+  if (completeRootSections) for (const [section, counts] of resetCounts) sectionCounts.set(section, counts);
+
+  let counts: CompactCounts | null = null;
+  if (sectionCounts.size) {
+    const values = [...sectionCounts.values()];
+    counts = {
+      correct: values.reduce((sum, item) => sum + item.correct, 0),
+      incorrect: values.every((item) => item.incorrect !== null) ? values.reduce((sum, item) => sum + item.incorrect!, 0) : null,
+      unanswered: values.every((item) => item.unanswered !== null) ? values.reduce((sum, item) => sum + item.unanswered!, 0) : null,
+      total: values.reduce((sum, item) => sum + item.total, 0),
+    };
+  } else if (Array.isArray(facts.resets) && facts.resets.length) {
+    return "Current result unavailable after section reset";
+  } else {
+    counts = compactCounts(facts.total) ?? compactCounts(facts.summary);
+  }
+  if (!counts) return resetCounts.size ? "Current result unavailable after section reset" : null;
+  const categories = counts.incorrect !== null && counts.unanswered !== null
+    ? ` · ${counts.incorrect} incorrect · ${counts.unanswered} unanswered`
+    : " · incorrect and unanswered detail unavailable";
+  return `Current · ${counts.correct} / ${counts.total} correct${categories}`;
 }
 
 export type FollowupAction = "wait" | "open" | "resolve";
@@ -185,7 +271,8 @@ SELECT id,"actorId",name,"resourceTitle","assignmentTitle",status,activity AS "a
        WHEN issue IS NOT NULL THEN 'open' WHEN signal IS NOT NULL THEN 'monitoring' ELSE NULL END AS queue,
   CASE WHEN saved_action='resolve' AND saved_reason=issue THEN signal ELSE coalesce(issue,signal) END AS reason,
   next_check_at AS "nextCheckAt",saved_reason AS "followupReason"
-FROM states WHERE (issue IS NOT NULL OR signal IS NOT NULL) AND NOT (saved_action='resolve' AND saved_reason=issue AND signal IS NULL)
+FROM states WHERE (issue IS NOT NULL OR signal IS NOT NULL)
+  AND (saved_action IS DISTINCT FROM 'resolve' OR saved_reason IS DISTINCT FROM issue OR signal IS NOT NULL)
 ORDER BY CASE WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue<>'reset_due'
     AND (issue<>'result_unavailable' OR saved_reason='awaiting_result') THEN 3
   WHEN issue='result_unavailable' THEN 0 WHEN issue='reset_due' THEN 1 WHEN issue='unfinished' THEN 2 ELSE 4 END,
