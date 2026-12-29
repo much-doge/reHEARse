@@ -1,15 +1,15 @@
 # Continuing reHEARse work
 
-## Start here · LFL-202 · 28 December 2026
+## Start here · LFL-203 · 29 December 2026
 
 D075 supersedes all push holds. [Verify GitHub after every commit](RECORDING_CONTRACT.md)
 and follow the [release gate](DEPLOYMENT.md). Recheck the actual runtime first.
 
-[Production receipt](LFL202_RELEASE.md) covers app and retention scheduler
-on PCT128, release lfl202-73e89d2, migration 067 unchanged. Use the explicit
-image tag and Compose path in the receipt. All 1,010 release files matched
-the GitHub commit before the receipt-only update. Staff routine focus checks
-and illustrated locks are live. Owner Listening review remains open.
+[Production receipt](LFL203_ATTEMPT_HISTORY.md) covers app and retention scheduler
+on PCT128, release lfl203-6d3984d, migration 067 unchanged. Use the explicit
+image tag and Compose path in the receipt. All 1,019 release files matched
+the GitHub commit before the receipt-only update. Staff Attempt History is live at /test-center/attempts.
+Authenticated classroom verification remains pending. Owner Listening review remains open.
 Learning Station stays off main and production. Its prototype is on
 `draft/learning-station` at 6294eef. The curriculum plan remains on main.
 

@@ -108,3 +108,38 @@ contexts, shortened mobile search text and added stale restart rejection.
   are local under .secrets/lfl203. No participant data committed.
 - No production switch or classroom acceptance. Revert the LFL-203 source
   commit to remove the new route and links. No database rollback needed.
+
+## Production receipt · 29 December 2026
+
+Owner authorized deployment. PCT128 project `rehearse`, explicit
+`REHEARSE_IMAGE_TAG=lfl203-6d3984d`, Compose file
+`/opt/rehearse/.releases/lfl203-6d3984d/compose.production.yaml` and unchanged
+`/opt/rehearse/.env.production`. Previous lfl202 tree matched its receipt.
+GitHub main and local HEAD at switch were
+`6d3984df9753566f7d02e9e36f25514f52a38302`. Included the earlier receipt
+023a5d4 and all LFL-203 changes. Learning Station remains on its draft branch.
+Verified reconstructed Git archive SHA-256
+`4bdc62b63da016280879245ca54d21f748c52a2d9ed7136adf95f1fe1b332321`
+before extraction. All 1,019 paths and hashes matched before and after switch.
+
+- App `sha256:401271e67ec64557a0bd36c3befdbaa48d3bde19cc0313b07cfe5a9a9e97b183`.
+  Tools and retention scheduler
+  `sha256:063fe005cc78fd13be245de9571e347acedf9e06538f660c22b2b4bb55c1a973`.
+  Both Compose configs, builds, config validation, nine map checksums,
+  isolated route and API checks, and pre/post provider and teaser checks passed.
+- Backup `/opt/rehearse/.backups/pre-lfl203-6d3984d-20261229-124930.dump`,
+  mode 0600, 6,977,786 bytes. Checksum, listing and full restore decode passed.
+  All 67 migration IDs matched. No migration run. Zero active tests at switch.
+  App and scheduler only recreated. PostgreSQL container unchanged. Before and
+  after, 752 attempts, 578 completed and 100 unexpired sessions.
+- App healthy and scheduler running on verified images. First Python health
+  probe returned 403. Both curl and signed-out Chromium verified health 200,
+  login redirect and anonymous API 401. API private/no-store. Teaching and
+  Scores 307, Learning Station 404. Public 1zkygb3defrfo.js matched image
+  SHA-256 `500e9f382b743906fa607414da85775b7288a0fc7c66dc42b73edbc764dacc5d`.
+  Authenticated journeys verified locally only. No live participant records
+  opened or altered for acceptance.
+- Roll back using the same project and env, tag lfl202-73e89d2 and its
+  previous Compose path per LFL202_RELEASE.md. Run
+  `up -d --no-deps --no-build --wait app ask-miko-retention-scheduler`
+  after checking activity. Retain migration 067 and verify images and canaries.
