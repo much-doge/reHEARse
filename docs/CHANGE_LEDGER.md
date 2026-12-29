@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-204 | in_progress | Attempt History v2 | Implement the approved actionable follow-up queue, monitoring and persistent Waiting history; shared correct/incorrect/unanswered summaries and pinned-package-aware section/group drills across attempt and score histories. First deliver local mockup in sibling `history-v3`. Local verification only; no deployment or live migration. | docs/LFL204_ATTEMPT_HISTORY_V2.md |
 | LFL-203 | deployed 6d3984d, 29 Dec 2026 | Staff Attempt History | Three views, attention, scoped CSV and management. pnpm check, Chromium and local standalone checks passed. PCT128 parity and public checks passed. | docs/LFL203_ATTEMPT_HISTORY.md |
 | LFL-202 | deployed 73e89d2, 28 Dec 2026 | Reconcile and deploy all except Learning Station | 1,010 files matched. Draft branch preserved, route 404. Local role checks, backup, images, public dialog checksum and canaries passed. Migration 067 unchanged. | docs/LFL202_RELEASE.md |
 | LFL-201 | source_complete | GitHub and release alignment | D075 requires verified push per commit and release reconciliation. Six pending main commits pushed and verified at 4feba12. Disposable Git tests passed for main, new branch and rejection. git diff --check passed. Docs only, no app tests or deploy. | AGENTS.md, docs/RECORDING_CONTRACT.md, docs/DEPLOYMENT.md |
