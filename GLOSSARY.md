@@ -173,3 +173,16 @@ a time, independently or with a teacher.
 
 **Station**: A single topic within Learning Station. A learner performs one
 observable action across varied examples and receives guidance on that action.
+
+**Learning Station block**: A reusable unit of instructional content or
+interaction, such as an example, illustration, clue or question. A block can
+be included, omitted, revisited and arranged with other blocks without changing
+its meaning.
+
+**Station composition**: One learner-chosen arrangement of Learning Station
+blocks. It is a usable path through the material, not a required sequence.
+
+**Body without Organs (Learning Station)**: The design commitment that blocks,
+examples, relations and activities can form different useful arrangements
+without a compulsory linear lesson sequence. Keep one grammar decision in
+focus while allowing the route through it to remain open.

@@ -1,9 +1,9 @@
 # LFL-205 · Sentence Foundations as a composable Learning Station
 
-Status: implementation in an isolated branch from `origin/main`; local source
-and preview only. Learning Station remains off main and production until the
-owner reviews it. LFL-204 owns migration 068; this work uses the next additive
-migration only if persistence requires it.
+Status: source complete in isolated branch `codex/lfl205-learning-station`,
+based on `origin/main`. Learning Station remains off main and production until
+the owner reviews it. LFL-204 owns migration 068; this work uses additive
+migration 069.
 
 ## Purpose and boundary
 
@@ -44,15 +44,56 @@ content blocks do not depend on a particular shell.
 - Use no external model, telemetry or provider calls. Preserve the Test Center
   boundary and append-only evidence.
 
-## Review rounds and verification
+## Six implementation review rounds
 
-Complete up to six meaningful self-review rounds. For each, record the issue
-found, evidence, change and recheck. Exercise domain validation, migration,
-ownership, idempotency, immutable instance retrieval, refresh/resume, retry,
-teacher isolation, composition reuse, keyboard/touch, narrow layout and local
-preview screenshots. Run project checks and a disposable local database/API
-journey if available. Distinguish generated synthetic examples from authored
-seed material. The owner’s review and acceptance remain open.
+1. **Keep one grammar target and exact answer spans.** Checked all three
+   authored snapshots and every supported generated subject/action family.
+   The fixed items are complete-subject identification only; subject head,
+   finite verbs and agreement remain outside this unit. Domain tests validate
+   token spans, sentence reconstruction and agreement-family mapping.
+2. **Protect evidence and learner ownership.** Applied migration 069 to a
+   disposable PostgreSQL 17 database. A synthetic DB journey checked three
+   fixed snapshots, hidden answer fields, idempotent begin and event writes,
+   payload mismatch rejection, answer/revision/uncertainty/reveal/advance,
+   deterministic generated material, refresh restoration, cross-learner 404,
+   and update/delete trigger rejection on all three append-only tables.
+3. **Make composed practice navigable.** A browser pass found three saved
+   question buttons with indistinguishable accessible labels. Replaced these
+   with sentence ordinals and pressed state. The desktop flow then selected
+   another fixed item and reached the local transfer item.
+4. **Keep the selected question through events and reload.** A synthetic
+   learner pass found the page returning to the run’s active item after
+   selecting another saved item and recording uncertainty. Added `instanceId`
+   to the local URL state and retained the event’s viewed item after answer,
+   clue, uncertainty and reveal. Rechecked the same question, uncertainty,
+   revision history and answer after reload.
+5. **Separate teacher use and check responsive/keyboard access.** Synthetic
+   teacher projection exposed no learner run state; its API GET returned 403.
+   Teacher reveal is local to the projection. Learner desktop and 390 px
+   mobile had no horizontal overflow. Tab reached “Arrange blocks” with a
+   visible 3 px focus outline; Enter opened its controls. Touch-sized buttons
+   remain native buttons.
+6. **Reconcile preview and release evidence.** The stand-alone preview’s
+   interactions were checked independently (alternate composition, hide and
+   restore, clue, correct response and 390 px width). Full ESLint passed;
+   `tsc --noEmit` passed; Vitest reported 422 passed and 3 skipped; and
+   `next build --webpack` passed with both Learning Station routes present.
+   The disposable DB journey and synthetic role-based browser journey passed.
+   `pnpm check` itself could not start because the runtime wrapper failed to
+   open its SQLite manager store and could not fetch the pinned package
+   metadata; its underlying lint, type, test and build commands were run
+   directly and passed. Screenshots and the sanitized synthetic browser matrix
+   are in the sibling visualization directory linked below. No production data
+   was used.
+
+The owner’s review and classroom acceptance remain open. The local preview is
+not a production deployment.
+
+## Evidence
+
+See the [grammar-v2 preview, screenshots and synthetic browser evidence](/home/miko/.codex/visualizations/2026/12/20/01a292f5-9c64-7602-9363-3ea5c164a1ab/grammar-v2/README.md)
+in the workspace visualization folder for the stand-alone HTML preview,
+desktop/mobile/teacher captures and the synthetic-only browser result matrix.
 
 ## Rollback and release boundary
 
