@@ -93,3 +93,18 @@ migration, if required by implementation, is additive and remains local; no
 production migration or data backfill in LFL-204. Push every commit to its
 matching GitHub branch and verify the remote SHA per D075. Deployment and
 independent acceptance require separate user instruction.
+
+## Implementation checkpoint
+
+The local slice now includes a teacher-scoped Open / Monitoring / Waiting
+queue, append-only follow-up events, safe retryable routes, and shared result
+breakdowns in Attempt History and Score Administration. Question groups are
+read from the package revision whose content and answer-key hashes match the
+root attempt. Full suite run: 156 files passed, 3 skipped; 750 tests passed, 4
+skipped. Final-state lint, TypeScript, and the three focused breakdown/route
+tests passed. The production build compiled and generated routes, but the
+repository smoke command then failed at `ask_miko_hosted_teaser_failed
+transport_or_invalid_response`; no live provider, migration, production write,
+or deployment was run. No browser was available for visual capture. Migration
+068 remains unapplied and needs a database-backed developer check before
+source completion.

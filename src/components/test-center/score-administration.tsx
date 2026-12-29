@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import type { ManagedScoreCandidate } from "@protefl/adapters/postgres-resources";
 import { scoreDelta, scoreHistory, sectionLabel, type ScorePoint } from "./score-history";
+import { AttemptResultBreakdown } from "./attempt-result-breakdown";
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -145,6 +146,7 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
   const [selectedId, setSelectedId] = useState(() => initial.find((candidate) => scoreHistory(candidate.attempts).length)?.assignmentId ?? initial[0]?.assignmentId ?? "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [breakdownAttemptId, setBreakdownAttemptId] = useState("");
 
   const resources = useMemo(() => Array.from(new Map(candidates.map((candidate) => [candidate.resourceId, candidate])).values()), [candidates]);
   const filtered = useMemo(() => {
@@ -212,7 +214,7 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
               <td><MiniSparkline points={points} /></td>
               <td className={delta === null ? "ptc-score-muted" : delta > 0 ? "is-up" : delta < 0 ? "is-down" : ""}>{deltaLabel(delta)}</td>
               <td><span className={`ptc-score-state is-${stateLabel(candidate, points).toLowerCase().replaceAll(" ", "-")}`}>{stateLabel(candidate, points)}</span></td>
-              <td><button type="button" className={isSelected ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={isSelected} onClick={() => setSelectedId(candidate.assignmentId)}>View</button></td>
+              <td><button type="button" className={isSelected ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={isSelected} onClick={() => { setSelectedId(candidate.assignmentId); setBreakdownAttemptId(""); }}>View</button></td>
             </tr>;
           })}</tbody>
         </table></div>
@@ -232,6 +234,12 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
             <thead><tr><th scope="col">Attempt</th><th scope="col">Completed</th><th scope="col">Score</th><th scope="col">Percent</th><th scope="col">Converted</th><th scope="col">Sections</th></tr></thead>
             <tbody>{selectedHistory.map((point) => <tr key={point.attemptId}><th scope="row">Attempt {point.number}</th><td>{shortDate(point.completedAt)}</td><td>{point.correct} / {point.total}</td><td>{point.percent}%</td><td>{convertedLabel(point.converted)}</td><td><SectionScores point={point} /></td></tr>)}</tbody>
           </table></div>
+          {!!selectedHistory.length && <section className="ptc-score-breakdown-picker" aria-label="Choose a result breakdown">
+            <h3>Question breakdown</h3>
+            <p>Choose an attempt to inspect its package-pinned section groups and answer counts.</p>
+            <div className="ptc-score-breakdown-buttons">{selectedHistory.map((point) => <button type="button" key={point.attemptId} aria-pressed={breakdownAttemptId === point.attemptId} onClick={() => setBreakdownAttemptId(point.attemptId)}>Attempt {point.number} · {shortDate(point.completedAt)}</button>)}</div>
+            {breakdownAttemptId && selected.attempts.some((attempt) => attempt.id === breakdownAttemptId) && <AttemptResultBreakdown resourceId={selected.attempts.find((attempt) => attempt.id === breakdownAttemptId)!.resourceId || selected.resourceId} assignmentId={selected.assignmentId} actorId={selected.actorId} attemptId={breakdownAttemptId} heading="Question breakdown" />}
+          </section>}
           {!selectedHistory.length && <p className="ptc-score-empty">This participant has no completed scored attempt yet. {stateLabel(selected, selectedHistory)} status is recorded in the table.</p>}
           {selected.attempts.some((attempt) => attempt.retakes.length > 0) && <p className="ptc-score-note">Teacher-issued section retakes are folded into the effective score for the parent attempt when available.</p>}
         </>}

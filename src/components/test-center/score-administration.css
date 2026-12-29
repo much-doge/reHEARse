@@ -79,5 +79,12 @@
 .ptc-score-empty { margin: 0; padding: 18px 14px; color: #718078; font-size: 12px; line-height: 1.6; }
 .ptc-score-empty strong { display: block; margin-bottom: 4px; color: #315b49; }
 .ptc-score-empty p { margin: 0; }
+.ptc-score-breakdown-picker { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1ee; }
+.ptc-score-breakdown-picker h3 { margin: 0; color: #173f4b; font-size: 15px; }
+.ptc-score-breakdown-picker > p { margin: 5px 0 9px; color: #6e8078; font-size: 11px; line-height: 1.5; }
+.ptc-score-breakdown-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ptc-score-breakdown-buttons button { min-height: 38px; padding: 7px 10px; border: 1px solid #dce5e3; border-radius: 9px; background: white; color: #315b49; font-size: 11px; }
+.ptc-score-breakdown-buttons button[aria-pressed="true"] { border-color: #187c74; background: #eff7f3; font-weight: 750; }
+.ptc-score-breakdown-buttons button:focus-visible { outline: 3px solid #286ba9; outline-offset: 2px; }
 @media (max-width: 980px) { .ptc-score-layout { grid-template-columns: 1fr; } .ptc-score-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .ptc-score-metrics { grid-template-columns: 1fr; } .ptc-score-filters > span { margin-left: 0; } .ptc-score-detail-heading { display: block; } .ptc-score-detail-heading > span { display: block; max-width: none; margin-top: 7px; text-align: left; } }

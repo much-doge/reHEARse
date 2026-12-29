@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { BrandMark } from "@/components/brand-mark";
 import type { Attention, AttemptView, AttemptPage, AttemptRow, AttemptQuery } from "@/lib/attempt-history";
 import { AttemptActions, HistoryDialog } from "./attempt-history-actions";
+import { AttemptResultBreakdown } from "./attempt-result-breakdown";
+import { AttemptFollowups } from "./attempt-followups";
 import "./attempt-history.css";
 
 const endpoint = "/api/test-center/attempts";
@@ -128,6 +130,8 @@ function Detail({ row, onChange, browse }: {
       {row.scoreLabel && <small>Original result · {row.scoreLabel}</small>}
       <small>Last activity · {row.activityAt ? `${titleCase(row.activitySource)} · ${clock(row.activityAt)} WIB` : "Unknown"}</small>
     </div>
+    <AttemptResultBreakdown resourceId={row.assignedResourceId} assignmentId={row.assignmentId} actorId={row.actorId} attemptId={row.id} />
+    <AttemptFollowups attemptId={row.id} onSaved={() => onChange("")} />
     {row.flags.length > 0 && <div className="ah-signal">
       <b>{row.flags.map(flag => reasons[flag][0]).join(" · ")}</b>
       {row.flags.map(flag => <small key={flag}>{reasons[flag][1]}</small>)}
@@ -328,6 +332,7 @@ export function AttemptHistory() {
       <nav className="ah-tabs" aria-label="Browse history">
         {views.map(mode => <button key={mode} aria-pressed={mode === view} onClick={() => change({ view: mode })}>{labels[mode]}</button>)}
       </nav>
+      <AttemptFollowups onOpenAttempt={item => navigate({ query: { view: "attempt", page: 1, actorId: item.actorId }, selected: item.id })} />
       <div className="ah-tools">
         <label className="ah-search">
           <span id="ah-search-hint" hidden>Search by name, email, package or assignment</span>
