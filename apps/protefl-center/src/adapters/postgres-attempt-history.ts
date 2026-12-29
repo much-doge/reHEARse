@@ -233,7 +233,7 @@ WITH grants AS (
     count(*) FILTER (WHERE a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())) OVER (PARTITION BY a.actor_id) AS active_count
   FROM protefl_resource_assignment a JOIN protefl_resource r ON r.id=a.resource_id AND r.kind='diagnostic_package'
   LEFT JOIN protefl_diagnostic_legacy_resource l ON l.legacy_resource_id=a.resource_id
-  WHERE a.revoked_at IS NULL AND ($2='admin' OR a.assigned_by=$1)
+  WHERE a.revoked_at IS NULL AND a.starts_at<=now() AND ($2='admin' OR a.assigned_by=$1)
 ), roots AS (
   SELECT d.id,d.actor_id AS "actorId",u.display_name AS name,r.title AS "resourceTitle",
     coalesce(a.assignment_title,r.title) AS "assignmentTitle",d.status,d.created_at,
@@ -255,25 +255,25 @@ WITH grants AS (
    WHEN r.status='completed' AND (dr.attempt_id IS NULL OR
      coalesce(dr.result_data#>>'{total,correct}',dr.result_data#>>'{summary,correct}') IS NULL OR
      coalesce(dr.result_data#>>'{total,questions}',dr.result_data#>>'{summary,total}') IS NULL) THEN 'result_unavailable'
-   WHEN r.status='in_progress' AND r.pending_reset AND r.ends_at IS NOT NULL AND r.ends_at<=now()+interval '24 hours' THEN 'reset_due'
-   WHEN r.status='in_progress' AND r.activity<=now()-interval '24 hours' THEN 'unfinished'
+   WHEN r.pending_reset AND r.ends_at IS NOT NULL AND r.ends_at<=now()+interval '24 hours' THEN 'reset_due'
+   WHEN (r.status='in_progress' OR r.pending_reset) AND r.activity<=now()-interval '24 hours' THEN 'unfinished'
    ELSE NULL END AS issue,
    CASE WHEN r.pending_reset THEN 'reset_monitoring' WHEN r.recorded_activity>=now()-interval '15 minutes' THEN 'recent_activity'
         WHEN r.active_count>1 THEN 'multiple_assignments' ELSE NULL END AS signal,
-   f.action AS saved_action,f.reason AS saved_reason,f.next_check_at
+   f.created_at AS saved_at, f.action AS saved_action,f.reason AS saved_reason,f.next_check_at
  FROM roots r LEFT JOIN protefl_diagnostic_result dr ON dr.attempt_id=r.id
- LEFT JOIN LATERAL (SELECT action,reason,next_check_at FROM protefl_attempt_followup_event WHERE attempt_id=r.id AND staff_id=$1 ORDER BY id DESC LIMIT 1) f ON true
+ LEFT JOIN LATERAL (SELECT action,reason,next_check_at,created_at FROM protefl_attempt_followup_event WHERE attempt_id=r.id AND staff_id=$1 ORDER BY id DESC LIMIT 1) f ON true
 )
 SELECT id,"actorId",name,"resourceTitle","assignmentTitle",status,activity AS "activityAt",ends_at AS "dueAt",
-  CASE WHEN saved_action='resolve' AND saved_reason=issue THEN CASE WHEN signal IS NOT NULL THEN 'monitoring' END
-       WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue<>'reset_due'
+  CASE WHEN saved_action='resolve' AND saved_reason=issue AND saved_at>=activity THEN CASE WHEN signal IS NOT NULL THEN 'monitoring' END
+       WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND (ends_at IS NULL OR ends_at>now()) AND (issue<>'reset_due' OR saved_reason='check_later' AND ends_at<=saved_at+interval '24 hours')
          AND (issue<>'result_unavailable' OR saved_reason='awaiting_result') THEN 'waiting'
        WHEN issue IS NOT NULL THEN 'open' WHEN signal IS NOT NULL THEN 'monitoring' ELSE NULL END AS queue,
-  CASE WHEN saved_action='resolve' AND saved_reason=issue THEN signal ELSE coalesce(issue,signal) END AS reason,
-  next_check_at AS "nextCheckAt",saved_reason AS "followupReason"
-FROM states WHERE (issue IS NOT NULL OR signal IS NOT NULL)
-  AND (saved_action IS DISTINCT FROM 'resolve' OR saved_reason IS DISTINCT FROM issue OR signal IS NOT NULL)
-ORDER BY CASE WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue<>'reset_due'
+  CASE WHEN saved_action='resolve' AND saved_reason=issue AND saved_at>=activity THEN signal ELSE coalesce(issue,signal) END AS reason,
+  CASE WHEN saved_action='wait' THEN least(next_check_at,ends_at) END AS "nextCheckAt",saved_reason AS "followupReason"
+FROM states WHERE (issue IS NOT NULL OR signal IS NOT NULL) AND (ends_at IS NULL OR ends_at>now() OR pending_reset OR issue='result_unavailable')
+  AND (saved_action IS DISTINCT FROM 'resolve' OR saved_reason IS DISTINCT FROM issue OR saved_at<activity OR signal IS NOT NULL)
+ORDER BY CASE WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND (ends_at IS NULL OR ends_at>now()) AND (issue<>'reset_due' OR saved_reason='check_later' AND ends_at<=saved_at+interval '24 hours')
     AND (issue<>'result_unavailable' OR saved_reason='awaiting_result') THEN 3
   WHEN issue='result_unavailable' THEN 0 WHEN issue='reset_due' THEN 1 WHEN issue='unfinished' THEN 2 ELSE 4 END,
   CASE WHEN issue='reset_due' THEN ends_at END ASC NULLS LAST,activity ASC,id`;
@@ -295,14 +295,16 @@ export async function recordAttemptFollowup(
   reason: FollowupReason | null, nextCheckAt: string | null,
 ): Promise<boolean> {
   const result = await getPool().query(
-    `INSERT INTO protefl_attempt_followup_event(attempt_id,staff_id,action,reason,next_check_at)
-     SELECT d.id,$2,$5,$6,$7 FROM protefl_diagnostic_attempt d
-     JOIN protefl_resource_assignment a ON a.id=d.assignment_id AND a.actor_id=d.actor_id AND a.resource_id=d.resource_id
-     WHERE d.id=$1 AND d.parent_attempt_id IS NULL AND d.archived_at IS NULL AND a.revoked_at IS NULL
-       AND ($4='admin' OR a.assigned_by=$3)
-       AND ($5='resolve' OR EXISTS (SELECT 1 FROM protefl_diagnostic_result r WHERE r.attempt_id=d.id)
-            OR d.status='in_progress')
-     RETURNING id`, [attemptId, staffId, staffId, role, action, reason, nextCheckAt],
+    `WITH eligible AS (${followupQueueQuery})
+     INSERT INTO protefl_attempt_followup_event(attempt_id,staff_id,action,reason,next_check_at)
+     SELECT id,$1,$4,$5,$6 FROM eligible
+     WHERE id=$3 AND (
+       ($4='open' AND queue='waiting')
+       OR ($4='resolve' AND queue IN ('open','waiting') AND reason=$5)
+       OR ($4='wait' AND queue='open' AND ("dueAt" IS NULL OR "dueAt">now())
+           AND $5=CASE WHEN reason='result_unavailable' THEN 'awaiting_result' ELSE 'check_later' END)
+     )
+     RETURNING id`, [staffId, role, attemptId, action, reason, nextCheckAt],
   );
   return result.rowCount === 1;
 }
@@ -350,7 +352,7 @@ async function pinnedQuestionGroups(descriptor: DiagnosticPackageDescriptor): Pr
   let listeningValid = listening.length > 0;
   listening.forEach((item) => {
     const number = item.number;
-    if (!Number.isInteger(number) || number! < 1 || number! > 50 || !(item.part === "A" || item.part === "B" || item.part === "C")) { listeningValid = false; return; }
+    if (!Number.isInteger(number) || number! < 1 || number! > descriptor.questionCounts.listening || !(item.part === "A" || item.part === "B" || item.part === "C")) { listeningValid = false; return; }
     listeningParts.set(item.part, [...(listeningParts.get(item.part) ?? []), number!]);
   });
   listeningValid &&= listening.length === descriptor.questionCounts.listening && new Set([...listeningParts.values()].flat()).size === listening.length;
@@ -377,7 +379,7 @@ async function pinnedQuestionGroups(descriptor: DiagnosticPackageDescriptor): Pr
     const range = passage.questions!;
     return [{ id: `reading-${index + 1}`, label: `Reading Passage ${index + 1}`, questions: Array.from({ length: range[1] - range[0] + 1 }, (_, offset) => range[0] + offset) }];
   }) : [];
-  groups.reading = readingGroups.length && new Set(readingGroups.flatMap((group) => group.questions)).size === readingCount
+  groups.reading = readingGroups.length && readingGroups.flatMap(group => group.questions).length === readingCount && new Set(readingGroups.flatMap((group) => group.questions)).size === readingCount
     && readingCount === descriptor.questionCounts.reading ? readingGroups : [];
   for (const section of ["listening", "structure", "reading"] as const) {
     if (!descriptor.supportedSections.includes(section)) delete groups[section];
@@ -435,7 +437,7 @@ export async function getAttemptResultBreakdown(
        FROM protefl_diagnostic_attempt d
        LEFT JOIN protefl_diagnostic_result dr ON dr.attempt_id=d.id
        WHERE d.parent_attempt_id=$1 AND d.assignment_id=$2 AND d.actor_id=$3 AND d.resource_id=$4
-       ORDER BY d.created_at,d.id`, [record.id, assignmentId, actorId, resourceId],
+       ORDER BY d.completed_at,d.id`, [record.id, assignmentId, actorId, resourceId],
       ),
     ]);
     packageData = loadedPackage;
@@ -449,7 +451,7 @@ export async function getAttemptResultBreakdown(
   }
   let currentResult = record.result;
   let resultAttemptIds = [record.id];
-  if (basis === "current" && record.result && typeof record.result === "object" && "sections" in record.result) {
+  if (basis === "current" && record.result && typeof record.result === "object"  ) {
     const completed = resetRows.filter((item) => item.status === "completed" && !item.archived_at && item.result_data && item.package_version === record.packageVersion && item.content_hash === record.contentHash && item.answer_key_hash === record.answerKeyHash && item.result_package_version === record.packageVersion);
     const eligible = completed.filter((item) => item.teacher_restarted_by != null);
     const resetRecords = eligible.flatMap((item) => {
@@ -461,15 +463,25 @@ export async function getAttemptResultBreakdown(
       const latestBySection = new Map<DiagnosticSection, (typeof resetRecords)[number]>();
       for (const reset of resetRecords) latestBySection.set(reset.section, reset);
       const applied = [...latestBySection.values()];
-      currentResult = effectiveDiagnosticResult(record.result as FullDiagnosticResult, applied.map(({ section, result: resetResult }) => ({ section, result: resetResult })) as CompletedSectionReset[]);
-      resultAttemptIds = [record.id, ...applied.map((reset) => reset.id)];
+      if (record.deliveryScope !== "full") {
+        const replacement = latestBySection.get(record.deliveryScope);
+        if (replacement) {
+          currentResult = { ...replacement.result, section: replacement.section };
+          resultAttemptIds = [record.id, replacement.id];
+        }
+      } else if ("sections" in record.result && Array.isArray((record.result as FullDiagnosticResult).review)) {
+        currentResult = effectiveDiagnosticResult(record.result as FullDiagnosticResult, applied.map(({ section, result: resetResult }) => ({ section, result: resetResult })) as CompletedSectionReset[]);
+        resultAttemptIds = [record.id, ...applied.map((reset) => reset.id)];
+      } else {
+        currentResult = null;
+      }
     }
   }
   return buildAttemptResultBreakdown({
     packageCode: record.packageCode, packageVersion: record.packageVersion, basis,
     basisLabel: basis === "current" ? (resultAttemptIds.length > 1 ? "Current result · completed section resets applied" : "Current result · no completed reset applied") : "Original submission",
     rootAttemptId: record.id, resultAttemptIds, result: basis === "current" ? currentResult : record.result,
-    groups: packageData.groups, selectedQuestions: record.selectedQuestions,
+    groups: record.deliveryScope === "full" ? packageData.groups : { [record.deliveryScope]: packageData.groups[record.deliveryScope] }, selectedQuestions: record.selectedQuestions,
     inProgress: record.status === "in_progress",
   });
 }

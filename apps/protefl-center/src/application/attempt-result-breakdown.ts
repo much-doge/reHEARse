@@ -61,7 +61,8 @@ function countsFromReview(items: ReviewValue[], section: DiagnosticSectionName, 
   if (!questions.length) return { correct: 0, incorrect: 0, unanswered: 0, total: 0 };
   const selected = new Map<number, ReviewValue>();
   for (const item of items) {
-    if (item.section !== section || !Number.isInteger(item.question) || !questions.includes(item.question) || selected.has(item.question)) continue;
+    if (item.section !== section || !Number.isInteger(item.question) || !questions.includes(item.question)) continue;
+    if (selected.has(item.question)) return null;
     selected.set(item.question, item);
   }
   if (selected.size !== questions.length) return null;
@@ -70,6 +71,7 @@ function countsFromReview(items: ReviewValue[], section: DiagnosticSectionName, 
   let unanswered = 0;
   for (const number of questions) {
     const item = selected.get(number)!;
+    if (item.selected === undefined || (item.selected === null && item.correct)) return null;
     if (item.selected === null) unanswered += 1;
     else if (item.correct === true) correct += 1;
     else if (item.correct === false) incorrect += 1;
@@ -115,8 +117,9 @@ export function buildAttemptResultBreakdown(input: {
   const resultSection = sectionNames.includes(result.section as DiagnosticSectionName) ? result.section as DiagnosticSectionName : null;
   const review = reviewArray(result.review);
   const sections = sectionNames.flatMap((section): SectionResultBreakdown[] => {
+    if (resultSection && resultSection !== section) return [];
     const availableGroups = input.groups[section] ?? [];
-    if (!availableGroups.length) return [];
+    if (!availableGroups.length && !rawSections[section] && resultSection !== section) return [];
     const allowed = input.selectedQuestions ? new Set(input.selectedQuestions) : null;
     const groups = availableGroups.map((group) => {
       const questions = group.questions.filter((number) => !allowed || allowed.has(number));
@@ -132,7 +135,11 @@ export function buildAttemptResultBreakdown(input: {
     });
     const sectionSummary = normalizeCounts(rawSections[section] ?? (resultSection === section ? result.summary : null));
     const groupedQuestions = availableGroups.flatMap((group) => group.questions).filter((number) => !allowed || allowed.has(number));
-    const reviewSummary = countsFromReview(review, section, groupedQuestions);
+    const reviewSummary = groupedQuestions.length ? countsFromReview(review, section, groupedQuestions) : null;
+    if (sectionSummary && reviewSummary && (["total", "correct", "incorrect", "unanswered"] as const).some(key =>
+      sectionSummary[key] !== null && sectionSummary[key] !== reviewSummary[key])) {
+      return [{ section, counts: sectionSummary, groups: [] }];
+    }
     const counts = sectionSummary ?? reviewSummary;
     return [{ section, counts, groups }];
   });

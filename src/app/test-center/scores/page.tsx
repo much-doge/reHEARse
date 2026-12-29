@@ -14,5 +14,5 @@ export default async function ScoreAdministrationPage({ searchParams }: { search
     typeof entry[1] === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(entry[1])));
   const user = await requireUser("/test-center/scores");
   if (user.role !== "teacher" && user.role !== "admin") redirect("/test-center");
-  return <AccountScoreAdministration actorId={query.actorId} initial={buildAccountScoreHistory(await listManagedScoreHistory(user.id, user.role))} />;
+  return <AccountScoreAdministration actorId={query.actorId} attemptId={query.attemptId} initial={buildAccountScoreHistory(await listManagedScoreHistory(user.id, user.role))} />;
 }

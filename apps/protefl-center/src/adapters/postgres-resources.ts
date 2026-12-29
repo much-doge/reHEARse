@@ -313,7 +313,7 @@ const managedScoreHistoryQuery = `
             'total',rr.result_data->'total','sections',rr.result_data->'sections','summary',rr.result_data->'summary',
             'convertedTotal',rr.result_data->'convertedTotal','convertedTotalConversion',rr.result_data->'convertedTotalConversion'
           ) END
-        ) ORDER BY retry.attempt_number)
+        ) ORDER BY retry.completed_at,retry.id)
         FROM protefl_diagnostic_attempt retry
         LEFT JOIN protefl_diagnostic_result rr ON rr.attempt_id=retry.id
         WHERE retry.parent_attempt_id=d.id

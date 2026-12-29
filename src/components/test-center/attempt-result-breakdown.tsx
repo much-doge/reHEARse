@@ -20,16 +20,27 @@ function SummaryBar({ counts, label }: { counts: ResultCategoryCounts; label: st
     <div className="arb-bar" role="img" aria-label={`${label}: ${aria}, ${counts.total} scored questions`}>
       {categoryLabels.map(({ key, className }) => <span key={key} className={className} style={{ flexBasis: `${(counts[key]! / total) * 100}%` }} />)}
     </div>
-    <ul>{categoryLabels.map(({ key, label: category, symbol, className }) => <li className={className} key={key}><b aria-hidden="true">{symbol}</b> {category} <strong>{counts[key]}</strong></li>)}</ul>
+    <ul>{categoryLabels.map(({ key, label: category, symbol, className }) => <li className={className} key={key}><span><b aria-hidden="true">{symbol}</b> {category}</span> <strong>{counts[key]}</strong></li>)}</ul>
     <small>{counts.total} scored questions</small>
   </div>;
 }
 
 function DrillQuestions({ breakdown }: { breakdown: Breakdown["sections"][number]["groups"][number] }) {
   if (!breakdown.questionOutcomes) return <p className="arb-partial">Per-question result detail is unavailable for this historical result.</p>;
-  return <ol className="arb-questions">{breakdown.questionOutcomes.map((question) => <li key={question.number} className={`is-${question.outcome}`}>
+  return <QuestionOutcomes key={breakdown.id} outcomes={breakdown.questionOutcomes} />;
+}
+
+function QuestionOutcomes({ outcomes }: { outcomes: NonNullable<Breakdown["sections"][number]["groups"][number]["questionOutcomes"]> }) {
+  const [filter, setFilter] = useState("all");
+  const filtered = outcomes.filter(item => filter === "all" || item.outcome === filter);
+  return <><div className="arb-basis arb-filter" role="group" aria-label="Filter questions">
+    {[{key:"all", label:"All"}, ...categoryLabels].map(category =>
+      <button type="button" key={category.key} aria-pressed={filter === category.key} onClick={() => setFilter(category.key)}>{category.label}</button>)}
+  </div>
+  {!filtered.length && <p>No questions in this category.</p>}
+  <ol className="arb-questions">{filtered.map((question) => <li key={question.number} className={`is-${question.outcome}`}>
     <span>Question {question.number}</span><b>{question.outcome === "correct" ? "✓ Correct" : question.outcome === "incorrect" ? "× Incorrect" : "○ Unanswered"}</b>
-  </li>)}</ol>;
+  </li>)}</ol></>;
 }
 
 export function AttemptResultBreakdown({ resourceId, assignmentId, actorId, attemptId, heading = "Result breakdown" }: Props) {
@@ -83,6 +94,7 @@ export function AttemptResultBreakdown({ resourceId, assignmentId, actorId, atte
                 <summary><span><b>{group.label}</b><small>{group.questions.length ? `Questions ${group.questions[0]}–${group.questions.at(-1)} · ${group.questions.length} questions` : "No selected questions"}</small></span>
                   {group.counts ? <span className="arb-group-summary">{group.counts.correct} ✓ · {group.counts.incorrect} × · {group.counts.unanswered} ○</span> : <span className="arb-partial">Breakdown unavailable</span>}
                 </summary>
+                {group.counts && <SummaryBar counts={group.counts} label={group.label} />}
                 <DrillQuestions breakdown={group} />
               </details>)}</div>}
             </section>)}

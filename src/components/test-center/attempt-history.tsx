@@ -86,7 +86,7 @@ function AttemptCells({ row, view }: { row: AttemptRow; view: AttemptView }) {
       : <span>{row.name}<small>{row.email}</small></span>}
     {view === "attempt" ? <>
       <span>{row.resourceTitle}<small>{row.assignmentTitle} · {scopes[row.scope]}</small></span>
-      <span><Status row={row} /><small>{row.pendingSections.length && row.status !== "archived" ? "Reset pending" : statusDetail}</small></span>
+      <span><Status row={row} /><small>{row.pendingSections.length && row.status !== "archived" ? "Reset pending · " + statusDetail : statusDetail}</small></span>
     </> : <>
       <span>{view === "participant" ? count(row.packageCount, "package") : count(row.participantCount, "participant")}</span>
       <span>{count(row.attemptCount, "attempt")}<small>{row.inProgressCount} in progress</small></span>
@@ -141,7 +141,7 @@ function Detail({ row, onChange, browse }: {
     <div className="ah-block ah-links">
       <button className="ah-option" onClick={() => browse({ view: "attempt", page: 1, actorId: row.actorId })}>All attempts by {row.name} →</button>
       <button className="ah-option" onClick={() => browse({ view: "attempt", page: 1, resourceId: row.resourceId })}>All attempts for {row.resourceTitle} →</button>
-      <Link prefetch={false} href={`/test-center/scores?actorId=${row.actorId}`}>Score history →</Link>
+      <Link prefetch={false} href={`/test-center/scores?actorId=${row.actorId}&attemptId=${row.id}`}>Score history →</Link>
       <Link prefetch={false} href={`/test-center/teaching?resourceId=${row.resourceId}#ptc-package-catalog`}>Open test package →</Link>
       {row.hasConversation && <Link prefetch={false} href={`/test-center/teaching?conversationAttempt=${row.id}#ptc-forum`}>Ask Miko conversations →</Link>}
     </div>
@@ -325,17 +325,14 @@ export function AttemptHistory() {
         <div><span className="ah-kicker">TOEFL-like Test Center</span><h1>Attempt history</h1>
           <p>Follow assigned diagnostic tests from the first sitting through resets and practice.</p>
         </div>
-        <button className="ah-btn" onClick={download} disabled={exporting || !data?.total} title="Export all matching attempts across every page">
+        {workspaceView === "history" && <button className="ah-btn" onClick={download} disabled={exporting || !data?.total} title="Export all matching attempts across every page">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" strokeWidth="1.6"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
           {exporting ? "Exporting…" : "Export CSV"}
-        </button>
+        </button>}
       </div>
       <nav className="ah-tabs" aria-label="Browse history">
-        {views.map(mode => <button key={mode} aria-pressed={mode === view} onClick={() => change({ view: mode })}>{labels[mode]}</button>)}
-      </nav>
-      <nav className="ah-tabs ah-subtabs" aria-label="History workspace">
-        <button type="button" aria-pressed={workspaceView === "history"} onClick={() => setWorkspaceView("history")}>History</button>
-        <button type="button" aria-pressed={workspaceView === "followups"} onClick={() => setWorkspaceView("followups")}>Follow-up queue</button>
+        {views.map(mode => <button key={mode} aria-pressed={workspaceView === "history" && mode === view} onClick={() => { setWorkspaceView("history"); change({ view: mode }); }}>{labels[mode]}</button>)}
+        <button type="button" aria-pressed={workspaceView === "followups"} onClick={() => setWorkspaceView("followups")}>Needs attention</button>
       </nav>
       {workspaceView === "followups" ? <AttemptFollowups onOpenAttempt={item => { setWorkspaceView("history"); navigate({ query: { view: "attempt", page: 1, actorId: item.actorId }, selected: item.id }); }} /> : <>
       <div className="ah-tools">
@@ -358,7 +355,7 @@ export function AttemptHistory() {
       </div>
       {!!filtered && <div className="ah-row ah-note">
         <p>{filters.join(" · ")}</p>
-        <button className="ah-btn ah-quiet" onClick={() => navigate({ query: { view, page: 1 } })}>Clear filters</button>
+        {data?.rows.length !== 0 && <button className="ah-btn ah-quiet" onClick={() => navigate({ query: { view, page: 1 } })}>Clear filters</button>}
       </div>}
       {message && <p className="ah-note" role="status">{message}</p>}
       </>}

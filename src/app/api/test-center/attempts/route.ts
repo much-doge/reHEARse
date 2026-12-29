@@ -41,9 +41,9 @@ export async function POST(request: Request) {
     const page = await listAttemptHistory(user.id,user.role,parsed.data);
     if (!parsed.data.csv) return Response.json(page,{headers});
     const records = [
-      ["Participant","Package","Revision","Assignment","Attempt","Scope","Status","Section","Last activity (UTC)","Source","Original result","Attention","Retakes","Attempt ID"],
+      ["Participant","Package","Revision","Assignment","Attempt","Scope","Status","Section","Last activity (UTC)","Source","Current result","Attention","Retakes","Attempt ID"],
       ...page.rows.map(r => [r.name,r.resourceTitle,r.packageVersion,r.assignmentTitle,r.number,r.scope,r.status,
-        r.currentSection,new Date(r.activityAt).toISOString(),r.activitySource,r.scoreLabel ? "Original " + r.scoreLabel : "",r.flags.join(" | "),r.retakeCount,r.id]),
+        r.currentSection,new Date(r.activityAt).toISOString(),r.activitySource,r.scoreLabel ?? "",r.flags.join(" | "),r.retakeCount,r.id]),
     ];
     return new Response(records.map(row=>row.map(csvCell).join(",")).join("\r\n"),{headers:{
       ...headers,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":'attachment; filename="attempt-history.csv"',

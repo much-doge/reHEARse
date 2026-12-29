@@ -35,3 +35,24 @@ it("distinguishes missing, in-progress, and unverifiable package results", () =>
   expect(buildAttemptResultBreakdown({ ...base, result: null, inProgress: true }).status).toBe("in_progress");
   expect(buildAttemptResultBreakdown({ ...base, result: null, unavailableReason: "revision_unavailable" }).unavailableReason).toBe("revision_unavailable");
 });
+
+it("keeps single-section submissions separate from unassigned sections", () => {
+  const summary = { correct: 2, incorrect: 1, omitted: 0, total: 3 };
+  const result = buildAttemptResultBreakdown({ ...base, result: { section: "structure", summary } });
+  expect(result.sections.map(s => s.section)).toEqual(["structure"]);
+  expect(result.overall).toEqual({ correct: 2, incorrect: 1, unanswered: 0, total: 3 });
+  const legacy = buildAttemptResultBreakdown({ ...base, groups: {}, result: { section: "structure", summary } });
+  expect(legacy.sections[0].counts).toEqual(result.overall);
+  expect(legacy.sections[0].groups).toEqual([]);
+});
+
+it("does not fabricate item counts from ambiguous or conflicting evidence", () => {
+  const review = [1,2,3].map(question => ({ section:"structure", question, selected:"A", correct:true }));
+  const summary = { correct: 2, incorrect: 1, omitted: 0, total: 3 };
+  const conflicting = buildAttemptResultBreakdown({ ...base, result: { section:"structure", summary, review } });
+  expect(conflicting.sections[0].groups).toEqual([]);
+  for (const rows of [[...review, review[0]], [{ ...review[0], selected: undefined }, ...review.slice(1)]]) {
+    const result = buildAttemptResultBreakdown({ ...base, result: { section:"structure", review:rows } });
+    expect(result.sections[0].groups[0].counts).toBeNull();
+  }
+});

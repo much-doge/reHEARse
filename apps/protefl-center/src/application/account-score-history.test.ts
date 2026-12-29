@@ -32,7 +32,7 @@ describe("account score history", () => {
     expect(account.packageCount).toBe(2);
     expect(account.timeline.map((event) => event.sequence)).toEqual([1, 2, 3]);
     expect(account.timeline.map((event) => event.effective?.percent)).toEqual([60, 70, 70]);
-    expect(account.timeline[1].deltaPp).toBe(10);
+    expect(account.timeline[1].deltaPp).toBeNull(); // A different package is not comparable.
     expect(account.timeline[2].deltaPp).toBeNull();
   });
 
@@ -66,4 +66,15 @@ describe("account score history", () => {
   it("normalizes a source-backed converted range", () => {
     expect(readScoreView(result(35, 50, true))?.range).toEqual({ low: 36, high: 39, basis: "unknown" });
   });
+});
+
+it("restricts changes to identical package revisions, scope and denominator", () => {
+  const first = attempt("one",1,"full","2026-01-01T00:00:00Z",result(80,140));
+  const second = attempt("two",2,"full","2026-01-02T00:00:00Z",result(94,140));
+  const compare = (later: typeof first) => buildAccountScoreHistory([candidate("a","package-a",[first,later])]).accounts[0];
+  expect(compare(second).deltaPp).toBeCloseTo(10);
+  expect(compare({...second,packageVersion:2}).deltaPp).toBeNull();
+  expect(compare({...second,result:result(72,100)}).deltaPp).toBeNull();
+  expect(compare(second).timeline[1].effective).toMatchObject({incorrect:46,unanswered:0});
+  expect(readScoreView(result(35,50,true))).toMatchObject({incorrect:null,unanswered:null});
 });

@@ -116,3 +116,43 @@ PostgreSQL 17 database. Migration 068’s valid follow-up states, explicit NULL
 reason rejection, and append-only update/delete triggers passed. The database
 adapter query also surfaced a seeded unfinished item, and its null-safe resolved
 state filter was corrected. The disposable container was removed. No production write or deployment was run.
+
+## Independent local verification and correction
+
+Owner authorized review and iteration on LFL-204. Scope includes the
+issued-assignment list, group navigation, CSV, links, dialogs, follow-up
+event persistence and recovery, and both score surfaces. Exercise reset
+and restart in a disposable database only. Reproduce missing-result Wait,
+completed-root reset eligibility, single-section counts and group mapping,
+undo and navigation recovery. Keep production and LFL-205 untouched.
+
+### Independent review · local evidence
+
+The owner requested technical acceptance of LFL-204 separately from LFL-205.
+This checkpoint supersedes the earlier implementation notes for the flows
+below. Tests used disposable PostgreSQL 17 with migrations through 068,
+synthetic users and results, and authenticated Chromium. No production data,
+external feedback calls, classroom acceptance or deployment.
+
+| Reproduction | Correction and observed result |
+| --- | --- |
+| Completed parent with an outstanding teacher reset was missing from Open. Waiting on a missing result failed. | Resolve eligibility against the same scoped queue on read and write. Open showed missing result, reset near deadline, then inactive test. Wait, Undo, reload, Return to open and Resolve worked. A reset without deadline appeared in Monitoring. Transactional clock fixtures returned an expired wait and a newly urgent reset to Open. |
+| A single-section attempt showed extra sections or ignored completed resets. | An assigned Structure-only attempt showed one section, 29 original and 32 current. For a full attempt the newest completed teacher reset gave 104 correct, 30 incorrect, 6 unanswered versus 100 original. A subsequent practice result did not replace the reset. |
+| Group boundaries and historical coverage could mislead. | Exercised six package fixtures. Listening groups included 30/7/13 and 30/8/12, Structure 15/25 and Reading by pinned passage. Filtered question outcomes without exposing keys. Tests cover incomplete and inconsistent evidence. |
+| Comparison, CSV naming and narrow labels caused ambiguity. | Compare matching revision, scope and denominator only. Export identifies current results. The score link carries the attempt ID and selection is restricted to the authorized timeline. Basis controls wrap as a unit. |
+| Navigation and recovery | By attempt, participant and package, drill and back, pagination, filters and reload, empty search, clear, Escape focus, CSV, original answer review and teacher package link. Simulated 503 responses for list, queue and breakdown recovered via Retry. |
+| Management | In-progress roots had no section reset. Pending Reading was excluded from another reset. Confirmed Structure reset, cancelled restart, then confirmed restart as admin. Archived record was readable without Manage. |
+| Access | Teacher and admin could read scoped results. Learner requests to list, queue and breakdown returned 404. Mismatched participant returned 404. Role override was rejected. Breakdown omitted keys, question text, emails and raw results. |
+
+Evidence is local under the sibling review204 directory next to history-v3.
+Screenshots span several fixture states as a prior attempt was added and an
+assignment archived. Answer-review screenshots and raw fixture data are
+excluded from the shareable gallery.
+
+Local verification used ESLint, TypeScript, Vitest (157 files passed,
+756 tests passed, 4 tests skipped), Next webpack production build and
+Chromium at 1440 and 390 CSS pixels. The final run confirmed the score
+CSV, filtered Ask Miko threads link and all three outcome filters including
+a Reading passage with no unanswered items. The live Ask Miko provider
+smoke step was intentionally omitted. The app ran locally against a
+containerized database. A production app image was not built or deployed.
