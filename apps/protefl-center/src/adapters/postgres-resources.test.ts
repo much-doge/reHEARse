@@ -111,6 +111,18 @@ describe("assignment title pinning and diagnostic archive boundaries", () => {
     expect(clientQuery).toHaveBeenCalledWith("ROLLBACK");
   });
 
+  it("rejects a stale restart when another child appeared during confirmation", async () => {
+    clientQuery.mockImplementation(async (sql: string) => {
+      if (sql.includes("SELECT a.id FROM protefl_resource_assignment")) return { rowCount: 1 };
+      if (sql.includes("SELECT id FROM protefl_diagnostic_attempt")) return { rowCount: 2, rows: [{id:"root"}, {id:"new"}] };
+      return { rowCount: 0 };
+    });
+    await expect(archiveCandidateDiagnostic(resource, assignment, actor, staff, "teacher", ["root"]))
+      .rejects.toThrow("attempt_history_changed");
+    expect(clientQuery).toHaveBeenCalledWith("ROLLBACK");
+    expect(clientQuery.mock.calls.some(([sql]) => String(sql).includes("INSERT INTO"))).toBe(false);
+  });
+
   it("archives every unarchived diagnostic attempt for an authorized assignment in one batch", async () => {
     clientQuery.mockImplementation(async (sql: string) => {
       if (sql === "BEGIN" || sql === "COMMIT") return { rowCount: 0, rows: [] };

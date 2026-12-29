@@ -44,7 +44,7 @@ export function AssignedResources({ resources, canManage }: { resources: TestCen
   const [items, setItems] = useState(resources);
   return <main className="ptc-resources-shell">
     <header className="ptc-resources-header"><Link href="/dashboard">← Dashboard</Link><strong>TOEFL-like Test Center</strong>
-      {canManage && <><Link href="/test-center/teaching">Teacher workspace</Link><Link href="/test-center/scores">Score administration</Link></>}</header>
+      {canManage && <><Link href="/test-center/teaching">Teacher workspace</Link><Link href="/test-center/attempts">Attempt history</Link><Link href="/test-center/scores">Score administration</Link></>}</header>
     <section className="ptc-resources-intro"><p className="eyebrow">{canManage ? "COURSE RESOURCE OVERVIEW" : "YOUR COURSE MATERIALS"}</p><h1>{canManage ? "Resources assigned to candidates" : "My assigned resources"}</h1>
       <p>{canManage ? "Review resources assigned to candidates and update visibility or access from the controls." : "Resources become available here when your teacher assigns access to your account."}</p></section>
     {!canManage && <ResourceClaim onClaimed={async () => {
@@ -88,7 +88,7 @@ type AttemptHistory = {
   answeredQuestions?: Array<{ section: string; question: number; selected: string; answeredAt: string }>;
   retakes: Array<{ id: string; section: string; number: number; status: string; teacherIssuedRestart?: boolean; createdAt: string; completedAt: string | null; archivedAt: string | null; result: AttemptResult | null }>;
 };
-type ManagedCandidate = { assignmentId: string; actorId: string; name: string; email: string; assignmentTitle: string; deliveryScope: DeliveryScope; attempts: AttemptHistory[]; latestCompletedAttempt?: AttemptHistory | null; canResetPassword: boolean; attemptCount: number; retakeCount: number; answeredCount: number; historyLoaded: boolean };
+export type ManagedCandidate = { assignmentId: string; actorId: string; name: string; email: string; assignmentTitle: string; deliveryScope: DeliveryScope; attempts: AttemptHistory[]; latestCompletedAttempt?: AttemptHistory | null; canResetPassword: boolean; attemptCount: number; retakeCount: number; answeredCount: number; historyLoaded: boolean };
 type ManagedResource = { id: string; code: string; version: number; kind: string; title: string; status: string; createdAt: string; tags: string[]; assignedCount: number; candidates?: ManagedCandidate[] };
 type TeacherQuestionAnalytics = {
   completedAttempts: number;
@@ -108,7 +108,7 @@ function resultLabel(result: AttemptResult | null) {
   return correct === undefined || total === undefined ? null : `${correct} / ${total} correct`;
 }
 
-function MissedQuestions({ result, resourceId, candidateActorId, attemptId }: { result: AttemptResult | null; resourceId: string; candidateActorId: string; attemptId: string }) {
+export function MissedQuestions({ result, resourceId, candidateActorId, attemptId }: { result: AttemptResult | null; resourceId: string; candidateActorId: string; attemptId: string }) {
   const missed = result?.review?.filter((item) => !item.correct) ?? [];
   if (!result) return <p className="ptc-review-empty">No completed result is recorded for this attempt.</p>;
   if (!missed.length) return <p className="ptc-review-empty">No missed questions in this attempt.</p>;
@@ -426,7 +426,7 @@ function CohortQuestionRow({ section, row, resourceId, revealAnswers, onRevealAn
   </>;
 }
 
-function AnsweredQuestions({ attempt, resourceId, candidateActorId }: { attempt: AttemptHistory; resourceId: string; candidateActorId: string }) {
+export function AnsweredQuestions({ attempt, resourceId, candidateActorId }: { attempt: AttemptHistory; resourceId: string; candidateActorId: string }) {
   const fromEvents = attempt.answeredQuestions ?? [];
   const fromResult = (attempt.result?.review ?? []).filter((item) => item.selected).map((item) => ({ section: item.section, question: item.question, selected: item.selected as string, answeredAt: "" }));
   const answers = fromEvents.length ? fromEvents : fromResult;
@@ -443,7 +443,7 @@ function AnsweredQuestions({ attempt, resourceId, candidateActorId }: { attempt:
   </div>;
 }
 
-function AttemptResultSummary({ result }: { result: AttemptResult | null }) {
+export function AttemptResultSummary({ result }: { result: AttemptResult | null }) {
   if (!result) return null;
   const sections = Object.entries(result.sections ?? {});
   return <>
@@ -582,7 +582,7 @@ function PackageRosterLoader({ resourceId, onLoaded }: {
     : <p role="status">Loading participants…</p>;
 }
 
-export function ResourceManager({ resources: initial }: { resources: ManagedResource[] }) {
+export function ResourceManager({ resources: initial, focusResource, conversationAttempt }: { resources: ManagedResource[]; focusResource?: string; conversationAttempt?: string }) {
   const [resources, setResources] = useState(initial);
   const receiveRoster = useCallback((resourceId: string, candidates: ManagedCandidate[]) => {
     setResources(current => current.map(item => item.id === resourceId
@@ -669,7 +669,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     row.querySelector("summary")?.focus({ preventScroll: true });
     row.scrollIntoView({ block: "start" });
   }, [candidateJump, jumpReady]);
-  const [resourceVisibility, setResourceVisibility] = useState<Record<string, boolean>>({});
+  const [resourceVisibility, setResourceVisibility] = useState<Record<string, boolean>>(focusResource ? { [focusResource]: true } : {});
   const [tagDrafts, setTagDrafts] = useState<Record<string, string>>(() => Object.fromEntries(initial.map((resource) => [resource.id, resource.tags.join(", ")])));
   const [candidateQueries, setCandidateQueries] = useState<Record<string, string>>({});
   const [candidateGroups, setCandidateGroups] = useState<Record<string, string>>({});
@@ -722,12 +722,13 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     return () => window.clearInterval(timer);
   }, [liveReview, loadCandidateHistory, openHistoryKeys, resources]);
   const orderedResources = useMemo(() => resources.slice().sort((left, right) => {
+    if (focusResource && left.id !== right.id && [left.id, right.id].includes(focusResource)) return left.id === focusResource ? -1 : 1;
     if (resourceSort === "title") return left.title.localeCompare(right.title, "en");
     if (resourceSort === "status") return left.status.localeCompare(right.status, "en") || right.createdAt.localeCompare(left.createdAt);
     if (resourceSort === "assignments") return right.assignedCount - left.assignedCount || right.createdAt.localeCompare(left.createdAt);
     if (resourceSort === "tags") return left.tags.join(", ").localeCompare(right.tags.join(", "), "en") || left.title.localeCompare(right.title, "en");
     return right.createdAt.localeCompare(left.createdAt);
-  }), [resourceSort, resources]);
+  }), [resourceSort, resources, focusResource]);
   function orderedCandidates(candidates: NonNullable<ManagedResource["candidates"]>) {
     return candidates.slice().sort((left, right) => {
       const leftLatest = left.attempts.at(-1);
@@ -880,7 +881,7 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
     finally { setBusy(null); }
   }
   return <main className="ptc-resources-shell">
-    <header className="ptc-resources-header"><Link href="/test-center">← Candidate view</Link><strong>TOEFL-like Test Center</strong><Link href="/test-center/scores">Score administration</Link><Link href="/dashboard">Dashboard</Link></header>
+    <header className="ptc-resources-header"><Link href="/test-center">← Candidate view</Link><strong>TOEFL-like Test Center</strong><Link href="/test-center/attempts">Attempt history</Link><Link href="/test-center/scores">Score administration</Link><Link href="/dashboard">Dashboard</Link></header>
     <section className="ptc-resources-intro"><p className="eyebrow">TEACHER / ADMIN WORKSPACE</p><h1>Assignments and results</h1><p>Review candidate progress, publish resources, and issue private or classroom access codes.</p></section>
     {message && <p role="alert" className="ptc-resource-notice">{message}</p>}
     {resetCredential && <section className="ptc-reset-credential" role="status"><div><span className="eyebrow">TEMPORARY PASSWORD CREATED</span><strong>{resetCredential.name}</strong><small>{resetCredential.email}</small></div><code>{resetCredential.temporaryPassword}</code><p>Copy and send this password securely. It is shown only here and is not stored in the audit record. {resetCredential.revokedSessions} existing {resetCredential.revokedSessions === 1 ? "session was" : "sessions were"} signed out.</p><div><button onClick={() => { navigator.clipboard?.writeText(resetCredential.temporaryPassword); setMessage("Temporary password copied."); }}>Copy password</button><button className="secondary" onClick={() => setResetCredential(null)}>Dismiss</button></div></section>}
@@ -1097,6 +1098,6 @@ export function ResourceManager({ resources: initial }: { resources: ManagedReso
       </section> : null}
       </>}
     </article>})}</section>
-    <TeacherAskMikoForum />
+    <TeacherAskMikoForum key={conversationAttempt} attemptId={conversationAttempt} />
   </main>;
 }

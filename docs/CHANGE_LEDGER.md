@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-203 | source_complete, locally verified | Staff Attempt History | Three views, attention, scoped CSV and management. pnpm check, Chromium and local standalone checks passed. Not deployed. | docs/LFL203_ATTEMPT_HISTORY.md |
 | LFL-202 | deployed 73e89d2, 28 Dec 2026 | Reconcile and deploy all except Learning Station | 1,010 files matched. Draft branch preserved, route 404. Local role checks, backup, images, public dialog checksum and canaries passed. Migration 067 unchanged. | docs/LFL202_RELEASE.md |
 | LFL-201 | source_complete | GitHub and release alignment | D075 requires verified push per commit and release reconciliation. Six pending main commits pushed and verified at 4feba12. Disposable Git tests passed for main, new branch and rejection. git diff --check passed. Docs only, no app tests or deploy. | AGENTS.md, docs/RECORDING_CONTRACT.md, docs/DEPLOYMENT.md |
 | LFL-200 | local draft verified | Learning Station 01.01 | Dashboard → authenticated station → example, revision, reveal, transfer. Staff projection hides private choices. Local Chromium roles, reload, keyboard, mobile and 126 examples verified. pnpm check passed. Owner paused here. Retain 01.01 as Body without Organs in the [curriculum plan](LFL198_LEARNING_STATION_PLAN.md). Documentation only, links and diff checked. No deployment. | docs/LFL200_SENTENCE_FOUNDATIONS.md |

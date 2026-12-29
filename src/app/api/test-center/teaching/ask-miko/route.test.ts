@@ -72,7 +72,11 @@ describe("Ask Miko topic discovery", () => {
     const valid = await GET(new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics&order=oldest&page=2"));
     expect(valid.status).toBe(200);
     expect(valid.headers.get("cache-control")).toContain("no-store");
-    expect(listTeacherAskMikoTopics).toHaveBeenCalledWith("issuer", "oldest", 2);
+    expect(listTeacherAskMikoTopics).toHaveBeenCalledWith("issuer", "oldest", 2, undefined);
+    const attempt = "66666666-6666-4666-8666-666666666666";
+    const scoped = await GET(new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics&attemptId=" + attempt));
+    expect(scoped.status).toBe(200);
+    expect(listTeacherAskMikoTopics).toHaveBeenCalledWith("issuer", "latest", 1, attempt);
     const invalid = await GET(new Request("https://example.test/api/test-center/teaching/ask-miko?view=topics&page=0"));
     expect(invalid.status).toBe(400);
   });

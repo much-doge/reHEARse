@@ -191,7 +191,7 @@ export type TeacherAskMikoTopic = {
   lastRole: "learner" | "teacher" | "ask_miko";
 };
 
-export async function listTeacherAskMikoTopics(staffActorId: string, order: "latest" | "oldest", page: number) {
+export async function listTeacherAskMikoTopics(staffActorId: string, order: "latest" | "oldest", page: number, attemptId?: string) {
   const pageSize = 20;
   const direction = order === "oldest" ? "ASC" : "DESC";
   const { rows } = await getPool().query(
@@ -212,9 +212,10 @@ export async function listTeacherAskMikoTopics(staffActorId: string, order: "lat
        AND a.starts_at<=now() AND (a.ends_at IS NULL OR a.ends_at>now())
        AND d.status='completed' AND d.archived_at IS NULL AND r.kind='diagnostic_package'
        AND EXISTS (SELECT 1 FROM ask_miko_conversation_message m WHERE m.conversation_id=c.id AND m.message_role='learner')
+       AND ($4::uuid IS NULL OR d.id=$4)
      ORDER BY latest.created_at ${direction},c.id ${direction}
      LIMIT $2 OFFSET $3`,
-    [staffActorId, pageSize + 1, (page - 1) * pageSize],
+    [staffActorId, pageSize + 1, (page - 1) * pageSize, attemptId ?? null],
   );
   const topics: TeacherAskMikoTopic[] = rows.slice(0, pageSize).map(row => ({
     conversationId: row.conversation_id, resourceId: row.resource_id, candidateActorId: row.actor_id,

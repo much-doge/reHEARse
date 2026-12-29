@@ -17,12 +17,13 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   if (params.get("view") === "topics") {
     const query = z.object({
+      attemptId: z.uuid().optional(),
       order: z.enum(["latest", "oldest"]),
       page: z.coerce.number().int().min(1).max(10000),
-    }).safeParse({ order: params.get("order") ?? "latest", page: params.get("page") ?? 1 });
+    }).safeParse({ attemptId: params.get("attemptId") ?? undefined, order: params.get("order") ?? "latest", page: params.get("page") ?? 1 });
     if (!query.success) return Response.json({ error: "invalid_request" }, { status: 400, headers });
     try {
-      return Response.json(await listTeacherAskMikoTopics(user.id, query.data.order, query.data.page), { headers });
+      return Response.json(await listTeacherAskMikoTopics(user.id, query.data.order, query.data.page, query.data.attemptId), { headers });
     } catch {
       return Response.json({ error: "conversation_unavailable" }, { status: 503, headers });
     }

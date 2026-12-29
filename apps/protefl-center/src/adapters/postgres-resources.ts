@@ -229,13 +229,14 @@ const managedCandidateHistoryQuery = `
         ) ORDER BY retry.attempt_number)
         FROM protefl_diagnostic_attempt retry
         LEFT JOIN protefl_diagnostic_result rr ON rr.attempt_id=retry.id
-        WHERE retry.parent_attempt_id=d.id
+        WHERE retry.parent_attempt_id=d.id AND retry.actor_id=d.actor_id
+          AND retry.assignment_id=d.assignment_id AND retry.resource_id=d.resource_id AND retry.package_version=d.package_version
       ),'[]'::jsonb)
     ) ORDER BY d.attempt_number) AS attempts
     FROM protefl_diagnostic_attempt d
     LEFT JOIN protefl_diagnostic_result result_row ON result_row.attempt_id=d.id
-      WHERE d.assignment_id=a.id
-      AND d.parent_attempt_id IS NULL
+      WHERE d.assignment_id=a.id AND d.actor_id=a.actor_id AND d.resource_id=a.resource_id
+      AND ($6::uuid IS NULL OR d.id=$6) AND d.parent_attempt_id IS NULL
   ) history ON true
   WHERE a.revoked_at IS NULL
     AND ($2='admin' OR a.assigned_by=$1)`;
@@ -272,12 +273,13 @@ export async function getManagedCandidateHistory(
   candidateActorId: string,
   staffActorId: string,
   staffRole: "teacher" | "admin",
+  attemptId?: string,
 ) {
   const result = await getPool().query(
     `${managedCandidateHistoryQuery} AND (a.resource_id=$3 OR EXISTS (
       SELECT 1 FROM protefl_diagnostic_legacy_resource l WHERE l.legacy_resource_id=a.resource_id AND l.resource_id=$3
     )) AND a.id=$4 AND a.actor_id=$5 LIMIT 1`,
-    [staffActorId, staffRole, resourceId, assignmentId, candidateActorId],
+    [staffActorId, staffRole, resourceId, assignmentId, candidateActorId, attemptId ?? null],
   );
   return result.rows[0] ? mapManagedCandidateHistory(result.rows[0]) : null;
 }
@@ -613,7 +615,7 @@ export async function setResourceTags(resourceId: string, rawTags: string[], act
   }
 }
 
-export async function archiveCandidateDiagnostic(resourceId: string, assignmentId: string, candidateActorId: string, staffActorId: string, staffRole: "teacher" | "admin") {
+export async function archiveCandidateDiagnostic(resourceId: string, assignmentId: string, candidateActorId: string, staffActorId: string, staffRole: "teacher" | "admin", expectedAttemptIds?: string[]) {
   const client = await getPool().connect();
   try {
     await client.query("BEGIN");
@@ -632,6 +634,11 @@ export async function archiveCandidateDiagnostic(resourceId: string, assignmentI
       [assignmentId, candidateActorId],
     );
     if (!attempts.rowCount) throw new Error("attempt_unavailable");
+    if (expectedAttemptIds) {
+      const expected = new Set(expectedAttemptIds);
+      if (expected.size !== attempts.rowCount || attempts.rows.some(row => !expected.has(row.id)))
+        throw new Error("attempt_history_changed");
+    }
     const archive = (await client.query(
       `INSERT INTO protefl_diagnostic_attempt_archive(resource_id,actor_id,archived_by,attempt_count)
        VALUES($1,$2,$3,$4) RETURNING id,archived_at`,
@@ -647,7 +654,7 @@ export async function archiveCandidateDiagnostic(resourceId: string, assignmentI
     return { archivedAttempts: attempts.rowCount, archivedAt: new Date(archive.archived_at).toISOString() };
   } catch (error) {
     await client.query("ROLLBACK");
-    if (error instanceof Error && ["assignment_unavailable", "attempt_unavailable"].includes(error.message)) throw error;
+    if (error instanceof Error && ["assignment_unavailable", "attempt_unavailable", "attempt_history_changed"].includes(error.message)) throw error;
     throw new Error("archive_unavailable");
   } finally {
     client.release();

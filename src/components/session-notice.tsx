@@ -20,7 +20,7 @@ function SessionGuard({ path, destination }: { path: string; destination: string
   useEffect(() => {
     // These pages already require staff on the server. Shared pages learn
     // the role from the initial check. This flag only controls presentation.
-    let staff = /^\/test-center\/(teaching|scores|manage)$/.test(path);
+    let staff = /^\/test-center\/(teaching|scores|attempts|manage)$/.test(path);
     let active = true;
     let pending = false;
     async function check(reason: "background" | "return" | "retry") {

@@ -77,6 +77,13 @@ assessment.
 **Assignment**: A teacher-issued grant that lets a candidate access a Test
 Center resource.
 
+**Attempt history**: Staff workspace for assigned diagnostic sittings. Each
+original sitting is one row, with section resets and practice retakes nested
+under it. Account and package browsing group those same sittings.
+
+**Needs attention**: A filter for follow-up and recent recorded activity.
+A matching attempt says nothing about proficiency or current online status.
+
 **Test Center package**: The immutable directory of versioned question,
 instruction, key, score, timing and transcript files plus its manifest. A
 package is not the same thing as a catalogue resource or an assignment.

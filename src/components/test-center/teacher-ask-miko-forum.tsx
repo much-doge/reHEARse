@@ -7,21 +7,23 @@ import { TeacherAskMikoThread } from "./teacher-ask-miko-thread";
 const sectionLabels = { listening: "Listening", structure: "Structure", reading: "Reading" };
 const speakerLabels = { learner: "Learner", teacher: "Teacher", ask_miko: "Miko" };
 
-export function TeacherAskMikoForum() {
-  const [opened, setOpened] = useState(false);
+export function TeacherAskMikoForum({ attemptId }: { attemptId?: string } = {}) {
+  const [filter, setFilter] = useState(attemptId);
+  const [opened, setOpened] = useState(!!attemptId);
   const [order, setOrder] = useState<"latest" | "oldest">("latest");
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);
   const [drafts] = useState(() => new Map<string, { text: string; id: string | null }>());
 
   const [result, setResult] = useState<{ key: string; topics: TeacherAskMikoTopic[]; hasNext: boolean; failed: boolean } | null>(null);
-  const key = `${order}:${page}`;
+  const key = `${filter ?? ""}:${order}:${page}`;
   const visible = result?.key === key ? result : null;
 
   useEffect(() => {
     if (!opened) return;
     const controller = new AbortController();
     const query = new URLSearchParams({ view: "topics", order, page: String(page) });
+    if (filter) query.set("attemptId", filter);
     void fetch(`/api/test-center/teaching/ask-miko?${query}`, { signal: controller.signal, cache: "no-store" })
       .then(async response => {
         if (!response.ok) throw new Error();
@@ -32,15 +34,16 @@ export function TeacherAskMikoForum() {
         if (!controller.signal.aborted) setResult({ key, topics: [], hasNext: false, failed: true });
       });
     return () => controller.abort();
-  }, [key, opened, order, page, revision]);
+  }, [key, opened, order, page, revision, filter]);
 
-  return <section className="ptc-ask-miko-forum" aria-labelledby="ptc-forum-title">
+  return <section id="ptc-forum" className="ptc-ask-miko-forum" aria-labelledby="ptc-forum-title">
     <header className="ptc-desk-heading">
       <div><h2 id="ptc-forum-title" tabIndex={-1}>Ask Miko threads</h2><p>Follow your learners’ questions about individual test items.</p></div>
       <button type="button" className="ptc-invite-button" aria-controls="ptc-forum-content" aria-expanded={opened} onClick={() => setOpened(open => !open)}>{opened ? "Hide threads" : "Show threads"}</button>
     </header>
     <div id="ptc-forum-content" hidden={!opened}>
       <div className="ptc-forum-toolbar">
+        {filter && <button type="button" className="ptc-invite-button" onClick={() => { setFilter(undefined); setPage(1); }}>Selected attempt · Show all threads</button>}
         <label>Sort by activity <select value={order} onChange={event => {
           setOrder(event.target.value === "oldest" ? "oldest" : "latest");
           setPage(1);

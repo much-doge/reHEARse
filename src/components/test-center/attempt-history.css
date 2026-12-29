@@ -1,0 +1,137 @@
+.ah-shell {
+  --ah-muted: #596662;
+  width: min(1350px,93%);
+  margin: auto;
+  padding-bottom: 40px;
+  color: var(--ink);
+  font: 14px/1.5 var(--font-sans);
+}
+.ah-shell .app-header { font-weight: 650; font-size: 13px }
+.ah-shell .app-header a:hover, .ah-links a:hover { text-decoration: underline }
+.ah-shell :where(h1,h2,h3,p) { margin: 0 }
+.ah-shell :where(h1,h2,h3) { font: 400 32px/1.1 var(--font-display); letter-spacing: -.045em }
+.ah-shell h1 { font-size: clamp(42px,4.4vw,68px); margin: 8px 0 }
+.ah-shell h3 { font-size: 23px; letter-spacing: -.03em }
+.ah-shell :where(p,small,footer) { color: var(--ah-muted) }
+.ah-shell :where(small,footer) { display: block; font-size: 12px; font-weight: 450; line-height: 1.55 }
+.ah-shell footer { margin: 18px 0 }
+.ah-row,.ah-tabs,.ah-tools,.ah-actions,.ah-search { display: flex; align-items: center; gap: 12px }
+.ah-row { justify-content: space-between }
+.ah-shell svg { vertical-align: middle; flex: none }
+.ah-btn svg { margin-right: 6px }
+.ah-kicker,.ah-shell .ah-cap { font: 700 11px/1.5 ui-monospace,monospace; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue-deep) }
+.ah-shell .ah-cap { letter-spacing: 1px; color: var(--ah-muted); font-size: 10.5px }
+.ah-intro { padding-top: 36px }
+.ah-btn,.ah-field :is(input,select),.ah-tools select,.ah-search {
+  color: inherit; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; min-height: 42px; padding: 9px 14px; min-width: 0; font: inherit;
+}
+.ah-shell button,.ah-shell select { cursor: pointer }
+.ah-shell button:disabled { opacity: .62; cursor: default }
+.ah-btn,.ah-tools select,.ah-option,.ah-entry,.ah-tabs button { font: 650 13px/1.5 var(--font-sans) }
+.ah-btn,.ah-tools select { white-space: nowrap }
+.ah-btn:hover:not(:disabled),.ah-tools select:hover,.ah-option:hover,.ah-entry:hover,.ah-tabs button:hover { background: var(--paper-blue); color: var(--blue-deep) }
+.ah-shell :is(button,input,select,a):focus-visible { outline: 3px solid var(--blue); outline-offset: -3px }
+.ah-btn.ah-primary { background: var(--blue); color: white; border-color: var(--blue) }
+.ah-btn.ah-primary:hover:not(:disabled) { background: var(--blue-deep); color: white }
+.ah-btn.ah-quiet { background: none; border: 0; padding: 6px; color: var(--blue-deep) }
+.ah-btn.ah-accent { border-color: #b2c4ff; color: var(--blue-deep); background: #edf2ff }
+.ah-btn.ah-accent[aria-pressed=true] { border-color: var(--blue) }
+.ah-tabs { gap: 26px; border-bottom: 1px solid var(--line); margin: 23px 0 18px }
+.ah-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 13px 1px; color: var(--ah-muted); font-size: 14px }
+.ah-tabs [aria-pressed=true] { color: var(--blue-deep); border-color: var(--blue) }
+.ah-tools,.ah-actions { margin-bottom: 18px; flex-wrap: wrap; gap: 9px }
+.ah-tools select { max-width: 240px; text-overflow: ellipsis }
+.ah-search { flex: 1; padding: 0 13px; min-width: 224px; gap: 4px }
+.ah-search input { width: 100%; border: none; background: none; font: inherit; color: inherit; padding: 10px; min-width: 0 }
+.ah-note { margin: 0 0 12px }
+.ah-grid { display: grid; grid-template-columns: minmax(0,1.86fr) minmax(362px,1fr); gap: 20px; align-items: start }
+.ah-grid.ah-full { display: block }
+.ah-list,.ah-panel,.ah-dialog { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; min-width: 0; overflow-wrap: anywhere }
+.ah-list { overflow: hidden }
+.ah-list-header { padding: 7px 17px 7px 21px }
+.ah-list-header span { color: var(--ah-muted); font-size: 12px }
+.ah-list-header button { width: 38px; font-size: 20px; vertical-align: middle }
+.ah-entry,.ah-columns {
+  width: 100%; display: grid; grid-template-columns: 1.2fr 1.2fr .92fr .72fr; align-items: center; text-align: left; gap: 10px;
+  padding: 17px 20px; border: 0; border-top: 1px solid #e7e4dc; background: transparent; color: inherit;
+}
+.ah-columns { background: #f8f6ee; padding-block: 10px }
+.ah-entry[aria-pressed=true] { background: #edf2ff; box-shadow: inset 4px 0 var(--blue) }
+.ah-entry>span { min-width: 0 }
+.ah-entry>span:last-child,.ah-columns span:last-child { text-align: right }
+.ah-entry small { margin-top: 4px }
+.ah-badge { display: inline-block; background: #eeeae1; color: #495550; border-radius: 7px; font-size: 12px; font-weight: 600; padding: 3px 8px; flex: none }
+.ah-badge.active { background: #e1ebff; color: var(--blue-deep) }
+.ah-stamp { font-variant-numeric: tabular-nums }
+.ah-pager { border-top: 1px solid var(--line); padding: 12px; gap: 4px }
+.ah-empty { padding: 40px 20px; text-align: center }
+.ah-panel { padding: 18px 23px; position: sticky; top: 14px; max-height: calc(100dvh - 28px); overflow: auto; overscroll-behavior: contain }
+.ah-panel h2 { margin: 12px 0 4px }
+.ah-panel .ah-row { gap: 6px }
+.ah-panel>.ah-row button,.ah-dialog-head button { font-size: 22px; padding: 0; width: 42px }
+.ah-block { margin: 19px 0; padding-top: 18px; border-top: 1px solid var(--line) }
+.ah-block>.ah-row { margin-bottom: 5px }
+.ah-signal { background: #eff3ff; padding: 13px 15px; border-radius: 12px; margin-top: 17px; color: var(--blue-deep) }
+.ah-signal small { margin-top: 5px; color: #40547d }
+.ah-timeline { border-left: 1px solid #c7cfdc; margin: 15px 0 0 6px; padding-left: 19px; list-style: none }
+.ah-timeline li { position: relative; padding: 0 0 17px }
+.ah-timeline li::before { content: ''; position: absolute; background: var(--paper); border: 2px solid #89948d; width: 12px; height: 12px; border-radius: 50%; left: -25.5px; top: 5px; box-sizing: border-box }
+.ah-timeline li:first-child::before { background: var(--blue); border-color: var(--blue) }
+.ah-timeline small { margin-top: 3px }
+.ah-timeline li:last-child { padding-bottom: 0 }
+.ah-actions button { flex: auto }
+.ah-option,.ah-links a { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); padding: 15px 2px; color: var(--ink); background: transparent }
+.ah-option b { float: right; color: var(--blue-deep) }
+.ah-option[aria-pressed=true] { background: var(--paper-blue) }
+.ah-links { padding: 0; border: none; margin-bottom: 0 }
+.ah-links a,.ah-links button { color: var(--blue-deep); font-size: 13px; font-weight: 650 }
+.ah-dialog { padding: 0 25px 20px; width: min(460px,94vw); color: var(--ink); max-height: 90dvh; overflow: auto }
+.ah-dialog::backdrop { background: #18222b55 }
+.ah-dialog-head { position: sticky; top: 0; z-index: 2; background: var(--paper); padding-top: 18px }
+.ah-dialog h2 { font-size: 27px }
+.ah-dialog :where(p,label,.ah-context) { display: block; margin: 15px 0 }
+.ah-field :is(select,input) { display: block; width: 100%; margin: 5px 0 }
+.ah-review { width: min(880px,96vw) }
+.ah-review .ptc-teacher-question p { color: inherit }
+body:has(.ah-dialog[open]) { overflow: hidden }
+
+@media (max-width: 1050px) {
+  .ah-grid { display: block }
+  .ah-panel { position: fixed; inset: 0 0 0 auto; width: min(500px,100%); max-height: 100dvh; z-index: 3; border-radius: 0; box-shadow: 0 0 0 120vw #17202a55 }
+  body:has(.ah-panel) { overflow: hidden }
+}
+@media (max-width: 720px) {
+  .ah-shell .app-header { height: 60px }
+  .ah-intro { padding-top: 23px; gap: 4px }
+  .ah-intro p,.ah-columns,.ah-desktop,.ah-intro svg { display: none }
+  .ah-shell h1 { font-size: clamp(30px,9vw,38px) }
+  .ah-tabs { gap: 0; justify-content: space-between; margin-top: 10px }
+  .ah-tabs button { font-size: clamp(10px,3.1vw,13px) }
+  .ah-tools { gap: 6px }
+  .ah-tools>* { flex: auto }
+  .ah-tools .ah-search { flex-basis: 100% }
+  .ah-tools select,.ah-btn { font-size: 12px; padding: 8px }
+  .ah-tools select { max-width: 100%; width: 40% }
+  .ah-tools .ah-accent { width: 100% }
+  .ah-entry { grid-template-columns: minmax(0,1fr) minmax(0,.8fr); padding: 15px; gap: 8px }
+  .ah-entry>span:nth-child(2) { grid-row: 2 }
+  .ah-entry>span:nth-child(3) { text-align: right }
+  .ah-entry>span:first-child { font-size: 15px }
+  .ah-list-header { padding: 6px 10px; gap: 4px }
+  .ah-list-header span { font-size: 11px }
+  .ah-list-header strong { font-size: 13px }
+  .ah-panel { padding: 18px }
+  .ah-dialog { padding-inline: 16px }
+  .ah-dialog-head { gap: 6px }
+  .ah-pager { padding-inline: 5px }
+}
+@media (max-width: 360px) {
+  .ah-intro { flex-wrap: wrap }
+  .ah-shell .ah-kicker { font-size: 10px; letter-spacing: .8px }
+  .ah-shell h1 { font-size: 29px }
+  .ah-list-header button { width: 27px }
+  .ah-entry { gap: 6px; padding-inline: 11px }
+  .ah-panel { padding: 12px }
+  .ah-panel>.ah-row button, .ah-dialog-head button { flex-shrink: 0 }
+}

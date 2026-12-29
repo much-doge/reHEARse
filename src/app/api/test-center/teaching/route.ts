@@ -1,3 +1,4 @@
+import { restartPreview } from "@protefl/adapters/postgres-attempt-history";
 import { archiveCandidateDiagnostic, getManagedCandidateHistory, getManagedQuestionAnalytics, issueResourceInvite, listAssignmentSuggestions, listManagedInvites, listManagedResources, resetAssignedLearnerPassword, setResourceStatus, setResourceTags } from "@protefl/adapters/postgres-resources";
 import { restartCandidateDiagnosticSection } from "@protefl/adapters/postgres-diagnostic";
 import { currentUser } from "@/lib/session";
@@ -45,7 +46,13 @@ export async function GET(request: Request) {
   if (!resourceId || !assignmentId || !candidateActorId || !/^[0-9a-f-]{36}$/i.test(resourceId) || !/^[0-9a-f-]{36}$/i.test(assignmentId) || !/^[0-9a-f-]{36}$/i.test(candidateActorId))
     return Response.json({ error: "invalid_request" }, { status: 400, headers });
   try {
-    const candidate = await getManagedCandidateHistory(resourceId, assignmentId, candidateActorId, user.id, user.role as "teacher" | "admin");
+    const attemptId = params.get("attemptId") ?? undefined;
+    if (attemptId !== undefined && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(attemptId))
+      return Response.json({ error: "invalid_request" }, { status: 400, headers });
+    const args = [resourceId, assignmentId, candidateActorId, user.id, user.role as "teacher" | "admin"] as const;
+    const candidate = params.get("view") === "restart-preview"
+      ? await restartPreview(...args)
+      : await getManagedCandidateHistory(...args, attemptId);
     return candidate ? Response.json({ candidate }, { headers }) : Response.json({ error: "not_found" }, { status: 404, headers });
   } catch {
     return Response.json({ error: "resource_unavailable" }, { status: 503, headers });
@@ -62,7 +69,7 @@ export async function POST(request: Request) {
   try {
     const raw = await request.text();
     if (raw.length > 20000) return Response.json({ error: "invalid_request" }, { status: 400, headers });
-    const body = JSON.parse(raw) as { action?: unknown; resourceId?: unknown; assignmentId?: unknown; assignmentIds?: unknown; candidateActorId?: unknown; parentAttemptId?: unknown; section?: unknown; status?: unknown; listeningMode?: unknown; showListeningQuestionText?: unknown; deliveryScope?: unknown; inviteKind?: unknown; assignmentTitle?: unknown; assignmentDetails?: unknown; tags?: unknown };
+    const body = JSON.parse(raw) as { expectedAttemptIds?: unknown; action?: unknown; resourceId?: unknown; assignmentId?: unknown; assignmentIds?: unknown; candidateActorId?: unknown; parentAttemptId?: unknown; section?: unknown; status?: unknown; listeningMode?: unknown; showListeningQuestionText?: unknown; deliveryScope?: unknown; inviteKind?: unknown; assignmentTitle?: unknown; assignmentDetails?: unknown; tags?: unknown };
     if (typeof body.resourceId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.resourceId))
       return Response.json({ error: "invalid_request" }, { status: 400, headers });
     if (body.action === "question_analytics") {
@@ -111,7 +118,11 @@ export async function POST(request: Request) {
     if (body.action === "archive_candidate_attempts") {
       if (typeof body.assignmentId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.assignmentId) || typeof body.candidateActorId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.candidateActorId))
         return Response.json({ error: "invalid_request" }, { status: 400, headers });
-      const archive = await archiveCandidateDiagnostic(body.resourceId, body.assignmentId, body.candidateActorId, user.id, user.role as "teacher" | "admin");
+      const expected = body.expectedAttemptIds;
+      if (expected !== undefined && (!Array.isArray(expected) || !expected.length ||
+        expected.some(id => typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id))))
+        return Response.json({ error: "invalid_request" }, { status: 400, headers });
+      const archive = await archiveCandidateDiagnostic(body.resourceId, body.assignmentId, body.candidateActorId, user.id, user.role as "teacher" | "admin", expected);
       return Response.json({ archive }, { headers });
     }
     if (body.action === "reset_candidate_section") {
@@ -136,7 +147,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid_request" }, { status: 400, headers });
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
-    if (code === "active_attempt_exists") return Response.json({ error: code }, { status: 409, headers });
+    if (code === "attempt_history_changed" || code === "active_attempt_exists") return Response.json({ error: code }, { status: 409, headers });
     if (code === "section_restart_unavailable") return Response.json({ error: code }, { status: 409, headers });
     return Response.json({ error: "resource_unavailable" }, { status: 404, headers });
   }

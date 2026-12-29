@@ -9,8 +9,10 @@ import "@/components/test-center/score-administration.css";
 
 export const dynamic = "force-dynamic";
 
-export default async function ScoreAdministrationPage() {
+export default async function ScoreAdministrationPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = Object.fromEntries(Object.entries(await searchParams).filter((entry): entry is [string, string] =>
+    typeof entry[1] === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(entry[1])));
   const user = await requireUser("/test-center/scores");
   if (user.role !== "teacher" && user.role !== "admin") redirect("/test-center");
-  return <AccountScoreAdministration initial={buildAccountScoreHistory(await listManagedScoreHistory(user.id, user.role))} />;
+  return <AccountScoreAdministration actorId={query.actorId} initial={buildAccountScoreHistory(await listManagedScoreHistory(user.id, user.role))} />;
 }

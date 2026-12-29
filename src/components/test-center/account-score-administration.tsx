@@ -152,11 +152,11 @@ function TimelineTable({ events }: { events: TimelineEvent[] }) {
   </table></div>;
 }
 
-export function AccountScoreAdministration({ initial }: { initial: AccountScoreHistorySnapshot }) {
+export function AccountScoreAdministration({ initial, actorId }: { initial: AccountScoreHistorySnapshot; actorId?: string }) {
   const [snapshot, setSnapshot] = useState(initial);
   const [packageFilter, setPackageFilter] = useState("all");
   const [query, setQuery] = useState("");
-  const [selectedActorId, setSelectedActorId] = useState(() => initial.accounts.find((account) => account.timeline.length)?.actorId ?? initial.accounts[0]?.actorId ?? "");
+  const [selectedActorId, setSelectedActorId] = useState(() => initial.accounts.find(account => account.actorId === actorId)?.actorId ?? initial.accounts.find((account) => account.timeline.length)?.actorId ?? initial.accounts[0]?.actorId ?? "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -191,7 +191,7 @@ export function AccountScoreAdministration({ initial }: { initial: AccountScoreH
   }
 
   return <main className="ptc-resources-shell ptc-scores-shell">
-    <header className="ptc-resources-header"><Link href="/test-center/teaching">← Teacher workspace</Link><strong>Score administration</strong><Link href="/test-center">Test Center</Link></header>
+    <header className="ptc-resources-header"><Link href="/test-center/teaching">← Teacher workspace</Link><strong>Score administration</strong><Link href="/test-center/attempts">Attempt history</Link><Link href="/test-center">Test Center</Link></header>
     <section className="ptc-resources-intro ptc-scores-intro"><p className="eyebrow">ACCOUNT SCORE HISTORY</p><h1>Participant account timeline</h1><p>One row per participant account: tests taken, packages in completion order, and the score at each sitting. Results are limited to assignments you manage.</p><div className="ptc-scores-actions"><button type="button" onClick={() => void refresh()} disabled={busy}>{busy ? "Refreshing…" : "Refresh"}</button><button type="button" onClick={() => downloadCsv(filtered)} disabled={!filtered.length}>Download CSV</button></div>{message && <p className="ptc-scores-message" role="status">{message}</p>}</section>
     <section className="ptc-score-metrics" aria-label="Account history summary"><div><strong>{filtered.length}</strong><span>Accounts</span><small>{snapshot.accounts.length} visible accounts</small></div><div><strong>{totalTests}</strong><span>Tests taken</span><small>Completed full + section roots</small></div><div><strong>{percent(averageLatest)}</strong><span>Average latest score</span><small>{scoredAccounts} accounts with a score</small></div><div><strong>{activeAccounts}</strong><span>Accounts active now</span><small>Root or section retake</small></div></section>
     <section className="ptc-score-filters" aria-label="Filter accounts"><label>Package<select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value)}><option value="all">All packages</option>{packages.map((assignment) => <option key={assignment.packageId} value={assignment.packageId}>{assignment.packageTitle}</option>)}</select></label><label>Search<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Participant, email, assignment, or package" /></label><span>{filtered.length} {filtered.length === 1 ? "account" : "accounts"} · timeline remains complete</span></section>
