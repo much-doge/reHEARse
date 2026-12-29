@@ -156,3 +156,39 @@ CSV, filtered Ask Miko threads link and all three outcome filters including
 a Reading passage with no unanswered items. The live Ask Miko provider
 smoke step was intentionally omitted. The app ran locally against a
 containerized database. A production app image was not built or deployed.
+
+## Production receipt · 30 December 2026, 06:02 WIB
+
+Owner authorized LFL-204 deployment, superseding the local-only hold.
+GitHub main fast-forwarded from 1d7887f (LFL-203 receipt only) to verified
+local and remote fe7c07db3365f3c4d352f2587ccb027cf1ad19d2. Included 2569b9c
+(plan), 3e0d2c2 (queue and migration), 6ed7ea2 (comparisons), 88efefe
+(current summaries) and fe7c07d (review fixes). Owner holds LFL-205 for
+separate review on codex/lfl205-learning-station. No partial copies.
+
+PCT128 project rehearse, unchanged production env, REHEARSE_IMAGE_TAG
+lfl204-fe7c07d and /opt/rehearse/.releases/lfl204-fe7c07d/compose.production.yaml.
+Previous images matched LFL-203 and all 1,019 old paths and hashes matched.
+Git archive gzip SHA-256 2d97b4de06e6bfa305c490c87c7754814fda29b108ad14ac3461589d8014babb.
+All 1,032 paths and hashes matched before and after switch.
+
+- App sha256:37d8af7ee98f7e1a9d84bd75a5b4fcca554dd13c9246407a6c54f967e52286e2.
+  Tools and scheduler sha256:e8fedbac2d2cde716c7ddea769645d541b4dbc1b4b4da874305fd15c9dd246e4.
+- Clean archive pnpm check passed (432 passed, 3 skipped, excluding nested
+  worktrees). Both Compose configs, production config, builds, isolated
+  health, protected pages and APIs passed. Provider and hosted teaser passed
+  before and after. No active timed tests or recent checkpoints at switch.
+- /opt/rehearse/.backups/pre-lfl204-fe7c07d-20261230-060205.dump, 0600,
+  6,984,477 bytes. Verified checksum, listing and full restore decode.
+  Compared every migration ID before and after applying only 068. Empty
+  follow-up table verified. Only app and scheduler recreated. Same PostgreSQL
+  container, 753 attempts, 578 completed, 99 unexpired sessions before and after.
+- Public health 200, attempts/scores/teaching 307, three anonymous attempt
+  APIs 401 private no-store, Learning Station 404. Public queue chunk
+  0hu2fbq5q-te1.js matched image SHA-256
+  a731e6ff0eda3143f9b694c43945c07b781fe5ed905e75826910f90a7df76055.
+  Authenticated workflows tested locally only. Classroom acceptance pending.
+- Rollback after activity check using LFL-203 Compose path and tag
+  lfl203-6d3984d with same project and env. Run
+  `up -d --no-deps --no-build --wait app ask-miko-retention-scheduler`.
+  Keep additive migration 068 and verify images, health and public routes.
