@@ -40,6 +40,8 @@
 .ah-tabs { gap: 26px; border-bottom: 1px solid var(--line); margin: 23px 0 18px }
 .ah-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 13px 1px; color: var(--ah-muted); font-size: 14px }
 .ah-tabs [aria-pressed=true] { color: var(--blue-deep); border-color: var(--blue) }
+.ah-subtabs { margin: -5px 0 14px; border-bottom: 0; gap: 16px }
+.ah-subtabs button { padding: 7px 0; border-bottom-width: 2px; font-size: 12px }
 .ah-tools,.ah-actions { margin-bottom: 18px; flex-wrap: wrap; gap: 9px }
 .ah-tools select { max-width: 240px; text-overflow: ellipsis }
 .ah-search { flex: 1; padding: 0 13px; min-width: 224px; gap: 4px }

@@ -138,7 +138,7 @@ export type FollowupReason = "awaiting_result" | "check_later" | "result_unavail
 export type FollowupQueueItem = {
   id: string; actorId: string; name: string; resourceTitle: string; assignmentTitle: string;
   status: string; activityAt: string; reason: "result_unavailable" | "reset_due" | "unfinished" | "reset_monitoring" | "recent_activity" | "multiple_assignments";
-  queue: "open" | "monitoring" | "waiting"; nextCheckAt: string | null; followupReason: FollowupReason | null;
+  queue: "open" | "monitoring" | "waiting"; nextCheckAt: string | null; dueAt: string | null; followupReason: FollowupReason | null;
 };
 
 const followupQueueQuery = `
@@ -152,6 +152,7 @@ WITH grants AS (
   SELECT d.id,d.actor_id AS "actorId",u.display_name AS name,r.title AS "resourceTitle",
     coalesce(a.assignment_title,r.title) AS "assignmentTitle",d.status,d.created_at,
     greatest(d.created_at,coalesce(last_event.created_at,d.created_at),coalesce(last_playback.updated_at,d.created_at),coalesce(reset_activity.activity,d.created_at)) AS activity,
+    greatest(coalesce(last_event.created_at,'-infinity'::timestamptz),coalesce(last_playback.updated_at,'-infinity'::timestamptz),coalesce(reset_activity.activity,'-infinity'::timestamptz)) AS recorded_activity,
     a.ends_at,a.active_count,(reset_activity.activity IS NOT NULL) AS pending_reset
   FROM grants a JOIN protefl_diagnostic_attempt d ON d.assignment_id=a.id AND d.actor_id=a.actor_id
     AND d.resource_id=a.resource_id AND d.parent_attempt_id IS NULL AND d.archived_at IS NULL
@@ -171,20 +172,24 @@ WITH grants AS (
    WHEN r.status='in_progress' AND r.pending_reset AND r.ends_at IS NOT NULL AND r.ends_at<=now()+interval '24 hours' THEN 'reset_due'
    WHEN r.status='in_progress' AND r.activity<=now()-interval '24 hours' THEN 'unfinished'
    ELSE NULL END AS issue,
-   CASE WHEN r.pending_reset THEN 'reset_monitoring' WHEN r.activity>=now()-interval '15 minutes' THEN 'recent_activity'
+   CASE WHEN r.pending_reset THEN 'reset_monitoring' WHEN r.recorded_activity>=now()-interval '15 minutes' THEN 'recent_activity'
         WHEN r.active_count>1 THEN 'multiple_assignments' ELSE NULL END AS signal,
    f.action AS saved_action,f.reason AS saved_reason,f.next_check_at
  FROM roots r LEFT JOIN protefl_diagnostic_result dr ON dr.attempt_id=r.id
  LEFT JOIN LATERAL (SELECT action,reason,next_check_at FROM protefl_attempt_followup_event WHERE attempt_id=r.id AND staff_id=$1 ORDER BY id DESC LIMIT 1) f ON true
 )
-SELECT id,"actorId",name,"resourceTitle","assignmentTitle",status,activity AS "activityAt",
-  CASE WHEN saved_action='resolve' AND saved_reason=issue THEN NULL WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue NOT IN ('result_unavailable','reset_due') THEN 'waiting'
+SELECT id,"actorId",name,"resourceTitle","assignmentTitle",status,activity AS "activityAt",ends_at AS "dueAt",
+  CASE WHEN saved_action='resolve' AND saved_reason=issue THEN CASE WHEN signal IS NOT NULL THEN 'monitoring' END
+       WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue<>'reset_due'
+         AND (issue<>'result_unavailable' OR saved_reason='awaiting_result') THEN 'waiting'
        WHEN issue IS NOT NULL THEN 'open' WHEN signal IS NOT NULL THEN 'monitoring' ELSE NULL END AS queue,
-  coalesce(issue,signal) AS reason,next_check_at AS "nextCheckAt",saved_reason AS "followupReason"
-FROM states WHERE issue IS NOT NULL OR signal IS NOT NULL
-ORDER BY CASE WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue NOT IN ('result_unavailable','reset_due') THEN 3
+  CASE WHEN saved_action='resolve' AND saved_reason=issue THEN signal ELSE coalesce(issue,signal) END AS reason,
+  next_check_at AS "nextCheckAt",saved_reason AS "followupReason"
+FROM states WHERE (issue IS NOT NULL OR signal IS NOT NULL) AND NOT (saved_action='resolve' AND saved_reason=issue AND signal IS NULL)
+ORDER BY CASE WHEN saved_action='wait' AND next_check_at>now() AND issue IS NOT NULL AND issue<>'reset_due'
+    AND (issue<>'result_unavailable' OR saved_reason='awaiting_result') THEN 3
   WHEN issue='result_unavailable' THEN 0 WHEN issue='reset_due' THEN 1 WHEN issue='unfinished' THEN 2 ELSE 4 END,
-  activity ASC,id LIMIT 1000`;
+  CASE WHEN issue='reset_due' THEN ends_at END ASC NULLS LAST,activity ASC,id`;
 
 export async function listAttemptFollowups(staffId: string, role: "teacher" | "admin"): Promise<FollowupQueueItem[]> {
   const result = await getPool().query(followupQueueQuery, [staffId, role]);
@@ -193,6 +198,7 @@ export async function listAttemptFollowups(staffId: string, role: "teacher" | "a
     assignmentTitle: String(row.assignmentTitle), status: String(row.status), activityAt: new Date(row.activityAt).toISOString(),
     reason: String(row.reason) as FollowupQueueItem["reason"], queue: String(row.queue) as FollowupQueueItem["queue"],
     nextCheckAt: row.nextCheckAt ? new Date(row.nextCheckAt).toISOString() : null,
+    dueAt: row.dueAt ? new Date(row.dueAt).toISOString() : null,
     followupReason: row.followupReason as FollowupReason | null,
   }));
 }
@@ -216,7 +222,7 @@ export async function recordAttemptFollowup(
 
 type PackageQuestionData = {
   listening?: Array<{ number?: number; part?: "A" | "B" | "C" }>;
-  structure?: { completion?: unknown[]; errorIdentification?: unknown[] };
+  structure?: { completion?: Array<{ number?: number }>; errorIdentification?: Array<{ number?: number }> };
   reading?: { questions?: unknown[]; passages?: Array<{ id?: string; questions?: [number, number] }> };
 };
 type PackageManifest = { version: number; sourceFiles: Array<{ path: string; sha256: string }> };
@@ -254,28 +260,38 @@ async function pinnedQuestionGroups(descriptor: DiagnosticPackageDescriptor): Pr
   const groups: Partial<Record<DiagnosticSectionName, PinnedQuestionGroup[]>> = {};
   const listening = content.listening ?? [];
   const listeningParts = new Map<string, number[]>();
-  listening.forEach((item, index) => {
-    const number = Number.isInteger(item.number) ? Number(item.number) : index + 1;
-    if (item.part === "A" || item.part === "B" || item.part === "C") {
-      listeningParts.set(item.part, [...(listeningParts.get(item.part) ?? []), number]);
-    }
+  let listeningValid = listening.length > 0;
+  listening.forEach((item) => {
+    const number = item.number;
+    if (!Number.isInteger(number) || number! < 1 || number! > 50 || !(item.part === "A" || item.part === "B" || item.part === "C")) { listeningValid = false; return; }
+    listeningParts.set(item.part, [...(listeningParts.get(item.part) ?? []), number!]);
   });
-  groups.listening = ["A", "B", "C"].flatMap((part) => {
+  listeningValid &&= listening.length === descriptor.questionCounts.listening && new Set([...listeningParts.values()].flat()).size === listening.length;
+  groups.listening = listeningValid ? ["A", "B", "C"].flatMap((part) => {
     const numbers = listeningParts.get(part) ?? [];
     return numbers.length ? [{ id: `listening-${part.toLowerCase()}`, label: `Listening Part ${part}`, questions: numbers }] : [];
-  });
+  }) : [];
   const completion = content.structure?.completion ?? [];
   const errorIdentification = content.structure?.errorIdentification ?? [];
   const structureGroups: PinnedQuestionGroup[] = [];
-  if (completion.length) structureGroups.push({ id: "structure-a", label: "Structure Part A · Sentence completion", questions: completion.map((_, index) => index + 1) });
-  if (errorIdentification.length) structureGroups.push({ id: "structure-b", label: "Structure Part B · Error identification", questions: errorIdentification.map((_, index) => completion.length + index + 1) });
+  const questionNumbers = [...completion, ...errorIdentification].map((item) => item.number);
+  const structureValid = questionNumbers.length === descriptor.questionCounts.structure && questionNumbers.every((number) => Number.isInteger(number) && number! >= 1 && number! <= descriptor.questionCounts.structure)
+    && new Set(questionNumbers).size === questionNumbers.length;
+  if (structureValid && completion.length) structureGroups.push({ id: "structure-a", label: "Structure Part A · Sentence completion", questions: completion.map((item) => item.number!) });
+  if (structureValid && errorIdentification.length) structureGroups.push({ id: "structure-b", label: "Structure Part B · Error identification", questions: errorIdentification.map((item) => item.number!) });
   groups.structure = structureGroups;
   const readingCount = content.reading?.questions?.length ?? 0;
-  groups.reading = (content.reading?.passages ?? []).flatMap((passage, index) => {
+  const passages = content.reading?.passages ?? [];
+  const rangesValid = passages.length > 0 && passages.every((passage) => {
     const range = passage.questions;
-    if (!Array.isArray(range) || range.length !== 2 || !range.every(Number.isInteger) || range[0] < 1 || range[1] < range[0] || range[1] > readingCount) return [];
-    return [{ id: `reading-${index + 1}`, label: `Reading Passage ${index + 1}`, questions: Array.from({ length: range[1] - range[0] + 1 }, (_, offset) => range[0] + offset) }];
+    return Array.isArray(range) && range.length === 2 && range.every(Number.isInteger) && range[0] >= 1 && range[1] >= range[0] && range[1] <= readingCount;
   });
+  const readingGroups = rangesValid ? passages.flatMap((passage, index) => {
+    const range = passage.questions!;
+    return [{ id: `reading-${index + 1}`, label: `Reading Passage ${index + 1}`, questions: Array.from({ length: range[1] - range[0] + 1 }, (_, offset) => range[0] + offset) }];
+  }) : [];
+  groups.reading = readingGroups.length && new Set(readingGroups.flatMap((group) => group.questions)).size === readingCount
+    && readingCount === descriptor.questionCounts.reading ? readingGroups : [];
   for (const section of ["listening", "structure", "reading"] as const) {
     if (!descriptor.supportedSections.includes(section)) delete groups[section];
   }
@@ -355,8 +371,11 @@ export async function getAttemptResultBreakdown(
       return [{ id: String(item.id), section: item.scope as DiagnosticSection, result: value }];
     });
     if (resetRecords.length) {
-      currentResult = effectiveDiagnosticResult(record.result as FullDiagnosticResult, resetRecords.map(({ section, result: resetResult }) => ({ section, result: resetResult })) as CompletedSectionReset[]);
-      resultAttemptIds = [record.id, ...resetRecords.map((reset) => reset.id)];
+      const latestBySection = new Map<DiagnosticSection, (typeof resetRecords)[number]>();
+      for (const reset of resetRecords) latestBySection.set(reset.section, reset);
+      const applied = [...latestBySection.values()];
+      currentResult = effectiveDiagnosticResult(record.result as FullDiagnosticResult, applied.map(({ section, result: resetResult }) => ({ section, result: resetResult })) as CompletedSectionReset[]);
+      resultAttemptIds = [record.id, ...applied.map((reset) => reset.id)];
     }
   }
   return buildAttemptResultBreakdown({

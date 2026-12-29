@@ -98,13 +98,16 @@ independent acceptance require separate user instruction.
 
 The local slice now includes a teacher-scoped Open / Monitoring / Waiting
 queue, append-only follow-up events, safe retryable routes, and shared result
-breakdowns in Attempt History and Score Administration. Question groups are
+breakdowns in Attempt History, Score History, and Account Score History.
+Attempt lists and score histories compare only the latest and prior attempts
+with a matching package revision and delivery scope. Question groups are
 read from the package revision whose content and answer-key hashes match the
 root attempt. Full suite run: 156 files passed, 3 skipped; 750 tests passed, 4
 skipped. Final-state lint, TypeScript, and the three focused breakdown/route
-tests passed. The production build compiled and generated routes, but the
-repository smoke command then failed at `ask_miko_hosted_teaser_failed
-transport_or_invalid_response`; no live provider, migration, production write,
-or deployment was run. No browser was available for visual capture. Migration
-068 remains unapplied and needs a database-backed developer check before
-source completion.
+tests passed. A direct Next production build compiled and generated routes.
+`pnpm check` then failed only in its hosted Ask Miko smoke request with
+`ask_miko_hosted_teaser_failed transport_or_invalid_response`; no live provider
+call was initiated by this feature. No browser was available for visual
+capture. Migration 068 remains unapplied; local Docker access was denied and
+there is no `psql`, so the migration has not received database-backed
+verification. No production write or deployment was run.

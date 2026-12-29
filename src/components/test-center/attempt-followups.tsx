@@ -30,6 +30,11 @@ export function AttemptFollowups({ onOpenAttempt, attemptId, onSaved }: Props) {
     }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [version]);
+  useEffect(() => {
+    const refresh = () => setVersion(value => value + 1);
+    window.addEventListener("attempt-followups-change", refresh);
+    return () => window.removeEventListener("attempt-followups-change", refresh);
+  }, []);
   const act = async (id: string, action: "wait" | "open" | "resolve") => {
     setBusy(id); setMessage("");
     try {
@@ -37,7 +42,7 @@ export function AttemptFollowups({ onOpenAttempt, attemptId, onSaved }: Props) {
       const reason = action === "wait" ? item?.reason === "result_unavailable" ? "awaiting_result" : "check_later"
         : action === "resolve" && (item?.reason === "result_unavailable" || item?.reason === "reset_due" || item?.reason === "unfinished") ? item.reason : null;
       await save(id, action, reason);
-      setVersion(value => value + 1); onSaved?.(); setMessage(action === "resolve" ? "Follow-up marked resolved." : action === "wait" ? "Follow-up will return in one day, or sooner if it becomes more urgent." : "Follow-up returned to Open.");
+      setVersion(value => value + 1); window.dispatchEvent(new Event("attempt-followups-change")); onSaved?.(); setMessage(action === "resolve" ? "Follow-up marked resolved." : action === "wait" ? "Follow-up will return in one day, or sooner if it becomes more urgent." : "Follow-up returned to Open.");
     }
     catch { setMessage("Couldn’t save this follow-up. Try again."); }
     finally { setBusy(undefined); }
@@ -64,6 +69,7 @@ export function AttemptFollowups({ onOpenAttempt, attemptId, onSaved }: Props) {
       : !items ? <p role="status">Loading follow-ups…</p>
         : visible.length ? <div className="afu-list">{visible.map(item => <article className="afu-item" key={item.id}>
           <div><h3>{item.name}</h3><p>{item.resourceTitle} · {item.assignmentTitle}</p><strong>{names[item.reason]}</strong><small>Last recorded activity · {new Date(item.activityAt).toLocaleString("en-GB", { timeZone: "Asia/Jakarta" })} WIB</small>{item.queue === "waiting" && <small>Waiting until {new Date(item.nextCheckAt!).toLocaleString("en-GB", { timeZone: "Asia/Jakarta" })} WIB · {item.followupReason?.replaceAll("_", " ")}</small>}</div>
+          {item.reason === "reset_due" && item.dueAt && <small>Assignment deadline · {new Date(item.dueAt).toLocaleString("en-GB", { timeZone: "Asia/Jakarta" })} WIB</small>}
           <div className="afu-actions">{onOpenAttempt && <button type="button" className="ah-btn" onClick={() => onOpenAttempt(item)}>Open attempt</button>}
             {item.queue === "open" && <button type="button" className="ah-btn" disabled={busy === item.id} onClick={() => void act(item.id, "wait")}>Wait 1 day</button>}
             {item.queue === "waiting" && <button type="button" className="ah-btn" disabled={busy === item.id} onClick={() => void act(item.id, "open")}>Return to open</button>}

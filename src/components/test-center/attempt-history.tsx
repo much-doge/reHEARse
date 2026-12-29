@@ -131,7 +131,7 @@ function Detail({ row, onChange, browse }: {
       <small>Last activity · {row.activityAt ? `${titleCase(row.activitySource)} · ${clock(row.activityAt)} WIB` : "Unknown"}</small>
     </div>
     <AttemptResultBreakdown resourceId={row.assignedResourceId} assignmentId={row.assignmentId} actorId={row.actorId} attemptId={row.id} />
-    <AttemptFollowups attemptId={row.id} onSaved={() => onChange("")} />
+    <AttemptFollowups attemptId={row.id} />
     {row.flags.length > 0 && <div className="ah-signal">
       <b>{row.flags.map(flag => reasons[flag][0]).join(" · ")}</b>
       {row.flags.map(flag => <small key={flag}>{reasons[flag][1]}</small>)}
@@ -262,9 +262,10 @@ function usePosition() {
 export function AttemptHistory() {
   const { position, navigate } = usePosition();
   const { query, selected, drill } = position;
-  const { view, attention } = query;
+  const { view } = query;
   const [version, setVersion] = useState(0);
-  const [menu, setMenu] = useState<"filters" | "attention" | null>(null);
+  const [workspaceView, setWorkspaceView] = useState<"history" | "followups">("history");
+  const [menu, setMenu] = useState<"filters" | null>(null);
   const [message, setMessage] = useState("");
   const [exporting, setExporting] = useState(false);
   const list = useRef<HTMLElement>(null);
@@ -276,7 +277,7 @@ export function AttemptHistory() {
   const blocked = !!active && narrowScreen;
   const extra = [query.scope && scopes[query.scope], query.from && "From " + query.from, query.to && "Through " + query.to].filter(Boolean);
   const filters = [
-    query.actorId && "Single participant", attention && reasons[attention][0], ...extra,
+    query.actorId && "Single participant", ...extra,
   ].filter(Boolean);
   const filtered = filters.length || query.status || query.q || query.resourceId;
   const change = (patch: Partial<AttemptQuery>, replace = false) => {
@@ -332,7 +333,11 @@ export function AttemptHistory() {
       <nav className="ah-tabs" aria-label="Browse history">
         {views.map(mode => <button key={mode} aria-pressed={mode === view} onClick={() => change({ view: mode })}>{labels[mode]}</button>)}
       </nav>
-      <AttemptFollowups onOpenAttempt={item => navigate({ query: { view: "attempt", page: 1, actorId: item.actorId }, selected: item.id })} />
+      <nav className="ah-tabs ah-subtabs" aria-label="History workspace">
+        <button type="button" aria-pressed={workspaceView === "history"} onClick={() => setWorkspaceView("history")}>History</button>
+        <button type="button" aria-pressed={workspaceView === "followups"} onClick={() => setWorkspaceView("followups")}>Follow-up queue</button>
+      </nav>
+      {workspaceView === "followups" ? <AttemptFollowups onOpenAttempt={item => { setWorkspaceView("history"); navigate({ query: { view: "attempt", page: 1, actorId: item.actorId }, selected: item.id }); }} /> : <>
       <div className="ah-tools">
         <label className="ah-search">
           <span id="ah-search-hint" hidden>Search by name, email, package or assignment</span>
@@ -350,16 +355,15 @@ export function AttemptHistory() {
           {data?.packages.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
         </select>
         <button className="ah-btn" onClick={() => setMenu("filters")}>Filters {extra.length ? "· " + extra.length : "+"}</button>
-        <button className="ah-btn ah-accent" aria-pressed={!!attention} onClick={() => setMenu("attention")} disabled={!data}>
-          Needs attention · {data?.counts[attention || "any"] ?? "…"} ⌄
-        </button>
       </div>
       {!!filtered && <div className="ah-row ah-note">
         <p>{filters.join(" · ")}</p>
         <button className="ah-btn ah-quiet" onClick={() => navigate({ query: { view, page: 1 } })}>Clear filters</button>
       </div>}
       {message && <p className="ah-note" role="status">{message}</p>}
+      </>}
     </div>
+    {workspaceView === "history" && <>
     <div className={`ah-grid${active ? "" : " ah-full"}`}>
       <section className="ah-list" ref={list} inert={blocked} aria-label={labels[view]} aria-busy={!result}>
         {!result && <p role="status" className="ah-empty">Loading history…</p>}
@@ -391,13 +395,6 @@ export function AttemptHistory() {
     </div>
     <footer>Diagnostic assignments · Times in Jakarta (WIB). Recent activity shows recorded events only.</footer>
     {menu === "filters" && <FilterDialog query={query} close={() => setMenu(null)} apply={change} />}
-    {menu === "attention" && <HistoryDialog title="Needs attention" close={() => setMenu(null)}>
-      <p>Choose one reason. Counts reflect matching attempts across all pages.</p>
-      {(Object.keys(reasons) as Attention[]).map(reason => <button className="ah-option" key={reason}
-        aria-pressed={attention === reason} onClick={() => change({ attention: reason })}>
-        <b>{data?.counts[reason]}</b>{reasons[reason][0]}<small>{reasons[reason][1]}</small>
-      </button>)}
-      <button className="ah-btn ah-quiet" onClick={() => change({ attention: "" })}>Remove attention filter</button>
-    </HistoryDialog>}
+    </>}
   </main>;
 }

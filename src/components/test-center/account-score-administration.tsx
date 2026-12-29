@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import type { AccountScoreHistory, AccountScoreHistorySnapshot, ScoreView, TimelineEvent } from "@protefl/application/account-score-history";
+import { AttemptResultBreakdown } from "./attempt-result-breakdown";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -159,6 +160,7 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
   const [selectedActorId, setSelectedActorId] = useState(() => initial.accounts.find(account => account.actorId === actorId)?.actorId ?? initial.accounts.find((account) => account.timeline.length)?.actorId ?? initial.accounts[0]?.actorId ?? "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [breakdownAttemptId, setBreakdownAttemptId] = useState("");
 
   const packages = useMemo(() => Array.from(new Map(snapshot.accounts.flatMap((account) => account.assignments).map((assignment) => [assignment.packageId, assignment])).values()), [snapshot]);
   const filtered = useMemo(() => {
@@ -171,6 +173,9 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
   }, [snapshot, packageFilter, query]);
   const selected = filtered.find((account) => account.actorId === selectedActorId) ?? filtered[0] ?? null;
   const selectedLatest = selected ? latestScored(selected) : null;
+  const latestComparable = selectedLatest && selected ? selected.timeline.filter((event) => event.effective
+    && event.packageCode === selectedLatest.event.packageCode && event.packageVersion === selectedLatest.event.packageVersion
+    && event.deliveryScope === selectedLatest.event.deliveryScope).at(-2) : undefined;
   const totalTests = filtered.reduce((sum, account) => sum + account.testsTaken, 0);
   const scoredAccounts = filtered.filter((account) => account.scoredCount > 0).length;
   const activeAccounts = filtered.filter((account) => account.active.length > 0).length;
@@ -207,14 +212,32 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
           <td><Sparkline events={account.timeline} /></td>
           <td className={account.deltaPp === null ? "ptc-score-muted" : account.deltaPp > 0 ? "is-up" : account.deltaPp < 0 ? "is-down" : ""}>{delta(account.deltaPp)}</td>
           <td><span className={`ptc-score-state is-${stateOf(account).toLowerCase().replaceAll(" ", "-")}`}>{stateOf(account)}</span></td>
-          <td><button type="button" className={selected?.actorId === account.actorId ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={selected?.actorId === account.actorId} onClick={() => setSelectedActorId(account.actorId)}>View</button></td>
+          <td><button type="button" className={selected?.actorId === account.actorId ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={selected?.actorId === account.actorId} onClick={() => { setSelectedActorId(account.actorId); setBreakdownAttemptId(""); }}>View</button></td>
         </tr>)}</tbody>
       </table></div>{!filtered.length && <p className="ptc-score-empty">No accounts match this filter.</p>}</section>
       <aside className="ptc-score-detail" aria-label="Selected account history">{!selected ? <div className="ptc-score-empty"><strong>No account selected</strong><p>Choose an account from the table to inspect its timeline.</p></div> : <>
         <header className="ptc-score-detail-heading"><div><p className="eyebrow">ACCOUNT SCORE HISTORY</p><h2>{selected.name}</h2><p>{selected.testsTaken} tests · {selected.packageCount} packages · {selected.assignments.length} assignments</p></div><span>{selected.email}</span></header>
         <div className="ptc-score-detail-metrics"><div><span>Latest scored</span><strong>{selectedLatest ? `${selectedLatest.score.correct} / ${selectedLatest.score.denominator}` : "—"}</strong><small>{selectedLatest ? `${percent(selectedLatest.score.percent)} · ${selectedLatest.event.packageCode} v${selectedLatest.event.packageVersion} · ${shortDate(selectedLatest.event.completedAt)}` : "No valid result"}</small></div><div><span>Change</span><strong className={selected.deltaPp === null ? "" : selected.deltaPp > 0 ? "is-up" : selected.deltaPp < 0 ? "is-down" : ""}>{delta(selected.deltaPp)}</strong><small>Adjacent same-scope completions</small></div><div><span>Active</span><strong>{selected.active.length || "—"}</strong><small>{activeLabel(selected)}</small></div></div>
         <TimelineChart events={selected.timeline} />
+        <section className="ptc-comparable-score" aria-label="Latest and prior comparable attempt">
+          <h3>Latest vs prior comparable attempt</h3>
+          <p>Comparison uses the same package revision and delivery scope. Different revisions or scopes are not compared.</p>
+          {selectedLatest && latestComparable?.effective ? <div className="ptc-comparable-grid">
+            <div><span>Prior · #{latestComparable.sequence}</span><strong>{latestComparable.effective.correct} / {latestComparable.effective.denominator}</strong><small>{percent(latestComparable.effective.percent)} · {shortDate(latestComparable.completedAt)}</small></div>
+            <div><span>Latest · #{selectedLatest.event.sequence}</span><strong>{selectedLatest.score.correct} / {selectedLatest.score.denominator}</strong><small>{percent(selectedLatest.score.percent)} · {shortDate(selectedLatest.event.completedAt)}</small></div>
+            <div><span>Change</span><strong>{delta(selectedLatest.score.percent - latestComparable.effective.percent)}</strong><small>{selectedLatest.score.correct - latestComparable.effective.correct} correct · same package/version/scope</small></div>
+          </div> : <p className="ptc-score-empty">There is no earlier scored attempt with this same package revision and delivery scope.</p>}
+        </section>
         <TimelineTable events={selected.timeline} />
+        <section className="ptc-score-breakdown-picker" aria-label="Choose an account attempt result breakdown">
+          <h3>Question breakdown</h3>
+          <p>Original preserves the root result. Current includes the latest completed teacher reset for each supported section.</p>
+          <div className="ptc-score-breakdown-buttons">{selected.timeline.map((event) => <button type="button" key={event.attemptId} aria-pressed={breakdownAttemptId === event.attemptId} onClick={() => setBreakdownAttemptId(event.attemptId)}>#{event.sequence} · {event.packageCode} · {shortDate(event.completedAt)}</button>)}</div>
+          {breakdownAttemptId && selected.timeline.some((event) => event.attemptId === breakdownAttemptId) && (() => {
+            const event = selected.timeline.find((item) => item.attemptId === breakdownAttemptId)!;
+            return <AttemptResultBreakdown resourceId={event.packageId} assignmentId={event.assignmentId} actorId={selected.actorId} attemptId={event.attemptId} heading="Account attempt breakdown" />;
+          })()}
+        </section>
         {!selected.timeline.length && <p className="ptc-score-empty">No visible completed tests. This account may have an assignment but no submitted diagnostic root.</p>}
         {selected.assignments.length > 1 && <p className="ptc-score-note">Multiple assignments remain distinct even when they use the same package. The chart follows completion order, not assignment creation order.</p>}
       </>}</aside>
