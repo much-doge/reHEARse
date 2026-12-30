@@ -14,6 +14,8 @@ export type SectionScore = {
 };
 
 export type ScoreView = {
+  incorrect: number | null;
+  unanswered: number | null;
   correct: number;
   denominator: number;
   percent: number;
@@ -120,7 +122,12 @@ export function readScoreView(result: ScoreResultData | null | undefined): Score
       } satisfies SectionScore]];
     }),
   );
+  const reconciled = isInteger(summary.incorrect) && isInteger(summary.omitted)
+    && summary.incorrect >= 0 && summary.omitted >= 0
+    && summary.correct + summary.incorrect + summary.omitted === denominator;
   return {
+    incorrect: reconciled ? summary.incorrect : null,
+    unanswered: reconciled ? summary.omitted : null,
     correct: summary.correct,
     denominator,
     percent: (summary.correct / denominator) * 100,
@@ -152,6 +159,12 @@ function eventForAttempt(candidate: ManagedScoreCandidate, attempt: ManagedScore
     deltaPp: null,
     adjustments,
   };
+}
+
+export function comparableResults(a: TimelineEvent, b: TimelineEvent) {
+  return !!a.effective && !!b.effective && a.scoreStatus === "available" && b.scoreStatus === "available"
+    && a.packageCode === b.packageCode && a.packageVersion === b.packageVersion
+    && a.deliveryScope === b.deliveryScope && a.effective.denominator === b.effective.denominator;
 }
 
 function chronological(left: TimelineEvent, right: TimelineEvent): number {
@@ -221,7 +234,7 @@ export function buildAccountScoreHistory(candidates: ManagedScoreCandidate[]): A
       const latest = scored.at(-1) ?? null;
       const previous = scored.at(-2) ?? null;
       const lastEvent = timeline.at(-1);
-      const deltaPp = lastEvent?.scoreStatus === "available" && latest && previous && latest.deliveryScope === previous.deliveryScope
+      const deltaPp = lastEvent?.scoreStatus === "available" && latest && previous && comparableResults(latest, previous)
         ? latest.effective!.percent - previous.effective!.percent
         : null;
       return {
@@ -230,7 +243,7 @@ export function buildAccountScoreHistory(candidates: ManagedScoreCandidate[]): A
           const prior = index > 0 ? timeline[index - 1] : null;
           return {
             ...event,
-            deltaPp: prior && prior.effective && event.effective && prior.deliveryScope === event.deliveryScope
+            deltaPp: prior && prior.effective && event.effective && comparableResults(prior, event)
               ? event.effective.percent - prior.effective.percent
               : null,
           };

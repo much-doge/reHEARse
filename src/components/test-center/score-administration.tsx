@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import type { ManagedScoreCandidate } from "@protefl/adapters/postgres-resources";
 import { scoreDelta, scoreHistory, sectionLabel, type ScorePoint } from "./score-history";
+import { AttemptResultBreakdown } from "./attempt-result-breakdown";
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -145,6 +146,7 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
   const [selectedId, setSelectedId] = useState(() => initial.find((candidate) => scoreHistory(candidate.attempts).length)?.assignmentId ?? initial[0]?.assignmentId ?? "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [breakdownAttemptId, setBreakdownAttemptId] = useState("");
 
   const resources = useMemo(() => Array.from(new Map(candidates.map((candidate) => [candidate.resourceId, candidate])).values()), [candidates]);
   const filtered = useMemo(() => {
@@ -154,6 +156,12 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
   const selected = filtered.find((candidate) => candidate.assignmentId === selectedId) ?? filtered[0] ?? null;
   const selectedHistory = selected ? scoreHistory(selected.attempts) : [];
   const latest = selectedHistory.at(-1);
+  const latestAttempt = selected?.attempts.find((attempt) => attempt.id === latest?.attemptId);
+  const latestComparable = latestAttempt ? [...selectedHistory].reverse().slice(1).find((point) => {
+    const attempt = selected?.attempts.find((candidate) => candidate.id === point.attemptId);
+    return attempt?.packageCode === latestAttempt.packageCode && attempt.packageVersion === latestAttempt.packageVersion
+      && attempt.deliveryScope === latestAttempt.deliveryScope;
+  }) : undefined;
   const selectedDelta = scoreDelta(selectedHistory);
   const completedCandidates = candidates.filter((candidate) => scoreHistory(candidate.attempts).length);
   const latestPercents = completedCandidates.map((candidate) => scoreHistory(candidate.attempts).at(-1)?.percent).filter((value): value is number => value !== undefined);
@@ -212,7 +220,7 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
               <td><MiniSparkline points={points} /></td>
               <td className={delta === null ? "ptc-score-muted" : delta > 0 ? "is-up" : delta < 0 ? "is-down" : ""}>{deltaLabel(delta)}</td>
               <td><span className={`ptc-score-state is-${stateLabel(candidate, points).toLowerCase().replaceAll(" ", "-")}`}>{stateLabel(candidate, points)}</span></td>
-              <td><button type="button" className={isSelected ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={isSelected} onClick={() => setSelectedId(candidate.assignmentId)}>View</button></td>
+              <td><button type="button" className={isSelected ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={isSelected} onClick={() => { setSelectedId(candidate.assignmentId); setBreakdownAttemptId(""); }}>View</button></td>
             </tr>;
           })}</tbody>
         </table></div>
@@ -226,12 +234,27 @@ export function ScoreAdministration({ initial }: { initial: ManagedScoreCandidat
             <div><span>Change</span><strong className={selectedDelta === null ? "" : selectedDelta > 0 ? "is-up" : selectedDelta < 0 ? "is-down" : ""}>{deltaLabel(selectedDelta)}</strong><small>Versus previous completed attempt</small></div>
             <div><span>Attempts</span><strong>{selectedHistory.length}</strong><small>{stateLabel(selected, selectedHistory)}</small></div>
           </div>
+          <section className="ptc-comparable-score" aria-label="Latest and prior comparable attempt">
+            <h3>Latest vs prior comparable attempt</h3>
+            <p>Comparison uses the same package revision and delivery scope. Other revisions and scopes remain separate.</p>
+            {latest && latestComparable ? <div className="ptc-comparable-grid">
+              <div><span>Prior · Attempt {latestComparable.number}</span><strong>{latestComparable.correct} / {latestComparable.total}</strong><small>{latestComparable.percent}% correct</small></div>
+              <div><span>Latest · Attempt {latest.number}</span><strong>{latest.correct} / {latest.total}</strong><small>{latest.percent}% correct</small></div>
+              <div><span>Change</span><strong>{deltaLabel(latest.percent - latestComparable.percent)}</strong><small>{latest.correct - latestComparable.correct} correct · pinned revision comparable</small></div>
+            </div> : <p className="ptc-score-empty">There is no earlier scored attempt with this same package revision and delivery scope.</p>}
+          </section>
           <ScoreChart points={selectedHistory} />
           <div className="ptc-score-history-table-wrap"><table className="ptc-score-history-table">
             <caption>Completed attempts in order, including teacher-issued section retakes where recorded.</caption>
             <thead><tr><th scope="col">Attempt</th><th scope="col">Completed</th><th scope="col">Score</th><th scope="col">Percent</th><th scope="col">Converted</th><th scope="col">Sections</th></tr></thead>
             <tbody>{selectedHistory.map((point) => <tr key={point.attemptId}><th scope="row">Attempt {point.number}</th><td>{shortDate(point.completedAt)}</td><td>{point.correct} / {point.total}</td><td>{point.percent}%</td><td>{convertedLabel(point.converted)}</td><td><SectionScores point={point} /></td></tr>)}</tbody>
           </table></div>
+          {!!selectedHistory.length && <section className="ptc-score-breakdown-picker" aria-label="Choose a result breakdown">
+            <h3>Question breakdown</h3>
+            <p>Choose an attempt to inspect its package-pinned section groups and answer counts.</p>
+            <div className="ptc-score-breakdown-buttons">{selectedHistory.map((point) => <button type="button" key={point.attemptId} aria-pressed={breakdownAttemptId === point.attemptId} onClick={() => setBreakdownAttemptId(point.attemptId)}>Attempt {point.number} · {shortDate(point.completedAt)}</button>)}</div>
+            {breakdownAttemptId && selected.attempts.some((attempt) => attempt.id === breakdownAttemptId) && <AttemptResultBreakdown resourceId={selected.attempts.find((attempt) => attempt.id === breakdownAttemptId)!.resourceId || selected.resourceId} assignmentId={selected.assignmentId} actorId={selected.actorId} attemptId={breakdownAttemptId} heading="Question breakdown" />}
+          </section>}
           {!selectedHistory.length && <p className="ptc-score-empty">This participant has no completed scored attempt yet. {stateLabel(selected, selectedHistory)} status is recorded in the table.</p>}
           {selected.attempts.some((attempt) => attempt.retakes.length > 0) && <p className="ptc-score-note">Teacher-issued section retakes are folded into the effective score for the parent attempt when available.</p>}
         </>}

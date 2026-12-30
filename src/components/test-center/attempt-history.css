@@ -40,6 +40,8 @@
 .ah-tabs { gap: 26px; border-bottom: 1px solid var(--line); margin: 23px 0 18px }
 .ah-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 13px 1px; color: var(--ah-muted); font-size: 14px }
 .ah-tabs [aria-pressed=true] { color: var(--blue-deep); border-color: var(--blue) }
+.ah-subtabs { margin: -5px 0 14px; border-bottom: 0; gap: 16px }
+.ah-subtabs button { padding: 7px 0; border-bottom-width: 2px; font-size: 12px }
 .ah-tools,.ah-actions { margin-bottom: 18px; flex-wrap: wrap; gap: 9px }
 .ah-tools select { max-width: 240px; text-overflow: ellipsis }
 .ah-search { flex: 1; padding: 0 13px; min-width: 224px; gap: 4px }
@@ -134,4 +136,16 @@ body:has(.ah-dialog[open]) { overflow: hidden }
   .ah-entry { gap: 6px; padding-inline: 11px }
   .ah-panel { padding: 12px }
   .ah-panel>.ah-row button, .ah-dialog-head button { flex-shrink: 0 }
+}
+.afu-actions .afu-open { background:var(--blue); color:white; }
+.afu-actions .afu-open:hover:not(:disabled) { background:var(--blue-deep);color:white }
+.afu-item > div:first-child { flex:1;min-width:0;overflow-wrap:anywhere }
+.afu-board .afu-item .afu-actions { flex-wrap:wrap }
+.afu-board .afu-item strong { display:block; margin-top:10px;color:var(--blue-deep) }
+.afu-board .afu-item p { margin:3px 0; }
+@media(max-width:760px){
+  .ah-tabs { flex-wrap:wrap;gap:0 }
+  .ah-tabs button { width:50%;font-size:13px;text-align:left }
+  .afu-board .afu-tabs { flex-wrap:wrap;gap:3px }
+  .afu-board .afu-tabs button { font-size:12px;padding:10px 5px }
 }

@@ -114,6 +114,15 @@ were simulated. Do not infer production or classroom acceptance.
 Open limitations: guided selections are transient. Practice responses are
 durable. Topic progression currently links to Vocabulary. Author review of
 more exercise families, live provider quality, real device voice and
-classroom usefulness remain open. Merging current main and testing the
-combined migration chain are required before a future authorized release.
+classroom usefulness remain open.
 Next production build passed including the dashboard, practice and help routes.
+
+## Branch alignment
+
+Integrated 482da44 into the isolated feature branch after 92e934f.
+No Test Center source differences against main. All 70 migration filenames
+matched a fresh disposable PostgreSQL 17 installation exactly, including
+068 through 070. A rerun applied zero. Combined Vitest passed 442 tests
+with three skipped. Next production build passed. The two-profile cooperative
+workflow reached completed after one requested revision. Both temporary
+bindings were disabled. No production changes or live model calls.

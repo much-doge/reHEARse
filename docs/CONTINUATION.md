@@ -1,6 +1,10 @@
 # Continuing reHEARse work
 
-## Start here · LFL-203 · 29 December 2026
+## Start here · LFL-204 · 30 December 2026
+
+[Production receipt](LFL204_ATTEMPT_HISTORY_V2.md) supersedes LFL-203. PCT128 runs lfl204-fe7c07d with migration 068. Learning Station remains held. Follow D075 and recheck runtime before release.
+
+## Historical · LFL-203 · 29 December 2026
 
 D075 supersedes all push holds. [Verify GitHub after every commit](RECORDING_CONTRACT.md)
 and follow the [release gate](DEPLOYMENT.md). Recheck the actual runtime first.

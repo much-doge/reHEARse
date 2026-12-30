@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { comparableResults } from "@protefl/application/account-score-history";
 import type { AccountScoreHistory, AccountScoreHistorySnapshot, ScoreView, TimelineEvent } from "@protefl/application/account-score-history";
+import { AttemptResultBreakdown } from "./attempt-result-breakdown";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -107,7 +109,7 @@ function Sparkline({ events }: { events: TimelineEvent[] }) {
   return <svg className="ptc-score-sparkline" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Score trend across ${events.length} attempts`}>
     {scored.map(({ event, index }, position) => {
       const prior = scored[position - 1];
-      if (!prior || prior.index + 1 !== index) return null;
+      if (!prior || prior.index + 1 !== index || !comparableResults(prior.event, event)) return null;
       return <line key={`${event.attemptId}-line`} x1={xFor(prior.index)} y1={yFor(prior.event.effective!.percent)} x2={xFor(index)} y2={yFor(event.effective!.percent)} className={prior.event.deliveryScope === event.deliveryScope ? undefined : "is-dashed"} />;
     })}
     {scored.map(({ event, index }) => <circle key={event.attemptId} cx={xFor(index)} cy={yFor(event.effective!.percent)} r={2.2} />)}
@@ -130,11 +132,11 @@ function TimelineChart({ events }: { events: TimelineEvent[] }) {
   const yFor = (value: number) => top + (1 - value / 100) * innerHeight;
   const labelEvery = Math.max(1, Math.ceil(events.length / 8));
   return <div className="ptc-score-chart-wrap"><svg className="ptc-score-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Account score timeline across ${events.length} completed tests`}>
-    <title>Account score timeline; dashed segments cross delivery-scope changes</title>
+    <title>Account score timeline; lines connect comparable attempts only</title>
     {[100, 75, 50, 25, 0].map((value) => <g key={value}><line className="ptc-score-grid" x1={left} x2={width - right} y1={yFor(value)} y2={yFor(value)} /><text className="ptc-score-axis-label" x={left - 10} y={yFor(value) + 4} textAnchor="end">{value}%</text></g>)}
     {scored.map(({ event, index }, position) => {
       const prior = scored[position - 1];
-      if (!prior || prior.index + 1 !== index) return null;
+      if (!prior || prior.index + 1 !== index || !comparableResults(prior.event, event)) return null;
       return <line key={`${event.attemptId}-line`} className={prior.event.deliveryScope === event.deliveryScope ? "ptc-score-line" : "ptc-score-line is-dashed"} x1={xFor(prior.index)} y1={yFor(prior.event.effective!.percent)} x2={xFor(index)} y2={yFor(event.effective!.percent)} />;
     })}
     {events.map((event, index) => event.effective ? <g key={event.attemptId}>
@@ -152,13 +154,14 @@ function TimelineTable({ events }: { events: TimelineEvent[] }) {
   </table></div>;
 }
 
-export function AccountScoreAdministration({ initial, actorId }: { initial: AccountScoreHistorySnapshot; actorId?: string }) {
+export function AccountScoreAdministration({ initial, actorId, attemptId }: { initial: AccountScoreHistorySnapshot; actorId?: string; attemptId?: string }) {
   const [snapshot, setSnapshot] = useState(initial);
   const [packageFilter, setPackageFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [selectedActorId, setSelectedActorId] = useState(() => initial.accounts.find(account => account.actorId === actorId)?.actorId ?? initial.accounts.find((account) => account.timeline.length)?.actorId ?? initial.accounts[0]?.actorId ?? "");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [chosenAttempt, setBreakdownAttemptId] = useState(attemptId ?? "");
 
   const packages = useMemo(() => Array.from(new Map(snapshot.accounts.flatMap((account) => account.assignments).map((assignment) => [assignment.packageId, assignment])).values()), [snapshot]);
   const filtered = useMemo(() => {
@@ -171,6 +174,9 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
   }, [snapshot, packageFilter, query]);
   const selected = filtered.find((account) => account.actorId === selectedActorId) ?? filtered[0] ?? null;
   const selectedLatest = selected ? latestScored(selected) : null;
+  const picked = selected?.timeline.find(event => event.attemptId === chosenAttempt) ?? selected?.timeline.at(-1);
+  const latestComparable = picked && selected ? selected.timeline.filter(event =>
+    event.sequence < picked.sequence && comparableResults(event, picked)).at(-1) : undefined;
   const totalTests = filtered.reduce((sum, account) => sum + account.testsTaken, 0);
   const scoredAccounts = filtered.filter((account) => account.scoredCount > 0).length;
   const activeAccounts = filtered.filter((account) => account.active.length > 0).length;
@@ -192,7 +198,7 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
 
   return <main className="ptc-resources-shell ptc-scores-shell">
     <header className="ptc-resources-header"><Link href="/test-center/teaching">← Teacher workspace</Link><strong>Score administration</strong><Link href="/test-center/attempts">Attempt history</Link><Link href="/test-center">Test Center</Link></header>
-    <section className="ptc-resources-intro ptc-scores-intro"><p className="eyebrow">ACCOUNT SCORE HISTORY</p><h1>Participant account timeline</h1><p>One row per participant account: tests taken, packages in completion order, and the score at each sitting. Results are limited to assignments you manage.</p><div className="ptc-scores-actions"><button type="button" onClick={() => void refresh()} disabled={busy}>{busy ? "Refreshing…" : "Refresh"}</button><button type="button" onClick={() => downloadCsv(filtered)} disabled={!filtered.length}>Download CSV</button></div>{message && <p className="ptc-scores-message" role="status">{message}</p>}</section>
+    <section className="ptc-resources-intro ptc-scores-intro"><p className="eyebrow">ACCOUNT SCORE HISTORY</p><h1>Score history</h1><p>Choose a participant to review answers and compare tests from your assignments.</p><div className="ptc-scores-actions"><button type="button" onClick={() => void refresh()} disabled={busy}>{busy ? "Refreshing…" : "Refresh"}</button><button type="button" onClick={() => downloadCsv(filtered)} disabled={!filtered.length}>Download CSV</button></div>{message && <p className="ptc-scores-message" role="status">{message}</p>}</section>
     <section className="ptc-score-metrics" aria-label="Account history summary"><div><strong>{filtered.length}</strong><span>Accounts</span><small>{snapshot.accounts.length} visible accounts</small></div><div><strong>{totalTests}</strong><span>Tests taken</span><small>Completed full + section roots</small></div><div><strong>{percent(averageLatest)}</strong><span>Average latest score</span><small>{scoredAccounts} accounts with a score</small></div><div><strong>{activeAccounts}</strong><span>Accounts active now</span><small>Root or section retake</small></div></section>
     <section className="ptc-score-filters" aria-label="Filter accounts"><label>Package<select value={packageFilter} onChange={(event) => setPackageFilter(event.target.value)}><option value="all">All packages</option>{packages.map((assignment) => <option key={assignment.packageId} value={assignment.packageId}>{assignment.packageTitle}</option>)}</select></label><label>Search<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Participant, email, assignment, or package" /></label><span>{filtered.length} {filtered.length === 1 ? "account" : "accounts"} · timeline remains complete</span></section>
     <div className="ptc-score-layout">
@@ -203,16 +209,42 @@ export function AccountScoreAdministration({ initial, actorId }: { initial: Acco
           <th scope="row"><strong>{account.name}</strong><small>{account.email}</small></th>
           <td><strong>{account.testsTaken}</strong><small>{account.fullCount} full · {account.sectionCount} section</small></td>
           <td><strong>{account.packageCount}</strong><small>{account.assignments.length} assignment{account.assignments.length === 1 ? "" : "s"}</small></td>
-          <td>{latestScored(account) ? <><strong>{latestScored(account)!.score.correct} / {latestScored(account)!.score.denominator}</strong><small>{percent(latestScored(account)!.score.percent)} · {latestScored(account)!.event.packageCode}</small></> : <span className="ptc-score-muted">—</span>}</td>
+          <td>{latestScored(account) ? <><strong>{latestScored(account)!.score.correct} / {latestScored(account)!.score.denominator}</strong><small>{latestScored(account)!.score.incorrect !== null ? `${latestScored(account)!.score.incorrect} incorrect · ${latestScored(account)!.score.unanswered} unanswered` : "Detailed counts unavailable"}</small></> : <span className="ptc-score-muted">—</span>}</td>
           <td><Sparkline events={account.timeline} /></td>
           <td className={account.deltaPp === null ? "ptc-score-muted" : account.deltaPp > 0 ? "is-up" : account.deltaPp < 0 ? "is-down" : ""}>{delta(account.deltaPp)}</td>
           <td><span className={`ptc-score-state is-${stateOf(account).toLowerCase().replaceAll(" ", "-")}`}>{stateOf(account)}</span></td>
-          <td><button type="button" className={selected?.actorId === account.actorId ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={selected?.actorId === account.actorId} onClick={() => setSelectedActorId(account.actorId)}>View</button></td>
+          <td><button type="button" className={selected?.actorId === account.actorId ? "ptc-score-row-select is-selected" : "ptc-score-row-select"} aria-pressed={selected?.actorId === account.actorId} onClick={() => { setSelectedActorId(account.actorId); setBreakdownAttemptId(""); requestAnimationFrame(() => {
+            const panel = document.getElementById("score-details");
+            panel?.focus({ preventScroll: true });
+            if (window.innerWidth < 1000) panel?.scrollIntoView({ block: "start" });
+          }); }}>View</button></td>
         </tr>)}</tbody>
       </table></div>{!filtered.length && <p className="ptc-score-empty">No accounts match this filter.</p>}</section>
-      <aside className="ptc-score-detail" aria-label="Selected account history">{!selected ? <div className="ptc-score-empty"><strong>No account selected</strong><p>Choose an account from the table to inspect its timeline.</p></div> : <>
+      <aside id="score-details" tabIndex={-1} className="ptc-score-detail" aria-label="Selected account history">{!selected ? <div className="ptc-score-empty"><strong>No account selected</strong><p>Choose an account from the table to inspect its timeline.</p></div> : <>
         <header className="ptc-score-detail-heading"><div><p className="eyebrow">ACCOUNT SCORE HISTORY</p><h2>{selected.name}</h2><p>{selected.testsTaken} tests · {selected.packageCount} packages · {selected.assignments.length} assignments</p></div><span>{selected.email}</span></header>
-        <div className="ptc-score-detail-metrics"><div><span>Latest scored</span><strong>{selectedLatest ? `${selectedLatest.score.correct} / ${selectedLatest.score.denominator}` : "—"}</strong><small>{selectedLatest ? `${percent(selectedLatest.score.percent)} · ${selectedLatest.event.packageCode} v${selectedLatest.event.packageVersion} · ${shortDate(selectedLatest.event.completedAt)}` : "No valid result"}</small></div><div><span>Change</span><strong className={selected.deltaPp === null ? "" : selected.deltaPp > 0 ? "is-up" : selected.deltaPp < 0 ? "is-down" : ""}>{delta(selected.deltaPp)}</strong><small>Adjacent same-scope completions</small></div><div><span>Active</span><strong>{selected.active.length || "—"}</strong><small>{activeLabel(selected)}</small></div></div>
+        {picked && <section className="ptc-score-breakdown-picker" aria-label="Question breakdown">
+          <label>Test submission
+            <select value={picked.attemptId} onChange={event => setBreakdownAttemptId(event.target.value)}>
+              {[...selected.timeline].reverse().map(event => <option key={event.attemptId} value={event.attemptId}>
+                #{event.sequence} · {shortDate(event.completedAt)} · {event.packageTitle} · {event.deliveryScope}
+              </option>)}
+            </select>
+          </label>
+          {picked.original && picked.effective && picked.adjustments.some(a => a.applied) &&
+            <p>Section reset · {picked.original.correct} → {picked.effective.correct} correct in this submission.</p>}
+          {latestComparable?.effective && picked.effective && <section className="ptc-comparable-score" aria-label="Compare submissions">
+            <h3>Compared with #{latestComparable.sequence} · {shortDate(latestComparable.completedAt)}</h3>
+            <p>Current results · Same package, version, scope and question count</p>
+            <div className="ptc-comparable-grid">{(["correct","incorrect","unanswered"] as const).map(category => {
+              const prior = latestComparable.effective?.[category];
+              const now = picked.effective?.[category];
+              if (prior == null || now == null) return null;
+              return <div key={category}><span>{category}</span><strong>{now > prior ? "+" : ""}{now-prior}</strong><small>{prior} → {now}</small></div>;
+            })}</div>
+          </section>}
+          <AttemptResultBreakdown key={picked.attemptId} resourceId={picked.packageId} assignmentId={picked.assignmentId} actorId={selected.actorId} attemptId={picked.attemptId} heading="Question breakdown" />
+        </section>}
+        <div className="ptc-score-detail-metrics"><div><span>Latest scored</span><strong>{selectedLatest ? `${selectedLatest.score.correct} / ${selectedLatest.score.denominator}` : "—"}</strong><small>{selectedLatest ? `${percent(selectedLatest.score.percent)} · ${selectedLatest.event.packageCode} v${selectedLatest.event.packageVersion} · ${shortDate(selectedLatest.event.completedAt)}` : "No valid result"}</small></div><div><span>Change</span><strong className={selected.deltaPp === null ? "" : selected.deltaPp > 0 ? "is-up" : selected.deltaPp < 0 ? "is-down" : ""}>{delta(selected.deltaPp)}</strong><small>Adjacent comparable tests</small></div><div><span>Active</span><strong>{selected.active.length || "—"}</strong><small>{activeLabel(selected)}</small></div></div>
         <TimelineChart events={selected.timeline} />
         <TimelineTable events={selected.timeline} />
         {!selected.timeline.length && <p className="ptc-score-empty">No visible completed tests. This account may have an assignment but no submitted diagnostic root.</p>}

@@ -8,8 +8,12 @@ export function HistoryDialog({ title, children, close, locked = false, wide = f
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const node = dialog.current!;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     node.showModal();
-    return () => node.close();
+    return () => {
+      node.close();
+      if (opener?.isConnected) requestAnimationFrame(() => opener.focus({ preventScroll: true }));
+    };
   }, []);
   return <dialog ref={dialog} aria-label={title} className={`ah-dialog${wide ? " ah-review" : ""}`}
     onCancel={(event) => { event.preventDefault(); if (!locked) close(); }}>

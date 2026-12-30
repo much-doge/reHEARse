@@ -49,7 +49,7 @@ it("scopes a page to the signed-in staff actor, with private responses and recov
 it("reauthorizes CSV and neutralizes spreadsheet formulas and quoted names", async () => {
   currentUser.mockResolvedValueOnce({id:"staff",role:"admin"});
   listAttemptHistory.mockResolvedValueOnce({rows:[{name:' =X,"A"',email:"private@example.org",flags:["recent"],
-    activityAt:"2026-12-10T00:00:00Z",assignmentTitle:"+command",resourceTitle:"History",id:"abc"}]});
+    activityAt:"2026-12-10T00:00:00Z",assignmentTitle:"+command",resourceTitle:"History",id:"abc",scoreLabel:"Current · 3 / 5 correct"}]});
   const response = await request({csv:true,scope:"reading"});
   expect(listAttemptHistory).toHaveBeenCalledWith("staff","admin",{...body,csv:true,scope:"reading"});
   expect(response.headers.get("content-type")).toContain("text/csv");
@@ -57,4 +57,6 @@ it("reauthorizes CSV and neutralizes spreadsheet formulas and quoted names", asy
   expect(csv).toContain(`"' =X,""A"""`);
   expect(csv).toContain(`"'+command"`);
   expect(csv).not.toContain("private@example.org");
+  expect(csv).toContain("Current result");
+  expect(csv).not.toContain("Original Current");
 });
