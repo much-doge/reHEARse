@@ -2,6 +2,19 @@
 
 import { useState } from "react";
 
+// The v1 report stores the example, observation and next cue in that order.
+export function SavedReflection({ lines }: { lines: readonly string[] }) {
+  return (
+    <dl className="studio-reflection">
+      <dt>What we did in a saved example</dt>
+      <dd>{lines[0]}</dd>
+      <dd>{lines[1]}</dd>
+      <dt>What we’ll practise next</dt>
+      <dd>{lines[2]}</dd>
+    </dl>
+  );
+}
+
 export function StationHelp({stage,context,report=false}:{stage:"explore"|"guided"|"practice";context?:{runId:string;instanceId:string};report?:boolean}) {
   const [message,setMessage]=useState("");
   const [result,setResult]=useState<{lines:string[];source:string}|null>(null);
@@ -24,7 +37,9 @@ export function StationHelp({stage,context,report=false}:{stage:"explore"|"guide
   }
   const output=<div aria-live="polite">
     {busy && <p>One moment…</p>}{error && <p>{error}</p>}
-    {result && <div className="ls-clue">{result.lines.map((line,i)=><p key={i}>{line}</p>)}
+    {result && <div className="ls-clue">{report ? (
+        <SavedReflection lines={result.lines} />
+      ) : <p>{result.lines[0]}</p>}
       {result.source==="local" && <small>{report?"Based on our saved practice":"From our lesson guide"} · No live AI response</small>}</div>}
   </div>;
   if (report) return <div><button className="button button-quiet" disabled={busy} onClick={()=>void ask("")}>Review our progress</button>{output}</div>;

@@ -1,8 +1,7 @@
 # LFL-205 · Learning Studio contract
 
 This supersedes the three-item and last-response assumptions in
-[LFL205_LEARNING_STATION](LFL205_LEARNING_STATION.md). Local integration and
-owner review only. Do not deploy. Keep Test Center evidence separate.
+[LFL205_LEARNING_STATION](LFL205_LEARNING_STATION.md). Owner authorized release after acceptance with [teacher assignment](LFL205_ACCESS.md) required. Keep Test Center evidence separate.
 
 ## Authoring and interaction rules
 
@@ -154,3 +153,32 @@ Next production build passed locally.
 ### LFL-205 · Independent review, round 2
 
 Codex-Alt accepted all four revisions on 484a87332b45ce636356dc534725c50ce3b253bc via Siwot. The reviewer ran 12 focused tests, exercised conflict recovery after failed refresh and identical retries in synthetic Chromium, and checked latest-clue precedence and verb-group targeting with mocked persistence. Review covered the desktop and mobile gallery, reHEARse styling, keyboard and reduced-motion guidance, and teacher concealment. The authenticated database journey and build remain implementer evidence. Live provider verification and owner review remain open. No deployment.
+
+## LFL-205 · Local audit follow-ups
+
+On the authenticated Learning Station route, check Explore in both motion
+modes and on mobile. Explain verb and noun in place from the cat example.
+No dedicated noun or verb materials exist yet. Add direct links only when
+real learner-accessible units are published and their destinations verified.
+The optional end-of-set Vocabulary break remains a separate action.
+
+In learner practice, label the saved example and next goal separately in
+the existing three-line reflection. Verify replay and later revisions through
+the learner-only help API without changing its authorization, persistence,
+provider choices or immutable v1 reports. Check teacher projection and
+learner retry with immediate keyboard input after stage changes, including
+repeated reveal and hide. No teacher access to private runs.
+
+The verb and noun explanations now accompany the highlighted words and
+remain available in the expandable reference. The v1 saved example and
+observation appear together above a separately labelled next cue. No report
+rows or contracts changed. A queued animation frame could pull focus back
+from Reveal. Focus now moves at React layout commit, before the next input.
+
+On 856fa46 immediate keyboard input reproduced a missed Guided reveal.
+Authenticated local Chromium then passed 12 consecutive teacher cycles at
+each of 1366 and 390 px with no timed sleeps, covering all three transitions,
+reveal and concealment. Verified learner retry focus, timed and reduced motion,
+inline terms, six anchors, matching report on reload and both immutable
+PostgreSQL rows after revision. Local fallback only. Revert this UI change
+to restore the previous presentation. No release or owner acceptance.

@@ -1,9 +1,6 @@
 # LFL-205 · Sentence Foundations as a composable Learning Station
 
-Status: source complete in isolated branch `codex/lfl205-learning-station`,
-based on `origin/main`. Learning Station remains off main and production until
-the owner reviews it. LFL-204 owns migration 068; this work uses additive
-migration 069.
+Release scope follows [the studio contract](LFL205_STUDIO.md) and [teacher assignment](LFL205_ACCESS.md). Migrations 069–071 are additive.
 
 ## Purpose and boundary
 
