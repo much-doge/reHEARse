@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-207 | In progress | Sentence practice history | Assigned learner dashboard, explicit run reads, practice writes, set selection and reload. Verify multi-practice navigation, role and account boundaries, feedback, legacy sets and mobile keyboard. |
 | LFL-206 | deployed 5ee0d2f | Learning Station | [Production receipt](LFL206_FEEDBACK.md). Feedback, audio, guided illustrations, practice history and resume shipped. 071 unchanged. Verified public assets and provider. Authenticated journeys local. |
 | LFL-206 | Local technical acceptance · held | [Response contract](LFL206_FEEDBACK.md) | Siwot complete. 457 tests passed, three skipped. Local lint, types, build, PG17 and authenticated Chromium passed. Prior set review and exact resume verified at Set 2 sentence 5. No deployment. |
 | LFL-206 | Journey revision | Set history and active position | Review past sets without replacing the active set, return to the exact active question, preserve feedback after automatic generation and recover earlier runs. Verify assignment, reload, repeated batches and no missing answers. |

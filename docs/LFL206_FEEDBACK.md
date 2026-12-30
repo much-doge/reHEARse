@@ -113,3 +113,7 @@ All 1,079 paths matched before and after switching. Sorted SHA-256 inventory
   env, /opt/rehearse/.releases/lfl205-c81ab40/compose.production.yaml and
   REHEARSE_IMAGE_TAG=lfl205-c81ab40. Run up -d --no-deps --no-build --wait
   app ask-miko-retention-scheduler. Verify images, health and provider.
+
+### LFL-207 practice history
+
+Show every saved practice and its actual sets above the question. Keep the displayed location separate from the next unfinished sentence. Resume the first open item or review from the beginning when complete. History is scoped to the signed-in learner and unit. Only counts, identifiers, batch numbers and creation times cross practice boundaries until an authorized practice is opened. Navigation must preserve all previous evidence.

@@ -1,3 +1,4 @@
+import { practiceHistory } from "./practice-history";
 import { selectionSignal } from "@/domain/learning-station/selection-signal";
 import { randomInt } from "node:crypto";
 import { cues, planBatch, priorities, type Focus } from "@/domain/learning-station/adaptive";
@@ -112,13 +113,10 @@ async function publicRun(client: PoolClient, learnerId: string, runId: string): 
   const run = await runForLearner(client, learnerId, runId);
   const [instances, events] = await Promise.all([instancesForRun(client, run.id), eventsForRun(client, run.id)]);
   const projected = project(instances, events);
-  const practices = await client.query<{ id: string; created_at: Date }>(
-    "SELECT id, created_at FROM learning_station_run WHERE learner_id=$1 AND unit_id=$2 ORDER BY created_at DESC, id DESC",
-    [learnerId, run.unit_id],
-  );
+  const practices = await practiceHistory(client, learnerId, run.unit_id);
   const active = projected.find((question) => !question.closed) ?? null;
   return {
-    practices: { version: "practice-list.v1", runs: practices.rows.map(row => ({ id: row.id, createdAt: row.created_at.toISOString() })) },
+    practices,
     runId: run.id,
     unitId: run.unit_id,
     templateVersion: run.template_version,

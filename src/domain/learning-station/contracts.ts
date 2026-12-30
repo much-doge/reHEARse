@@ -28,8 +28,14 @@ export type LearningQuestionView = {
   closed: boolean;
 };
 
+export type PracticeSetSummary = { batch: number; total: number; saved: number; targetId: string };
+export type PracticeList = {
+  version: "practice-list.v2";
+  runs: { id: string; createdAt: string; sets: PracticeSetSummary[] }[];
+};
+
 export type LearningRunView = {
-  practices: { version: "practice-list.v1"; runs: { id: string; createdAt: string }[] };
+  practices: PracticeList;
   runId: string;
   unitId: string;
   templateVersion: string;
