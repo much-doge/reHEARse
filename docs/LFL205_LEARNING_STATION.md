@@ -146,3 +146,18 @@ exercised all three clues and replay. These were temporary isolated harnesses.
 Authenticated routes, keyboard journey, persistence, containers and classroom
 acceptance remain open for integration. Revert this slice before integration
 to remove it. No deployment.
+
+### Interactive guidance revision
+
+Check the learner's verb, noun and complete span locally, with retry at each
+step. Keep projection reveal-only. Restore local speech and contrast, supply
+the active stage to help, and verify the existing practice slot stays mounted.
+No route, role, storage or integration changes.
+
+Temporary isolated Chromium harnesses passed at 390 and 1280 px for wrong
+selection, retry, all three targets, teacher reveal/hide, detail contrast,
+stage-aware help, resume and mounted input. Timed replay, reduced motion,
+keyboard Tab/Space/Enter and focus after retry passed. Mocked browser voices
+verified local selection and both utterances. Actual voice quality and the
+authenticated integrated journey remain open. Revert this revision to restore
+the previous guidance.

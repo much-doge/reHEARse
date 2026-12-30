@@ -7,12 +7,30 @@ import "./studio-lesson.css";
 
 const stages = ["Explore", "Guided practice", "Sentence practice"] as const;
 const clues = [
-  "We find the verb first. What happens? Something sleeps.",
+  "“Sleeps” is the verb. An ordinary English statement needs a subject so we know who or what sleeps.",
   "What sleeps? “Cat” is the head, the main word in our subject.",
   "Which cat? We keep “the”, “little” and “orange” with “cat”. The complete subject is “The little orange cat”.",
 ];
 
 function Explore({ project, next }: { project: boolean; next: () => void }) {
+  const [expanded, setExpanded] = useState(true);
+  const [voiceError, setVoiceError] = useState(false);
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  function listen() {
+    const speech = window.speechSynthesis;
+    const voice = speech?.getVoices().find(v => v.localService && /^en(-|$)/i.test(v.lang));
+    if (!voice || !window.SpeechSynthesisUtterance) return setVoiceError(true);
+    speech.cancel();
+    const line = new SpeechSynthesisUtterance(expanded ? "The little orange cat sleeps." : "The cat sleeps.");
+    line.voice = voice;
+    line.lang = voice.lang;
+    line.rate = 0.88;
+    line.onerror = event => {
+      if (!["canceled", "interrupted"].includes(event.error)) setVoiceError(true);
+    };
+    setVoiceError(false);
+    speech.speak(line);
+  }
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -25,6 +43,8 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
   }, [playing, step]);
 
   function play() {
+    window.speechSynthesis?.cancel();
+    setExpanded(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStep(reduced ? 3 : 1);
     setPlaying(!reduced);
@@ -36,14 +56,22 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
       <h2>Who is sleeping?</h2>
       <p>“Sleeps.” Can we tell who sleeps?</p>
       <p className="ls-sentence" data-clue={step}>
-        <span>The little orange <span>cat</span></span> <span>sleeps</span>.
+        <span>The {expanded && "little orange "}<span>cat</span></span> <span>sleeps</span>.
       </p>
       <div aria-live="polite">
         {step === 0 && <p>Which words give us the whole picture?</p>}
-        {step > 0 && <ol className="studio-clues">
-          {clues.slice(0, step).map((clue, index) => <li key={index}>{clue}</li>)}
-        </ol>}
+        {step > 0 && <p className="studio-clue">
+          {expanded ? clues[step - 1] : "“The cat” is still a complete subject. We know who sleeps, even without the details."}
+        </p>}
       </div>
+      {step === 3 && <div className="ls-actions">
+        <button type="button" className="ls-listen" onClick={listen}>Listen</button>
+        <button type="button" className="button button-quiet" onClick={() => {
+          window.speechSynthesis?.cancel();
+          setExpanded(!expanded);
+        }}>{expanded ? "Remove details" : "Add details"}</button>
+        {voiceError && <small role="status">No local voice available. We can read the sentence aloud.</small>}
+      </div>}
       <div className="ls-actions">
         <button type="button" className="button button-quiet" onClick={playing ? () => setPlaying(false) : play}>
           {playing ? "Pause" : step ? "Replay" : project ? "Reveal clues" : "Show me how"}
@@ -51,44 +79,80 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
         {step > 0 && step < 3 && <button type="button" className="button button-quiet"
           onClick={() => { setPlaying(false); setStep(step + 1); }}>Next clue</button>}
         {project && step > 0 && <button type="button" className="button button-quiet"
-          onClick={() => { setPlaying(false); setStep(0); }}>Hide clues</button>}
+          onClick={() => { window.speechSynthesis?.cancel(); setExpanded(true); setPlaying(false); setStep(0); }}>Hide clues</button>}
         {step === 3 && <button type="button" className="button button-primary" onClick={next}>Try one together →</button>}
       </div>
     </div>
   </article>;
 }
 
+const words = ["Our", "small", "dog", "barks"];
 const guide = [
-  ["What happens?", "We find the verb “barks”."],
-  ["Who barks?", "“Dog” is the main word. Now we look for details about the dog."],
-  ["Which words belong together?", "Our small dog is the complete subject. “Our” and “small” tell us which dog."],
+  { prompt: "Which verb tells us what happens?", target: [3],
+    hint: "We need just the action word. What sound does the dog make?",
+    answer: "“Barks” tells us what happens. Now we can ask who barks." },
+  { prompt: "Which noun names the animal?", target: [2],
+    hint: "Choose just the name of the animal, without its details.",
+    answer: "“Dog” is the main word in our subject. Which words tell us more about it?" },
+  { prompt: "Which words form the complete subject?", target: [0, 1, 2],
+    hint: "Keep the animal and its details together. Leave out the action.",
+    answer: "“Our small dog” is the complete subject. “Our” and “small” tell us which dog." },
 ];
 
 function Guided({ project, next }: { project: boolean; next: () => void }) {
-  const [count, setCount] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [result, setResult] = useState<"choosing" | "retry" | "shown">("choosing");
+  const firstWord = useRef<HTMLButtonElement>(null);
+  const { prompt, target, hint, answer } = guide[index];
+  const shown = result === "shown";
+  const last = index === guide.length - 1;
+
+  function reset(to: number) {
+    setIndex(to);
+    setPicked([]);
+    setResult("choosing");
+    if (!project) requestAnimationFrame(() => firstWord.current?.focus());
+  }
+
+  function respond() {
+    if (shown) return last ? next() : reset(index + 1);
+    if (result === "retry") return reset(index);
+    const matches = picked.length === target.length && target.every(i => picked.includes(i));
+    setResult(project || matches ? "shown" : "retry");
+  }
+
   return <article className="ls-paper ls-task">
-    <p className="ls-sentence">Our small dog barks.</p>
-    <div aria-live="polite">
-      {guide.slice(0, count).map(([question, answer]) => <p key={question}>{answer}</p>)}
-      {count < guide.length && <h2>{guide[count][0]}</h2>}
-    </div>
+    <h2 aria-live="polite">{prompt}</h2>
+    {project ? <p className="ls-sentence">Our small dog barks.</p> :
+      <div className="ls-token-row" role="group" aria-label={prompt}>
+        {words.map((word, i) => <button key={word} type="button"
+          ref={i === 0 ? firstWord : undefined}
+          aria-pressed={picked.includes(i)} disabled={result !== "choosing"}
+          onClick={() => setPicked(picked.includes(i) ? picked.filter(n => n !== i) : [...picked, i])}>
+          {word}
+        </button>)}.
+      </div>}
+    <div role="status">{shown ? answer : result === "retry" ? hint :
+      !project && (last ? "Select all the words that belong together." : "Select one word.")}</div>
     <div className="ls-actions">
-      {count < guide.length ?
-        <button type="button" className="button button-primary" onClick={() => setCount(count + 1)}>
-          {project ? "Reveal" : "Check our thinking"} · {count + 1} of {guide.length}
-        </button> :
-        <button type="button" className="button button-primary" onClick={next}>Sentence practice →</button>}
-      {count > 0 && <button type="button" className="button button-quiet" onClick={() => setCount(0)}>
-        {project ? "Hide clues" : "Start again"}
-      </button>}
+      <button type="button" className="button button-primary" onClick={respond}
+        disabled={!project && !picked.length}>
+        {shown ? last ? "Sentence practice →" : "Next" :
+          project ? "Reveal" : result === "retry" ? "Try again" : "Check"}
+      </button>
+      {project && shown && <button type="button" className="button button-quiet"
+        onClick={() => reset(index)}>Hide clues</button>}
     </div>
   </article>;
 }
 
+const helpStages = ["explore", "guided", "practice"] as const;
+
 type StudioProps = {
   practice: ReactNode;
   progress: { done: number; total: number; started: boolean };
-  help: ReactNode;
+  help: ReactNode | ((stage: typeof helpStages[number]) => ReactNode);
   project?: boolean;
   children?: ReactNode;
 };
@@ -123,10 +187,10 @@ export function StudioLesson({ practice, progress, help, project = false, childr
       <div className="ls-paper ls-task" hidden={stage !== 2}>{practice}</div>
     </div>
     {!project && <details className="studio-tip">
-      <summary title="The subject names who or what the sentence is about.">What does “subject” mean?</summary>
-      <p>The subject names who or what the sentence is about. <Link href="/vocabulary" prefetch={false}>Open Vocabulary</Link></p>
+      <summary title="A verb can express an action. A noun can name the person or thing doing it.">Subject, verb and noun</summary>
+      <p>The subject names who or what the sentence is about. A <strong>verb</strong> tells us what happens or describes a state. A <strong>noun</strong> names a person, place, thing or idea. <Link href="/vocabulary" prefetch={false}>Open Vocabulary</Link></p>
     </details>}
     {children && <details><summary>Lesson materials &amp; layout</summary>{children}</details>}
-    {help}
+    {typeof help === "function" ? help(helpStages[stage]) : help}
   </div>;
 }

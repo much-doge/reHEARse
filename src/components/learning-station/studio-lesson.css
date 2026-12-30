@@ -12,8 +12,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .studio-lesson [data-clue] span { transition: background-color .35s, color .35s; }
 }
-.studio-clues { padding-left: 1.4em; line-height: 1.5; }
-.studio-clues li:last-child { color: var(--blue-deep); }
 .studio-lesson > details { margin: 12px 0; }
 .studio-lesson > details > summary {
   cursor: pointer;
@@ -22,3 +20,5 @@
   padding: 8px 0;
 }
 .studio-tip p { background: var(--paper-blue); padding: 12px; border-radius: 12px; }
+.studio-lesson .ls-copy .studio-clue { color: var(--blue-deep); }
+.studio-lesson .ls-copy .ls-actions { margin-top: 12px; }
