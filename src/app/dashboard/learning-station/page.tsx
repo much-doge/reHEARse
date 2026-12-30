@@ -1,3 +1,4 @@
+import { StationSound } from "@/components/learning-station/station-sound";
 import { redirect } from "next/navigation";
 import { hasStationAccess } from "@/adapters/learning-station/access";
 import { requireUser } from "@/lib/session";
@@ -12,12 +13,12 @@ export default async function LearningStationPage() {
   if (user.role === "learner" && !(await hasStationAccess(user.id))) redirect("/dashboard");
   const { authoredQuestions } = await import("@/domain/learning-station/private-content");
   if (user.role === "learner") return <main className="app-shell station">
-    <header className="app-header"><BrandMark /><Link href="/dashboard">← Dashboard</Link></header>
+    <header className="app-header"><BrandMark /><StationSound /><Link href="/dashboard">← Dashboard</Link></header>
     <SubjectStation authoredCount={authoredQuestions.length} />
   </main>;
   const questions = authoredQuestions.map(({ questionId, prompt, sentence, answerText, answerBasis }) => ({ questionId, prompt, sentence, answerText, answerBasis }));
   return <main className="app-shell station">
-    <header className="app-header"><BrandMark /><Link href="/dashboard">← Dashboard</Link></header>
+    <header className="app-header"><BrandMark /><StationSound narrationOnly /><Link href="/dashboard">← Dashboard</Link></header>
     <TeacherProjection questions={questions} />
   </main>;
 }

@@ -1,3 +1,4 @@
+import { selectionSignal } from "@/domain/learning-station/selection-signal";
 import { randomInt } from "node:crypto";
 import { cues, planBatch, priorities, type Focus } from "@/domain/learning-station/adaptive";
 import { composeBatch, choose } from "./studio-provider";
@@ -94,6 +95,7 @@ function publicInstance(row: InstanceRow, allEvents: EventRow[]): LearningQuesti
     sentence: row.snapshot.sentence,
     tokens: row.snapshot.tokens,
     events: safeEvents,
+    signal: selectionSignal(row.snapshot.answerTokenIds, safeEvents.at(-1)),
     currentSelection: latest ? (latest.event_data.selectedTokenIds as string[] | undefined) ?? [] : [],
     currentOutcome: eventCorrectness(events),
     clue,

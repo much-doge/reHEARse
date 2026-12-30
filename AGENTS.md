@@ -231,3 +231,16 @@ from that matrix. Never hard-code three. Generate ten exercises per repeatable
 batch from evidence across attempts. Show completion without scoring. Keep
 immutable questions, choices, revisions and ownership boundaries. Lesson
 composition is optional and must not crowd the default learning view.
+
+### Learning Station response feedback (LFL-206)
+
+Every unit must follow [the response contract](docs/LFL206_FEEDBACK.md).
+A beginner must be able to distinguish a correct response, a wrong choice
+and an incomplete group without reading the explanation or hearing sound.
+Pair persistent symbols on the relevant words with a distinct outcome,
+a brief optional sound and one visible next action. Show the meaning through
+an illustration when it helps. Keep selection, clue, reveal, uncertainty and
+completion distinct. Never use sound, colour or animation as the sole cue.
+Reuse the shared components across guided, authored and generated practice.
+Test muted, reduced-motion, keyboard, narrow screens and replay. Preserve
+teacher concealment, locked answers and the no-score rule.

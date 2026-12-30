@@ -6,6 +6,7 @@ export type LearningAnswerEventView = {
 };
 
 export type LearningQuestionView = {
+  signal: SelectionSignal | null;
   id: string;
   ordinal: number;
   batch: number;
@@ -39,3 +40,9 @@ export type LearningRunView = {
 
 export type LearningEventAction = "answer" | "uncertainty" | "clue" | "reveal";
 export type LearningActionReply = { run: LearningRunView; feedback: string | null };
+
+export type SelectionSignal = {
+  version: "selection.v1";
+  kind: "correct" | "incorrect" | "partial";
+  marked: string[];
+};

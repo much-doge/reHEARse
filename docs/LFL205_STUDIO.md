@@ -182,3 +182,7 @@ reveal and concealment. Verified learner retry focus, timed and reduced motion,
 inline terms, six anchors, matching report on reload and both immutable
 PostgreSQL rows after revision. Local fallback only. Revert this UI change
 to restore the previous presentation. No release or owner acceptance.
+
+## Response feedback
+
+All current and future lesson variants follow [LFL-206](LFL206_FEEDBACK.md), including generated sets and accessible alternatives.

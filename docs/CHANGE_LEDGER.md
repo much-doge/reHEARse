@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-206 | In progress | Multisensory feedback | Guided, authored and adaptive sets, response DTO, teacher projection, private device sound preferences. Check no answer leak, immediate states, keyboard, motion, reload, retry, access and preserved evidence. No deployment. |
 | LFL-205 | deployed c81ab40 | Learning Station | [Receipt](LFL205_ACCESS.md). All 71 migrations verified. Teacher assignment required. 448 passed, three skipped. Authenticated local browser, isolated image, public routes and provider passed. Classroom review open. |
 | LFL-205 | Integration | Release candidate | Alt UX accepted by coordinator via Siwot event 15 after independent PG17, Chromium, 24 rapid keyboard cycles and 15 scoped tests. Teacher access required. No enrolment keys. |
 | LFL-205 | Revocation notice verified | Open learner tabs | Assignment refusal clears the rejected write and explains access. Local PG17 and authenticated Chromium confirmed no pending replay, preserved progress on reassignment, staff and learner boundaries. Typecheck and scoped lint passed. |
