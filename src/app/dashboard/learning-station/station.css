@@ -39,7 +39,9 @@
 .ls-practice-intro p{margin:0;max-width:72ch}
 .ls-question-shelf{margin:18px 0;padding:12px 0;border-block:1px solid var(--line)}
 .ls-question-shelf [aria-current=true],.ls-question-shelf [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
-.ls-question{padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:16px;background:#fff}
+.ls-more summary{cursor:pointer;color:var(--blue-deep);font:600 14px var(--font-sans);padding:12px 4px}
+.ls-more[open]{flex-basis:100%}
+.ls-more .ls-question-actions{margin:0}
 .ls-question h3{font:500 clamp(23px,3vw,34px)/1.2 var(--font-display);color:var(--ink);margin:10px 0 24px;max-width:35ch}
 .ls-token-row{align-items:stretch;gap:8px;margin:20px 0}
 .ls-token-row button{font:500 clamp(20px,2.2vw,29px)/1.25 var(--font-display);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer}
@@ -79,3 +81,78 @@
   .ls-write-error{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.ls-block,.ls-relation{scroll-behavior:auto}}
+
+/* Focused lesson */
+.station .app-header>a:last-child,.ls-listen,.ls-steps button{font:700 14px var(--font-sans)}
+.ls-visit{max-width:1030px;margin:48px auto}
+.ls-row,.ls-actions,.ls-steps,.ls-listen,.ls-map{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ls-row{justify-content:space-between}
+.ls-row .eyebrow{margin:0}
+.ls-visit h1,.ls-visit h2,.ls-sentence,.ls-map{font:500 clamp(40px,5vw,66px)/1.08 var(--font-display);letter-spacing:-.045em;margin:10px 0}
+.ls-visit h2{font-size:clamp(30px,3vw,40px);margin-top:25px}
+.ls-goal,.ls-copy p{line-height:1.65;color:#4c5b59;margin:10px 0;font-size:17px}
+.ls-steps{margin:32px 0 18px;gap:24px;border-bottom:1px solid var(--line)}
+.ls-steps button,.ls-listen{cursor:pointer;color:#535f60;background:none;border:0;padding:10px 0}
+.ls-steps button{border-bottom:3px solid transparent;display:flex;gap:9px;align-items:center}
+.ls-steps button[aria-current]{color:var(--blue-deep);border-color:var(--blue)}
+.ls-steps span{font-size:11px;border:1px solid var(--line);border-radius:50%;padding:6px}
+.ls-steps [aria-current] span{background:var(--blue);border-color:var(--blue);color:white}
+.ls-paper{border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 12px 34px #2b30270a;overflow:hidden}
+.ls-example{display:grid;grid-template-columns:40% 1fr}
+.ls-art{background:#f7eacf;display:grid;place-items:center}
+.ls-art svg{width:100%}
+
+.ls-listen{gap:6px;color:var(--blue-deep)}
+.ls-map,.ls-copy .ls-sentence{font-size:clamp(25px,2.45vw,34px);color:var(--ink);margin:26px 0;line-height:1.25}
+.ls-map span{display:grid;text-align:center}
+.ls-map small{font:700 12px var(--font-sans);letter-spacing:0;border-top:2px solid currentColor;margin-top:6px;padding:6px 4px 0;color:var(--muted)}
+.ls-map .ls-subject,.ls-map .ls-subject small{color:var(--blue-deep)}
+.ls-map .ls-subject small{border-color:var(--blue)}
+.ls-actions{margin-top:28px}
+@media(max-width:760px){
+.ls-visit{margin:28px auto}
+.ls-example{grid-template-columns:1fr}
+.ls-art svg{height:172px}
+
+.ls-steps{gap:4px;justify-content:space-between;margin:20px 0 12px}
+.ls-steps button{font-size:12px;flex:1;justify-content:center;align-self:stretch;padding:9px 0}
+.ls-steps span{display:none}
+.ls-copy p{font-size:16px}
+.ls-visit h2{margin-top:10px}
+.ls-map{gap:9px;margin:18px 0}
+.ls-map small{font-size:11px}
+.ls-actions{gap:8px;margin-top:20px}
+.ls-actions .button{padding:13px}
+}
+.ls-visit{margin:18px auto 32px}
+.ls-steps{margin:12px 0}
+.ls-example .ls-copy{padding:clamp(20px,2.5vw,32px)}
+.ls-art svg{max-height:340px}
+.ls-task{padding:clamp(18px,3vw,36px)}
+.ls-task select{width:auto;max-width:100%;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.ls-options{background:none;border:0;color:var(--muted);cursor:pointer;padding:14px 0;font:600 13px var(--font-sans)}
+.ls-steps button:disabled{opacity:.6;cursor:default}
+.ls-footer{margin:0}
+@media(max-width:760px){
+.ls-visit{margin:14px auto}
+.ls-visit h1{font-size:clamp(30px,8vw,40px)}
+.ls-goal{margin:6px 0;font-size:15px}
+.ls-steps{margin:10px 0}
+.ls-art svg{height:144px}
+.ls-example .ls-copy{padding:16px}
+.ls-example h2{font-size:26px}
+.ls-map{margin:14px 0;font-size:clamp(18px,5.5vw,24px)}
+.ls-actions{margin-top:14px}
+.ls-actions .button{padding:11px;font-size:13px}
+}
+
+@media(max-width:760px){
+  .ls-task .ls-row{gap:6px}
+  .ls-question h3{font-size:22px;margin-bottom:12px}
+  .ls-token-row{margin:12px 0}
+  .ls-task select{font-size:13px;padding:6px}
+  .ls-task .button{font-size:14px;padding:12px}
+  .ls-clue,.ls-answer-status{font-size:15px;padding:12px}
+  .ls-question-actions{margin:14px 0 0;gap:6px}
+  .ls-response-history{margin-top:10px;font-size:14px}
+}

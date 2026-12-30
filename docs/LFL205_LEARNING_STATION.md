@@ -102,3 +102,29 @@ append-only events; do not change published learning activity or Test Center
 records. Every commit is pushed immediately to its matching GitHub branch and
 the exact remote SHA is verified under D075. Do not merge, deploy, run a live
 migration or claim production/classroom acceptance.
+
+## Owner review · focused station
+
+Restore the draft's illustrated example, guided practice and fresh sentence
+as one visible task at a time on the authenticated station route. Keep the
+optional composition tools out of the default lesson. Check learner and
+projection layouts, example contrast, answer visibility, returning to a
+selection, saved run links, and the transition after three authored items.
+Keep POST and restore routes, access checks, migration 069 and stored evidence
+unchanged. No production release.
+
+Restored the initial illustrated example and contrast using the original
+draft's diagram and device voice. The shared focused layout shows one
+stage at a time. Lesson materials and layout remain optional. The learner
+gets a single question with compact history, inline guidance and on-demand
+secondary controls. The teacher starts with the diagram covered and can
+invite a new spoken sentence without recording classroom responses.
+
+Authenticated local Chromium with disposable PostgreSQL and demo roles
+verified the learner contrast, mobile clue, selection across navigation,
+revision, three fixed questions, generated follow-up and exact reload.
+Teacher projection, diagram, reveal and oral transfer were exercised.
+Screenshots are in the local grammar-v3/review.html gallery. Device speech
+quality and classroom use remain unverified. Scoped ESLint, TypeScript,
+Vitest (422 passed, 3 skipped), next build and diff checks passed. Revert
+this UI commit to restore the prior layout. No deployment or main merge.

@@ -1,10 +1,13 @@
+import { useId } from "react";
+
 export function SleepingCat() {
+  const prefix = useId();
   return <svg viewBox="0 0 440 355" role="img" aria-label="A little orange cat sleeping on two books beside a sunny window.">
     <defs>
-      <clipPath id="window"><path d="M97 260V151a123 123 0 0 1 246 0v109Z"/></clipPath>
-      <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#764a38" opacity=".3"/></pattern>
+      <clipPath id={prefix + "-window"}><path d="M97 260V151a123 123 0 0 1 246 0v109Z"/></clipPath>
+      <pattern id={prefix + "-dots"} width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#764a38" opacity=".3"/></pattern>
     </defs>
-    <g clipPath="url(#window)">
+    <g clipPath={`url(#${prefix}-window)`}>
       <path fill="#bfd9fa" d="M90 20h260v250H90z"/>
       <circle cx="274" cy="102" r="42" fill="#ffda81"/>
       <path fill="#fffdf7" d="M65 130q10-25 38-18c5-32 49-34 58-4q30-5 39 22zm180 29q6-17 25-15c9-30 52-25 54-3q27-5 40 18z"/>
@@ -20,7 +23,7 @@ export function SleepingCat() {
     <path d="M129 263h225m-218 34h199" stroke="#d4c5a3" strokeWidth="2"/>
     <path d="M301 282v27l-9-8-9 8v-27" fill="#e77e48"/>
     <path fill="#ee8f42" d="M175 237c0-120 168-128 182-33q6 39-40 41H195z"/>
-    <path fill="url(#dots)" d="M195 237q74-42 154-54 25 58-34 61z"/>
+    <path fill={`url(#${prefix}-dots)`} d="M195 237q74-42 154-54 25 58-34 61z"/>
     <path fill="#bd562b" d="M245 154q18 40 20-4l15-1q4 46 19 4l13 6q-10 43 13 8-33-29-80-13"/>
     <path fill="#f5a253" d="M128 196l-3-55 42 28q16-3 29 0l39-31-3 59c22 60-117 73-104-1"/>
     <path fill="#be5e40" d="M134 158l4 25 16-9zm92-1-2 24-15-9z"/>

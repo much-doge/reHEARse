@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { unit, type LessonBlock } from "@/domain/learning-station/subjects";
+import { blocks, unit, type LessonBlock } from "@/domain/learning-station/subjects";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { SleepingCat } from "./cat";
+import { FocusedLesson, SubjectExample } from "./focused-lesson";
 import { StationCanvas } from "./station-canvas";
 
 type PendingWrite = { kind: "event" | "advance"; requestId: string; runId: string; instanceId?: string; action?: LearningEventAction; selectedTokenIds?: string[] };
@@ -57,7 +58,7 @@ function PracticeBlock({ run, viewId, onView, error, pending, onBegin, onEvent, 
   }
 
   if (!run) return <div className="ls-practice-empty">
-    <p>Three authored sentences open the practice. After those, a small local grammar generator offers a new sentence shaped by your last response.</p>
+    <p>Try three guided sentences to unlock a fresh one.</p>
     <p>Your choices stay private to your account. A new practice creates a new saved run.</p>
     <button type="button" className="button button-primary" onClick={onBegin} disabled={Boolean(pending)}>Start a practice</button>
   </div>;
@@ -74,41 +75,41 @@ function PracticeBlock({ run, viewId, onView, error, pending, onBegin, onEvent, 
     : null;
 
   return <div className="ls-practice-shell">
-    <div className="ls-practice-intro">
-      <p>Choose every word that belongs to the complete subject. You can revise, ask for a clue, or say you are unsure.</p>
-      <button type="button" className="button button-quiet" onClick={onBegin} disabled={Boolean(pending)}>Start a new practice</button>
-    </div>
-    <nav className="ls-question-shelf" aria-label="Questions in this saved practice">
-      {run.instances.map((item, index) => <button key={item.id} type="button" className="button button-quiet" aria-pressed={item.id === question.id} onClick={() => onView(item.id)}>
-        {item.kind === "authored" ? `Sentence ${index + 1}` : `Generated sentence ${index + 1}`}{item.closed ? " · revisitable" : " · open"}
-      </button>)}
-    </nav>
     <article className="ls-question" aria-labelledby="ls-question-prompt">
-      <p className="eyebrow">{question.kind === "authored" ? "Fixed authored question" : "Locally generated question"}</p>
+      <div className="ls-row"><p className="eyebrow">{question.kind === "authored" ? `Sentence ${run.instances.indexOf(question) + 1} of ${run.instances.filter(item => item.kind === "authored").length}` : "Fresh sentence"}</p>
+        <select aria-label="Review saved sentences" value={question.id} onChange={event => onView(event.target.value)}>
+          {run.instances.map((item, i) => <option key={item.id} value={item.id}>Sentence {i + 1}{item.closed ? " · saved" : " · open"}</option>)}
+        </select>
+      </div>
       <h3 id="ls-question-prompt">{question.prompt}</h3>
       <div className="ls-token-row" role="group" aria-label="Sentence words">
-        {question.tokens.map((token) => <button key={token.id} type="button" disabled={readOnly || question.revealed || Boolean(pending)} aria-pressed={selected.includes(token.id)} onClick={() => toggle(token.id)}>{token.text}</button>)}
+        {question.tokens.map((token) => <button key={token.id} type="button" disabled={readOnly || question.closed || question.revealed || Boolean(pending)} aria-pressed={selected.includes(token.id)} onClick={() => toggle(token.id)}>{token.text}</button>)}
       </div>
       {question.revealed && question.solution && <div className="ls-reveal" role="status">
         <p><strong>Complete subject:</strong> {question.solution.text}</p>
         <p>{question.solution.basis}</p>
       </div>}
-      {!question.revealed && question.currentOutcome === "incorrect" && <div className="ls-clue" role="status">{question.clue ?? "Look at the whole noun group and decide where it ends."}</div>}
-      {status && <p className="ls-answer-status" role="status">{status}</p>}
-      {readOnly && <p className="ls-readonly-note">You are revisiting a saved question. Its earlier choices are still here; this view will not change them.</p>}
+      {!question.revealed && (question.currentOutcome === "incorrect" || question.clue) && <div className="ls-clue" role="status">{question.clue ?? "Look at the whole noun group and decide where it ends."}</div>}
+      {status && !question.revealed && question.currentOutcome !== "incorrect" && <p className="ls-answer-status" role="status">{status}</p>}
+
       {!readOnly && !question.revealed && !question.closed && <div className="ls-question-actions">
         <button type="button" className="button button-primary" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}>{latestAnswer ? "Save a revision" : "Check this group"}</button>
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}>Give me a clue</button>
+        <details key={question.id} className="ls-more"><summary>More options</summary>
+          <div className="ls-question-actions">
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "uncertainty", [])}>I’m not sure</button>
-        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "reveal", [])}>Show the worked explanation</button>
-        <button type="button" className="button button-quiet" disabled={!selected.length || Boolean(pending)} onClick={() => setLocalSelections((current) => ({ ...current, [question.id]: [] }))}>Clear my selection</button>
+        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "reveal", [])}>Reveal answer</button>
+        <button type="button" className="button button-quiet" disabled={!selected.length || Boolean(pending)} onClick={() => setLocalSelections((current) => ({ ...current, [question.id]: [] }))}>Clear</button>
+          </div>
+        </details>
       </div>}
+      {readOnly && <button className="button button-primary" onClick={() => onView(active?.id ?? run.instances.at(-1)!.id)}>Continue practice →</button>}
       {!readOnly && question.closed && run.canAdvance && <div className="ls-question-actions">
-        <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Create another sentence</button>
+        <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Try a fresh sentence →</button>
       </div>}
       {error && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" onClick={onRetry}>Retry this same action</button>}</div>}
-      <details className="ls-response-history">
-        <summary>Earlier choices and revisions on this sentence</summary>
+      <details key={question.id} className="ls-response-history">
+        <summary>Your earlier choices</summary>
         {question.events.length === 0 ? <p>No response has been saved for this sentence yet.</p> : <ol>
           {question.events.map((event, index) => {
             const phrase = event.selectedTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).filter(Boolean).join(" ");
@@ -119,6 +120,7 @@ function PracticeBlock({ run, viewId, onView, error, pending, onBegin, onEvent, 
             return <li key={`${event.createdAt}-${index}`}>{label}</li>;
           })}
         </ol>}
+        <button type="button" className="button button-quiet" onClick={onBegin} disabled={Boolean(pending)}>Start a new practice</button>
       </details>
     </article>
   </div>;
@@ -131,7 +133,6 @@ export function SubjectStation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<PendingWrite | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   const selectView = useCallback((instanceId: string | null) => {
     setViewId(instanceId);
@@ -182,7 +183,7 @@ export function SubjectStation() {
       const created = await send({ kind: "begin", requestId }) as LearningRunView;
       try { sessionStorage.removeItem("learning-station-pending-start"); } catch { /* nonessential */ }
       setRun(created);
-      setNotice(null);
+
       const instanceId = created.activeInstanceId ?? created.instances.at(-1)?.id ?? null;
       selectView(instanceId);
       router.replace(`/dashboard/learning-station?runId=${encodeURIComponent(created.runId)}${instanceId ? `&instanceId=${encodeURIComponent(instanceId)}` : ""}`, { scroll: false });
@@ -194,7 +195,7 @@ export function SubjectStation() {
     const next = "run" in reply ? reply.run : reply;
     setRun(next);
     selectView(keepViewing ?? next.activeInstanceId ?? next.instances.at(-1)?.id ?? null);
-    setNotice("feedback" in reply ? reply.feedback : null);
+
   }, [selectView]);
 
   const write = useCallback(async (payload: Omit<PendingWrite, "kind" | "runId" | "requestId"> & { action: LearningEventAction; instanceId: string }, runId: string) => {
@@ -218,7 +219,7 @@ export function SubjectStation() {
     try {
       const next = await send({ kind: "advance", runId: run.runId, requestId: action.requestId }) as LearningRunView;
       try { sessionStorage.removeItem(`learning-station-pending-${run.runId}`); } catch { /* nonessential */ }
-      setPending(null); setRun(next); selectView(next.activeInstanceId ?? next.instances.at(-1)?.id ?? null); setNotice("A new question was composed from the unit’s reviewed sentence patterns.");
+      setPending(null); setRun(next); selectView(next.activeInstanceId ?? next.instances.at(-1)?.id ?? null);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
   }, [run, selectView]);
 
@@ -239,6 +240,15 @@ export function SubjectStation() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
   }, [apply, pending, selectView]);
 
+  const current = run?.instances.find(item => item.id === viewId) ?? run?.instances.at(-1);
+  const guided = run?.instances.filter(item => item.kind === "authored") ?? [];
+  const fresh = run?.instances.filter(item => item.kind === "generated").at(-1);
+  function openGuided() {
+    if (!run) { if (!loading && !pending) void begin(); return; }
+    const target = guided.find(item => !item.closed) ?? guided.at(-1);
+    if (target && current?.kind !== "authored") selectView(target.id);
+  }
+
   function renderBlock(block: LessonBlock) {
     switch (block.kind) {
       case "purpose": return <p className="ls-copy">{block.summary} Keep the describing and identifying words with the noun. Stop before the words that tell what happens.</p>;
@@ -246,7 +256,7 @@ export function SubjectStation() {
       case "example": return <ExampleBlock />;
       case "materials": return <ul className="ls-materials"><li>One short sentence, read aloud or silently.</li><li>A way to mark the words that belong together.</li><li>Permission to pause, revise or leave the answer open.</li></ul>;
       case "practice": return <PracticeBlock run={run} viewId={viewId} onView={selectView} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void write({ instanceId: question.id, action, selectedTokenIds }, run!.runId)} onAdvance={() => void advance()} onRetry={() => void retryPending()} onClearError={() => setError(null)} />;
-      case "transfer": return <div className="ls-transfer"><p>{block.summary} The new sentence keeps the same target while its words change.</p><button className="button button-primary" type="button" disabled={Boolean(pending)} onClick={() => run ? void advance() : void begin()}>{run ? "Compose another sentence" : "Open the question block"}</button></div>;
+      case "transfer": return <p>{block.summary}</p>;
       case "connections": return <div className="ls-copy"><p>{block.summary}</p><p>Subject head, agreement and finite verbs stay separate topics. This visit only asks which words belong to the complete subject.</p></div>;
     }
   }
@@ -257,8 +267,14 @@ export function SubjectStation() {
     <p className="ls-goal">{unit.target} in a sentence.</p>
     {loading && <p role="status" className="ls-loading">Restoring this exact practice…</p>}
     {error && !pending && <p role="alert" className="ls-write-error">{error === "run_unavailable" ? "This saved practice is not available for this account." : "The station could not load. Check your connection and try again."}</p>}
-    {notice && <p className="ls-notice" role="status">{notice}</p>}
-    <StationCanvas renderBlock={renderBlock} />
-    <footer className="ls-footer">Independent practice saves only the exact questions and choices you submit. Teacher projection uses a separate, read-only view.</footer>
+
+    <FocusedLesson active={Boolean(run)} generated={current?.kind === "generated"}
+      example={next => <SubjectExample next={next} />} onPractice={openGuided}
+      onFresh={fresh ? () => selectView(fresh.id) : run?.canAdvance && !pending ? () => void advance() : undefined}
+      practice={loading ? null : renderBlock(blocks.find(block => block.kind === "practice")!)}>
+      {open => <StationCanvas renderBlock={block => block.kind === "practice" || block.kind === "transfer"
+        ? <button className="button button-primary" onClick={open}>Open practice</button> : renderBlock(block)} />}
+    </FocusedLesson>
+    <footer className="ls-footer">Your submitted choices are saved privately.</footer>
   </div>;
 }
