@@ -1,0 +1,31 @@
+.station-icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: middle; }
+.station-feedback, button[data-mark] { --tone: var(--blue-deep); --wash: #eef4ff; }
+[data-feedback="correct"], [data-feedback="complete"], button[data-mark="correct"] { --tone: #096447; --wash: #e4f6eb; }
+[data-feedback="incorrect"], button[data-mark="incorrect"] { --tone: #a33229; --wash: #ffebe5; }
+[data-feedback="partial"] { --tone: #854800; --wash: #ffefce; }
+[data-feedback="clue"] { --tone: #735100; --wash: #fff6cf; }
+[data-feedback="revealed"], button[data-mark="revealed"] { --tone: #6841a3; --wash: #f1ebff; }
+.station-feedback {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+  color: var(--ink); background: var(--wash); border-radius: 14px;
+  font: 400 16px/1.45 var(--font-sans);
+}
+.station-feedback strong { color: var(--tone); }
+.station-badge, .station-mark {
+  display: inline-grid; place-items: center; flex: none;
+  color: white; background: var(--tone); border-radius: 50%;
+}
+.station-badge { width: 32px; height: 32px; }
+.station-mark { position: absolute; top: -8px; right: -5px; width: 19px; height: 19px; font-size: 12px; }
+.ls-token-row button[data-mark][aria-pressed], button[data-mark]:is(:disabled, [aria-pressed], :enabled) {
+  position: relative; color: var(--tone); border-color: var(--tone);
+  background: var(--wash); box-shadow: inset 0 0 0 1px var(--tone); opacity: 1;
+}
+button[data-mark="selected"] { --tone: var(--blue); --wash: var(--paper); }
+[data-mark="selected"] .station-mark { background: var(--paper); color: var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-mark="incorrect"] .station-mark, [data-feedback="incorrect"] .station-badge { animation: station-shake .32s ease-out; }
+  [data-mark="correct"] .station-mark, .station-feedback:is([data-feedback="complete"],[data-feedback="correct"]) .station-badge { animation: station-pop .38s ease-out; }
+}
+@keyframes station-shake { 25%,75% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@keyframes station-pop { 0% { transform: scale(.72); } 60% { transform: scale(1.13); } }

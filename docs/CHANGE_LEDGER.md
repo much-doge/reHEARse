@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-206 | guided UI ready for review | Learning Station feedback | Shared icons and status, illustrated guided checks and event hooks. pnpm check reached 455 passes, 3 skipped, then failed on linked dependencies. Fixed initial accessibility warning and reran scoped lint clean. Next build passed separately with local dependency copies. Authenticated Chromium and PG17 passed. No hosted smoke, merge or deployment. Audio and independent practice integration pending. | docs/LFL206_GUIDED.md |
 | LFL-205 | deployed c81ab40 | Learning Station | [Receipt](LFL205_ACCESS.md). All 71 migrations verified. Teacher assignment required. 448 passed, three skipped. Authenticated local browser, isolated image, public routes and provider passed. Classroom review open. |
 | LFL-205 | Integration | Release candidate | Alt UX accepted by coordinator via Siwot event 15 after independent PG17, Chromium, 24 rapid keyboard cycles and 15 scoped tests. Teacher access required. No enrolment keys. |
 | LFL-205 | Revocation notice verified | Open learner tabs | Assignment refusal clears the rejected write and explains access. Local PG17 and authenticated Chromium confirmed no pending replay, preserved progress on reassignment, staff and learner boundaries. Typecheck and scoped lint passed. |
