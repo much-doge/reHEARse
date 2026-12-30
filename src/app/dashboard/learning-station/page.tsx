@@ -7,11 +7,11 @@ import "./station.css";
 
 export default async function LearningStationPage() {
   const user = await requireUser("/dashboard/learning-station");
+  const { authoredQuestions } = await import("@/domain/learning-station/private-content");
   if (user.role === "learner") return <main className="app-shell station">
     <header className="app-header"><BrandMark /><Link href="/dashboard">← Dashboard</Link></header>
-    <SubjectStation />
+    <SubjectStation authoredCount={authoredQuestions.length} />
   </main>;
-  const { authoredQuestions } = await import("@/domain/learning-station/private-content");
   const questions = authoredQuestions.map(({ questionId, prompt, sentence, answerText, answerBasis }) => ({ questionId, prompt, sentence, answerText, answerBasis }));
   return <main className="app-shell station">
     <header className="app-header"><BrandMark /><Link href="/dashboard">← Dashboard</Link></header>

@@ -1,0 +1,40 @@
+.studio-lesson .ls-steps { margin-top: 16px; }
+.studio-lesson .ls-copy { min-width: 0; }
+.studio-lesson .ls-sentence[data-clue] { margin: 16px 0; }
+.studio-lesson [data-clue="1"] > span:last-child,
+.studio-lesson [data-clue="2"] > span:first-child > span,
+.studio-lesson [data-clue="3"] > span:first-child {
+  background: #e1eaff;
+  color: var(--blue-deep);
+  border-bottom: 2px solid currentColor;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-lesson [data-clue] span { transition: background-color .35s, color .35s; }
+}
+.studio-lesson > details { margin: 12px 0; }
+.studio-lesson > details > summary {
+  cursor: pointer;
+  color: var(--blue-deep);
+  width: fit-content;
+  padding: 8px 0;
+}
+.studio-tip p { background: var(--paper-blue); padding: 12px; border-radius: 12px; }
+.studio-lesson .ls-copy .studio-clue { color: var(--blue-deep); }
+.studio-lesson .ls-copy .ls-actions { margin-top: 12px; }
+.studio-lesson [data-clue="1"] > span:last-child {
+  background:#ffedbb;
+  color:#78450b;
+}
+.studio-lesson [data-clue="3"] {display:flex;flex-wrap:wrap;gap:10px}
+.studio-lesson [data-clue="3"] > span {display:inline-block;text-align:center;padding:3px 5px;border-bottom:none}
+.studio-lesson [data-clue="3"] small {
+  display:block;
+  font:700 12px var(--font-sans);
+  letter-spacing:0;
+  border-top:2px solid currentColor;
+  padding-top:5px;
+  margin-top:4px;
+}
+.studio-lesson [data-clue="3"] > span:last-child {color:#78450b}
+.studio-vocab {font-size:14px;color:var(--blue-deep);text-decoration:underline}

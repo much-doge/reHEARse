@@ -89,3 +89,31 @@ help throttle. Keep report evidence in Learning Station only.
 Core checks passed locally with mocked provider, ten scoped tests, TypeScript,
 scoped lint and disposable role/API checks including concurrent generation
 and retry. Integration and live provider acceptance remain open.
+
+## Integrated review
+
+Siwot cooperative revision one (caf0aea) needed actual learner input in
+Guided practice. Revision two (fe1025b) added selection, retry, vocabulary
+links, stage-specific help, local voice and comparison. The coordinator
+reviewed both commits and exercised the integrated learner and projection
+views. The original 779ca73 example inspired the final labelled subject
+and verb diagram. Introductory materials stay optional.
+
+Authenticated Chromium confirmed Explore, contrast, wrong selection and
+retry, three guided prompts, six independent anchors, a revised choice,
+uncertainty, automatic first set, ten responses, second set, reload,
+private reflection and local Miko hints. Teacher reveal shared no learner
+context. Desktop and 390px evidence is in the local studio gallery.
+Disposable PostgreSQL ran this feature branch's migrations through 070.
+API checks covered anonymous, learner and teacher boundaries, duplicate
+events, concurrency, exactly ten distinct items, cross-account denial,
+latest run, invalid input, fallback and append-only report versions.
+Full ESLint and 428 tests passed with three skipped. Provider responses
+were simulated. Do not infer production or classroom acceptance.
+
+Open limitations: guided selections are transient. Practice responses are
+durable. Topic progression currently links to Vocabulary. Author review of
+more exercise families, live provider quality, real device voice and
+classroom usefulness remain open. Merging current main and testing the
+combined migration chain are required before a future authorized release.
+Next production build passed including the dashboard, practice and help routes.

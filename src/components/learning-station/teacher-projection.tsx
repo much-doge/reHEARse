@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { blocks, unit, type LessonBlock } from "@/domain/learning-station/subjects";
+import { blocks, type LessonBlock } from "@/domain/learning-station/subjects";
 import { SleepingCat } from "./cat";
-import { FocusedLesson, SubjectExample } from "./focused-lesson";
+import { StudioLesson } from "./studio-lesson";
 import { StationCanvas } from "./station-canvas";
 
 type TeacherQuestion = { questionId: string; prompt: string; sentence: string; answerText: string; answerBasis: string };
@@ -36,14 +36,9 @@ export function TeacherProjection({ questions }: { questions: TeacherQuestion[] 
   }
 
   return <div className="ls-visit ls-teacher-view">
-    <p className="eyebrow">Teacher projection / {unit.station}</p>
-    <h1>{unit.title}</h1>
-    <p className="ls-goal">{unit.target} in a sentence.</p>
-
-    <FocusedLesson active={false} example={next => <SubjectExample project next={next} />}
-      practice={renderBlock(blocks.find(block => block.kind === "practice")!)}
-      fresh={<><h2>Make a new sentence</h2><p>Choose something in the room. Add two details to its name, then say what it does.</p><p>Ask a partner to name the complete subject.</p></>}>
-      {open => <StationCanvas renderBlock={block => block.kind === "practice" ? <button className="button button-primary" onClick={open}>Open guided practice</button> : renderBlock(block)} />}
-    </FocusedLesson>
+    <StudioLesson project progress={{started:false,done:0,total:0}} help={null}
+      practice={renderBlock(blocks.find(block=>block.kind==="practice")!)}>
+      <StationCanvas renderBlock={block=>block.kind==="practice"?<p>Choose Sentence practice above to present a sentence.</p>:renderBlock(block)}/>
+    </StudioLesson>
   </div>;
 }

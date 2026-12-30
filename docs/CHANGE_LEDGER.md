@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-205 | studio implementation | Learning Station · Sentence Foundations | Default owns engine, persistence, Sentence practice, assistance and review. Alt owns Explore and Guided practice. Isolated branches only. | docs/LFL205_STUDIO.md |
+| LFL-205 | studio integration · owner review pending | Learning Station · Sentence Foundations | Default core ac72257 and Alt UI caf0aea, fe1025b. Adaptive practice, evidence, contextual help, reports and interactive guidance. Local only. | docs/LFL205_STUDIO.md |
 | LFL-203 | deployed 6d3984d, 29 Dec 2026 | Staff Attempt History | Three views, attention, scoped CSV and management. pnpm check, Chromium and local standalone checks passed. PCT128 parity and public checks passed. | docs/LFL203_ATTEMPT_HISTORY.md |
 | LFL-202 | deployed 73e89d2, 28 Dec 2026 | Reconcile and deploy all except Learning Station | 1,010 files matched. Draft branch preserved, route 404. Local role checks, backup, images, public dialog checksum and canaries passed. Migration 067 unchanged. | docs/LFL202_RELEASE.md |
 | LFL-201 | source_complete | GitHub and release alignment | D075 requires verified push per commit and release reconciliation. Six pending main commits pushed and verified at 4feba12. Disposable Git tests passed for main, new branch and rejection. git diff --check passed. Docs only, no app tests or deploy. | AGENTS.md, docs/RECORDING_CONTRACT.md, docs/DEPLOYMENT.md |

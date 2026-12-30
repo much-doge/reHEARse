@@ -16,7 +16,7 @@ export type LessonBlock = {
 
 export const blocks: LessonBlock[] = [
   { id: "purpose", kind: "purpose", title: "One thing to notice", summary: "Find the whole group of words that names who or what the sentence is about.", relationIds: ["example", "practice"] },
-  { id: "illustration", kind: "illustration", title: "A quiet example", summary: "A small orange cat sleeps on a sunny chair.", relationIds: ["example", "purpose"] },
+  { id: "illustration", kind: "illustration", title: "A quiet example", summary: "A little orange cat sleeps on two books.", relationIds: ["example", "purpose"] },
   { id: "example", kind: "example", title: "A sentence to open", summary: "The little orange cat sleeps.", relationIds: ["purpose", "practice"] },
   { id: "materials", kind: "materials", title: "What you need", summary: "A sentence, a way to mark words, and time to reread.", relationIds: ["practice"] },
   { id: "practice", kind: "practice", title: "Try the question", summary: "Select the complete subject in each sentence.", relationIds: ["purpose", "example", "transfer"] },
