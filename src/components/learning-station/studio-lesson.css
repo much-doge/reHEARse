@@ -37,4 +37,7 @@
   margin-top:4px;
 }
 .studio-lesson [data-clue="3"] > span:last-child {color:#78450b}
-.studio-vocab {font-size:14px;color:var(--blue-deep);text-decoration:underline}
+.studio-reflection { margin: 0 0 12px; }
+.studio-reflection dt { font-weight: 700; color: var(--blue-deep); }
+.studio-reflection dd { margin: 4px 0 0; }
+.studio-reflection dd + dt { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }

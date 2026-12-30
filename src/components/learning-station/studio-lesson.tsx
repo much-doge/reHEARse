@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SleepingCat } from "./cat";
 import "./studio-lesson.css";
 
 const stages = ["Explore", "Guided practice", "Sentence practice"] as const;
 const clues = [
-  "“Sleeps” is the verb. An ordinary English statement needs a subject so we know who or what sleeps.",
-  "What sleeps? “Cat” is the head, the main word in our subject.",
+  "A verb tells us what happens or describes a state. Here, “sleeps” tells us what happens. We need a subject to know who sleeps.",
+  "A noun names someone or something. “Cat” names the animal that sleeps. It’s the head, or main word, of our subject.",
   "Which cat? We keep “the”, “little” and “orange” with “cat”. The complete subject is “The little orange cat”.",
 ];
 
@@ -65,9 +64,6 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
           {expanded ? clues[step - 1] : "“The cat” is still a complete subject. We know who sleeps, even without the details."}
         </p>}
       </div>
-      {!project && (step === 1 || step === 2) && <Link className="studio-vocab" href="/vocabulary" target="_blank" rel="noopener" prefetch={false}>
-        Want to spot more {step === 1 ? "verbs" : "nouns"}? Explore vocabulary ↗
-      </Link>}
       {step === 3 && <div className="ls-actions">
         <button type="button" className="ls-listen" onClick={listen}>Listen</button>
         <button type="button" className="button button-quiet" onClick={() => {
@@ -112,11 +108,19 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
   const shown = result === "shown";
   const last = index === guide.length - 1;
 
+  const focusFirstWord = useRef(false);
+  useLayoutEffect(() => {
+    if (focusFirstWord.current) {
+      focusFirstWord.current = false;
+      firstWord.current?.focus();
+    }
+  }, [index, result]);
+
   function reset(to: number) {
+    focusFirstWord.current = !project;
     setIndex(to);
     setPicked([]);
     setResult("choosing");
-    if (!project) requestAnimationFrame(() => firstWord.current?.focus());
   }
 
   function respond() {
@@ -165,9 +169,13 @@ export function StudioLesson({ practice, progress, help, project = false, childr
   const [selected, setSelected] = useState<number | null>(null);
   const stage = selected ?? (progress.started ? 2 : 0);
   const panel = useRef<HTMLDivElement>(null);
+  // Focus the committed panel before the next key can target a child control.
+  useLayoutEffect(() => {
+    if (selected !== null) panel.current?.focus();
+  }, [selected]);
+
   function move(index: number) {
     setSelected(index);
-    requestAnimationFrame(() => panel.current?.focus());
   }
   return <div className="studio-lesson">
     <div className="ls-row">
@@ -191,8 +199,10 @@ export function StudioLesson({ practice, progress, help, project = false, childr
       <div className="ls-paper ls-task" hidden={stage !== 2}>{practice}</div>
     </div>
     {!project && <details className="studio-tip">
-      <summary title="A verb can express an action. A noun can name the person or thing doing it.">Subject, verb and noun</summary>
-      <p>The subject names who or what the sentence is about. A <strong>verb</strong> tells us what happens or describes a state. A <strong>noun</strong> names a person, place, thing or idea. <Link href="/vocabulary" prefetch={false}>Open Vocabulary</Link></p>
+      <summary>Subject, verb and noun</summary>
+      <p>In “The little orange cat sleeps”, the <strong>verb</strong> “sleeps” tells us what happens.
+        The <strong>noun</strong> “cat” names the animal. We keep the details with “cat” to form
+        the <strong>complete subject</strong> “The little orange cat”.</p>
     </details>}
     {children && <details><summary>Lesson materials &amp; layout</summary>{children}</details>}
     {typeof help === "function" ? help(helpStages[stage]) : help}
