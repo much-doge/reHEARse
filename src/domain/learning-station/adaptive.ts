@@ -19,7 +19,14 @@ function omission(q: QuestionSnapshot, ids: string[]): Focus {
   const start = q.tokens.findIndex(t => t.id === q.answerTokenIds[0]);
   const end = start + q.answerTokenIds.length;
   if (positions.some(i => i < start)) return "opening";
-  if (positions.some(i => i >= end)) return positions.includes(end) || positions.some(i => i < end) ? "verb" : "object";
+  // The reviewed templates use a simple verb or be + present participle.
+  // Derive the span from pinned tokens so existing snapshots also work.
+  const progressive = /^(am|is|are|was|were)$/i.test(q.tokens[end]?.text ?? "")
+    && /ing[.!?]?$/i.test(q.tokens[end + 1]?.text ?? "");
+  const afterVerb = end + (progressive ? 2 : 1);
+  if (positions.some(i => i >= end)) {
+    return positions.some(i => i < afterVerb) ? "verb" : "object";
+  }
   const prep = q.answerText.split(" ").findIndex(w => /^(with|near|on|in|by)$/i.test(w));
   if (prep > 0) {
     if (!positions.includes(start + prep - 1)) return "head";

@@ -126,3 +126,27 @@ matched a fresh disposable PostgreSQL 17 installation exactly, including
 with three skipped. Next production build passed. The two-profile cooperative
 workflow reached completed after one requested revision. Both temporary
 bindings were disabled. No production changes or live model calls.
+
+## Integrated review R2 · LFL-205
+
+Scope: learner practice POST and owned GET recovery across concurrent tabs,
+clue projection after revision and reload, verb-group targeting in generated
+practice and reflections, and keyboard-accessible reduced-motion Explore
+for both roles. Preserve authored snapshots and private evidence. Check
+definitive conflict versus ambiguous loss, mobile and desktop layout, replay
+and explicit concealment. Re-review by Codex-Alt before acceptance.
+
+R2 implementation: a 409 clears the rejected action and refreshes the
+owned run. If that read fails, the UI retries the read. Ambiguous failures
+retain the original write ID. The newest relevant selection supplies the
+clue. The current declarative templates derive the entire progressive verb
+span from immutable tokens for practice and report targeting. Reduced motion
+uses three manual steps with vocabulary links and explicit teacher concealment.
+
+Local checks: full lint, 444 passing tests and 3 skipped. Authenticated
+Chromium and PostgreSQL verified concurrent tabs, recovery and reload,
+exactly-once persistence after a dropped successful response, and revised
+clue text after reload. Keyboard checks covered manual and timed playback,
+replay, links and teacher concealment. Desktop and 390px screenshots were
+inspected. No live workflow, schema change or deployment.
+Next production build passed locally.

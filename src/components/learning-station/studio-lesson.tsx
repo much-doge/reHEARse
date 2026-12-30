@@ -46,7 +46,7 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
     window.speechSynthesis?.cancel();
     setExpanded(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setStep(reduced ? 3 : 1);
+    setStep(1);
     setPlaying(!reduced);
   }
 
@@ -80,7 +80,7 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
         <button type="button" className="button button-quiet" onClick={playing ? () => setPlaying(false) : play}>
           {playing ? "Pause" : step ? "Replay" : project ? "Reveal clues" : "Show me how"}
         </button>
-        {step > 0 && step < 3 && <button type="button" className="button button-quiet"
+        {step > 0 && step < 3 && <button type="button" className="button button-primary"
           onClick={() => { setPlaying(false); setStep(step + 1); }}>Next clue</button>}
         {project && step > 0 && <button type="button" className="button button-quiet"
           onClick={() => { window.speechSynthesis?.cancel(); setExpanded(true); setPlaying(false); setStep(0); }}>Hide clues</button>}

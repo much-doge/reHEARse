@@ -177,3 +177,6 @@
 .station-sets details{margin-left:12px}
 .station-sets button{display:block;padding:10px;border:none;background:none;text-align:left;text-decoration:underline;color:var(--ink)}
 .station-sets button:disabled{opacity:.6}
+.ls-sync{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.ls-sync span{flex:1 1 260px}
+.ls-sync .button{padding:10px 14px}

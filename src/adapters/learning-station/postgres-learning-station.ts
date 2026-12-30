@@ -78,13 +78,11 @@ function publicInstance(row: InstanceRow, allEvents: EventRow[]): LearningQuesti
     correct: event.event_type === "answer" || event.event_type === "revision" ? event.event_data.correct === true : null,
     createdAt: event.created_at.toISOString(),
   }));
-  const clueEvent = [...events].reverse().find((event) => event.event_type === "clue");
-  const answerEvent = [...events].reverse().find((event) => event.event_type === "answer" || event.event_type === "revision");
-  const clue = answerEvent && answerEvent.event_data.correct !== true
-    ? clueForSelection(row.snapshot, (answerEvent.event_data.selectedTokenIds as string[] | undefined) ?? [])
-    : clueEvent && (!answerEvent || Number(clueEvent.id) > Number(answerEvent.id))
-      ? clueForSelection(row.snapshot, (clueEvent.event_data.selectedTokenIds as string[] | undefined) ?? [])
-      : null;
+  // Events are ordered by their append-only ID. A new clue replaces the
+  // previous answer hint, and a later revision replaces that clue.
+  const clue = latest && (latest.event_type === "clue" || latest.event_data.correct === false)
+    ? clueForSelection(row.snapshot, (latest.event_data.selectedTokenIds as string[] | undefined) ?? [])
+    : null;
   return {
     id: row.id,
     ordinal: row.ordinal,

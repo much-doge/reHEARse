@@ -37,3 +37,27 @@ describe("adaptive practice",()=>{
     }
   });
 });
+
+describe("verb groups in saved and generated sentences", () => {
+  it("keeps both parts of is reading distinct from the object", () => {
+    for (const ids of [[4], [5], [4,5], [1,2,3,4,5]]) {
+      const history = [example(5,event(false,ids))];
+      expect(priorities(history)).toEqual(["verb"]);
+      expect(planBatch(history,1,0)[0].focus).toBe("verb");
+    }
+    expect(priorities([example(5,event(false,[7]))])).toEqual(["object"]);
+  });
+
+  it("preserves the distinction in subsequent generated batches", () => {
+    for (const batch of [1,2]) {
+      const plan = planBatch([example(5,event(false,[5]))],batch,82);
+      for (const question of plan[0].options) {
+        const start = question.answerTokenIds.length + 1;
+        for (const ids of [[start], [start+1], [start,start+1]]) {
+          expect(priorities([{question,events:[event(false,ids)]}])).toEqual(["verb"]);
+        }
+        expect(priorities([{question,events:[event(false,[question.tokens.length])]}])).toEqual(["object"]);
+      }
+    }
+  });
+});

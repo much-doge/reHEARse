@@ -12,11 +12,14 @@ import { StationCanvas } from "./station-canvas";
 
 type PendingWrite = { kind: "event" | "advance"; requestId: string; runId: string; instanceId?: string; action?: LearningEventAction; selectedTokenIds?: string[] };
 
+class PracticeConflict extends Error {}
+
 async function send(payload: Record<string, unknown>) {
   const response = await fetch("/api/learning-station", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), cache: "no-store",
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 409) throw new PracticeConflict(data.error);
   if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "learning_station_unavailable");
   return data as LearningActionReply | LearningRunView;
 }
@@ -162,6 +165,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const [viewId, setViewId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [recovery, setRecovery] = useState<"refreshing" | "failed" | "updated" | null>(null);
   const [pending, setPending] = useState<PendingWrite | null>(null);
 
   const selectView = useCallback((instanceId: string | null) => {
@@ -228,55 +232,56 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
 
   }, [selectView]);
 
-  const write = useCallback(async (payload: Omit<PendingWrite, "kind" | "runId" | "requestId"> & { action: LearningEventAction; instanceId: string }, runId: string) => {
-    const action: PendingWrite = { kind: "event", runId, requestId: crypto.randomUUID(), ...payload };
-    setPending(action);
-    setError(null);
-    try { sessionStorage.setItem(`learning-station-pending-${runId}`, JSON.stringify(action)); } catch { /* idempotency still applies until this page closes */ }
+  const refreshPractice = useCallback(async (runId: string) => {
+    setRecovery("refreshing");
     try {
-      const reply = await send({ kind: "event", requestId: action.requestId, runId: action.runId, instanceId: action.instanceId, action: action.action, selectedTokenIds: action.selectedTokenIds });
-      try { sessionStorage.removeItem(`learning-station-pending-${runId}`); } catch { /* nonessential */ }
-      setPending(null);
-      apply(reply as LearningActionReply, action.instanceId);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
+      const response = await fetch(`/api/learning-station?runId=${encodeURIComponent(runId)}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("refresh_failed");
+      const latest: LearningRunView = await response.json();
+      if (latest.runId !== runId) throw new Error("run_mismatch");
+      apply(latest);
+      setRecovery("updated");
+    } catch {
+      setRecovery("failed");
+    }
   }, [apply]);
 
-  const advance = useCallback(async () => {
-    if (!run) return;
-    const action: PendingWrite = { kind: "advance", runId: run.runId, requestId: crypto.randomUUID() };
-    setPending(action); setError(null);
-    try { sessionStorage.setItem(`learning-station-pending-${run.runId}`, JSON.stringify(action)); } catch { /* nonessential */ }
-    try {
-      const next = await send({ kind: "advance", runId: run.runId, requestId: action.requestId }) as LearningRunView;
-      try { sessionStorage.removeItem(`learning-station-pending-${run.runId}`); } catch { /* nonessential */ }
-      setPending(null); setRun(next); selectView(next.activeInstanceId ?? next.instances.at(-1)?.id ?? null);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
-  }, [run, selectView]);
-
-  const retryPending = useCallback(async () => {
-    if (!pending) return;
+  const submit = useCallback(async (action: PendingWrite) => {
+    const key = `learning-station-pending-${action.runId}`;
+    setRecovery(null);
+    setPending(action);
     setError(null);
+    try { sessionStorage.setItem(key, JSON.stringify(action)); } catch { /* memory still retains the action */ }
     try {
-      const reply = await send(pending.kind === "event"
-        ? { kind: "event", requestId: pending.requestId, runId: pending.runId, instanceId: pending.instanceId, action: pending.action, selectedTokenIds: pending.selectedTokenIds }
-        : { kind: "advance", requestId: pending.requestId, runId: pending.runId });
-      try { sessionStorage.removeItem(`learning-station-pending-${pending.runId}`); } catch { /* nonessential */ }
-      setPending(null);
-      if (pending.kind === "event") apply(reply as LearningActionReply, pending.instanceId);
-      else {
-        const next = reply as LearningRunView;
-        setRun(next); selectView(next.activeInstanceId ?? next.instances.at(-1)?.id ?? null);
+      const reply = await send(action);
+      apply(reply, action.instanceId);
+    } catch (cause) {
+      if (!(cause instanceof PracticeConflict)) {
+        // Network loss may follow a successful commit. Keep the same request ID.
+        setError("retry_pending");
+        return;
       }
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
-  }, [apply, pending, selectView]);
+      // A rejected request must never be replayed on reload.
+      try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
+      setPending(null);
+      await refreshPractice(action.runId);
+      return;
+    }
+    try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
+    setPending(null);
+  }, [apply, refreshPractice]);
+
+  const advance = useCallback(() => {
+    if (run) return submit({kind:"advance",runId:run.runId,requestId:crypto.randomUUID()});
+  }, [run, submit]);
 
   const current = run?.instances.find(item => item.id === viewId) ?? run?.instances.find(item => item.id===run.activeInstanceId) ?? run?.instances.at(-1);
   const firstBatch=useRef<string|null>(null);
   useEffect(()=>{
-    if(!run || pending || error || !run.canAdvance || run.instances.some(item=>item.kind==="generated") || firstBatch.current===run.runId) return;
+    if(!run || pending || error || recovery === "refreshing" || recovery === "failed" || !run.canAdvance || run.instances.some(item=>item.kind==="generated") || firstBatch.current===run.runId) return;
     firstBatch.current=run.runId;
     void advance();
-  },[run,pending,error,advance]);
+  },[run,pending,error,recovery,advance]);
 
   function renderBlock(block: LessonBlock) {
     switch (block.kind) {
@@ -284,7 +289,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       case "illustration": return <div className="ls-illustration"><SleepingCat /><p>{block.summary}</p></div>;
       case "example": return <ExampleBlock />;
       case "materials": return <ul className="ls-materials"><li>One short sentence, read aloud or silently.</li><li>A way to mark the words that belong together.</li><li>Permission to pause, revise or leave the answer open.</li></ul>;
-      case "practice": return <PracticeBlock authoredCount={authoredCount} run={run} viewId={viewId} onView={selectView} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void write({ instanceId: question.id, action, selectedTokenIds }, run!.runId)} onAdvance={() => void advance()} onRetry={() => void retryPending()} onClearError={() => setError(null)} />;
+      case "practice": return <PracticeBlock authoredCount={authoredCount} run={run} viewId={viewId} onView={selectView} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void submit({kind:"event",requestId:crypto.randomUUID(),runId:run!.runId,instanceId:question.id,action,selectedTokenIds})} onAdvance={() => void advance()} onRetry={() => pending && void submit(pending)} onClearError={() => setError(null)} />;
       case "transfer": return <p>{block.summary}</p>;
       case "connections": return <div className="ls-copy"><p>{block.summary}</p><p>Subject head, agreement and finite verbs stay separate topics. This visit only asks which words belong to the complete subject.</p></div>;
     }
@@ -297,7 +302,14 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     <StudioLesson progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length}}
       help={stage=><StationHelp key={stage+current?.id} stage={stage} context={stage==="practice"&&run&&current?{runId:run.runId,instanceId:current.id}:undefined}/>}
       practice={<>
-        {loading ? <p role="status">Opening our practice…</p> : renderBlock(blocks.find(block=>block.kind==="practice")!)}
+        {recovery === "updated" && <div className="ls-clue ls-sync" role="status">
+          <span>We’ve opened the latest saved practice. Your last change in this tab wasn’t saved.</span>
+          <button className="button button-quiet" onClick={() => setRecovery(null)}>Got it</button>
+        </div>}
+        {recovery === "failed" && run ? <div className="ls-write-error" role="alert">
+          We couldn’t open the latest practice. Your last change wasn’t saved.
+          <button className="button button-quiet" onClick={() => void refreshPractice(run.runId)}>Reload practice</button>
+        </div> : loading || recovery === "refreshing" ? <p role="status">Opening our practice…</p> : renderBlock(blocks.find(block=>block.kind==="practice")!)}
         {pending?.kind==="advance" && !error && <p role="status">Let’s get ten more sentences ready…</p>}
       </>}>
       <StationCanvas renderBlock={block=>block.kind==="practice" ? <p>Choose Sentence practice above to open our saved sentences.</p> : renderBlock(block)}/>
