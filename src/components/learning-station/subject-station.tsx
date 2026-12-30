@@ -6,7 +6,7 @@ import { blocks, type LessonBlock } from "@/domain/learning-station/subjects";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { Feedback, Mark, StationIcon } from "./feedback";
 import { playCue, readStation } from "./station-sound";
-import { PracticeHistory, PracticePath, setName } from "./practice-path";
+import { PracticeHistory, practiceName, setName } from "./practice-path";
 import { SleepingCat } from "./cat";
 import { StudioLesson } from "./studio-lesson";
 import { StationHelp } from "./station-help";
@@ -51,6 +51,14 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   onClearError: () => void;
 }) {
   const [localSelections, setLocalSelections] = useState<Record<string, string[]>>({});
+  const location = useRef<HTMLParagraphElement>(null);
+  function browse(id: string) {
+    onView(id);
+    location.current?.focus();
+  }
+  function restart() {
+    if (window.confirm("Start a new practice from the beginning? Your saved sets stay in Practice history. This does not add another set.")) onBegin();
+  }
   const active = run?.instances.find((question) => question.id === run.activeInstanceId) ?? null;
   const viewed = run?.instances.find((question) => question.id === viewId) ?? null;
   const question = viewed ?? active ?? run?.instances.at(-1) ?? null;
@@ -76,7 +84,7 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
 
   if (!question) return <div className="ls-practice-empty">
     <p>This saved run has no available question. Your earlier runs remain unchanged.</p>
-    <button type="button" className="button button-primary" onClick={onBegin} disabled={Boolean(pending)}>Start a new practice</button>
+    <button type="button" className="button button-primary" onClick={restart} disabled={Boolean(pending)}>Start a new practice</button>
   </div>;
 
   const group=run.instances.filter(item=>item.batch===question.batch);
@@ -94,9 +102,9 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   const spoken = kind === "correct" ? "That’s right!" : kind === "partial" ? "Partly right."
     : kind === "incorrect" ? "Let’s try again." : kind === "revealed" ? "Answer revealed." : "";
   return <div className="ls-practice-shell">
-    <PracticePath run={run} viewedId={question.id} onView={onView} busy={Boolean(pending)} />
+    <PracticeHistory run={run} viewedId={question.id} onView={browse} busy={Boolean(pending)} />
     <article className="ls-question" aria-labelledby="ls-question-prompt">
-      <div className="ls-row station-position"><p className="eyebrow">{readOnly && "Review · "}{setName(question.batch)} · {group.indexOf(question)+1} of {group.length}</p>
+      <div className="ls-row station-position"><p ref={location} tabIndex={-1} aria-live="polite" className="eyebrow">{readOnly && "Review · "}{practiceName(run)} · {setName(question.batch)} · Sentence {group.indexOf(question)+1} of {group.length}</p>
         <select disabled={Boolean(pending)} aria-label="Review saved sentences" value={question.id} onChange={event => onView(event.target.value)}>
           {group.map((item,i)=>
               <option key={item.id} value={item.id} disabled={!item.closed && item.id!==active?.id}>Sentence {i+1}{item.closed?" · saved":item.id===active?.id?" · current":" · up next"}</option>)}
@@ -137,17 +145,17 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
           </div>
         </details>
       </div>}
-      {readOnly && <button className="button button-primary" disabled={Boolean(pending)} onClick={() => onView(active?.id ?? run.instances.at(-1)!.id)}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" : "Continue practice"}</button>}
-      {!readOnly && question.closed && run.canAdvance && question.kind==="generated" && <div className="station-finish">
+      {readOnly && <button className="button button-primary" disabled={Boolean(pending)} onClick={() => browse(active?.id ?? run.instances.at(-1)!.id)}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" :
+          active ? "Resume " + setName(active.batch) + " · Sentence " + (run.instances.filter(item => item.batch === active.batch && item.closed).length + 1) : "Return to the last sentence"}</button>}
+      {question.closed && run.canAdvance && question.batch === run.instances.at(-1)?.batch && <div className="station-finish">
         <Feedback kind="complete" detail="We’ve finished this set. Our progress is saved." />
         <div className="ls-question-actions">
           <Link href="/vocabulary" className="button button-quiet">Take a break · Explore vocabulary</Link>
-          <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Let’s keep practising! →</button>
+          <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Add 10 sentences to {practiceName(run)} →</button>
         </div>
 
       </div>}
       {error && pending && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" onClick={onRetry}>Retry this same action</button>}</div>}
-      <PracticeHistory run={run} busy={Boolean(pending)} />
       <details key={question.id} className="ls-response-history">
         <summary>Your earlier choices</summary>
         {question.events.length === 0 ? <p>No response has been saved for this sentence yet.</p> : <ol>
@@ -160,7 +168,7 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
             return <li key={`${event.createdAt}-${index}`}>{label}</li>;
           })}
         </ol>}
-        <button type="button" className="button button-quiet" onClick={onBegin} disabled={Boolean(pending)}>Start a new practice</button>
+        <button type="button" className="button button-quiet" onClick={restart} disabled={Boolean(pending)}>Start a new practice</button>
       </details>
     </article>
     {run.instances.some(item=>item.events.length>0) &&
@@ -266,6 +274,9 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     }
   }, [apply]);
 
+  // Opening a completed practice is read-only. Only a confirmed final response
+  // can trigger automatic preparation of the first ten.
+  const prepareFirstSet = useRef<string | null>(null);
   const submit = useCallback(async (action: PendingWrite) => {
     const key = `learning-station-pending-${action.runId}`;
     setRecovery(null);
@@ -275,6 +286,9 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     try {
       const reply = await send(action);
       const next = "run" in reply ? reply.run : reply;
+      if (action.kind === "event" && next.canAdvance && !next.instances.some(item => item.kind === "generated")) {
+        prepareFirstSet.current = next.runId;
+      }
       const saved = next.instances.find(item => item.id === action.instanceId);
       const firstSet = action.kind === "advance" && !run?.instances.some(item=>item.kind==="generated");
       apply(reply, firstSet ? viewId ?? undefined : action.instanceId);
@@ -308,10 +322,9 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   }, [run, submit]);
 
   const current = run?.instances.find(item => item.id === viewId) ?? run?.instances.find(item => item.id===run.activeInstanceId) ?? run?.instances.at(-1);
-  const firstBatch=useRef<string|null>(null);
   useEffect(()=>{
-    if(!run || pending || error || recovery === "refreshing" || recovery === "failed" || !run.canAdvance || run.instances.some(item=>item.kind==="generated") || firstBatch.current===run.runId) return;
-    firstBatch.current=run.runId;
+    if(!run || pending || error || recovery === "refreshing" || recovery === "failed" || !run.canAdvance || run.instances.some(item=>item.kind==="generated") || prepareFirstSet.current !== run.runId) return;
+    prepareFirstSet.current = null;
     void advance();
   },[run,pending,error,recovery,advance]);
 
@@ -333,7 +346,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   }
 
   const items = run?.instances ?? [];
-  const group = items.filter(item=>item.batch===items.at(-1)?.batch);
+  const group = items.filter(item=>item.batch===current?.batch);
   return <div className="ls-visit">
     {error && !pending && <p role="alert" className="ls-write-error">{error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
     <StudioLesson progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}

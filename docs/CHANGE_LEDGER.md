@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-207 | client ready for integration | Practice history UI | History above question, direct resume, restart confirmation. pnpm check passed ESLint, typecheck, Vitest (459 passed, 3 skipped) and Next build before exit 77 intentionally excluding hosted smoke. Isolated v2 typecheck and synthetic Chromium desktop/mobile passed. Authenticated acceptance pending. No deploy. | docs/LFL207_CLIENT.md |
 | LFL-206 | deployed 5ee0d2f | Learning Station | [Production receipt](LFL206_FEEDBACK.md). Feedback, audio, guided illustrations, practice history and resume shipped. 071 unchanged. Verified public assets and provider. Authenticated journeys local. |
 | LFL-206 | Local technical acceptance · held | [Response contract](LFL206_FEEDBACK.md) | Siwot complete. 457 tests passed, three skipped. Local lint, types, build, PG17 and authenticated Chromium passed. Prior set review and exact resume verified at Set 2 sentence 5. No deployment. |
 | LFL-206 | Journey revision | Set history and active position | Review past sets without replacing the active set, return to the exact active question, preserve feedback after automatic generation and recover earlier runs. Verify assignment, reload, repeated batches and no missing answers. |

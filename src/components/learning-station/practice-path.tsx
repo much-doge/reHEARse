@@ -3,46 +3,80 @@ import { practicePosition } from "@/domain/learning-station/practice-position";
 import "./practice-path.css";
 
 export function setName(batch: number) {
-  return batch < 0 ? "Earlier practice" : batch ? "Practice set " + batch : "Starting sentences";
+  return batch < 0 ? "Earlier sentences" : batch ? "Practice set " + batch : "Starting sentences";
 }
 
-export function PracticePath({run, viewedId, onView, busy}: {
+type SetSummary = { batch: number; total: number; saved: number; targetId: string };
+type HistoryEntry = { id: string; createdAt: string; sets?: readonly SetSummary[] };
+
+export function practiceName(run: LearningRunView) {
+  const { runs } = run.practices;
+  const index = runs.findIndex(entry => entry.id === run.runId);
+  return index < 0 ? "This practice" : "Practice " + (runs.length - index);
+}
+
+function setStatus(set: SetSummary) {
+  const progress = set.saved + " of " + set.total + " saved";
+  return progress + (set.saved < set.total ? " · Sentence " + (set.saved + 1) : " · Review");
+}
+
+export function PracticeHistory({ run, viewedId, onView, busy }: {
   run: LearningRunView; viewedId: string; onView: (id: string) => void; busy: boolean;
 }) {
-  const { sets, current, live, livePosition } = practicePosition(run.instances, viewedId);
-  const reviewing = current.id !== viewedId && live[livePosition - 2]?.id !== viewedId;
+  const { viewed, sets } = practicePosition(run.instances, viewedId);
+  const runs: readonly HistoryEntry[] = run.practices.runs;
+  // Older lists only describe the loaded practice in detail.
+  const entries = runs.map((entry, index) => ({
+    ...entry,
+    name: "Practice " + (runs.length - index),
+    sets: entry.sets ?? (entry.id === run.runId ? Array.from(sets, ([batch, items]) => ({
+      batch, total: items.length, saved: items.filter(item => item.closed).length,
+      targetId: (items.find(item => !item.closed) ?? items[0]).id,
+    })) : []),
+  }));
+  const unfinished = entries.flatMap(entry => entry.sets.map(set => ({ entry, set })))
+    .filter(({entry, set}) => set.batch !== 0 && set.saved < set.total &&
+      (entry.id !== run.runId || set.batch !== viewed.batch));
 
-  return <nav className="practice-path" aria-label="Practice sets">
-    <div className="practice-path-links">
-      {Array.from(sets, ([batch, items]) => {
-        const isLive = batch === current.batch;
-        const target = isLive ? current : items[0];
-        const open = items.some(item=>item.id===viewedId);
-        return <button type="button" key={batch} disabled={busy || (open && !isLive)} aria-pressed={open}
-          aria-current={isLive?"step":undefined} aria-label={setName(batch) + (isLive ? " · Current" : " · Saved")} onClick={()=>onView(target.id)}>
-          {isLive && !run.canAdvance ? "● " : "✓ "}{batch > 0 ? "Set " + batch : batch ? "Earlier" : "Start"}
-          {isLive && !run.canAdvance ? " · Now" : ""}
-        </button>;
-      })}
-      <span>→ {current.batch > 0 ? "Next · 10" : "Set 1 · 10"}</span>
-    </div>
-    {reviewing ? <button type="button" disabled={busy} className="practice-resume" onClick={()=>onView(current.id)}>
-      {run.canAdvance ? "Return to " : "Resume "}{setName(current.batch)} · Sentence {livePosition} of {live.length} →
-    </button> : <p>{run.canAdvance ? (current.batch ? "Set finished. Take a break or choose another 10 below." : "We’re getting the next 10 sentences ready.") : current.batch === 0
-      ? "We’ll get 10 more sentences automatically when we finish."
-      : "Finish this set to unlock another 10. We can keep practising in sets of 10."}</p>}
+  const other = unfinished.find(({entry}) => entry.id === run.runId) ?? unfinished[0];
+
+  function destination(id: string, targetId?: string) {
+    const params = new URLSearchParams({runId: id});
+    if (targetId) params.set("instanceId", targetId);
+    return "/dashboard/learning-station?" + params.toString();
+  }
+
+  function control(entry: typeof entries[number], set: SetSummary, shortcut = false) {
+    const same = entry.id === run.runId;
+    const here = same && viewed.batch === set.batch;
+    const props = {
+      className: shortcut ? "history-resume" : "history-set",
+      "aria-current": here ? "location" as const : undefined,
+    };
+    const content = <>
+      <strong>{shortcut && "Resume " + entry.name + " · "}{setName(set.batch)}</strong>
+      <span>{setStatus(set)}{here && " · Viewing"}</span>
+    </>;
+    return same || busy
+      ? <button key={set.batch} {...props} type="button" disabled={busy} onClick={() => onView(set.targetId)}>{content}</button>
+      : <a key={set.batch} {...props} href={destination(entry.id, set.targetId)}>{content}</a>;
+  }
+
+  return <nav className="practice-history" aria-label="Practice history">
+    {other && control(other.entry, other.set, true)}
+    <details>
+      <summary>Practice history <span>({runs.length})</span></summary>
+      <div className="history-list">
+        {entries.map(entry => <fieldset key={entry.id}>
+          <legend>{entry.name} · <time dateTime={entry.createdAt}>
+            {new Date(entry.createdAt).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" })}
+          </time></legend>
+          <div className="history-sets">
+            {entry.sets.map(set => control(entry, set))}
+            {!entry.sets.length && !busy && <a className="history-set" href={destination(entry.id)}>Open {entry.name}</a>}
+          </div>
+        </fieldset>)}
+      </div>
+    </details>
   </nav>;
-}
-
-
-export function PracticeHistory({run, busy}: {run: LearningRunView; busy: boolean}) {
-  const runs = run.practices.runs;
-  if (runs.length < 2) return null;
-  return <div className="practice-path-head">
-    <label htmlFor="station-runs">Saved practices</label>
-    <form method="get" action="/dashboard/learning-station"><select id="station-runs" name="runId" aria-label="Saved practices" disabled={busy} value={run.runId}
-        onChange={event => event.currentTarget.form?.requestSubmit()}>
-        {runs.map((entry,i) => <option key={entry.id} value={entry.id}>Practice {runs.length-i} · {new Date(entry.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}{i===0?" · newest":""}</option>)}
-      </select></form>
-  </div>;
 }
