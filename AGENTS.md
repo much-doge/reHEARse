@@ -220,3 +220,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Learning Station (LFL-205)
+
+Read [the studio contract](docs/LFL205_STUDIO.md) before changing a unit,
+generator, progress, report or help flow. Each unit needs one precise goal,
+a short inclusive explanation of why it matters, a worked example, scaffolded
+practice and a literature-informed error coverage matrix. Derive anchor count
+from that matrix. Never hard-code three. Generate ten exercises per repeatable
+batch from evidence across attempts. Show completion without scoring. Keep
+immutable questions, choices, revisions and ownership boundaries. Lesson
+composition is optional and must not crowd the default learning view.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blocks, compositions, unit, validComposition } from "./subjects";
-import { authoredQuestions, clueForSelection, evaluateSelection, makeAdaptiveQuestion } from "./private-content";
+import { authoredQuestions, clueForSelection, evaluateSelection } from "./private-content";
 
 describe("sentence foundations", () => {
   it("keeps this unit on the complete subject and composes reusable blocks in more than one order", () => {
@@ -14,30 +14,15 @@ describe("sentence foundations", () => {
     expect(validComposition(["unsupported"])).toBe(false);
   });
 
-  it("starts every run with exactly three fixed snapshots whose subject spans are valid", () => {
-    expect(authoredQuestions).toHaveLength(3);
-    expect(authoredQuestions.map((question) => question.kind)).toEqual(["authored", "authored", "authored"]);
+  it("starts every run with reviewed fixed snapshots whose subject spans are valid", () => {
+    expect(authoredQuestions.length).toBeGreaterThan(0);
+    expect(authoredQuestions.every(question => question.kind === "authored")).toBe(true);
     for (const question of authoredQuestions) {
       const selected = question.answerTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text);
       expect(selected.join(" ")).toBe(question.answerText);
       expect(evaluateSelection(question, question.answerTokenIds)).toBe(true);
       expect(evaluateSelection(question, question.answerTokenIds.slice(1))).toBe(false);
       expect(question.answerBasis).not.toBe("");
-    }
-  });
-
-  it("adapts locally and deterministically while keeping support and transfer grammatical", () => {
-    const supported = makeAdaptiveQuestion("run-1", 4, "incorrect");
-    expect(supported).toEqual(makeAdaptiveQuestion("run-1", 4, "incorrect"));
-    expect(supported.supportLevel).toBe("guided");
-    const transfer = makeAdaptiveQuestion("run-1", 4, "correct");
-    expect(transfer.supportLevel).toBe("transfer");
-    expect(transfer.generatorVersion).toBe("subject-span-grammar.v1");
-    for (const question of [supported, transfer, makeAdaptiveQuestion("run-1", 4, "uncertain")]) {
-      expect(question.tokens.map((token) => token.text).join(" ")).toBe(question.sentence);
-      expect(question.answerTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).join(" ")).toBe(question.answerText);
-      expect(question.answerTokenIds.length).toBeGreaterThan(1);
-      expect(question.sentence.endsWith(".")).toBe(true);
     }
   });
 

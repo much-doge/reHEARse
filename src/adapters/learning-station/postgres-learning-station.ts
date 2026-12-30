@@ -1,7 +1,10 @@
+import { randomInt } from "node:crypto";
+import { cues, planBatch, priorities, type Focus } from "@/domain/learning-station/adaptive";
+import { composeBatch, choose } from "./studio-provider";
 import type { PoolClient } from "pg";
 
 import { getPool } from "@/adapters/db/client";
-import { authoredQuestions, clueForSelection, evaluateSelection, makeAdaptiveQuestion, type LearningSignal, type QuestionSnapshot } from "@/domain/learning-station/private-content";
+import { authoredQuestions, clueForSelection, evaluateSelection, type QuestionSnapshot } from "@/domain/learning-station/private-content";
 import type { LearningActionReply, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { unit } from "@/domain/learning-station/subjects";
 
@@ -99,14 +102,16 @@ function publicInstance(row: InstanceRow, allEvents: EventRow[]): LearningQuesti
     revealed: isRevealed,
     solution: isRevealed ? { tokenIds: row.snapshot.answerTokenIds, text: row.snapshot.answerText, basis: row.snapshot.answerBasis } : null,
     answeredCorrectly: eventCorrectness(events) === "correct",
-    closed: isRevealed || eventCorrectness(events) === "correct",
+    closed: isRevealed || eventCorrectness(events) === "correct" || eventCorrectness(events) === "uncertain",
+    batch: row.snapshot.generationBasis.batch ?? (row.question_kind === "generated" ? -1 : 0),
+    cue: cues[row.snapshot.generationBasis.focus as Focus] ?? null,
   };
 }
 
 async function publicRun(client: PoolClient, learnerId: string, runId: string): Promise<LearningRunView> {
   const run = await runForLearner(client, learnerId, runId);
   const [instances, events] = await Promise.all([instancesForRun(client, run.id), eventsForRun(client, run.id)]);
-  const projected = instances.map((row) => publicInstance(row, events));
+  const projected = project(instances, events);
   const active = projected.find((question) => !question.closed) ?? null;
   return {
     runId: run.id,
@@ -188,17 +193,14 @@ export async function recordLearningEvent(input: {
       }
       const feedback = input.action === "clue" ? clueForSelection(questionRow.snapshot, selected)
         : input.action === "answer" && existing.event_data.correct === true
-          ? "That selection brings the complete subject together. You can move on or reveal the worked explanation."
+          ? "That selection brings the complete subject together. Let’s move on."
           : input.action === "answer" ? clueForSelection(questionRow.snapshot, selected)
             : input.action === "uncertainty" ? "It is fine to be unsure. Read the sentence again, ask for one clue, or reveal the worked explanation."
               : null;
       return { run: await publicRun(client, input.learnerId, input.runId), feedback };
     }
-    const currentActive = instancesForRun(client, input.runId).then((rows) => rows.find((row) => {
-      const rowEvents = events.filter((event) => event.instance_id === row.id);
-      return !publicInstance(row, rowEvents).closed;
-    }));
-    if ((await currentActive)?.id !== input.instanceId || current.revealed || current.answeredCorrectly) {
+    const currentActive = project(await instancesForRun(client, input.runId), events).find(item => !item.closed);
+    if (currentActive?.id !== input.instanceId || current.closed) {
       throw new LearningStationError("question_closed", 409);
     }
     let eventType: LearningEventType = input.action;
@@ -209,7 +211,7 @@ export async function recordLearningEvent(input: {
       eventType = hasPriorAnswer ? "revision" : "answer";
       eventData = { selectedTokenIds: selected, correct: evaluateSelection(questionRow.snapshot, selected) };
       feedback = eventData.correct === true
-        ? "That selection brings the complete subject together. You can move on or reveal the worked explanation."
+        ? "That selection brings the complete subject together. Let’s move on."
         : clueForSelection(questionRow.snapshot, selected);
     } else if (input.action === "uncertainty") {
       eventType = "uncertainty";
@@ -232,38 +234,86 @@ export async function revealLearningAnswer(input: { learnerId: string; runId: st
   return recordLearningEvent({ ...input, action: "reveal" });
 }
 
+
+function project(rows: InstanceRow[], events: EventRow[]) {
+  const grouped = new Map<string, EventRow[]>();
+  for (const event of events) {
+    const list = grouped.get(event.instance_id) ?? [];
+    list.push(event);
+    grouped.set(event.instance_id, list);
+  }
+  return rows.map(row => publicInstance(row, grouped.get(row.id) ?? []));
+}
+
+async function evidence(client: PoolClient, runId: string) {
+  const rows = await instancesForRun(client, runId);
+  const events = await eventsForRun(client, runId);
+  const views = project(rows, events);
+  return { events, views, history: rows.map((row,i) => ({question:row.snapshot, events:views[i].events})) };
+}
+
 export async function advanceLearningRun(input: { learnerId: string; runId: string; requestId: string }) {
-  return transaction(async (client) => {
-    await runForLearner(client, input.learnerId, input.runId, true);
-    const existingEvent = await client.query<EventRow>(
-      `SELECT id,instance_id,event_type,event_data,created_at FROM learning_station_response_event
-        WHERE run_id=$1 AND idempotency_key=$2`, [input.runId, input.requestId],
-    );
-    if (existingEvent.rows[0]) {
-      if (existingEvent.rows[0].event_type !== "advance") throw new LearningStationError("idempotency_conflict", 409);
-      return publicRun(client, input.learnerId, input.runId);
+  const {learnerId,runId,requestId} = input;
+  const prepared = await transaction(async client => {
+    await runForLearner(client,learnerId,runId);
+    const {events,views,history} = await evidence(client,runId);
+    const prior = await client.query("SELECT event_type FROM learning_station_response_event WHERE run_id=$1 AND idempotency_key=$2",[runId,requestId]);
+    if (prior.rows.length) {
+      if (prior.rows[0].event_type !== "advance") throw new LearningStationError("idempotency_conflict",409);
+      return null;
     }
-    const instances = await instancesForRun(client, input.runId);
-    const events = await eventsForRun(client, input.runId);
-    const projected = instances.map((row) => publicInstance(row, events.filter((event) => event.instance_id === row.id)));
-    if (projected.some((question) => !question.closed)) throw new LearningStationError("finish_question_first", 409);
-    const openAdaptive = instances.find((row) => row.question_kind === "generated" && !publicInstance(row, events.filter((event) => event.instance_id === row.id)).closed);
-    if (openAdaptive) return publicRun(client, input.learnerId, input.runId);
-    const ordinal = (instances.at(-1)?.ordinal ?? 0) + 1;
-    const latestSignal = projected.map((question) => eventCorrectness(events.filter((event) => event.instance_id === question.id))).filter((value): value is LearningSignal => value !== null).at(-1) ?? "uncertain";
-    const question = makeAdaptiveQuestion(input.runId, ordinal, latestSignal);
-    const inserted = await client.query<{ id: string }>(
+    if (!views.length || views.some(item=>!item.closed)) throw new LearningStationError("finish_question_first",409);
+    const batch = Math.max(0,views.at(-1)?.batch ?? 0)+1;
+    return {batch,through:events.at(-1)?.id, plan:planBatch(history,batch,randomInt(432))};
+  });
+  if (!prepared) return getLearningRun(learnerId,runId);
+  // Never hold a connection or lock while a provider is working.
+  const questions = await composeBatch(prepared.plan);
+  return transaction(async client => {
+    await runForLearner(client,learnerId,runId,true);
+    const events = await eventsForRun(client,runId);
+    if (events.at(-1)?.id !== prepared.through) return publicRun(client,learnerId,runId);
+    const rows = await instancesForRun(client,runId);
+    const ordinal = (rows.at(-1)?.ordinal ?? 0)+1;
+    const inserted = await client.query<{id:string;ordinal:number}>(
       `INSERT INTO learning_station_question_instance
-         (run_id,learner_id,ordinal,question_kind,content_version,generator_version,snapshot)
-       VALUES ($1,$2,$3,'generated',$4,$5,$6::jsonb) RETURNING id`,
-      [input.runId, input.learnerId, ordinal, question.contentVersion, question.generatorVersion, JSON.stringify(question)],
-    );
+       (run_id,learner_id,ordinal,question_kind,content_version,generator_version,snapshot)
+       SELECT $1,$2,($3::integer+n-1)::integer,'generated',q->>'contentVersion',q->>'generatorVersion',q
+       FROM jsonb_array_elements($4::jsonb) WITH ORDINALITY AS batch(q,n) RETURNING id,ordinal`,
+      [runId,learnerId,ordinal,JSON.stringify(questions)]);
     await client.query(
       `INSERT INTO learning_station_response_event
-         (run_id,instance_id,learner_id,idempotency_key,event_type,event_data)
+       (run_id,instance_id,learner_id,idempotency_key,event_type,event_data)
        VALUES ($1,$2,$3,$4,'advance',$5::jsonb)`,
-      [input.runId, inserted.rows[0].id, input.learnerId, input.requestId, JSON.stringify({ ordinal, signal: latestSignal })],
-    );
-    return publicRun(client, input.learnerId, input.runId);
+      [runId,inserted.rows.find(row=>row.ordinal===ordinal)!.id,learnerId,requestId,JSON.stringify({ordinal,batch:prepared.batch})]);
+    return publicRun(client,learnerId,runId);
   });
+}
+
+export async function latestPractice(learnerId:string) {
+  const result = await getPool().query("SELECT id FROM learning_station_run WHERE learner_id=$1 AND unit_id=$2 ORDER BY created_at DESC LIMIT 1",[learnerId,unit.id]);
+  return result.rows[0] ? getLearningRun(learnerId,result.rows[0].id) : null;
+}
+
+export async function reflection(learnerId:string,runId:string) {
+  const version="station-reflection.v1";
+  const record = await transaction(async client=>{
+    await runForLearner(client,learnerId,runId);
+    const {history,events,views} = await evidence(client,runId);
+    const through = events.filter(e=>e.event_type!=="advance").at(-1)?.id;
+    if (!through) throw new LearningStationError("practice_first",409);
+    const saved = await client.query("SELECT lines,source FROM learning_station_reflection WHERE run_id=$1 AND learner_id=$2 AND through_event=$3 AND contract_version=$4",[runId,learnerId,through,version]);
+    const observed = views.filter(view=>view.events.length);
+    const revised = observed.find(view=>view.events.some(e=>e.type==="revision" && e.correct));
+    const independent = observed.find(view=>view.events[0]?.correct);
+    const example = revised ?? independent ?? observed.at(-1)!;
+    const fact = revised ? "We found the whole subject after revising our choice." : independent ? "We found the subject on our first try here." : "We explored which words belong together.";
+    return {through, saved:saved.rows[0], sentence:example.sentence, fact, targets:priorities(history)};
+  });
+  if (record.saved) return record.saved;
+  const groups = [[record.fact, "In this example, " + record.fact.replace(/^We /,"we ")],record.targets.map(t=>cues[t])];
+  const picks=await choose("Write a short inclusive English learning reflection by selecting a grounded observation and a relevant next step. Prefer the first target unless a more specific one fits. No grades or claims of mastery.",groups,groups.map(g=>g.length));
+  const lines=[record.sentence,...groups.map((group,i)=>group[picks?.[i] ?? 0])];
+  await getPool().query("INSERT INTO learning_station_reflection(run_id,learner_id,through_event,contract_version,source,lines) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING",[runId,learnerId,record.through,version,picks?"model":"local",JSON.stringify(lines)]);
+  return (await getPool().query("SELECT lines,source FROM learning_station_reflection WHERE run_id=$1 AND learner_id=$2 AND through_event=$3 AND contract_version=$4",[runId,learnerId,record.through,version])).rows[0];
 }

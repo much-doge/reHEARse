@@ -8,6 +8,8 @@ export type LearningAnswerEventView = {
 export type LearningQuestionView = {
   id: string;
   ordinal: number;
+  batch: number;
+  cue: string | null;
   kind: "authored" | "generated";
   contentVersion: string;
   generatorVersion: string | null;

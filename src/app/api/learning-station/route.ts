@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { advanceLearningRun, createLearningRun, getLearningRun, LearningStationError, recordLearningEvent } from "@/adapters/learning-station/postgres-learning-station";
+import { advanceLearningRun, latestPractice, createLearningRun, getLearningRun, LearningStationError, recordLearningEvent } from "@/adapters/learning-station/postgres-learning-station";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
 
@@ -37,6 +37,7 @@ export async function GET(request: Request) {
     if (!user) throw new LearningStationError("authentication_required", 401);
     if (user.role !== "learner") throw new LearningStationError("learner_role_required", 403);
     const value = new URL(request.url).searchParams.get("runId");
+    if (value === null) return Response.json(await latestPractice(user.id), { headers });
     const parsed = runId.safeParse(value);
     if (!parsed.success) throw new LearningStationError("run_id_required", 400);
     return Response.json(await getLearningRun(user.id, parsed.data), { headers });

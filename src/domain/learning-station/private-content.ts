@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { unit } from "./subjects";
 
 export type LearningSignal = "correct" | "incorrect" | "uncertain";
 
@@ -14,13 +14,13 @@ export type QuestionSnapshot = {
   answerText: string;
   answerBasis: string;
   supportLevel: "guided" | "transfer";
-  generationBasis: { signal: LearningSignal | null; family: string };
+  generationBasis: { signal: LearningSignal | null; family: string; focus?: string; batch?: number; source?: "local" | "model" };
 };
 
-function snapshot(input: Omit<QuestionSnapshot, "tokens" | "contentVersion">): QuestionSnapshot {
+export function snapshot(input: Omit<QuestionSnapshot, "tokens" | "contentVersion">): QuestionSnapshot {
   return {
     ...input,
-    contentVersion: "sentence-foundations.01.01.v2",
+    contentVersion: unit.version,
     tokens: input.sentence.split(/\s+/).map((text, index) => ({ id: `word-${index + 1}`, text })),
   };
 }
@@ -50,52 +50,23 @@ export const authoredQuestions: QuestionSnapshot[] = [
     supportLevel: "guided",
     generationBasis: { signal: null, family: "authored-seed-02" },
   }),
-  snapshot({
-    questionId: "seed-complete-subject-03",
-    generatorVersion: null,
-    kind: "authored",
-    prompt: "Which words name who or what the sentence is about?",
-    sentence: "After school, the red bicycle near the steps waits.",
-    answerTokenIds: ["word-3", "word-4", "word-5", "word-6", "word-7", "word-8"],
-    answerText: "the red bicycle near the steps",
-    answerBasis: "After school tells when. The complete subject begins with the and includes the phrase near the steps; waits tells what happens.",
-    supportLevel: "guided",
-    generationBasis: { signal: null, family: "authored-seed-03" },
-  }),
+  ...[
+    ["After lunch,", "the students near the window", "read quietly.", "After lunch tells us when. Near the window identifies which students."],
+    ["", "The girl with two dogs", "walks to school.", "With two dogs describes the girl. The dogs are inside that description."],
+    ["", "The cook", "slices the apples.", "The cook does the slicing. The apples receive the action."],
+    ["", "My younger brother", "is reading a comic.", "Is reading belongs together. The subject ends before is."],
+  ].map(([opening, subject, predicate, basis], i) => buildSentence(opening, subject, predicate, basis, i + 3)),
 ];
 
-const supportedFamilies = [
-  { id: "short-singular", supportLevel: "guided" as const, subjects: ["The young gardener", "A quiet neighbor", "My older cousin"], actions: ["checks the gate", "waters the plants", "carries a basket"] },
-  { id: "short-plural", supportLevel: "guided" as const, subjects: ["Two small birds", "The new students", "Our friendly neighbors"], actions: ["rest in the shade", "walk to the garden", "wait by the door"] },
-  { id: "expanded-singular", supportLevel: "transfer" as const, subjects: ["The child with the yellow boots", "A young gardener near the gate", "Our neighbor by the hedge"], actions: ["waits near the fountain", "checks the garden", "carries a basket"] },
-  { id: "expanded-plural", supportLevel: "transfer" as const, subjects: ["The students near the library", "Our neighbors across the street", "The gardeners by the pond"], actions: ["choose a book", "share a meal", "tend the flowers"] },
-];
-
-function stableIndex(value: string, max: number) {
-  return createHash("sha256").update(value).digest().readUInt32BE(0) % max;
-}
-
-export function makeAdaptiveQuestion(runId: string, ordinal: number, signal: LearningSignal): QuestionSnapshot {
-  const families = signal === "correct"
-    ? supportedFamilies.filter((family) => family.supportLevel === "transfer")
-    : supportedFamilies.filter((family) => family.supportLevel === "guided");
-  const family = families[stableIndex(`${runId}:${ordinal}:${signal}:family`, families.length)];
-  const subject = family.subjects[stableIndex(`${runId}:${ordinal}:${signal}:subject`, family.subjects.length)];
-  const action = family.actions[stableIndex(`${runId}:${ordinal}:${signal}:action`, family.actions.length)];
-  const answerTokenIds = subject.split(/\s+/).map((_, index) => `word-${index + 1}`);
+export function buildSentence(opening: string, subject: string, predicate: string, basis: string, ordinal: number) {
+  const offset = opening ? opening.split(" ").length : 0;
   return snapshot({
-    questionId: `generated-${ordinal}`,
-    generatorVersion: "subject-span-grammar.v1",
-    kind: "generated",
-    prompt: signal === "correct"
-      ? "Try a fresh sentence with more words around the subject. Which words form the complete subject?"
-      : "Try another sentence. Which complete group names who or what the sentence is about?",
-    sentence: `${subject} ${action}.`,
-    answerTokenIds,
-    answerText: subject,
-    answerBasis: "The complete subject is the full noun group at the start of this sentence. It ends before the action.",
-    supportLevel: family.supportLevel,
-    generationBasis: { signal, family: family.id },
+    questionId: `subject-03-${ordinal}`, generatorVersion: null, kind: "authored",
+    sentence: [opening, subject, predicate].filter(Boolean).join(" "),
+    prompt: "Which words form the complete subject?",
+    answerTokenIds: subject.split(" ").map((_, i) => `word-${offset + i + 1}`),
+    answerText: subject, answerBasis: basis, supportLevel: "guided",
+    generationBasis: { signal: null, family: "anchor" },
   });
 }
 

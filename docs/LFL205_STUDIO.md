@@ -1,0 +1,91 @@
+# LFL-205 · Learning Studio contract
+
+This supersedes the three-item and last-response assumptions in
+[LFL205_LEARNING_STATION](LFL205_LEARNING_STATION.md). Local integration and
+owner review only. Do not deploy. Keep Test Center evidence separate.
+
+## Authoring and interaction rules
+
+1. One target per station. Show family, action title and a short inviting goal
+   using inclusive “we” and “let’s”. Use familiar English and explain jargon.
+2. Introduce meaning, function, purpose, position and what happens if the
+   element is missing. Contrast a fragment with an ordinary statement.
+   Avoid universal claims about commands, questions or unusual word order.
+3. One manageable task per screen. Combine art, spoken option, annotated
+   sentence and explanation. Let the learner contrast, replay or skip motion.
+   Mark the whole verb group, head and subject in sequence, with labels,
+   reduced-motion equivalents and keyboard-accessible vocabulary links.
+4. Explore → Guided practice → Sentence practice. Alternate worked examples
+   and supported trials. Only independent practice provides diagnostic anchors.
+   Keep interchangeable blocks, lateral links and layout controls optional.
+   Teacher projection reveals explicitly and never opens private runs.
+5. Show current position, completed actions and encouraging milestones.
+   Never expose aggregate correctness, grades, percentages, ranks or inferred
+   mastery. Persist progress and resume after interruption. Let us pause,
+   revisit prior work or open a real next material without phantom links.
+6. Every unit authors as many anchors as the error contrasts require. For
+   each record target, exact spans, plausible alternatives, cue, next step and
+   limitation. Never infer intent or proficiency from a single wrong selection.
+7. On completing anchors show ten generated items below, one expanded at a
+   time. Acknowledged uncertainty counts as participation. A clue alone does
+   not. Preserve first attempts, revisions, help, uncertainty and reveal as
+   distinct evidence. Offer another ten only after the current set closes.
+   No lifetime batch cap. Collapse prior sets without overwriting them.
+8. Generate against observed patterns across the run. Specify goal, evidence,
+   scaffold, vocabulary, contrast, exclusions and validated solution in the
+   generation contract. Prefer unseen sentences. Reject unsafe output,
+   preserve progress and use bounded local alternatives on failure.
+9. Ask Miko belongs below learning content. Use only relevant authorized
+   context. Never expose a solution before reveal. Version qualitative reports,
+   ground them in observable selections and suggest a specific next action.
+   Keep provider inputs minimal. Never log questions, replies or secrets.
+
+## 01.01 coverage
+
+Ordinary declarative clauses with a noun phrase subject. No coordinated
+subjects, dummy subjects or agreement tests. Use the whole span, including
+identifying dependents. Six anchors are a design choice for this unit only.
+
+| Contrast | Observable selection | Next exercise |
+| --- | --- | --- |
+| Dog with two adjectives | head only or omitted article | expand a short noun group |
+| Neighbors on the corner | ends before on | compare with and without a modifier |
+| After lunch | includes introductory time | vary the opening phrase |
+| Girl with two dogs | embedded noun only | contrast head and nearby noun |
+| Cook slices fruit | object or action included | distinguish who acts from what is affected |
+| Child is reading | auxiliary or lexical verb included | locate the verb group boundary |
+
+Rationale: [Cambridge on subjects](https://dictionary.cambridge.org/us/grammar/british-grammar/subjects)
+describes dependent words before and after a noun. [Lee and Huang](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/visual-input-enhancement-and-grammar-learning-a-metaanalytic-review/B9D0C50B09928C20C94548B37B29A042)
+support caution about relying on highlighting alone. [IES practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)
+supports alternating worked examples with independent attempts. These sources
+do not prescribe this anchor count or batch size.
+
+## Integration
+
+Alt owns studio-lesson.tsx, scoped styles and tests. Default owns integration,
+the authenticated dashboard page, learner-only API, domain, PostgreSQL,
+practice UI, provider and reports. Review submitted SHA independently.
+Check all roles, unauthorized and cross-account access, replay and conflict,
+old snapshots, reload, duplicate advances, provider failures, mobile,
+keyboard and reduced motion. Keep release and owner acceptance separate.
+
+## Core checkpoint
+
+Six v3 snapshots, projected batches and event history use migration 069.
+A selection can be revised before closure. Explicit uncertainty, reveal or a
+correct submission closes an item. An incorrect attempt remains revisable.
+Only a fully closed set permits an advance. Generation happens outside the
+transaction, then checks the event cursor under the run lock before appending
+ten snapshots atomically. Old v2 rows keep their stored content and keys.
+
+The generator offers the model bounded choices among valid sentences for
+each observed pattern. It cannot set the answer key. A local plan handles
+timeouts or invalid responses. The finite lexicon may reuse older examples.
+The report and hint adapter selects reviewed wording instead of relaying raw
+model output. Migration 070 adds immutable report snapshots and a per-account
+help throttle. Keep report evidence in Learning Station only.
+
+Core checks passed locally with mocked provider, ten scoped tests, TypeScript,
+scoped lint and disposable role/API checks including concurrent generation
+and retry. Integration and live provider acceptance remain open.
