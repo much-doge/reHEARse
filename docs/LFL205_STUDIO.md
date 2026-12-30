@@ -150,3 +150,7 @@ clue text after reload. Keyboard checks covered manual and timed playback,
 replay, links and teacher concealment. Desktop and 390px screenshots were
 inspected. No live workflow, schema change or deployment.
 Next production build passed locally.
+
+### LFL-205 · Independent review, round 2
+
+Codex-Alt accepted all four revisions on 484a87332b45ce636356dc534725c50ce3b253bc via Siwot. The reviewer ran 12 focused tests, exercised conflict recovery after failed refresh and identical retries in synthetic Chromium, and checked latest-clue precedence and verb-group targeting with mocked persistence. Review covered the desktop and mobile gallery, reHEARse styling, keyboard and reduced-motion guidance, and teacher concealment. The authenticated database journey and build remain implementer evidence. Live provider verification and owner review remain open. No deployment.
