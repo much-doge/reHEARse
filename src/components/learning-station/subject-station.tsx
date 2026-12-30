@@ -221,7 +221,12 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       const instanceId = created.activeInstanceId ?? created.instances.at(-1)?.id ?? null;
       selectView(instanceId);
       router.replace(`/dashboard/learning-station?runId=${encodeURIComponent(created.runId)}${instanceId ? `&instanceId=${encodeURIComponent(instanceId)}` : ""}`, { scroll: false });
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); }
+    } catch (cause) {
+      if (cause instanceof Error && cause.message === "station_assignment_required") {
+        try { sessionStorage.removeItem("learning-station-pending-start"); } catch { /* storage unavailable */ }
+      }
+      setError(cause instanceof Error ? cause.message : "learning_station_unavailable");
+    }
     finally { setLoading(false); }
   }, [router, selectView]);
 
@@ -236,6 +241,10 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     setRecovery("refreshing");
     try {
       const response = await fetch(`/api/learning-station?runId=${encodeURIComponent(runId)}`, { cache: "no-store" });
+      if (response.status === 403) {
+        setError("station_assignment_required");
+        return;
+      }
       if (!response.ok) throw new Error("refresh_failed");
       const latest: LearningRunView = await response.json();
       if (latest.runId !== runId) throw new Error("run_mismatch");
@@ -256,6 +265,12 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       const reply = await send(action);
       apply(reply, action.instanceId);
     } catch (cause) {
+      if (cause instanceof Error && cause.message === "station_assignment_required") {
+        try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
+        setPending(null);
+        setError(cause.message);
+        return;
+      }
       if (!(cause instanceof PracticeConflict)) {
         // Network loss may follow a successful commit. Keep the same request ID.
         setError("retry_pending");
@@ -282,6 +297,11 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     firstBatch.current=run.runId;
     void advance();
   },[run,pending,error,recovery,advance]);
+
+  if (error === "station_assignment_required") return <section role="alert" className="ls-clue">
+    <h2>Learning Station access has changed</h2>
+    <p>Ask your teacher to assign Learning Station again. Your saved practice is still here.</p>
+  </section>;
 
   function renderBlock(block: LessonBlock) {
     switch (block.kind) {

@@ -14,7 +14,7 @@ export function StationHelp({stage,context,report=false}:{stage:"explore"|"guide
       const response=await fetch("/api/learning-station/ask-miko",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify(report ? {kind:"report",runId:context?.runId} : {kind:"ask",stage,context,message:text})});
       if (!response.ok) {
-        setError(response.status===429 ? "Let’s pause for a minute, then try again." : "We couldn’t open this yet. Let’s try again.");
+        setError(response.status===403 ? "Ask your teacher to check your Learning Station access." : response.status===429 ? "Let’s pause for a minute, then try again." : "We couldn’t open this yet. Let’s try again.");
         return;
       }
       const data=await response.json();

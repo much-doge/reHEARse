@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-205 | Revocation notice verified | Open learner tabs | Assignment refusal clears the rejected write and explains access. Local PG17 and authenticated Chromium confirmed no pending replay, preserved progress on reassignment, staff and learner boundaries. Typecheck and scoped lint passed. |
 | LFL-205 | Access verified locally | Teacher assignments | Staff roster, learner dashboard and direct route, practice and Ask Miko APIs. PG17 71 migrations and authenticated Chromium desktop and mobile verified default deny, role boundaries, grant, revoke, reload and retained progress on reassignment. Scoped API test, lint and typecheck passed. |
 | LFL-205 | technical review accepted · owner review pending | Learning Station · Sentence Foundations | Default core ac72257 and Alt UI caf0aea, fe1025b. Adaptive practice, evidence, contextual help, reports and interactive guidance. Main 482da44 integrated into feature only. 442 tests passed, 3 skipped, clean 70-migration replay and Next build passed. No deployment. | docs/LFL205_STUDIO.md |
 | LFL-204 | deployed fe7c07d, 30 Dec 2026 | Attempt History v2 | PCT128 app and scheduler verified. Migration 068 applied. Clean pnpm check, backup, isolated routes, provider, public checks and 1,032-file parity passed. Classroom review pending. | docs/LFL204_ATTEMPT_HISTORY_V2.md |
