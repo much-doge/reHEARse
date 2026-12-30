@@ -128,3 +128,21 @@ Screenshots are in the local grammar-v3/review.html gallery. Device speech
 quality and classroom use remain unverified. Scoped ESLint, TypeScript,
 Vitest (422 passed, 3 skipped), next build and diff checks passed. Revert
 this UI commit to restore the prior layout. No deployment or main merge.
+
+## LFL-205 · Studio lesson UI
+
+The learner and projection shells will supply practice, help and optional layout
+tools. Explore and Guided practice use the verb and head only as clues to the
+complete span. Check explicit teacher reveal, keyboard and reduced motion,
+stage navigation, preserved input and initial resume. Existing authenticated
+routes, role checks, storage, history and API remain with integration.
+
+The new StudioLesson export takes practice, progress, help, project and optional
+children. The caller supplies the station stylesheet and ls-visit container.
+Local synthetic Chromium checks at 390 × 844 (reduced motion) and 1280 × 850
+covered guided reveals, preserved input across stages, started-state resume,
+teacher reveal and hide, and horizontal fit. A separate virtual-time check
+exercised all three clues and replay. These were temporary isolated harnesses.
+Authenticated routes, keyboard journey, persistence, containers and classroom
+acceptance remain open for integration. Revert this slice before integration
+to remove it. No deployment.

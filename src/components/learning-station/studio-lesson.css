@@ -1,0 +1,24 @@
+.studio-lesson .ls-steps { margin-top: 16px; }
+.studio-lesson .ls-copy { min-width: 0; }
+.studio-lesson .ls-sentence[data-clue] { margin: 16px 0; }
+.studio-lesson [data-clue="1"] > span:last-child,
+.studio-lesson [data-clue="2"] > span:first-child > span,
+.studio-lesson [data-clue="3"] > span:first-child {
+  background: #e1eaff;
+  color: var(--blue-deep);
+  border-bottom: 2px solid currentColor;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-lesson [data-clue] span { transition: background-color .35s, color .35s; }
+}
+.studio-clues { padding-left: 1.4em; line-height: 1.5; }
+.studio-clues li:last-child { color: var(--blue-deep); }
+.studio-lesson > details { margin: 12px 0; }
+.studio-lesson > details > summary {
+  cursor: pointer;
+  color: var(--blue-deep);
+  width: fit-content;
+  padding: 8px 0;
+}
+.studio-tip p { background: var(--paper-blue); padding: 12px; border-radius: 12px; }
