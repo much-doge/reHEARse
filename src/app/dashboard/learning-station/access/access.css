@@ -1,0 +1,11 @@
+.app-shell.station-access { max-width: 850px; }
+.station-access .eyebrow { margin-top: 3rem; }
+.station-access h1 { margin: .5rem 0; font-size: clamp(2rem,5vw,3rem); }
+.station-access p:not(.eyebrow), .station-member small { color: var(--muted); line-height: 1.55; }
+.station-access form[role=search], .station-member { display:flex; gap:12px; align-items:center; }
+.station-access form[role=search] { flex-wrap:wrap; margin-top:1.5rem; }
+.station-access input[type=search] { flex:1 1 210px; min-width:0; padding:13px; font:inherit; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.station-member { justify-content:space-between; border-top:1px solid var(--line); padding:16px 0; }
+.station-member div { min-width:0; overflow-wrap:anywhere; }
+.station-member small { display:block; }
+.station-access [role=status] { min-height:1.6em; }

@@ -1,3 +1,4 @@
+import { hasStationAccess } from "@/adapters/learning-station/access";
 import Link from "next/link";
 import "@/components/ladder/board.css";
 import { getPool } from "@/adapters/db/client";
@@ -43,7 +44,7 @@ export default async function DashboardPage() {
             <Link href="/test-center" className="ladder-secondary">View candidate resource page</Link>
           </section>
 
-          <StationEntry />
+          <StationEntry staff />
           <section className="ladder-dashboard-entry">
             <p className="eyebrow">VOCABULARY PRACTICE</p>
             <h2>Word Studio</h2>
@@ -76,7 +77,7 @@ export default async function DashboardPage() {
             <Link href="/test-center" className="ladder-primary">Open TOEFL-like Test Center →</Link>
           </section>
 
-          <StationEntry />
+          {await hasStationAccess(user.id) && <StationEntry />}
           <section className="ladder-dashboard-entry">
             <p className="eyebrow">VOCABULARY PRACTICE</p>
             <h2>Word Studio</h2>
@@ -97,11 +98,12 @@ export default async function DashboardPage() {
   );
 }
 
-function StationEntry() {
+function StationEntry({ staff = false }: { staff?: boolean }) {
   return <section className="ladder-dashboard-entry">
     <p className="eyebrow">Sentence foundations</p>
     <h2>Learning Station</h2>
     <p>Find the complete subject in everyday sentences. Try a new example whenever you like.</p>
     <Link href="/dashboard/learning-station" className="ladder-primary">Open Learning Station →</Link>
+    {staff && <Link href="/dashboard/learning-station/access" className="ladder-secondary">Manage access</Link>}
   </section>;
 }

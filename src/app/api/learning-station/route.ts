@@ -1,3 +1,4 @@
+import { hasStationAccess } from "@/adapters/learning-station/access";
 import { z } from "zod";
 
 import { advanceLearningRun, latestPractice, createLearningRun, getLearningRun, LearningStationError, recordLearningEvent } from "@/adapters/learning-station/postgres-learning-station";
@@ -36,6 +37,7 @@ export async function GET(request: Request) {
     const user = await currentUser();
     if (!user) throw new LearningStationError("authentication_required", 401);
     if (user.role !== "learner") throw new LearningStationError("learner_role_required", 403);
+    if (!(await hasStationAccess(user.id))) throw new LearningStationError("station_assignment_required", 403);
     const value = new URL(request.url).searchParams.get("runId");
     if (value === null) return Response.json(await latestPractice(user.id), { headers });
     const parsed = runId.safeParse(value);
@@ -57,6 +59,7 @@ export async function POST(request: Request) {
     const user = await currentUser();
     if (!user) throw new LearningStationError("authentication_required", 401);
     if (user.role !== "learner") throw new LearningStationError("learner_role_required", 403);
+    if (!(await hasStationAccess(user.id))) throw new LearningStationError("station_assignment_required", 403);
     const action = parsed.data;
     if (action.kind === "begin") return Response.json(await createLearningRun(user.id, action.requestId), { headers });
     if (action.kind === "advance") return Response.json(await advanceLearningRun({ learnerId: user.id, runId: action.runId, requestId: action.requestId }), { headers });

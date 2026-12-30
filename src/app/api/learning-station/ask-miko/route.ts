@@ -1,3 +1,4 @@
+import { hasStationAccess } from "@/adapters/learning-station/access";
 import { z } from "zod";
 import { currentUser } from "@/lib/session";
 import { isSameOriginRequest } from "@/lib/same-origin";
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
     const user = await currentUser();
     if (!user) return reply({error:"authentication_required"},401);
     if (user.role !== "learner") return reply({error:"learner_role_required"},403);
+    if (!(await hasStationAccess(user.id))) return reply({error:"station_assignment_required"},403);
     const raw=await request.text();
     if (raw.length>4096) return reply({error:"request_too_large"},413);
     const parsed=schema.safeParse(await Promise.resolve().then(()=>JSON.parse(raw)).catch(()=>null));

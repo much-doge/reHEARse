@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { hasStationAccess } from "@/adapters/learning-station/access";
 import { requireUser } from "@/lib/session";
 import { BrandMark } from "@/components/brand-mark";
 import { SubjectStation } from "@/components/learning-station/subject-station";
@@ -7,6 +9,7 @@ import "./station.css";
 
 export default async function LearningStationPage() {
   const user = await requireUser("/dashboard/learning-station");
+  if (user.role === "learner" && !(await hasStationAccess(user.id))) redirect("/dashboard");
   const { authoredQuestions } = await import("@/domain/learning-station/private-content");
   if (user.role === "learner") return <main className="app-shell station">
     <header className="app-header"><BrandMark /><Link href="/dashboard">← Dashboard</Link></header>
