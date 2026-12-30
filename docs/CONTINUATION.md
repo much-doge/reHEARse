@@ -1,6 +1,10 @@
 # Continuing reHEARse work
 
-## Start here · LFL-205 · 30 December 2026
+## Start here · LFL-206 · 31 December 2026
+
+[Production receipt](LFL206_FEEDBACK.md). PCT128 runs lfl206-5ee0d2f with migration 071 and teacher assignments. Recheck runtime before the next release.
+
+## Historical · LFL-205 · 30 December 2026
 
 [Release receipt and Siwot routing](LFL205_ACCESS.md). PCT128 runs lfl205-c81ab40 with 071. Teacher assignment required. Recheck the running deployment before release.
 

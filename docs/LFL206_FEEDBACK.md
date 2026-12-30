@@ -78,3 +78,38 @@ lost success and stale-tab recovery. Captured the three outcomes with
 explanatory text hidden. Speech routing and remote-only fallback used
 simulated voices. Real voice quality, assistive technology, physical devices
 and beginner comprehension remain unverified. No deployment.
+
+## Production receipt · 31 December 2026
+
+The owner authorized merging and deploying the complete feature after local
+acceptance. GitHub main advanced from af7fdcb (LFL-205 receipt) to
+5ee0d2f44f588c92d7a67888c8c7edbf45546842. Includes 4974bdd, b24aded and
+5ee0d2f. No runtime changes held. Previous PCT128 images and 1,065 files
+matched the LFL-205 receipt. Release lfl206-5ee0d2f was built from the
+complete main archive SHA-256 3550f3ec218651899a654c16057b8dfab3dc3c86f0acb7501a2f6f52cffeb905.
+All 1,079 paths matched before and after switching. Sorted SHA-256 inventory
+9950d7646c6e63316f6d9e3e67182cf8828ac7aa24dee1fd8b2d4c58726cc04f.
+
+- First hosted teaser returned 503. Live provider passed and full pnpm check
+  passed on retry (457 tests passed, three skipped). Both Compose configs,
+  image build, config validation, isolated protected routes, live provider
+  and synthetic station choices passed before switching.
+- Backup /opt/rehearse/.backups/pre-lfl206-5ee0d2f-20261231-054859.dump
+  (0600, 7,025,808 bytes) passed checksum, listing and restore decode.
+  No active timed tests or recent practice writes at switch. All 71 migration
+  IDs matched, no migrations needed. Same PostgreSQL container, 753 attempts,
+  578 completed, 87 unexpired sessions, one active station assignment,
+  two runs and ten events before and after.
+- Healthy app sha256:1da0bc7a6b8dc0f99f6515ba7d00ad58d47b73b7acc8a5399bc37eb6452001a0
+  and scheduler sha256:93a52c3dd99cf6a72b5e0b63099caac3a1d034190e6dc3649c35dc5c6771ffa2.
+  Public health 200, protected pages 307, anonymous station APIs 401 private
+  no-store. Live provider and hosted teaser passed after switching. Verified
+  assignment enforcement marker and selection.v1 and practice-list.v1 in
+  the running server. Public assets matched running image SHA-256 values
+  0wy7yc6cpqubq.js 86ca0fcb004c6901257564dcfc7fd1de14bc6c5902bfbeb1bd9db1d46ae1a470
+  and 0s49dyz_nbrtv.css 72005d07d2fc2c7804f1dc3e457207d868f21671cc66db850decc3a292cd7954.
+  Authenticated journeys were exercised locally only. Classroom review open.
+- Roll back after activity check using project rehearse, existing production
+  env, /opt/rehearse/.releases/lfl205-c81ab40/compose.production.yaml and
+  REHEARSE_IMAGE_TAG=lfl205-c81ab40. Run up -d --no-deps --no-build --wait
+  app ask-miko-retention-scheduler. Verify images, health and provider.
