@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SleepingCat } from "./cat";
+import { Feedback, Mark, StationIcon } from "./feedback";
+import { GuidedDog } from "./guided-dog";
 import "./studio-lesson.css";
 
 const stages = ["Explore", "Guided practice", "Sentence practice"] as const;
@@ -102,10 +104,11 @@ const guide = [
 function Guided({ project, next }: { project: boolean; next: () => void }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
-  const [result, setResult] = useState<"choosing" | "retry" | "shown">("choosing");
+  const [result, setResult] = useState<"clue" | "correct" | "incorrect" | "partial" | "complete" | "revealed">("clue");
   const firstWord = useRef<HTMLButtonElement>(null);
   const { prompt, target, hint, answer } = guide[index];
-  const shown = result === "shown";
+  const shown = result === "correct" || result === "complete" || result === "revealed";
+  const retry = result === "incorrect" || result === "partial";
   const last = index === guide.length - 1;
 
   const focusFirstWord = useRef(false);
@@ -120,37 +123,72 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
     focusFirstWord.current = !project;
     setIndex(to);
     setPicked([]);
-    setResult("choosing");
+    setResult("clue");
   }
 
   function respond() {
     if (shown) return last ? next() : reset(index + 1);
-    if (result === "retry") return reset(index);
-    const matches = picked.length === target.length && target.every(i => picked.includes(i));
-    setResult(project || matches ? "shown" : "retry");
+    if (retry) return reset(index);
+    if (project) return setResult("revealed");
+    if (!picked.length) return;
+    const hits = picked.filter(i => target.includes(i)).length;
+    const exact = hits === target.length && hits === picked.length;
+    const kind = exact ? (last ? "complete" : "correct") : hits ? "partial" : "incorrect";
+    setResult(kind);
+    window.dispatchEvent(new CustomEvent("station-cue", { detail: kind }));
   }
 
-  return <article className="ls-paper ls-task">
-    <h2 aria-live="polite">{prompt}</h2>
-    {project ? <p className="ls-sentence">Our small dog barks.</p> :
-      <div className="ls-token-row" role="group" aria-label={prompt}>
-        {words.map((word, i) => <button key={word} type="button"
-          ref={i === 0 ? firstWord : undefined}
-          aria-pressed={picked.includes(i)} disabled={result !== "choosing"}
-          onClick={() => setPicked(picked.includes(i) ? picked.filter(n => n !== i) : [...picked, i])}>
-          {word}
-        </button>)}.
-      </div>}
-    <div role="status">{shown ? answer : result === "retry" ? hint :
-      !project && (last ? "Select all the words that belong together." : "Select one word.")}</div>
-    <div className="ls-actions">
-      <button type="button" className="button button-primary" onClick={respond}
-        disabled={!project && !picked.length}>
-        {shown ? last ? "Sentence practice →" : "Next" :
-          project ? "Reveal" : result === "retry" ? "Try again" : "Check"}
-      </button>
-      {project && shown && <button type="button" className="button button-quiet"
-        onClick={() => reset(index)}>Hide clues</button>}
+  const detail = shown ? answer : result === "partial"
+    ? picked.some(i => !target.includes(i))
+      ? "We found a match. Let’s leave out the crossed words and check again."
+      : "We have part of the group. Let’s include the animal and its details."
+    : retry ? hint : project ? "Let’s discuss our choices before we reveal the answer."
+      : last ? "Compare the two dogs. Which words tell us exactly which one?"
+        : index === 0 ? "Let’s choose one word for the action." : "Let’s choose one word that names the animal.";
+
+  function listen() {
+    window.dispatchEvent(new CustomEvent("station-read", {
+      detail: [prompt, "Our small dog barks.", detail].join(" "),
+    }));
+  }
+
+  return <article className="ls-paper studio-guided">
+    <div className="studio-garden">
+      <GuidedDog key={index} compare={last} complete={last && shown} />
+      {last && shown && <strong>Our small dog</strong>}
+    </div>
+    <div className="studio-trial">
+      <div className="ls-row">
+        <span className="eyebrow">Step {index + 1} of {guide.length}</span>
+        <button type="button" className="ls-listen" onClick={listen}><StationIcon kind="listen" /> Listen</button>
+      </div>
+      <h2 aria-live="polite">{prompt}</h2>
+      {project ? <p className="ls-sentence">{words.map((word,i) =>
+        <span key={word}>{i > 0 && " "}{shown && target.includes(i) ? <mark>{word}</mark> : word}</span>)}.</p> :
+        <div className="ls-token-row" role="group" aria-label={prompt}>
+          {words.map((word, i) => {
+            const selected = picked.includes(i);
+            const mark = !selected ? undefined : result === "clue" ? "selected" :
+              target.includes(i) ? "correct" : "incorrect";
+            return <button key={word} type="button" data-mark={mark}
+              ref={i === 0 ? firstWord : undefined}
+              aria-pressed={selected} disabled={result !== "clue"}
+              aria-label={selected && result !== "clue" ? `${word}, ${mark}` : undefined}
+              onClick={() => setPicked(selected ? picked.filter(n => n !== i) : [...picked, i])}>
+              {word}{mark && <Mark kind={mark} />}
+            </button>;
+          })}.
+        </div>}
+      <Feedback kind={result} detail={detail} />
+      <div className="ls-actions">
+        <button type="button" className="button button-primary" onClick={respond}
+          disabled={!project && !picked.length}>
+          <StationIcon kind={shown ? "next" : project ? "revealed" : retry ? "retry" : "correct"} />
+          {shown ? last ? "Sentence practice" : "Next" : project ? "Reveal" : retry ? "Try again" : "Check"}
+        </button>
+        {project && shown && <button type="button" className="button button-quiet"
+          onClick={() => reset(index)}><StationIcon kind="hide" /> Hide clues</button>}
+      </div>
     </div>
   </article>;
 }
@@ -159,13 +197,14 @@ const helpStages = ["explore", "guided", "practice"] as const;
 
 type StudioProps = {
   practice: ReactNode;
-  progress: { done: number; total: number; started: boolean };
+  progress: { done: number; total: number; started: boolean; label?: string };
   help: ReactNode | ((stage: typeof helpStages[number]) => ReactNode);
   project?: boolean;
+  onMove?: () => void;
   children?: ReactNode;
 };
 
-export function StudioLesson({ practice, progress, help, project = false, children }: StudioProps) {
+export function StudioLesson({ practice, progress, help, project = false, children, onMove }: StudioProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const stage = selected ?? (progress.started ? 2 : 0);
   const panel = useRef<HTMLDivElement>(null);
@@ -175,14 +214,14 @@ export function StudioLesson({ practice, progress, help, project = false, childr
   }, [selected]);
 
   function move(index: number) {
+    onMove?.();
     setSelected(index);
   }
   return <div className="studio-lesson">
     <div className="ls-row">
       <span className="eyebrow">Sentence foundations · 01.01</span>
       {!project && stage === 2 && progress.total > 0 && <span role="status">
-        {progress.done >= progress.total ? "Practice complete. Nicely done!" :
-          `${progress.done} of ${progress.total} sentences explored`}
+        {progress.label} · {progress.done} of {progress.total} saved
       </span>}
     </div>
     <h1>Finding the Complete Subject</h1>
@@ -195,7 +234,7 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
       {stage === 0 && <Explore key={String(project)} project={project} next={() => move(1)} />}
-      <div hidden={stage !== 1}><Guided key={String(project)} project={project} next={() => move(2)} /></div>
+      <div hidden={stage !== 1}><Guided key={project ? String(stage) : "learner"} project={project} next={() => move(2)} /></div>
       <div className="ls-paper ls-task" hidden={stage !== 2}>{practice}</div>
     </div>
     {!project && <details className="studio-tip">

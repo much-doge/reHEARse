@@ -112,8 +112,13 @@ async function publicRun(client: PoolClient, learnerId: string, runId: string): 
   const run = await runForLearner(client, learnerId, runId);
   const [instances, events] = await Promise.all([instancesForRun(client, run.id), eventsForRun(client, run.id)]);
   const projected = project(instances, events);
+  const practices = await client.query<{ id: string; created_at: Date }>(
+    "SELECT id, created_at FROM learning_station_run WHERE learner_id=$1 AND unit_id=$2 ORDER BY created_at DESC, id DESC",
+    [learnerId, run.unit_id],
+  );
   const active = projected.find((question) => !question.closed) ?? null;
   return {
+    practices: { version: "practice-list.v1", runs: practices.rows.map(row => ({ id: row.id, createdAt: row.created_at.toISOString() })) },
     runId: run.id,
     unitId: run.unit_id,
     templateVersion: run.template_version,
@@ -291,7 +296,14 @@ export async function advanceLearningRun(input: { learnerId: string; runId: stri
 }
 
 export async function latestPractice(learnerId:string) {
-  const result = await getPool().query("SELECT id FROM learning_station_run WHERE learner_id=$1 AND unit_id=$2 ORDER BY created_at DESC LIMIT 1",[learnerId,unit.id]);
+  const result = await getPool().query(
+    `SELECT r.id FROM learning_station_run r
+     WHERE r.learner_id=$1 AND r.unit_id=$2
+     ORDER BY greatest(r.created_at, (
+       SELECT max(e.created_at) FROM learning_station_response_event e
+       WHERE e.run_id=r.id AND e.learner_id=r.learner_id
+     )) DESC, r.id DESC LIMIT 1`, [learnerId,unit.id],
+  );
   return result.rows[0] ? getLearningRun(learnerId,result.rows[0].id) : null;
 }
 

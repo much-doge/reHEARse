@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { blocks, type LessonBlock } from "@/domain/learning-station/subjects";
+import { Feedback, StationIcon } from "./feedback";
+import { readStation } from "./station-sound";
 import { SleepingCat } from "./cat";
 import { StudioLesson } from "./studio-lesson";
 import { StationCanvas } from "./station-canvas";
@@ -21,13 +23,14 @@ export function TeacherProjection({ questions }: { questions: TeacherQuestion[] 
       case "materials": return <ul className="ls-materials"><li>Projected sentence or shared page.</li><li>Optional paper for private marking.</li><li>Time to think before discussion.</li></ul>;
       case "practice": return <div className="ls-teacher-question">
         <div className="ls-question-shelf" aria-label="Authored questions for the teacher">
-          {questions.map((item, index) => <button key={item.questionId} type="button" className="button button-quiet" aria-pressed={questionIndex === index} onClick={() => setQuestionIndex(index)}>Sentence {index + 1}</button>)}
+          {questions.map((item, index) => <button key={item.questionId} type="button" className="button button-quiet" aria-pressed={questionIndex === index} onClick={() => { setRevealed({}); setQuestionIndex(index); }}>Sentence {index + 1}</button>)}
         </div>
         <p className="eyebrow">Class discussion</p>
         <h3>{question.prompt}</h3>
         <p className="ls-projection-sentence">{question.sentence}</p>
-        {revealed[question.questionId] && <div className="ls-reveal" role="status"><p><strong>Complete subject:</strong> {question.answerText}</p><p>{question.answerBasis}</p></div>}
+        {revealed[question.questionId] && <Feedback kind="revealed" detail={question.answerText + ". " + question.answerBasis} />}
         <button type="button" className="button button-primary" onClick={() => setRevealed((current) => ({ ...current, [question.questionId]: !current[question.questionId] }))}>{revealed[question.questionId] ? "Hide answer" : "Reveal to the class"}</button>
+        <button type="button" className="station-read" onClick={()=>readStation([question.prompt,question.sentence,revealed[question.questionId] ? question.answerBasis : ""].join(" "))}><StationIcon kind="listen"/> Listen</button>
         <p className="ls-teacher-private">Invite spoken or paper responses. Nothing is recorded.</p>
       </div>;
       case "transfer": return <div className="ls-copy"><p>{block.summary} Invite a learner to make a new sentence aloud, or return to a fixed example. No learner answer is submitted from this screen.</p></div>;
@@ -36,7 +39,7 @@ export function TeacherProjection({ questions }: { questions: TeacherQuestion[] 
   }
 
   return <div className="ls-visit ls-teacher-view">
-    <StudioLesson project progress={{started:false,done:0,total:0}} help={null}
+    <StudioLesson project onMove={() => setRevealed({})} progress={{started:false,done:0,total:0}} help={null}
       practice={renderBlock(blocks.find(block=>block.kind==="practice")!)}>
       <StationCanvas renderBlock={block=>block.kind==="practice"?<p>Choose Sentence practice above to present a sentence.</p>:renderBlock(block)}/>
     </StudioLesson>

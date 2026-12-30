@@ -4,6 +4,9 @@ import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { blocks, type LessonBlock } from "@/domain/learning-station/subjects";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
+import { Feedback, Mark, StationIcon } from "./feedback";
+import { playCue, readStation } from "./station-sound";
+import { PracticeHistory, PracticePath, setName } from "./practice-path";
 import { SleepingCat } from "./cat";
 import { StudioLesson } from "./studio-lesson";
 import { StationHelp } from "./station-help";
@@ -52,19 +55,21 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   const viewed = run?.instances.find((question) => question.id === viewId) ?? null;
   const question = viewed ?? active ?? run?.instances.at(-1) ?? null;
   const readOnly = Boolean(question && question.id !== (active?.id ?? run?.instances.at(-1)?.id));
-  const selected = question ? localSelections[question.id] ?? question.currentSelection : [];
+  const draftKey = question ? question.id + "/" + question.events.length : "";
+  const draft = question?.closed ? undefined : localSelections[draftKey];
+  const selected = draft ?? question?.currentSelection ?? [];
 
   function toggle(id: string) {
     if (!question) return;
     setLocalSelections((current) => {
-      const selectedNow = current[question.id] ?? question.currentSelection;
-      return { ...current, [question.id]: selectedNow.includes(id) ? selectedNow.filter((item) => item !== id) : [...selectedNow, id] };
+      const selectedNow = current[draftKey] ?? question.currentSelection;
+      return { ...current, [draftKey]: selectedNow.includes(id) ? selectedNow.filter((item) => item !== id) : [...selectedNow, id] };
     });
     onClearError();
   }
 
   if (!run) return <div className="ls-practice-empty">
-    <p>Let’s try {authoredCount} sentences. We’ll use our choices to shape the next set.</p>
+    <p>Let’s start with {authoredCount} sentences. We’ll get 10 more based on our choices, then we can practise in sets of 10 as often as we like.</p>
     <p>Your choices stay private to your account. A new practice creates a new saved run.</p>
     <button type="button" className="button button-primary" onClick={onBegin} disabled={Boolean(pending)}>Start a practice</button>
   </div>;
@@ -75,30 +80,24 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   </div>;
 
   const group=run.instances.filter(item=>item.batch===question.batch);
-  const prior = new Map<number, LearningQuestionView[]>();
-  for (const item of run.instances) {
-    if (item.batch===question.batch) continue;
-    if (!prior.has(item.batch)) prior.set(item.batch,[]);
-    prior.get(item.batch)!.push(item);
-  }
-  const label=(batch:number)=>batch < 0 ? "Earlier practice" : batch ? `Practice set ${batch}` : "Starting sentences";
-  const latestAnswer = [...question.events].reverse().find((event) => event.type === "answer" || event.type === "revision");
-  const status = question.currentOutcome === "correct" ? "That selection brings the complete subject together."
-    : question.currentOutcome === "incorrect" ? "That selection is not the complete subject yet. A clue can help you revise."
-    : question.currentOutcome === "uncertain" ? "That’s okay. We’ll use this to choose what to practise next."
-    : null;
-
+  const latestAnswer = question.events.some(e => e.type === "answer" || e.type === "revision");
+  const event = question.events.at(-1);
+  const signal = draft ? null : question.signal;
+  const kind = draft ? null : question.revealed ? "revealed" : signal?.kind ??
+    (event?.type === "clue" ? "clue" : event?.type === "uncertainty" ? "unsure" : null);
+  const detail = kind === "revealed" && question.solution ? question.solution.text + ". " + question.solution.basis
+    : kind === "correct" ? "We found the whole subject."
+    : kind === "partial" ? "Keep the checked words. What else belongs with them?"
+    : kind === "incorrect" ? "Tap the crossed word to remove it. Who or what is this about?"
+    : kind === "unsure" ? "We can keep going. Let’s try another sentence together."
+    : kind === "clue" ? question.clue ?? "Who or what is this about?" : "";
+  const spoken = kind === "correct" ? "That’s right!" : kind === "partial" ? "Partly right."
+    : kind === "incorrect" ? "Let’s try again." : kind === "revealed" ? "Answer revealed." : "";
   return <div className="ls-practice-shell">
-    {prior.size>0 && <details className="station-sets" key={question.batch}>
-      <summary>Review other sets · {prior.size}</summary>
-      {Array.from(prior, ([batch, items]) => <details key={batch}>
-        <summary>{label(batch)} · {items.length} sentences</summary>
-        {items.map(item=><button key={item.id} disabled={!item.closed && item.id!==active?.id} onClick={()=>onView(item.id)}>{item.sentence}</button>)}
-      </details>)}
-    </details>}
+    <PracticePath run={run} viewedId={question.id} onView={onView} busy={Boolean(pending)} />
     <article className="ls-question" aria-labelledby="ls-question-prompt">
-      <div className="ls-row"><p className="eyebrow">{label(question.batch)} · {group.indexOf(question)+1} of {group.length}</p>
-        <select aria-label="Review saved sentences" value={question.id} onChange={event => onView(event.target.value)}>
+      <div className="ls-row station-position"><p className="eyebrow">{readOnly && "Review · "}{setName(question.batch)} · {group.indexOf(question)+1} of {group.length}</p>
+        <select disabled={Boolean(pending)} aria-label="Review saved sentences" value={question.id} onChange={event => onView(event.target.value)}>
           {group.map((item,i)=>
               <option key={item.id} value={item.id} disabled={!item.closed && item.id!==active?.id}>Sentence {i+1}{item.closed?" · saved":item.id===active?.id?" · current":" · up next"}</option>)}
         </select>
@@ -106,38 +105,49 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
       <div className="station-track" aria-label="Sentence progress">{group.map(item=>
         <span key={item.id} aria-current={item.id===question.id?"step":undefined} data-saved={item.closed} />)}</div>
       {question.cue && <p>{question.cue}</p>}
-      <h3 id="ls-question-prompt">{question.prompt}</h3>
-      <div className="ls-token-row" role="group" aria-label="Sentence words">
-        {question.tokens.map((token) => <button key={token.id} type="button" disabled={readOnly || question.closed || question.revealed || Boolean(pending)} aria-pressed={selected.includes(token.id)} onClick={() => toggle(token.id)}>{token.text}</button>)}
+      <div className="station-listen-row">
+        <h3 id="ls-question-prompt">{question.prompt}</h3>
+        <button type="button" className="station-read" onClick={() => readStation([question.prompt, question.sentence, spoken, detail].join(" "))}>
+          <StationIcon kind="listen"/> Listen
+        </button>
       </div>
-      {question.revealed && question.solution && <div className="ls-reveal" role="status">
-        <p><strong>Complete subject:</strong> {question.solution.text}</p>
-        <p>{question.solution.basis}</p>
+      <div className="ls-token-row" role="group" aria-label="Sentence words">
+        {question.tokens.map(token => {
+          const pressed = selected.includes(token.id);
+          const mark = question.revealed ? question.solution?.tokenIds.includes(token.id) ? "revealed" : undefined
+            : signal?.marked.includes(token.id) ? signal.kind === "incorrect" ? "incorrect" : "correct"
+            : pressed ? "selected" : undefined;
+          return <button type="button" key={token.id} data-mark={mark} aria-label={mark && mark !== "selected" ? token.text + ", " + mark : undefined}
+            disabled={readOnly || question.closed || Boolean(pending)} aria-pressed={question.revealed ? undefined : pressed}
+            onClick={() => toggle(token.id)}>{token.text}{mark && <Mark kind={mark} />}</button>;
+        })}
+      </div>
+      {kind && <div key={question.id + question.events.length} data-response={kind}>
+        {kind === "unsure" ? <p role="status">❔ {detail}</p> : <Feedback kind={kind} detail={detail} />}
       </div>}
-      {!question.revealed && (question.currentOutcome === "incorrect" || question.clue) && <div className="ls-clue" role="status">{question.clue ?? "Look at the whole noun group and decide where it ends."}</div>}
-      {status && !question.revealed && question.currentOutcome !== "incorrect" && <p className="ls-answer-status" role="status">{status}</p>}
 
       {!readOnly && !question.closed && <div className="ls-question-actions">
-        <button type="button" className="button button-primary" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}>{latestAnswer ? "Save a revision" : "Check this group"}</button>
-        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}>Give me a clue</button>
+        <button type="button" className="button button-primary" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}><StationIcon kind={kind === "incorrect" ? "retry" : "correct"} /> {latestAnswer ? "Save a revision" : "Check this group"}</button>
+        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}><StationIcon kind="clue" /> Give me a clue</button>
         <details key={question.id} className="ls-more"><summary>More options</summary>
           <div className="ls-question-actions">
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "uncertainty", [])}>I’m not sure</button>
-        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "reveal", [])}>Reveal answer</button>
-        <button type="button" className="button button-quiet" disabled={!selected.length || Boolean(pending)} onClick={() => setLocalSelections((current) => ({ ...current, [question.id]: [] }))}>Clear</button>
+        <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "reveal", [])}><StationIcon kind="revealed" /> Reveal answer</button>
+        <button type="button" className="button button-quiet" disabled={!selected.length || Boolean(pending)} onClick={() => setLocalSelections((current) => ({ ...current, [draftKey]: [] }))}>Clear</button>
           </div>
         </details>
       </div>}
-      {readOnly && <button className="button button-primary" onClick={() => onView(active?.id ?? run.instances.at(-1)!.id)}>Continue practice →</button>}
+      {readOnly && <button className="button button-primary" disabled={Boolean(pending)} onClick={() => onView(active?.id ?? run.instances.at(-1)!.id)}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" : "Continue practice"}</button>}
       {!readOnly && question.closed && run.canAdvance && question.kind==="generated" && <div className="station-finish">
-        <h3>We’ve finished this set!</h3>
+        <Feedback kind="complete" detail="We’ve finished this set. Our progress is saved." />
         <div className="ls-question-actions">
           <Link href="/vocabulary" className="button button-quiet">Take a break · Explore vocabulary</Link>
           <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Let’s keep practising! →</button>
         </div>
-        <small>Our progress is saved. We can come back whenever we’re ready.</small>
+
       </div>}
       {error && pending && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" onClick={onRetry}>Retry this same action</button>}</div>}
+      <PracticeHistory run={run} busy={Boolean(pending)} />
       <details key={question.id} className="ls-response-history">
         <summary>Your earlier choices</summary>
         {question.events.length === 0 ? <p>No response has been saved for this sentence yet.</p> : <ol>
@@ -168,9 +178,10 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const [recovery, setRecovery] = useState<"refreshing" | "failed" | "updated" | null>(null);
   const [pending, setPending] = useState<PendingWrite | null>(null);
 
-  const selectView = useCallback((instanceId: string | null) => {
+  const selectView = useCallback((instanceId: string | null, runId?: string) => {
     setViewId(instanceId);
     const query = new URLSearchParams(window.location.search);
+    if (runId) query.set("runId", runId);
     if (instanceId) query.set("instanceId", instanceId);
     else query.delete("instanceId");
     const search = query.toString();
@@ -191,7 +202,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
           const requestedView = query.get("instanceId");
           selectView(restored.instances.some((item) => item.id === requestedView && (item.closed || item.id===restored.activeInstanceId))
             ? requestedView
-            : restored.activeInstanceId ?? restored.instances.at(-1)?.id ?? null);
+            : restored.activeInstanceId ?? restored.instances.at(-1)?.id ?? null, restored.runId);
           setRun(restored);
           try {
             const raw = sessionStorage.getItem(`learning-station-pending-${restored.runId}`);
@@ -233,7 +244,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const apply = useCallback((reply: LearningActionReply | LearningRunView, keepViewing?: string) => {
     const next = "run" in reply ? reply.run : reply;
     setRun(next);
-    selectView(keepViewing ?? next.activeInstanceId ?? next.instances.at(-1)?.id ?? null);
+    selectView(keepViewing ?? next.activeInstanceId ?? next.instances.at(-1)?.id ?? null, next.runId);
 
   }, [selectView]);
 
@@ -263,7 +274,13 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     try { sessionStorage.setItem(key, JSON.stringify(action)); } catch { /* memory still retains the action */ }
     try {
       const reply = await send(action);
-      apply(reply, action.instanceId);
+      const next = "run" in reply ? reply.run : reply;
+      const saved = next.instances.find(item => item.id === action.instanceId);
+      const firstSet = action.kind === "advance" && !run?.instances.some(item=>item.kind==="generated");
+      apply(reply, firstSet ? viewId ?? undefined : action.instanceId);
+      if (action.action === "answer" && saved?.signal) {
+        playCue(next.canAdvance && saved.signal.kind === "correct" ? "complete" : saved.signal.kind);
+      } else if (saved && next.canAdvance && saved.kind === "generated") playCue("complete");
     } catch (cause) {
       if (cause instanceof Error && cause.message === "station_assignment_required") {
         try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
@@ -284,7 +301,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     }
     try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
     setPending(null);
-  }, [apply, refreshPractice]);
+  }, [apply, refreshPractice, run, viewId]);
 
   const advance = useCallback(() => {
     if (run) return submit({kind:"advance",runId:run.runId,requestId:crypto.randomUUID()});
@@ -319,7 +336,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const group = items.filter(item=>item.batch===items.at(-1)?.batch);
   return <div className="ls-visit">
     {error && !pending && <p role="alert" className="ls-write-error">{error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
-    <StudioLesson progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length}}
+    <StudioLesson progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}
       help={stage=><StationHelp key={stage+current?.id} stage={stage} context={stage==="practice"&&run&&current?{runId:run.runId,instanceId:current.id}:undefined}/>}
       practice={<>
         {recovery === "updated" && <div className="ls-clue ls-sync" role="status">

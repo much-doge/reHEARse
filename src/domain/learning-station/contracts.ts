@@ -29,6 +29,7 @@ export type LearningQuestionView = {
 };
 
 export type LearningRunView = {
+  practices: { version: "practice-list.v1"; runs: { id: string; createdAt: string }[] };
   runId: string;
   unitId: string;
   templateVersion: string;
