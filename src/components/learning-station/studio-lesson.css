@@ -68,3 +68,10 @@
 }
 @keyframes studio-bark { 35% { transform: rotate(-7deg); } }
 @keyframes studio-woof { 0% { opacity: 0; transform: translate(-5px, 4px); } 50% { opacity: 1; } }
+
+.guided-history { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 10px; font: 450 15px/1.55 var(--font-sans); }
+.guided-history summary { color: var(--blue-deep); cursor: pointer; font-weight: 650; padding-block: 10px; }
+.guided-history ol { list-style: none; padding: 0; max-height: 22rem; overflow: auto; }
+.guided-history li { padding: 14px 8px 14px 16px; border-left: 3px solid #95bfab; margin-block: 8px; background: #f1f6ef; border-radius: 0 12px 12px 0; }
+.guided-history time, .guided-history strong { display: block; }
+.guided-history time { font-size: 12px; color: #486158; }

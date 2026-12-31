@@ -9,3 +9,15 @@
   .station-sound { margin:0; }
   .station-sound button { font-size:12px; }
 }
+.station-sound .station-retry {
+  position: fixed; inset: max(14px, env(safe-area-inset-top)) 0 auto; margin: auto;
+  z-index: 50; width: fit-content; max-width: 90vw; padding: 14px 22px;
+  border: 1px solid #45665d; border-radius: 20px; background: #123f37; color: #fffaf1;
+  box-shadow: 0 10px 32px #17362f33; pointer-events: none;
+  font: 500 15px/1.5 var(--font-sans);
+}
+.station-retry strong { display: block; font: 550 24px/1.3 var(--font-display); color: #ffdc83; }
+@media (prefers-reduced-motion: no-preference) {
+  .station-retry { animation: station-rise .22s ease-out; }
+  @keyframes station-rise { from { opacity: 0; transform: translateY(-10px); } }
+}

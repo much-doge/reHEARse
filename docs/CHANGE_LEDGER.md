@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-207 | Local revision verified | History below task, guided submissions and feedback | 072 PG17, authenticated v2 Chromium, mute, recovery and resume passed. pnpm check through build, 462 passed, 3 skipped, hosted smoke excluded (77). Final wording and layout checked with 16 tests and browser. Integration, release and classroom review open. | docs/LFL207_CLIENT.md |
 | LFL-207 | client ready for integration | Practice history UI | History above question, direct resume, restart confirmation. pnpm check passed ESLint, typecheck, Vitest (459 passed, 3 skipped) and Next build before exit 77 intentionally excluding hosted smoke. Isolated v2 typecheck and synthetic Chromium desktop/mobile passed. Authenticated acceptance pending. No deploy. | docs/LFL207_CLIENT.md |
 | LFL-206 | deployed 5ee0d2f | Learning Station | [Production receipt](LFL206_FEEDBACK.md). Feedback, audio, guided illustrations, practice history and resume shipped. 071 unchanged. Verified public assets and provider. Authenticated journeys local. |
 | LFL-206 | Local technical acceptance · held | [Response contract](LFL206_FEEDBACK.md) | Siwot complete. 457 tests passed, three skipped. Local lint, types, build, PG17 and authenticated Chromium passed. Prior set review and exact resume verified at Set 2 sentence 5. No deployment. |

@@ -102,13 +102,21 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   const spoken = kind === "correct" ? "That’s right!" : kind === "partial" ? "Partly right."
     : kind === "incorrect" ? "Let’s try again." : kind === "revealed" ? "Answer revealed." : "";
   return <div className="ls-practice-shell">
-    <PracticeHistory run={run} viewedId={question.id} onView={browse} busy={Boolean(pending)} />
     <article className="ls-question" aria-labelledby="ls-question-prompt">
-      <div className="ls-row station-position"><p ref={location} tabIndex={-1} aria-live="polite" className="eyebrow">{readOnly && "Review · "}{practiceName(run)} · {setName(question.batch)} · Sentence {group.indexOf(question)+1} of {group.length}</p>
-        <select disabled={Boolean(pending)} aria-label="Review saved sentences" value={question.id} onChange={event => onView(event.target.value)}>
-          {group.map((item,i)=>
-              <option key={item.id} value={item.id} disabled={!item.closed && item.id!==active?.id}>Sentence {i+1}{item.closed?" · saved":item.id===active?.id?" · current":" · up next"}</option>)}
-        </select>
+      <div className="station-position">
+        <p ref={location} tabIndex={-1} aria-live="polite">
+          {readOnly && "Review · "}{practiceName(run)} · {setName(question.batch)}
+        </p>
+        <label className="station-picker">
+          Sentence {group.indexOf(question) + 1} of {group.length} <span aria-hidden="true">⌄</span>
+          <select disabled={Boolean(pending)} aria-label="Choose a sentence" value={question.id}
+            onChange={event => { playCue("tap"); onView(event.target.value); }}>
+            {group.map((item,i) =>
+              <option key={item.id} value={item.id} disabled={!item.closed && item.id!==active?.id}>
+                Sentence {i+1}{item.closed?" · saved":item.id===active?.id?" · current":" · up next"}
+              </option>)}
+          </select>
+        </label>
       </div>
       <div className="station-track" aria-label="Sentence progress">{group.map(item=>
         <span key={item.id} aria-current={item.id===question.id?"step":undefined} data-saved={item.closed} />)}</div>
@@ -156,21 +164,21 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
 
       </div>}
       {error && pending && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" onClick={onRetry}>Retry this same action</button>}</div>}
-      <details key={question.id} className="ls-response-history">
-        <summary>Your earlier choices</summary>
-        {question.events.length === 0 ? <p>No response has been saved for this sentence yet.</p> : <ol>
+      {question.events.length > 0 && <details key={question.id} className="ls-response-history">
+        <summary>Saved choices for this sentence ({question.events.length})</summary>
+        <ol>
           {question.events.map((event, index) => {
-            const phrase = event.selectedTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).filter(Boolean).join(" ");
+            const phrase = question.tokens.filter(token => event.selectedTokenIds.includes(token.id)).map(token => token.text).join(" ");
             const label = event.type === "uncertainty" ? "Not sure"
-              : event.type === "clue" ? "Clue requested"
+              : event.type === "clue" ? "Clue requested" + (phrase ? " for “" + phrase + "”" : "")
                 : event.type === "reveal" ? "Worked explanation opened"
                   : `${event.type === "revision" ? "Revision" : "Selection"}: ${phrase || "No words selected"}${event.correct ? " · matches the complete subject" : event.correct === false ? " · still under revision" : ""}`;
-            return <li key={`${event.createdAt}-${index}`}>{label}</li>;
+            return <li key={`${event.createdAt}-${index}`}><time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString("en-GB")}</time>{label}</li>;
           })}
-        </ol>}
-        <button type="button" className="button button-quiet" onClick={restart} disabled={Boolean(pending)}>Start a new practice</button>
-      </details>
+        </ol>
+      </details>}
     </article>
+    <PracticeHistory run={run} viewedId={question.id} onView={browse} onBegin={onBegin} busy={Boolean(pending)} />
     {run.instances.some(item=>item.events.length>0) &&
       <StationHelp key={run.runId+":"+run.instances.length+":"+run.instances.reduce((n,item)=>n+item.events.length,0)}
         report stage="practice" context={{runId:run.runId,instanceId:question.id}}/>}

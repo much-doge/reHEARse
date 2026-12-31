@@ -101,6 +101,58 @@ const guide = [
     answer: "“Our small dog” is the complete subject. “Our” and “small” tell us which dog." },
 ];
 
+const guidedUrl = "/api/learning-station/guided";
+type GuidedEntry = { cursor: string; step: number; picked: number[]; createdAt: string };
+
+function GuidedHistory({ revision, before, setBefore }: { revision: number; before: string; setBefore: (value: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState<GuidedEntry[]>([]);
+  const [more, setMore] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [reload, setReload] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    async function load() {
+      setLoading(true);
+      setFailed(false);
+      try {
+        const response = await fetch(guidedUrl + (before ? "?before=" + before : ""), { signal: controller.signal });
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (controller.signal.aborted) return;
+        setItems(old => before ? [...old, ...data.entries] : data.entries);
+        setMore(data.more);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [open, before, revision, reload]);
+  return <details className="guided-history" onToggle={e => { setBefore(""); setOpen(e.currentTarget.open); }}>
+    <summary>Guided practice history</summary>
+    {failed ? <p role="alert">History unavailable. <button onClick={() => setReload(n => n + 1)}>Reload history</button></p> :
+      <>
+        {!items.length && !loading && <p>Choose words and press Check to save your first attempt.</p>}
+        <ol>{items.map(item => {
+          const step = guide[item.step];
+          const matched = item.picked.length === step.target.length && item.picked.every(i => step.target.includes(i));
+          return <li key={item.cursor}>
+            <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("en-GB")}</time>
+            <strong>{step.prompt}</strong>
+            You chose “{words.filter((_, i) => item.picked.includes(i)).join(" ")}” · {matched ? "That’s right" : "Try again"}
+          </li>;
+        })}</ol>
+        {loading ? <p role="status">Loading attempts…</p> : more &&
+          <button className="button button-quiet" onClick={() => setBefore(items.at(-1)!.cursor)}>Older attempts</button>}
+      </>}
+  </details>;
+}
+
 function Guided({ project, next }: { project: boolean; next: () => void }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
@@ -126,16 +178,41 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
     setResult("clue");
   }
 
-  function respond() {
+  const [saving, setSaving] = useState(false);
+  const [retryId, setRetryId] = useState("");
+  const [revision, setRevision] = useState(0);
+  const [before, setBefore] = useState("");
+  async function respond() {
     if (shown) return last ? next() : reset(index + 1);
-    if (retry) return reset(index);
+    if (retry) {
+      reset(index);
+      setPicked(picked.filter(i => target.includes(i)));
+      return;
+    }
     if (project) return setResult("revealed");
     if (!picked.length) return;
+    if (saving) return;
+    const requestId = retryId || crypto.randomUUID();
+    setSaving(true);
+    try {
+      const response = await fetch(guidedUrl, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: "guided-dog.v1", requestId, step: index, picked }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok || !(await response.json()).saved) throw Error();
+      setRetryId("");
+      setRevision(n => n + 1);
+      setBefore("");
+    } catch {
+      setRetryId(requestId);
+      return;
+    } finally { setSaving(false); }
     const hits = picked.filter(i => target.includes(i)).length;
     const exact = hits === target.length && hits === picked.length;
     const kind = exact ? (last ? "complete" : "correct") : hits ? "partial" : "incorrect";
     setResult(kind);
-    window.dispatchEvent(new CustomEvent("station-cue", { detail: kind }));
+    if (firstWord.current?.closest("[hidden]") === null) window.dispatchEvent(new CustomEvent("station-cue", { detail: kind }));
   }
 
   const detail = shown ? answer : result === "partial"
@@ -172,7 +249,7 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
               target.includes(i) ? "correct" : "incorrect";
             return <button key={word} type="button" data-mark={mark}
               ref={i === 0 ? firstWord : undefined}
-              aria-pressed={selected} disabled={result !== "clue"}
+              aria-pressed={selected} disabled={saving || !!retryId || result !== "clue"}
               aria-label={selected && result !== "clue" ? `${word}, ${mark}` : undefined}
               onClick={() => setPicked(selected ? picked.filter(n => n !== i) : [...picked, i])}>
               {word}{mark && <Mark kind={mark} />}
@@ -182,13 +259,15 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
       <Feedback kind={result} detail={detail} />
       <div className="ls-actions">
         <button type="button" className="button button-primary" onClick={respond}
-          disabled={!project && !picked.length}>
+          disabled={saving || (!project && !picked.length)}>
           <StationIcon kind={shown ? "next" : project ? "revealed" : retry ? "retry" : "correct"} />
-          {shown ? last ? "Sentence practice" : "Next" : project ? "Reveal" : retry ? "Try again" : "Check"}
+          {saving ? "Saving…" : retryId ? "Retry save" : shown ? last ? "Sentence practice" : "Next" : project ? "Reveal" : retry ? "Try again" : "Check"}
         </button>
         {project && shown && <button type="button" className="button button-quiet"
           onClick={() => reset(index)}><StationIcon kind="hide" /> Hide clues</button>}
       </div>
+      {retryId && <p role="alert">Save unconfirmed. Check your connection and lesson access, then retry the same choice.</p>}
+      {!project && <GuidedHistory revision={revision} before={before} setBefore={setBefore} />}
     </div>
   </article>;
 }
@@ -221,7 +300,7 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     <div className="ls-row">
       <span className="eyebrow">Sentence foundations · 01.01</span>
       {!project && stage === 2 && progress.total > 0 && <span role="status">
-        {progress.label} · {progress.done} of {progress.total} saved
+        {progress.done} of {progress.total} finished
       </span>}
     </div>
     <h1>Finding the Complete Subject</h1>

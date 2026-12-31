@@ -22,15 +22,15 @@ function fixture(runId: string) {
 
 function render(runId: string, viewedId: string, busy = false) {
   return renderToStaticMarkup(createElement(PracticeHistory, {
-    run: fixture(runId), viewedId, busy, onView: () => {},
+    run: fixture(runId), viewedId, busy, onView: () => {}, onBegin: () => {},
   }));
 }
 
 it("puts a direct resume link outside collapsed history and lists every saved set", () => {
   const html = render("new", "second");
   expect(practiceName(fixture("new"))).toBe("Practice 2");
-  expect(html.split("<details>")[0]).toContain("Resume Practice 1 · Practice set 1");
-  expect(html).toContain("4 of 10 saved · Sentence 5");
+  expect(html.split("<dialog>")[0]).toContain("Resume Practice 1 · Set 1");
+  expect(html).toContain("4 of 10 finished · Sentence 5");
   expect(html).toContain("?runId=old&amp;instanceId=fifth");
   expect(html).toContain("?runId=old&amp;instanceId=first");
   expect(html).not.toContain("Practice set 2");
