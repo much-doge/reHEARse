@@ -1,5 +1,9 @@
 # Continuing reHEARse work
 
+## Start here · LFL-211
+
+[Release receipt and acceptance](LFL211_ACCEPTANCE.md). PCT128 runs lfl211-5e4799e with 072. Owner classroom review open.
+
 First locate the Work ID in [the ledger](CHANGE_LEDGER.md). Read, acknowledge and follow its [acceptance criteria](RECORDING_CONTRACT.md#acceptance-criteria) before proceeding. The coordinator or solo implementer must publish missing criteria before delegating or implementing anything.
 
 ## Start here · LFL-210
