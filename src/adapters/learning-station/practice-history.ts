@@ -7,6 +7,7 @@ export async function practiceHistory(client: PoolClient, learnerId: string, uni
   const result = await client.query<{ id: string; created_at: Date; sets: PracticeSetSummary[] }>(
     `WITH questions AS (
        SELECT r.id AS run_id, r.created_at, q.id, q.ordinal,
+         q.snapshot #>> '{generationBasis,focus}' AS focus,
          COALESCE((q.snapshot #>> '{generationBasis,batch}')::integer,
                   CASE WHEN q.question_kind='generated' THEN -1 ELSE 0 END) AS batch,
          EXISTS (
@@ -19,14 +20,15 @@ export async function practiceHistory(client: PoolClient, learnerId: string, uni
          ON q.run_id=r.id AND q.learner_id=r.learner_id
        WHERE r.learner_id=$1 AND r.unit_id=$2
      ), batches AS (
-       SELECT run_id, created_at, batch, min(ordinal) AS start_at,
+       SELECT run_id, created_at, batch, min(ordinal) AS start_at, (array_agg(focus ORDER BY ordinal))[1] AS focus,
               count(*) AS total, count(*) FILTER (WHERE closed) AS saved,
               (array_agg(id ORDER BY closed, ordinal))[1] AS destination
        FROM questions GROUP BY run_id, created_at, batch
      )
      SELECT run_id AS id, created_at,
-            jsonb_agg(jsonb_build_object('batch',batch,'total',total,'saved',saved,
-                                         'targetId',destination) ORDER BY start_at) AS sets
+            jsonb_agg(jsonb_strip_nulls(jsonb_build_object('batch',batch,'total',total,'saved',saved,
+                                         'topic', CASE WHEN batch > 0 THEN focus END,
+                                         'targetId',destination)) ORDER BY start_at) AS sets
      FROM batches GROUP BY run_id, created_at ORDER BY created_at DESC, run_id DESC`,
     [learnerId, unitId],
   );

@@ -77,12 +77,14 @@ function candidate(focus: Focus, seed: number, ordinal: number) {
   return buildSentence(opening, subject, predicate, basis, ordinal);
 }
 
-export function planBatch(history: Evidence[], batch: number, seed: number) {
-  const targets = priorities(history);
+export function planBatch(history: Evidence[], batch: number, seed: number, guided: Focus[] = []) {
+  const primary = priorities(history);
+  const targets = [...new Set([...primary.filter(f => f !== "transfer"), ...guided])];
+  if (!targets.length) targets.push("transfer");
   const used = new Set(history.map(entry => entry.question.sentence));
   const recent = new Set(history.slice(-20).map(entry => entry.question.sentence));
   return Array.from({length: 10}, (_, i) => {
-    const focus = i === 9 ? "transfer" : targets[i % targets.length];
+    const focus = i === 9 ? "transfer" : i === 4 ? "details" : i === 7 ? "verb" : targets[i % targets.length];
     const options: QuestionSnapshot[] = [];
     // A finite lexicon may recycle older examples, never this or the preceding set.
     for (const avoid of [used, recent]) {
@@ -97,5 +99,29 @@ export function planBatch(history: Evidence[], batch: number, seed: number) {
     if (!options.length) throw new Error("No distinct practice candidate");
     for (const option of options) { used.add(option.sentence); recent.add(option.sentence); }
     return {focus,options};
+  });
+}
+
+// Only the latest try on each part of the dog example can suggest support.
+// Guided success alone never supplies independent evidence.
+export function guidedTargets(rows: {step:number; picked:number[]}[]): Focus[] {
+  const keys = [[3], [2], [0,1,2]];
+  return rows.flatMap(({ step, picked }): Focus[] => {
+    const target = keys[step];
+    if (!target || (picked.length === target.length && target.every(i => picked.includes(i)))) return [];
+    if (step === 0 || picked.includes(3)) return ["verb"];
+    return [step === 1 || !picked.includes(2) ? "head" : "details"];
+  });
+}
+
+export function checkpoint(seen: Set<string>, seed: number) {
+  return (["details","verb","transfer"] as const).map((focus,index) => {
+    for (let n=0; n<432; n++) {
+      const item = candidate(focus, (seed + 41*index + 53*n)%432, index+1);
+      if (seen.has(item.sentence)) continue;
+      return {...item, questionId:"check-v1-"+(index+1),
+        generationBasis:{...item.generationBasis, family:"subject-check.v1", batch:-2, focus}};
+    }
+    return null;
   });
 }

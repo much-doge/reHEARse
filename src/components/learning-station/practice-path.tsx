@@ -4,16 +4,21 @@ import { practicePosition } from "@/domain/learning-station/practice-position";
 import "./practice-path.css";
 
 export function setName(batch: number) {
-  return batch < 0 ? "Earlier sentences" : batch ? "Practice set " + batch : "Starting sentences";
+  return batch === -2 ? "Subject checkpoint" : batch < 0 ? "Earlier sentences" : batch ? "Round " + batch : "Starting sentences";
 }
 
-type SetSummary = { batch: number; total: number; saved: number; targetId: string };
+const topics: Record<string,string> = {
+  opening:"Separating time from the subject", modifier:"Keeping identifying phrases",
+  head:"Finding the head noun", object:"Subject or object?", verb:"Finding where the verb starts",
+  details:"Keeping the little words", support:"Shorter sentences", transfer:"New combinations",
+};
+type SetSummary = { topic?: string; batch: number; total: number; saved: number; targetId: string };
 type HistoryEntry = { id: string; createdAt: string; sets?: readonly SetSummary[] };
 
 export function practiceName(run: LearningRunView) {
   const { runs } = run.practices;
   const index = runs.findIndex(entry => entry.id === run.runId);
-  return index < 0 ? "This practice" : "Practice " + (runs.length - index);
+  return index < 0 ? "This visit" : "Visit " + (runs.length - index);
 }
 
 function Notebook() {
@@ -55,14 +60,14 @@ export function PracticeHistory({ run, viewedId, onView, busy, onBegin }: {
   // Older lists only describe the loaded practice in detail.
   const entries = runs.map((entry, index) => ({
     ...entry,
-    name: "Practice " + (runs.length - index),
+    name: "Visit " + (runs.length - index),
     sets: entry.sets ?? (entry.id === run.runId ? Array.from(sets, ([batch, items]) => ({
       batch, total: items.length, saved: items.filter(item => item.closed).length,
       targetId: (items.find(item => !item.closed) ?? items[0]).id,
     })) : []),
   }));
   const unfinished = entries.flatMap(entry => entry.sets.map(set => ({ entry, set })))
-    .filter(({entry, set}) => set.batch !== 0 && set.saved < set.total &&
+    .filter(({entry, set}) => set.batch > 0 && set.saved < set.total &&
       (entry.id !== run.runId || set.batch !== viewed.batch));
 
   const other = unfinished.find(({entry}) => entry.id === run.runId) ?? unfinished[0];
@@ -81,13 +86,14 @@ export function PracticeHistory({ run, viewedId, onView, busy, onBegin }: {
       "aria-current": here ? "location" as const : undefined,
     };
     const finished = set.saved === set.total;
-    const name = set.batch > 0 ? "Set " + set.batch : setName(set.batch);
+    const name = set.batch > 0 ? "Round " + set.batch : setName(set.batch);
     const content = shortcut ? <>
       <span>Resume {entry.name} · {name}</span>
       <small>Sentence {set.saved + 1} of {set.total} →</small>
     </> : <>
       <span className="history-description">
         <strong>{name}</strong>
+        {set.topic && topics[set.topic] && <small>{topics[set.topic]}</small>}
         <small>{set.saved} of {set.total} finished{!finished && " · Sentence " + (set.saved + 1)}</small>
       </span>
       <span className="history-action">{here ? "Viewing" : finished ? "Review" : set.saved ? "Resume" : "Start"}
@@ -110,21 +116,21 @@ export function PracticeHistory({ run, viewedId, onView, busy, onBegin }: {
       onClose={() => setConfirming(false)}>
       <header>
         <div><small>Sentence foundations · 01.01</small>
-          <h2 id={title}>{confirming ? "Start over?" : <>Practice <em>history</em></>}</h2>
+          <h2 id={title}>{confirming ? "Repeat the starting sentences?" : <>Practice <em>history</em></>}</h2>
         </div>
         <button type="button" className="history-close" aria-label="Close practice history"
           onClick={() => dialog.current?.close()}>×</button>
       </header>
       {confirming ? <div className="history-confirm">
-        <p>We’ll start a new practice with the starting sentences. Your saved sets will stay here.</p>
+        <p>We’ll repeat the original sentences. Our history and guidance will carry over.</p>
         <div className="ls-question-actions">
           <button className="button button-quiet" type="button" onClick={() => setConfirming(false)}>Go back</button>
           <button className="button button-primary" type="button" disabled={busy}
-            onClick={() => { dialog.current?.close(); onBegin(); }}>Start a new practice</button>
+            onClick={() => { dialog.current?.close(); onBegin(); }}>Retake the starting exercise</button>
         </div>
       </div> : <>
         <div className="history-list">
-          <p>Choose a set, then a sentence to see your answers and revisions. Start a new practice to repeat the first sentences.</p>
+          <p>A visit starts with the original exercise or a checkpoint. Each extra round gives us ten sentences. Choose a round to review or continue.</p>
           {entries.map(entry => <fieldset key={entry.id}>
             <legend>{entry.name}
               <time dateTime={entry.createdAt}>
@@ -136,7 +142,7 @@ export function PracticeHistory({ run, viewedId, onView, busy, onBegin }: {
           </fieldset>)}
         </div>
         <footer><button className="history-new" type="button" disabled={busy}
-          onClick={() => setConfirming(true)}>Start a new practice…</button></footer>
+          onClick={() => setConfirming(true)}>Retake the starting exercise…</button></footer>
       </>}
     </dialog>
   </nav>;

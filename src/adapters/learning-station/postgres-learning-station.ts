@@ -1,7 +1,9 @@
+import { subjectMilestone, type CheckEvidence } from "@/domain/learning-station/subject-milestones";
 import { practiceHistory } from "./practice-history";
 import { selectionSignal } from "@/domain/learning-station/selection-signal";
 import { randomInt } from "node:crypto";
-import { cues, planBatch, priorities, type Focus } from "@/domain/learning-station/adaptive";
+import { subjectLabels } from "@/domain/learning-station/subject-labels";
+import { checkpoint, guidedTargets, cues, planBatch, priorities, type Focus } from "@/domain/learning-station/adaptive";
 import { composeBatch, choose } from "./studio-provider";
 import type { PoolClient } from "pg";
 
@@ -105,7 +107,8 @@ function publicInstance(row: InstanceRow, allEvents: EventRow[]): LearningQuesti
     answeredCorrectly: eventCorrectness(events) === "correct",
     closed: isRevealed || eventCorrectness(events) === "correct" || eventCorrectness(events) === "uncertain",
     batch: row.snapshot.generationBasis.batch ?? (row.question_kind === "generated" ? -1 : 0),
-    cue: cues[row.snapshot.generationBasis.focus as Focus] ?? null,
+    ...(eventCorrectness(events) === "correct" ? {labels:subjectLabels(row.snapshot)} : {}),
+    cue: row.snapshot.generationBasis.batch === -2 ? null : cues[row.snapshot.generationBasis.focus as Focus] ?? null,
   };
 }
 
@@ -114,8 +117,24 @@ async function publicRun(client: PoolClient, learnerId: string, runId: string): 
   const [instances, events] = await Promise.all([instancesForRun(client, run.id), eventsForRun(client, run.id)]);
   const projected = project(instances, events);
   const practices = await practiceHistory(client, learnerId, run.unit_id);
+  const checks = practices.runs.some(r=>r.sets.some(s=>s.batch===-2 && s.saved===s.total))
+    ? (await client.query<CheckEvidence>(`
+        WITH answers AS (
+          SELECT q.run_id, q.id,
+            (array_agg(e.event_type='answer' AND e.event_data->>'correct'='true' ORDER BY e.id))[1] AS first_try,
+            min(e.created_at) FILTER (WHERE e.event_type IN ('reveal','uncertainty')
+              OR (e.event_type IN ('answer','revision') AND e.event_data->>'correct'='true')) AS closed
+          FROM learning_station_question_instance q
+          JOIN learning_station_run r ON r.id=q.run_id AND r.learner_id=q.learner_id
+          JOIN learning_station_response_event e ON e.instance_id=q.id AND e.learner_id=q.learner_id
+          WHERE r.learner_id=$1 AND r.unit_id=$2 AND q.snapshot #>> '{generationBasis,family}'='subject-check.v1'
+          GROUP BY q.run_id,q.id
+        )
+        SELECT run_id AS run, bool_and(first_try IS TRUE) AS "firstTry", max(closed)::text AS completed
+        FROM answers GROUP BY run_id HAVING count(closed)=3`,[learnerId,unit.id])).rows : [];
   const active = projected.find((question) => !question.closed) ?? null;
   return {
+    milestone: subjectMilestone(checks),
     practices,
     runId: run.id,
     unitId: run.unit_id,
@@ -127,7 +146,7 @@ async function publicRun(client: PoolClient, learnerId: string, runId: string): 
   };
 }
 
-export async function createLearningRun(learnerId: string, requestId: string): Promise<LearningRunView> {
+export async function createLearningRun(learnerId: string, requestId: string, check = false): Promise<LearningRunView> {
   return transaction(async (client) => {
     const inserted = await client.query<RunRow>(
       `INSERT INTO learning_station_run (learner_id,unit_id,template_version,start_key)
@@ -141,7 +160,18 @@ export async function createLearningRun(learnerId: string, requestId: string): P
     )).rows[0];
     if (!run) throw new LearningStationError("run_create_failed", 503);
     if (inserted.rows[0]) {
-      for (const [index, question] of authoredQuestions.entries()) {
+      let questions = authoredQuestions;
+      if (check) {
+        await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [learnerId]);
+        const past = await client.query<{sentence:string}>(`
+          SELECT q.snapshot->>'sentence' AS sentence FROM learning_station_question_instance q
+          JOIN learning_station_run r ON r.id=q.run_id AND r.learner_id=q.learner_id
+          WHERE r.learner_id=$1 AND r.unit_id=$2`,[learnerId,unit.id]);
+        const fresh = checkpoint(new Set(past.rows.map(row=>row.sentence)), randomInt(432));
+        if (fresh.includes(null)) throw new LearningStationError("check_exhausted",409);
+        questions = fresh.filter(q=>q!==null);
+      }
+      for (const [index, question] of questions.entries()) {
         await client.query(
           `INSERT INTO learning_station_question_instance
              (run_id,learner_id,ordinal,question_kind,content_version,generator_version,snapshot)
@@ -150,7 +180,9 @@ export async function createLearningRun(learnerId: string, requestId: string): P
         );
       }
     }
-    return publicRun(client, learnerId, run.id);
+    const result = await publicRun(client, learnerId, run.id);
+    if ((result.instances[0]?.batch === -2) !== check) throw new LearningStationError("idempotency_conflict",409);
+    return result;
   });
 }
 
@@ -255,11 +287,36 @@ async function evidence(client: PoolClient, runId: string) {
   return { events, views, history: rows.map((row,i) => ({question:row.snapshot, events:views[i].events})) };
 }
 
+// Bound the instructional memory to recent compatible items, regardless of run.
+// The original runs remain intact and reviewable.
+async function unitMemory(client:PoolClient, learnerId:string) {
+  const recent = await client.query<InstanceRow>(`
+    SELECT q.* FROM learning_station_question_instance q
+    JOIN learning_station_run r ON r.id=q.run_id AND r.learner_id=q.learner_id
+    WHERE r.learner_id=$1 AND r.unit_id=$2 AND q.content_version=$3
+    ORDER BY q.created_at DESC,q.ordinal DESC,q.id DESC LIMIT 80`,[learnerId,unit.id,unit.version]);
+  const rows = recent.rows.reverse();
+  const events = await client.query<EventRow>(
+    "SELECT id,instance_id,event_type,event_data,created_at FROM learning_station_response_event WHERE learner_id=$1 AND instance_id=ANY($2::uuid[]) ORDER BY id",
+    [learnerId,rows.map(r=>r.id)]);
+  const views = project(rows,events.rows);
+  const history = rows.map((row,i)=>({question:row.snapshot,events:views[i].events}));
+  // Earlier guided choices stop directing practice once a generated example
+  // has been attempted. A new guided visit may suggest support again.
+  const lastPractice = history.flatMap(h=>h.question.kind==="generated" ? h.events.map(e=>e.createdAt) : []).sort().at(-1);
+  const guided = await client.query<{step:number;picked:number[]}>(`
+    SELECT DISTINCT ON (step) step,picked FROM learning_station_guided
+    WHERE learner_id=$1 AND version='guided-dog.v1'
+      AND created_at>greatest(now()-interval '14 days',$2::timestamptz)
+    ORDER BY step,id DESC`,[learnerId,lastPractice]);
+  return {history,guided:guidedTargets(guided.rows)};
+}
+
 export async function advanceLearningRun(input: { learnerId: string; runId: string; requestId: string }) {
   const {learnerId,runId,requestId} = input;
   const prepared = await transaction(async client => {
     await runForLearner(client,learnerId,runId);
-    const {events,views,history} = await evidence(client,runId);
+    const {events,views} = await evidence(client,runId);
     const prior = await client.query("SELECT event_type FROM learning_station_response_event WHERE run_id=$1 AND idempotency_key=$2",[runId,requestId]);
     if (prior.rows.length) {
       if (prior.rows[0].event_type !== "advance") throw new LearningStationError("idempotency_conflict",409);
@@ -267,7 +324,8 @@ export async function advanceLearningRun(input: { learnerId: string; runId: stri
     }
     if (!views.length || views.some(item=>!item.closed)) throw new LearningStationError("finish_question_first",409);
     const batch = Math.max(0,views.at(-1)?.batch ?? 0)+1;
-    return {batch,through:events.at(-1)?.id, plan:planBatch(history,batch,randomInt(432))};
+    const {history,guided} = await unitMemory(client,learnerId);
+    return {batch,through:events.at(-1)?.id, plan:planBatch(history,batch,randomInt(432),guided)};
   });
   if (!prepared) return getLearningRun(learnerId,runId);
   // Never hold a connection or lock while a provider is working.
@@ -309,7 +367,8 @@ export async function reflection(learnerId:string,runId:string) {
   const version="station-reflection.v1";
   const record = await transaction(async client=>{
     await runForLearner(client,learnerId,runId);
-    const {history,events,views} = await evidence(client,runId);
+    const {events,views} = await evidence(client,runId);
+    const {history} = await unitMemory(client,learnerId);
     const through = events.filter(e=>e.event_type!=="advance").at(-1)?.id;
     if (!through) throw new LearningStationError("practice_first",409);
     const saved = await client.query("SELECT lines,source FROM learning_station_reflection WHERE run_id=$1 AND learner_id=$2 AND through_event=$3 AND contract_version=$4",[runId,learnerId,through,version]);

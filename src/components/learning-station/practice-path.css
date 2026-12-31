@@ -164,3 +164,8 @@ body:has(.history-dialog[open]) { overflow: hidden; }
   .ls-question .practice-history { grid-template-columns: 1fr; }
   .practice-history .history-resume { text-align: left; }
 }
+
+.unit-reflection { padding: 18px 0; max-width: 60ch; }
+.unit-reflection h3 { font: 500 clamp(27px, 4vw, 38px)/1.1 var(--font-display); margin: .3em 0; }
+.unit-reflection p { line-height:1.55; margin:.6em 0; }
+.station-finish .button { white-space:normal; }

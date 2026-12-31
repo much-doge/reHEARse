@@ -244,3 +244,14 @@ completion distinct. Never use sound, colour or animation as the sole cue.
 Reuse the shared components across guided, authored and generated practice.
 Test muted, reduced-motion, keyboard, narrow screens and replay. Preserve
 teacher concealment, locked answers and the no-score rule.
+
+### LFL-209 · Instruction before reuse
+Read docs/LFL209_UNIT.md. Teach one objective explicitly with a worked example,
+contrasts and plain inclusive language. Let the material determine stage count
+and names. Provide a visible, revisitable finish. Keep arrangement tools out of
+student views. Reuse canonical Ask Miko. Never use investigator character titles
+for learners. Reveal validated grammar labels only after success or explicit
+solution. Keep evidence by learner, unit and compatible objective across visits.
+Never equate finishing, hints or repeated tries with independent demonstration.
+Keep accessible static equivalents, optional audio, and no scores. Record
+decisions, checks, rejected assumptions and future extraction notes as you work.

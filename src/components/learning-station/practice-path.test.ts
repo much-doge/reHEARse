@@ -28,12 +28,12 @@ function render(runId: string, viewedId: string, busy = false) {
 
 it("puts a direct resume link outside collapsed history and lists every saved set", () => {
   const html = render("new", "second");
-  expect(practiceName(fixture("new"))).toBe("Practice 2");
-  expect(html.split("<dialog>")[0]).toContain("Resume Practice 1 · Set 1");
+  expect(practiceName(fixture("new"))).toBe("Visit 2");
+  expect(html.split("<dialog>")[0]).toContain("Resume Visit 1 · Round 1");
   expect(html).toContain("4 of 10 finished · Sentence 5");
   expect(html).toContain("?runId=old&amp;instanceId=fifth");
   expect(html).toContain("?runId=old&amp;instanceId=first");
-  expect(html).not.toContain("Practice set 2");
+  expect(html).not.toContain("Round 2");
 });
 
 it("uses buttons within the practice and keeps pending writes in place", () => {

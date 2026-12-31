@@ -12,6 +12,7 @@ const requestId = z.uuid();
 const runId = z.uuid();
 const tokenId = z.string().regex(/^word-[1-9][0-9]?$/);
 const actionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("checkpoint"), requestId }).strict(),
   z.object({ kind: z.literal("begin"), requestId }).strict(),
   z.object({ kind: z.literal("event"), requestId, runId, instanceId: z.uuid(), action: z.enum(["answer", "uncertainty", "clue", "reveal"]), selectedTokenIds: z.array(tokenId).max(30).optional() }).strict().superRefine((value, context) => {
     if (value.action === "answer" && !value.selectedTokenIds?.length) {
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
     if (user.role !== "learner") throw new LearningStationError("learner_role_required", 403);
     if (!(await hasStationAccess(user.id))) throw new LearningStationError("station_assignment_required", 403);
     const action = parsed.data;
-    if (action.kind === "begin") return Response.json(await createLearningRun(user.id, action.requestId), { headers });
+    if (action.kind === "begin" || action.kind === "checkpoint") return Response.json(await createLearningRun(user.id, action.requestId, action.kind === "checkpoint"), { headers });
     if (action.kind === "advance") return Response.json(await advanceLearningRun({ learnerId: user.id, runId: action.runId, requestId: action.requestId }), { headers });
     return Response.json(await recordLearningEvent({
       learnerId: user.id,

@@ -295,16 +295,19 @@ type StudioProps = {
   onMove?: () => void;
   children?: ReactNode;
   finish?: ReactNode;
+  checking?: boolean;
+  returnPath?: ReactNode;
+  checked?: boolean;
 };
 
-export function StudioLesson({ practice, progress, help, project = false, children, onMove, finish }: StudioProps) {
+export function StudioLesson({ practice, progress, help, project = false, children, onMove, finish, checking, returnPath, checked }: StudioProps) {
   const lesson = useRef<HTMLDivElement>(null);
   const transitions = useStationCues(lesson, !project);
   const [selected, setSelected] = useState<number | null>(null);
   const hasFinish = !project && finish != null && finish !== false;
   const stages = ["Who sleeps?", "Find the subject", "Sentence practice"];
   if (hasFinish) stages.push("Subject checkpoint");
-  const stage = Math.min(selected ?? (progress.started ? 2 : 0), stages.length - 1);
+  const stage = Math.min(selected ?? (checking ? 3 : progress.started ? 2 : 0), stages.length - 1);
   const panel = useRef<HTMLDivElement>(null);
   // Focus the committed panel before the next key can target a child control.
   useLayoutEffect(() => {
@@ -319,7 +322,7 @@ export function StudioLesson({ practice, progress, help, project = false, childr
   return <div ref={lesson} className="studio-lesson">
     <div className="ls-row">
       <span className="eyebrow">Sentence foundations · 01.01</span>
-      {!project && stage === 2 && progress.total > 0 && <span role="status">
+      {!project && stage === (checking ? 3 : 2) && progress.total > 0 && <span role="status">
         {progress.done} of {progress.total} finished
       </span>}
     </div>
@@ -328,7 +331,7 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     <nav className="ls-steps subject-path" aria-label="Lesson steps">
       {stages.map((name, index) => <button type="button" key={name}
         aria-current={stage === index ? "step" : undefined} onClick={() => move(index)}>
-        <span>0{index + 1}</span>{name}
+        <span>{index === 3 && checked ? "✓" : "0"+(index+1)}</span>{name}
       </button>)}
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
@@ -336,18 +339,18 @@ export function StudioLesson({ practice, progress, help, project = false, childr
         <SubjectInstruction next={() => move(1, true)} />)}
       <div hidden={stage !== 1}><Guided active={stage === 1} key={project ? String(stage) : "learner"} project={project} next={() => move(2, true)} /></div>
       <div className="ls-paper ls-task" hidden={stage !== 2}>
-        {practice}
+        {checking ? returnPath : practice}
         {hasFinish && <div className="guide-finish">
           <button type="button" className="button button-primary" data-station-cue="silent"
-            onClick={() => move(3, true)}>Open subject checkpoint →</button>
+            onClick={() => move(3, true)}>{checking ? "Return to checkpoint" : "Open subject checkpoint →"}</button>
         </div>}
       </div>
       {stage === 3 && <>
-        {finish}
+        {checking ? <div className="ls-paper ls-task">{practice}</div> : finish}
         <button type="button" className="button button-quiet" onClick={() => move(2)}>Back to sentence practice</button>
       </>}
     </div>
     {project && children && <details><summary>Lesson materials &amp; layout</summary>{children}</details>}
-    {stage !== 3 && (typeof help === "function" ? help(helpStages[stage]) : help)}
+    {(stage !== 3 || checking) && (typeof help === "function" ? help(helpStages[stage] ?? "practice") : help)}
   </div>;
 }

@@ -6,6 +6,7 @@ export type LearningAnswerEventView = {
 };
 
 export type LearningQuestionView = {
+  labels?: import("./subject-labels").SubjectLabelMap | null;
   signal: SelectionSignal | null;
   id: string;
   ordinal: number;
@@ -28,13 +29,14 @@ export type LearningQuestionView = {
   closed: boolean;
 };
 
-export type PracticeSetSummary = { batch: number; total: number; saved: number; targetId: string };
+export type PracticeSetSummary = { topic?: string; batch: number; total: number; saved: number; targetId: string };
 export type PracticeList = {
   version: "practice-list.v2";
   runs: { id: string; createdAt: string; sets: PracticeSetSummary[] }[];
 };
 
 export type LearningRunView = {
+  milestone?: "independent" | "return" | "revisit" | null;
   practices: PracticeList;
   runId: string;
   unitId: string;

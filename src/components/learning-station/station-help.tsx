@@ -41,7 +41,7 @@ export function StationHelp({stage,context,report=false}:{stage:"explore"|"guide
     setBusy(true);setError("");setResult(null);
     try {
       const response=await fetch("/api/learning-station/ask-miko",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(report ? {kind:"report",runId:context?.runId} : {kind:"ask",stage,context,message:text})});
+        body:JSON.stringify(report ? {kind:"report",runId:context?.runId} : {kind:"ask",stage,context,message:text,previousQuestion:turns.slice(0,-1).reverse().find(t=>t.messageRole==="learner")?.messageText})});
       if (!response.ok) {
         setError(response.status===403 ? "Ask your teacher to check your Learning Station access." : response.status===429 ? "Let’s pause for a minute, then try again." : "We couldn’t open this yet. Let’s try again.");
         return;
@@ -76,6 +76,7 @@ export function StationHelp({stage,context,report=false}:{stage:"explore"|"guide
 
   return <section className="station-miko" aria-label="Ask Miko">
     <h2>Ask Miko</h2>
+    <p>Choose a question below or type your own. We can explain a word, try another example or work through this sentence.</p>
     <div className="station-help-examples">
       {questions[stage].map(text => <button type="button" key={text} disabled={busy}
         onClick={() => void ask(text)}>{text}</button>)}

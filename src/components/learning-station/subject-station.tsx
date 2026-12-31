@@ -2,17 +2,18 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import type { LessonBlock } from "@/domain/learning-station/subjects";
+import { SubjectLabels } from "./subject-labels";
+import { RoundReflection, SubjectFinish } from "./unit-finish";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { Feedback, Mark, StationIcon } from "./feedback";
 import { playCue, useStationCues } from "./station-cue";
 import { readStation } from "./station-sound";
 import { PracticeHistory, practiceName, setName } from "./practice-path";
-import { SleepingCat } from "./cat";
+
 import { StudioLesson } from "./studio-lesson";
 import { StationHelp } from "./station-help";
 import Link from "next/link";
-import { StationCanvas } from "./station-canvas";
+
 
 type PendingWrite = { kind: "event" | "advance"; requestId: string; runId: string; instanceId?: string; action?: LearningEventAction; selectedTokenIds?: string[] };
 
@@ -28,17 +29,8 @@ async function send(payload: Record<string, unknown>) {
   return data as LearningActionReply | LearningRunView;
 }
 
-function ExampleBlock() {
-  const [revealed, setRevealed] = useState(false);
-  return <div className="ls-example-block">
-    <p>“The little orange cat sleeps.”</p>
-    {revealed ? <p><span className="ls-subject-mark">The little orange cat</span> names who the sentence is about. “Sleeps” tells what happens.</p>
-      : <p>Read the sentence. Which words stay together to name who or what it is about?</p>}
-    <button className="button button-quiet" type="button" onClick={() => setRevealed(!revealed)}>{revealed ? "Hide this explanation" : "Open this explanation"}</button>
-  </div>;
-}
-
-function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, pending, onBegin, onEvent, onAdvance, onRetry, onClearError }: {
+function PracticeBlock({ onCheck, onForward, authoredCount, run, viewId, onView, error, pending, onBegin, onEvent, onAdvance, onRetry, onClearError }: {
+  onCheck: () => void;
   authoredCount: number;
   run: LearningRunView | null;
   viewId: string | null;
@@ -59,7 +51,7 @@ function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, p
     location.current?.focus();
   }
   function restart() {
-    if (window.confirm("Start a new practice from the beginning? Your saved sets stay in Practice history. This does not add another set.")) onBegin();
+    if (window.confirm("Retake the starting sentences from the beginning? Your saved sets stay in Practice history. This does not add another set.")) onBegin();
   }
   const active = run?.instances.find((question) => question.id === run.activeInstanceId) ?? null;
   const viewed = run?.instances.find((question) => question.id === viewId) ?? null;
@@ -79,14 +71,14 @@ function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, p
   }
 
   if (!run) return <div className="ls-practice-empty">
-    <p>Let’s start with {authoredCount} sentences. We’ll get 10 more based on our choices, then we can practise in sets of 10 as often as we like.</p>
-    <p>Your choices stay private to your account. A new practice creates a new saved run.</p>
-    <button type="button" className="button button-primary" onClick={onBegin} disabled={Boolean(pending)}>Start a practice</button>
+    <p>Let’s try {authoredCount} starting sentences to see which parts need attention. Then we can practise in rounds of ten or go straight to the checkpoint.</p>
+    <p>We’ll use our earlier choices in this lesson to plan each new round.</p>
+    <button type="button" className="button button-primary" onClick={onBegin} disabled={Boolean(pending)}>Try the starting sentences</button>
   </div>;
 
   if (!question) return <div className="ls-practice-empty">
     <p>This saved run has no available question. Your earlier runs remain unchanged.</p>
-    <button type="button" className="button button-primary" onClick={restart} disabled={Boolean(pending)}>Start a new practice</button>
+    <button type="button" className="button button-primary" onClick={restart} disabled={Boolean(pending)}>Retake the starting sentences</button>
   </div>;
 
   const group=run.instances.filter(item=>item.batch===question.batch);
@@ -144,6 +136,7 @@ function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, p
         {kind === "unsure" ? <p role="status">❔ {detail}</p> : <Feedback kind={kind} detail={detail} />}
       </div>}
 
+      {question.labels && <SubjectLabels key={"map-"+question.id} labels={question.labels} />}
       {!readOnly && !question.closed && <div className="ls-question-actions">
         <button type="button" className="button button-primary" data-station-cue="check" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}><StationIcon kind={kind === "incorrect" ? "retry" : "correct"} /> {pending?.action === "answer" && !error ? "Checking…" : latestAnswer ? "Save a revision" : "Check this group"}</button>
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}><StationIcon kind="clue" /> Give me a clue</button>
@@ -160,11 +153,14 @@ function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, p
         browse(active?.id ?? run.instances.at(-1)!.id);
       }}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" :
           active ? "Resume " + setName(active.batch) + " · Sentence " + (run.instances.filter(item => item.batch === active.batch && item.closed).length + 1) : "Return to the last sentence"}</button>}
-      {question.closed && run.canAdvance && question.batch === run.instances.at(-1)?.batch && <div className="station-finish">
-        <Feedback kind="complete" detail="We’ve finished this set. Our progress is saved." />
+      {question.closed && group.every(item=>item.closed) && (question.batch===-2 || (run.canAdvance && question.batch === run.instances.at(-1)?.batch)) && <div className="station-finish">
+        <RoundReflection items={group} />
         <div className="ls-question-actions">
-          <Link href="/vocabulary" className="button button-quiet">Take a break · Explore vocabulary</Link>
-          <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Add 10 sentences to {practiceName(run)} →</button>
+          {question.batch===-2 && !run.practices.runs.some(r=>r.sets.some(s=>s.batch===-2 && s.saved<s.total)) &&
+            <button type="button" className="button button-quiet" disabled={!!pending} onClick={onCheck}>Try a fresh checkpoint</button>}
+          <Link className="button button-quiet" href="/dashboard">Browse activities</Link>
+          <Link href="/vocabulary" className="button button-quiet">Explore Word Studio</Link>
+          {run.canAdvance && question.batch === run.instances.at(-1)?.batch && <button type="button" className="button button-primary" disabled={Boolean(pending)} onClick={onAdvance}>Give me 10 more sentences to practice!</button>}
         </div>
 
       </div>}
@@ -243,18 +239,19 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     return () => { cancelled = true; };
   }, [selectView]);
 
-  const begin = useCallback(async () => {
+  const begin = useCallback(async (check = false) => {
+    const startKey = check ? "subject-check-pending" : "learning-station-pending-start";
     setError(null);
     let requestId: string;
     try {
-      const existing = sessionStorage.getItem("learning-station-pending-start");
+      const existing = sessionStorage.getItem(startKey);
       requestId = existing ?? crypto.randomUUID();
-      sessionStorage.setItem("learning-station-pending-start", requestId);
+      sessionStorage.setItem(startKey, requestId);
     } catch { requestId = crypto.randomUUID(); }
     setLoading(true);
     try {
-      const created = await send({ kind: "begin", requestId }) as LearningRunView;
-      try { sessionStorage.removeItem("learning-station-pending-start"); } catch { /* nonessential */ }
+      const created = await send({ kind: check ? "checkpoint" : "begin", requestId }) as LearningRunView;
+      try { sessionStorage.removeItem(startKey); } catch { /* nonessential */ }
       setRun(created);
 
       const instanceId = created.activeInstanceId ?? created.instances.at(-1)?.id ?? null;
@@ -262,7 +259,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       router.replace(`/dashboard/learning-station?runId=${encodeURIComponent(created.runId)}${instanceId ? `&instanceId=${encodeURIComponent(instanceId)}` : ""}`, { scroll: false });
     } catch (cause) {
       if (cause instanceof Error && cause.message === "station_assignment_required") {
-        try { sessionStorage.removeItem("learning-station-pending-start"); } catch { /* storage unavailable */ }
+        try { sessionStorage.removeItem(startKey); } catch { /* storage unavailable */ }
       }
       setError(cause instanceof Error ? cause.message : "learning_station_unavailable");
     }
@@ -309,11 +306,11 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     try {
       const reply = await send(action);
       const next = "run" in reply ? reply.run : reply;
-      if (action.kind === "event" && next.canAdvance && !next.instances.some(item => item.kind === "generated")) {
+      if (action.kind === "event" && next.canAdvance && next.instances[0]?.batch !== -2 && !next.instances.some(item => item.kind === "generated")) {
         prepareFirstSet.current = next.runId;
       }
       const saved = next.instances.find(item => item.id === action.instanceId);
-      const firstSet = action.kind === "advance" && !run?.instances.some(item=>item.kind==="generated");
+      const firstSet = action.kind === "advance" && run?.instances[0]?.batch !== -2 && !run?.instances.some(item=>item.kind==="generated");
       apply(reply, firstSet ? viewId ?? undefined : action.instanceId);
       const result = action.action === "answer" ? saved?.signal?.kind ?? null : null;
       if (next.runId === action.runId && saved && confirm?.(result, next.canAdvance)) {
@@ -357,23 +354,19 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     <p>Ask your teacher to assign Learning Station again. Your saved practice is still here.</p>
   </section>;
 
-  function renderBlock(block: LessonBlock) {
-    switch (block.kind) {
-      case "purpose": return <p className="ls-copy">{block.summary} Keep the describing and identifying words with the noun. Stop before the words that tell what happens.</p>;
-      case "illustration": return <div className="ls-illustration"><SleepingCat /><p>{block.summary}</p></div>;
-      case "example": return <ExampleBlock />;
-      case "materials": return <ul className="ls-materials"><li>One short sentence, read aloud or silently.</li><li>A way to mark the words that belong together.</li><li>Permission to pause, revise or leave the answer open.</li></ul>;
-      case "practice": return <p>Choose Sentence practice above to open our saved sentences.</p>;
-      case "transfer": return <p>{block.summary}</p>;
-      case "connections": return <div className="ls-copy"><p>{block.summary}</p><p>Subject head, agreement and finite verbs stay separate topics. This visit only asks which words belong to the complete subject.</p></div>;
-    }
-  }
-
   const items = run?.instances ?? [];
   const group = items.filter(item=>item.batch===current?.batch);
+  const checking = current?.batch === -2;
+  const rounds = run?.practices.runs.flatMap(entry=>entry.sets.map(round=>({...round,id:entry.id}))) ?? [];
+  const regular = rounds.filter(r=>r.batch!==-2);
+  const back = regular.find(r=>r.saved<r.total) ?? regular[0];
   return <div className="ls-visit">
-    {error && !pending && <p role="alert" className="ls-write-error">{error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
-    <StudioLesson onMove={leave} progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}
+    {error && !pending && <p role="alert" className="ls-write-error">{error === "check_exhausted" ? "We’ve tried all the available checkpoint sentences. Let’s review a previous one." : error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
+    <StudioLesson key={checking ? "check" : "work"} onMove={leave}
+      checking={checking} checked={rounds.some(r=>r.batch===-2 && r.saved===r.total)}
+      returnPath={back ? <a className="button button-primary" href={"?runId="+back.id+"&instanceId="+back.targetId}>Open saved sentences →</a> :
+        <button className="button button-primary" type="button" disabled={loading||!!pending} onClick={()=>void begin()}>Try the starting sentences</button>}
+      finish={<SubjectFinish run={run} start={()=>void begin(true)} busy={loading||!!pending}/>} progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}
       help={stage=><StationHelp key={stage+current?.id} stage={stage} context={stage==="practice"&&run&&current?{runId:run.runId,instanceId:current.id}:undefined}/>}
       practice={<div ref={practiceRoot}>
         {recovery === "updated" && <div className="ls-clue ls-sync" role="status">
@@ -383,11 +376,9 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
         {recovery === "failed" && run ? <div className="ls-write-error" role="alert">
           We couldn’t open the latest practice. Your last change wasn’t saved.
           <button className="button button-quiet" onClick={() => void refreshPractice(run.runId)}>Reload practice</button>
-        </div> : loading || recovery === "refreshing" ? <p role="status">Opening our practice…</p> : <PracticeBlock authoredCount={authoredCount} run={run} viewId={viewId} onView={id => { forwardFrom.current = null; selectView(id); }}
+        </div> : loading || recovery === "refreshing" ? <p role="status">Opening our practice…</p> : <PracticeBlock onCheck={()=>void begin(true)} authoredCount={authoredCount} run={run} viewId={viewId} onView={id => { forwardFrom.current = null; selectView(id); }}
         onForward={id => { if (forwardFrom.current === id) cues.next(); }} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void submit({kind:"event",requestId:crypto.randomUUID(),runId:run!.runId,instanceId:question.id,action,selectedTokenIds})} onAdvance={() => void advance()} onRetry={() => pending && void submit(pending, true)} onClearError={() => setError(null)} />}
         {pending?.kind==="advance" && !error && <p role="status">Let’s get ten more sentences ready…</p>}
-      </div>}>
-      <StationCanvas renderBlock={renderBlock}/>
-    </StudioLesson>
+      </div>} />
   </div>;
 }
