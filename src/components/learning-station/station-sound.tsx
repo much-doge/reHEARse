@@ -96,6 +96,12 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
       }, 75);
     }
     function interrupt() { leave(); stop(); player.stop(); dismiss(); }
+    function switchExample(event: Event) {
+      if (event.target instanceof HTMLSelectElement && event.target.closest(".subject-guide")) {
+        interrupt();
+        setNotice("");
+      }
+    }
     function interact(event: Event) {
       const button = event.target instanceof Element && event.target.closest("button, summary");
       if (!button || button.matches(":disabled")) return;
@@ -111,6 +117,7 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
       else if (button.matches(".ls-token-row button")) playCue(button.getAttribute("aria-pressed") === "true" ? "remove" : "select");
       else playCue("tap");
     }
+    document.addEventListener("change", switchExample, true);
     document.addEventListener("click", interact, true);
     document.addEventListener("pointerdown", unlock, true);
     document.addEventListener("keydown", unlock, true);
@@ -123,6 +130,7 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
     window.addEventListener("station-read", speak);
     return () => {
       window.clearTimeout(timer);
+      document.removeEventListener("change", switchExample, true);
       document.removeEventListener("click", interact, true);
       document.removeEventListener("pointerdown", unlock, true);
       document.removeEventListener("keydown", unlock, true);

@@ -28,14 +28,17 @@ export function SubjectInstruction({ next }: { next: () => void }) {
   const item = extension ?? (page.predict && predictions[page.predict]);
   const key = extension ? extension.title : title;
   const state = attempts[key] ?? blankExploration;
+  const result = item && state.checked ? evaluatePrediction(item, state.picked) : null;
+  const flagged = result?.kind === "incorrect" ? result.marked[0] : undefined;
   const spoken = item ? [key, extension?.model ?? explanation, item.prompt, item.sentence,
-    state.checked ? evaluatePrediction(item, state.picked).detail : ""].join(" ") :
+    flagged === undefined ? "" : `Check word ${flagged + 1}, ${item.sentence.split(" ")[flagged]}.`,
+    result?.detail].filter(Boolean).join(" ") :
     [title, sentence.replaceAll("[", "").replaceAll("]", "").replace("___", "blank"), caption, explanation].join(" ");
-  function go(to: number) {
+  function go(to: number, fromOutline = false) {
     setChallenge(null);
     if (to === index) return;
-    moved.current = true;
-    if (to === index + 1) cues.next();
+    moved.current = !fromOutline;
+    if (!fromOutline && to === index + 1) cues.next();
     setExpanded(false);
     setIndex(to);
   }
@@ -54,7 +57,7 @@ export function SubjectInstruction({ next }: { next: () => void }) {
       <label className="lesson-outline">
         <span>Lesson outline · {index + 1} of {subjectPages.length}</span>
         <b aria-hidden="true">{topic} ▾</b>
-        <select aria-label="Lesson outline · Choose a step" value={index} onChange={e => go(Number(e.target.value))}>
+        <select aria-label="Lesson outline · Choose a step" value={index} onChange={e => go(Number(e.target.value), true)}>
           {topics.map(section => <optgroup key={section} label={section}>
             {subjectPages.map((item, i) => item.topic === section &&
               <option key={item.title} value={i}>{i + 1}. {item.title}</option>)}
@@ -88,14 +91,16 @@ export function SubjectInstruction({ next }: { next: () => void }) {
         </button>}
         {last && !extension && <div className="challenge-invite">
           <p>Ready for a harder example? Try six private sentences with competing nouns, passive verbs and two clauses. These examples stay separate from your saved rounds.</p>
-          <button type="button" className="challenge-open button button-quiet" onClick={() => { moved.current = true; setChallenge(0); }}>Try the optional challenge →</button>
+          <button type="button" className="challenge-open button button-quiet" data-station-cue="silent"
+            onClick={() => { moved.current = true; cues.next(); setChallenge(0); }}>Try the optional challenge →</button>
         </div>}
       </div>
     </div>
     {extension && challenge !== null ? <div className="lesson-controls">
       <button type="button" className="button button-quiet" onClick={() => { moved.current = true; setChallenge(null); }}>Back to lesson</button>
-      <button type="button" className="button button-primary" onClick={() => {
+      <button type="button" className="button button-primary" data-station-cue="silent" onClick={() => {
         moved.current = true;
+        cues.next();
         setChallenge(challenge + 1 < challenges.length ? challenge + 1 : null);
       }}>{challenge + 1 < challenges.length ? "Next challenge →" : "Finish challenge"}</button>
     </div> : <div className="lesson-controls">

@@ -63,3 +63,38 @@
 .challenge-picker { max-width: 100%; min-width: 0; font: inherit; color: #144735; min-height: 44px; border: 1px solid #9dbdaf; border-radius: 12px; padding: 4px; background: var(--paper); }
 .challenge-spread { max-width: 840px; margin: auto; }
 .challenge-spread .lesson-reason { max-width: 68ch; }
+
+.lesson-scene [data-focus="amber"] .other-artist { filter: none; }
+.lesson-scene [data-focus="amber"] .main-artist { filter: saturate(.55); }
+.subject-guide :is(button, summary, .challenge-picker):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.lesson-body h2:focus-visible { outline: none; box-shadow: -4px 0 var(--blue); padding-left: 10px; }
+.choice-review ol { list-style: none; margin: 0; padding: 0; }
+.choice-review li { padding: 14px 0; border-top: 1px solid var(--line); }
+.choice-review strong { display: flex; gap: 7px; align-items: center; color: #903e26; font-size: 14px; }
+.choice-review [data-outcome="correct"] strong { color: #135838; }
+.choice-review [data-outcome="partial"] strong { color: #704812; }
+.choice-review .station-icon { width: 18px; height: 18px; }
+.choice-review .choice-sentence {
+  font: 500 20px/1.55 var(--font-display);
+  color: var(--ink);
+  margin: 6px 0;
+}
+.choice-review mark {
+  background: #e3ebff;
+  color: var(--blue-deep);
+  border-bottom: 2px solid currentColor;
+  border-radius: 3px;
+}
+.choice-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.prediction .word-tile { max-width: 100%; }
+.choice-review .choice-sentence mark { font-weight: 600; }
+.choice-review .choice-flag {
+  background: #fbe2d9;
+  color: #902f16;
+  border-color: currentColor;
+  white-space: nowrap;
+}
+.choice-review .choice-flag .station-icon { display: inline-block; vertical-align: middle; }

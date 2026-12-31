@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-214 | Source accepted, release pending | Student subject lesson and practice revisions | [Criteria](LFL214_ACCEPTANCE.md) · [Review and verification](LFL214_REVIEW.md) |
+| LFL-214 | Source-complete · release held | Fresh subject predictions, distinct review and retry, accessible navigation. Final Vitest 495 passed, four skipped. Local build passed, hosted smoke excluded (77). Chromium desktop and narrow checks passed. Physical listening and classroom review open. | [Criteria](LFL214_ACCEPTANCE.md) · [Review and verification](LFL214_REVIEW.md) |
 | LFL-213 | Preliminary review delivered, owner deferred live learner review | Live instructional review only | [Criteria](LFL213_REVIEW.md) |
 | LFL-212 | Verified | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
 | LFL-211 | Deployed 5e4799e | [22 illustrated steps](LFL211_LESSON.md), Luna verified AC1–6, pnpm check passed (486 passed, 3 skipped). Public checks passed. | [Criteria](LFL211_ACCEPTANCE.md) |
