@@ -7,7 +7,7 @@ import { Feedback, Mark, StationIcon } from "./feedback";
 import { GuidedDog } from "./guided-dog";
 import "./studio-lesson.css";
 
-const stages = ["Explore", "Guided practice", "Sentence practice"] as const;
+import { SubjectInstruction } from "./subject-instruction";
 const clues = [
   "A verb tells us what happens or describes a state. Here, “sleeps” tells us what happens. We need a subject to know who sleeps.",
   "A noun names someone or something. “Cat” names the animal that sleeps. It’s the head, or main word, of our subject.",
@@ -83,7 +83,7 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
           onClick={() => { setPlaying(false); setStep(step + 1); }}>Next clue</button>}
         {project && step > 0 && <button type="button" className="button button-quiet"
           onClick={() => { window.speechSynthesis?.cancel(); setExpanded(true); setPlaying(false); setStep(0); }}>Hide clues</button>}
-        {step === 3 && <button type="button" className="button button-primary" data-station-cue="silent" onClick={next}>Try one together →</button>}
+        {step === 3 && <button type="button" className="button button-primary" data-station-cue="silent" onClick={next}>Find the subject →</button>}
       </div>
     </div>
   </article>;
@@ -264,6 +264,10 @@ function Guided({ project, next, active }: { project: boolean; next: () => void;
             </button>;
           })}.
         </div>}
+      {shown && !project && <p className="guide-grammar">
+        <strong>{["Verb", "Head noun", "Complete subject"][index]}</strong>
+        {target.map(i => words[i]).join(" ")}
+      </p>}
       <Feedback kind={result} detail={detail} />
       <div className="ls-actions">
         <button type="button" className="button button-primary" onClick={respond}
@@ -290,13 +294,17 @@ type StudioProps = {
   project?: boolean;
   onMove?: () => void;
   children?: ReactNode;
+  finish?: ReactNode;
 };
 
-export function StudioLesson({ practice, progress, help, project = false, children, onMove }: StudioProps) {
+export function StudioLesson({ practice, progress, help, project = false, children, onMove, finish }: StudioProps) {
   const lesson = useRef<HTMLDivElement>(null);
   const transitions = useStationCues(lesson, !project);
   const [selected, setSelected] = useState<number | null>(null);
-  const stage = selected ?? (progress.started ? 2 : 0);
+  const hasFinish = !project && finish != null && finish !== false;
+  const stages = ["Who sleeps?", "Find the subject", "Sentence practice"];
+  if (hasFinish) stages.push("Subject checkpoint");
+  const stage = Math.min(selected ?? (progress.started ? 2 : 0), stages.length - 1);
   const panel = useRef<HTMLDivElement>(null);
   // Focus the committed panel before the next key can target a child control.
   useLayoutEffect(() => {
@@ -317,24 +325,29 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     </div>
     <h1>Finding the Complete Subject</h1>
     <p className="ls-goal">Can we spot every word that tells us who or what the sentence is about?</p>
-    <nav className="ls-steps" aria-label="Lesson steps">
+    <nav className="ls-steps subject-path" aria-label="Lesson steps">
       {stages.map((name, index) => <button type="button" key={name}
         aria-current={stage === index ? "step" : undefined} onClick={() => move(index)}>
         <span>0{index + 1}</span>{name}
       </button>)}
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
-      {stage === 0 && <Explore key={String(project)} project={project} next={() => move(1, true)} />}
+      {stage === 0 && (project ? <Explore project next={() => move(1)} /> :
+        <SubjectInstruction next={() => move(1, true)} />)}
       <div hidden={stage !== 1}><Guided active={stage === 1} key={project ? String(stage) : "learner"} project={project} next={() => move(2, true)} /></div>
-      <div className="ls-paper ls-task" hidden={stage !== 2}>{practice}</div>
+      <div className="ls-paper ls-task" hidden={stage !== 2}>
+        {practice}
+        {hasFinish && <div className="guide-finish">
+          <button type="button" className="button button-primary" data-station-cue="silent"
+            onClick={() => move(3, true)}>Open subject checkpoint →</button>
+        </div>}
+      </div>
+      {stage === 3 && <>
+        {finish}
+        <button type="button" className="button button-quiet" onClick={() => move(2)}>Back to sentence practice</button>
+      </>}
     </div>
-    {!project && <details className="studio-tip">
-      <summary>Subject, verb and noun</summary>
-      <p>In “The little orange cat sleeps”, the <strong>verb</strong> “sleeps” tells us what happens.
-        The <strong>noun</strong> “cat” names the animal. We keep the details with “cat” to form
-        the <strong>complete subject</strong> “The little orange cat”.</p>
-    </details>}
-    {children && <details><summary>Lesson materials &amp; layout</summary>{children}</details>}
-    {typeof help === "function" ? help(helpStages[stage]) : help}
+    {project && children && <details><summary>Lesson materials &amp; layout</summary>{children}</details>}
+    {stage !== 3 && (typeof help === "function" ? help(helpStages[stage]) : help)}
   </div>;
 }

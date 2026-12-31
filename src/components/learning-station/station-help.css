@@ -1,0 +1,25 @@
+.station-miko { min-width: 0; overflow-wrap: anywhere; }
+.station-miko > h2 { margin: 0; font-size: 1.6rem; }
+.station-help-examples { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: .5rem 0 1rem; }
+.station-help-examples button {
+  background: none;
+  border: 0;
+  color: var(--blue-deep);
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+  padding: .35rem 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.station-help-examples button:disabled { opacity: .65; cursor: wait; }
+.station-miko .ask-miko-chat-timeline { min-height: 0; }
+.station-miko .ask-miko-chat-message { flex-shrink: 0; }
+.station-miko form, .station-miko label, .station-miko textarea { min-width: 0; }
+.station-miko form small { color: var(--muted); line-height: 1.5; }
+@media (max-width: 540px) {
+  .station-miko .ask-miko-chat-message { width: 96%; }
+  .station-miko form button { width: 100%; }
+  .station-miko textarea { font-size: 1rem; }
+}

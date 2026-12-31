@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { StudioLesson } from "./studio-lesson";
-import { SavedReflection } from "./station-help";
+import { SavedReflection, StationHelp } from "./station-help";
 
 function lesson(project: boolean) {
   return renderToStaticMarkup(createElement(StudioLesson, {
@@ -13,8 +13,8 @@ function lesson(project: boolean) {
 
 it("explains the example locally without sending learners to an unrelated deck", () => {
   const html = lesson(false);
-  expect(html).toContain("<strong>verb</strong> “sleeps”");
-  expect(html).toContain("<strong>noun</strong> “cat”");
+  expect(html).toContain("Who is sleeping?");
+  expect(html).toContain("The subject tells us");
   expect(html).not.toContain("/vocabulary");
 });
 
@@ -30,4 +30,23 @@ it("separates saved evidence from the next cue without modifying the report", ()
   const html = renderToStaticMarkup(createElement(SavedReflection, { lines }));
   expect(html).toContain("<dt>What we did in a saved example</dt><dd>The dog runs.</dd><dd>We revised our choice.</dd>");
   expect(html).toContain("<dt>What we’ll practise next</dt><dd>Let’s find the verb.</dd>");
+});
+
+it("offers the checkpoint only when supplied and keeps author tools off the learner page", () => {
+  const render = (project: boolean) => renderToStaticMarkup(createElement(StudioLesson, {
+    project, practice: "Practice", help: null, finish: "Evidence",
+    progress: { started: true, done: 2, total: 6 },
+  }, "Layout controls"));
+  expect(render(false)).toContain("Open subject checkpoint");
+  expect(render(false)).not.toContain("Layout controls");
+  expect(render(false)).not.toContain("Evidence");
+  expect(render(true)).not.toContain("Subject checkpoint");
+  expect(lesson(false)).not.toContain("Subject checkpoint");
+});
+
+it("invites plain questions without opening a drawer", () => {
+  const html = renderToStaticMarkup(createElement(StationHelp, { stage: "guided" }));
+  expect(html).toContain("Which words describe the dog?");
+  expect(html).toContain("<textarea");
+  expect(html).not.toContain("<details");
 });

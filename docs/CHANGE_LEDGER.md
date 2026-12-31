@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-209 | Unit one UI ready for integration | Explore subject → guided labels → saved practice → optional checkpoint. Preserve stage API, projection concealment, confirmed feedback and owner-bound station endpoints. 25 focused tests, scoped lint, TypeScript and synthetic Chromium 390 and 1366 passed including chat retry and checkpoint revisit. Coordinator owns full check and authenticated integration. No deploy. | docs/LFL209_UNIT_ONE.md |
 | LFL-207 / LFL-208 | Deployed b7c0cbf | [Production receipt](LFL208_SOUND.md) | Practice history, guided evidence 072 and Gado-gado. Production probes passed. Authenticated Chromium local. Classroom review open. |
 | LFL-208 | Local integration accepted | [Gado-gado](LFL208_SOUND.md) | Alt 25f699b and coordinator. pnpm check passed 469 tests, 3 skipped, production build and hosted teaser. Local authenticated Chromium 1366 and 390, audio offsets, selection variations, recovery, completion, hover, reduced motion, mocked narration priority, mute, revision, silent reload, cross-practice and second set passed. Classroom and release open. |
 | LFL-208 | Implementing | Gado-gado engine and integration | Assigned Guided and Sentence learners, shared player, keyboard, mute, narration, history, projection. Confirm fresh results only and no evidence changes. |
