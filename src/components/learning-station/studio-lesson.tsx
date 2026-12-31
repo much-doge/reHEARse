@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { useStationCues } from "./station-cue";
 import { SleepingCat } from "./cat";
 import { Feedback, Mark, StationIcon } from "./feedback";
+import { WordTile } from "./subject-labels";
 import { GuidedDog } from "./guided-dog";
 import "./studio-lesson.css";
 
@@ -256,13 +257,13 @@ function Guided({ project, next, active }: { project: boolean; next: () => void;
             const mark = !selected ? undefined : result === "clue" ? "selected" :
               target.includes(i) ? "correct" : "incorrect";
             const role = shown && (last || selected) ? ["Determiner", "Adjective", "Head noun", "Verb"][i] : undefined;
-            return <button key={word} type="button" data-mark={mark}
+            return <WordTile key={word} role={role} index={i}><button type="button" data-mark={mark}
               ref={i === 0 ? firstWord : undefined}
               aria-pressed={selected} disabled={saving || !!retryId || result !== "clue"}
               aria-label={role ? word + ", " + role : selected && result !== "clue" ? `${word}, ${mark}` : undefined}
               onClick={() => setPicked(selected ? picked.filter(n => n !== i) : [...picked, i])}>
-              {word}{mark && <Mark kind={mark} />}{role && <small className="word-role">{role}</small>}
-            </button>;
+              {word}{mark && <Mark kind={mark} />}
+            </button></WordTile>;
           })}.
         </div>}
 

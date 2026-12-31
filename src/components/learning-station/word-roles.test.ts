@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { WordTile } from "./subject-labels";
 import { expect, it } from "vitest";
 import { buildSentence } from "@/domain/learning-station/private-content";
 import { subjectLabels } from "@/domain/learning-station/subject-labels";
@@ -24,4 +27,11 @@ it("labels the opening phrase and both words in the verb group", () => {
   expect(wordRoles(subjectLabels(question), question.sentence.split(" "))).toEqual([
     "Preposition", "Noun", "Determiner", "Head noun", "Auxiliary", "Verb", "Determiner", "Noun",
   ]);
+});
+
+it("keeps the visible word class below the button and omits it before success", () => {
+  const button = createElement("button", null, "artist");
+  const render = (role?: string) => renderToStaticMarkup(createElement(WordTile, { role, index: 1 }, button));
+  expect(render()).toBe("<button>artist</button>");
+  expect(render("Head noun")).toMatch(/artist<\/button><small[^>]*>Head noun<\/small>/);
 });

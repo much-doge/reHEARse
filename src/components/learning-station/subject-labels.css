@@ -7,16 +7,27 @@
 .role-subject { background: #e8f3eb; color: #12563e; }
 .role-action { background: #edf1ff; color: var(--blue-deep); }
 .role-phrase { background: #fff5dd; color: #75501b; border-radius: 9px; }
-.role-tiles { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.role-tiles { display: flex; align-items: flex-start; gap: 14px 12px; flex-wrap: wrap; }
 .ls-token-row .role-tiles button:disabled { opacity: 1; padding: 9px 10px; }
-.ls-token-row button .word-role { display: block; margin-top: 5px; font: 600 12px/1.35 var(--font-sans); color: #405551; }
-.ls-token-row button .word-head { color: #095834; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.word-tile { display: inline-grid; justify-items: center; align-self: flex-start; min-width: 0; }
+.ls-token-row .word-tile button { min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.ls-token-row .word-tile .word-role { display: block; margin-top: 7px; font: 600 12px/1.35 var(--font-sans); color: #405551; }
+.ls-token-row .word-tile .word-head { color: #095834; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
-  .role-map .word-role { animation: role-appear .22s ease-out; }
+  .word-tile .word-role { animation: role-appear .22s ease-out backwards; }
   @keyframes role-appear { from { opacity: 0; transform: translateY(-4px); } }
 }
 @media (max-width: 540px) {
   .role-group { padding: 7px; }
-  .role-tiles { gap: 6px; }
+  .role-tiles { gap: 12px 9px; }
   .ls-token-row .role-tiles button:disabled { font-size: 19px; padding: 8px 6px; }
+}
+
+.role-phrase:has(.word-tile:nth-child(4)) .role-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .role-phrase:has(.word-tile:nth-child(4)) { width: 100%; }
+  .role-phrase:has(.word-tile:nth-child(4)) .role-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .role-map:has(.role-phrase) > .role-group > .role-tiles > .word-tile { margin-top: 40px; }
 }

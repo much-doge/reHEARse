@@ -45,3 +45,12 @@ export function SubjectLabels({ labels, tiles }: { labels: SubjectLabelMap; tile
     {group(labels.role, tiles.slice(rest), "role-detail")}
   </>;
 }
+
+export function WordTile({ role, index, children }: { role?: string; index: number; children?: ReactNode }) {
+  if (!role) return <>{children}</>;
+  return <span className="word-tile">
+    {children}
+    <small aria-hidden="true" className={role === "Head noun" ? "word-role word-head" : "word-role"}
+      style={{ animationDelay: Math.min(index, 10) * 24 + "ms" }}>{role}</small>
+  </span>;
+}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { SubjectLabels, wordRoles } from "./subject-labels";
+import { SubjectLabels, WordTile, wordRoles } from "./subject-labels";
 import { RoundReflection, SubjectFinish } from "./unit-finish";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { Feedback, Mark, StationIcon } from "./feedback";
@@ -102,12 +102,11 @@ function PracticeBlock({ onCheck, onForward, authoredCount, run, viewId, onView,
       : pressed ? "selected" : undefined;
     const role = roles[index];
     const label = [token.text, role, mark === "selected" ? undefined : mark].filter(Boolean).join(", ");
-    return <button type="button" key={token.id} data-mark={mark} aria-label={label}
+    return <WordTile key={token.id} role={role} index={index}><button type="button" data-mark={mark} aria-label={label}
       disabled={readOnly || question.closed || Boolean(pending)} aria-pressed={question.revealed ? undefined : pressed}
       onClick={() => toggle(token.id)}>
       {token.text}{mark && <Mark kind={mark} />}
-      {role && <small className={role === "Head noun" ? "word-role word-head" : "word-role"}>{role}</small>}
-    </button>;
+    </button></WordTile>;
   });
   const spoken = kind === "correct" ? "That’s right!" : kind === "partial" ? "Partly right."
     : kind === "incorrect" ? "Let’s try again." : kind === "revealed" ? "Answer revealed." : "";
