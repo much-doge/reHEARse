@@ -38,3 +38,19 @@ Give spoken instructions and lesson recordings priority. Stop effects on mute, n
 Before implementation choose a mix by listening on phone speaker, laptop and headphones. Compare first use and thirty rapid interactions. Can we distinguish partial from wrong, feel relief on recovery and hear every spoken word? Record discomfort and revise. The learner and owner decide emotional quality. No automated test can grant that acceptance.
 
 Before release test guided, authored and generated sets, keyboard and touch, fast and delayed responses, retry after lost acknowledgment, silent history, next set, mute during playback and reduced motion. Inspect desktop and narrow recordings for duplicate cues and visible lag. Verify no changes to stored evidence or score policy. Revert the sound and motion layer together if needed.
+
+## Implementation · Gado-gado v1
+
+The owner selected the local Gado-gado audition. Preserve the louder original
+select (three variations), Warm hover, deselect, check, retry, wrong, partial,
+correct and recovery, a softened page turn and the extended sparkling finish.
+The 13 original procedural effects are packed unchanged as mono PCM16 at
+48 kHz in public/gado-gado-v1.wav with 20 ms gaps. The frame table and digest
+test pin the audition. A routine tap uses quiet hover, never the Check accent.
+Use one foreground answer event per result. Two confirmed misses on the same
+item in this visit unlock the recovery sound. Never persist a reward counter.
+One final correct response takes precedence over recovery. Keep narration
+audible during token selection and discard competing sounds. Hover requires
+a mouse, 75 ms dwell and 350 ms cooldown. Disabled, muted and inaccessible
+audio paths retain the visual lesson. The Guided and Sentence integration
+uses existing LFL-207 APIs. No additional schema changes for sound.

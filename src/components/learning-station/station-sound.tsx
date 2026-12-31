@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import "./station-sound.css";
+import { playCue, type StationCue } from "./station-cue";
+import { stationPlayer } from "./station-player";
 
 const key = "rehearse.station.sound.v1";
 const preferencesChanged = "station-sound-change";
@@ -15,40 +17,27 @@ function subscribe(refresh: () => void) {
   return () => window.removeEventListener(preferencesChanged, refresh);
 }
 
-// Short interface sounds. Each pulse has a soft attack and a fast decay.
-const pulses = {
-  select: [[0, 540, 830, .105]],
-  remove: [[0, 520, 345, .095]],
-  tap: [[0, 365, 455, .085]],
-  correct: [[0, 460, 690, .15], [.09, 795, 990, .24]],
-  incorrect: [[0, 360, 220, .19], [.17, 295, 470, .21]],
-  partial: [[0, 420, 460, .085], [.12, 420, 530, .12]],
-  complete: [[0, 450, 860, .16], [.14, 700, 1120, .28]],
-} as const;
-export type StationCue = keyof typeof pulses;
-
-export function playCue(kind: StationCue) {
-  window.dispatchEvent(new CustomEvent("station-cue", { detail: kind }));
-}
 export function readStation(text: string) {
   window.dispatchEvent(new CustomEvent("station-read", { detail: text }));
 }
 
 export function StationSound({ narrationOnly = false }: { narrationOnly?: boolean }) {
   const on = useSyncExternalStore(subscribe, enabled, () => true);
-  const audio = useRef<AudioContext | null>(null);
   const [notice, setNotice] = useState("");
   const [prompt, setPrompt] = useState("");
   const [reading, setReading] = useState(false);
   useEffect(() => {
     const speech = window.speechSynthesis;
     let current: SpeechSynthesisUtterance | null = null;
+    const player = stationPlayer();
+    function preference() {
+      if (!narrationOnly && enabled()) player.prepare(false);
+      else player.stop();
+    }
+    preference();
+    window.addEventListener(preferencesChanged, preference);
     function unlock() {
-      if (narrationOnly || !enabled() || !window.AudioContext) return;
-      try {
-        const ctx = audio.current ??= new AudioContext();
-        if (ctx.state === "suspended") void ctx.resume().catch(() => {});
-      } catch { /* Outcome symbols remain available. */ }
+      if (!narrationOnly && enabled()) player.prepare(true);
     }
     let timer: number | undefined;
     function dismiss() {
@@ -58,28 +47,14 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
     function tone(event: Event) {
       const kind: StationCue = (event as CustomEvent).detail;
       if (narrationOnly || document.hidden) return;
-      dismiss();
+      if (kind !== "hover") dismiss();
       if (kind === "incorrect" || kind === "partial") {
         setPrompt(kind === "partial" ? "Keep the checked words. You’re close!" : "Use the hint to make your next choice.");
         timer = window.setTimeout(dismiss, 2600);
       }
-      if (!enabled() || !Object.hasOwn(pulses, kind)) return;
-      unlock();
-      const ctx = audio.current;
-      if (!ctx || ctx.state === "closed") return;
-      for (const [delay, start, end, duration] of pulses[kind]) {
-        const at = ctx.currentTime + delay;
-        const wave = ctx.createOscillator();
-        const volume = ctx.createGain();
-        wave.frequency.setValueAtTime(start, at);
-        wave.frequency.exponentialRampToValueAtTime(end, at + duration);
-        volume.gain.setValueAtTime(.0001, at);
-        volume.gain.exponentialRampToValueAtTime(.075, at + .012);
-        volume.gain.exponentialRampToValueAtTime(.0001, at + duration);
-        wave.connect(volume).connect(ctx.destination);
-        wave.start(at);
-        wave.stop(at + duration + .01);
-      }
+      if (!enabled() || current || speech?.speaking || !document.hasFocus()) return;
+      if (Array.from(document.querySelectorAll<HTMLMediaElement>("audio,video")).some(media => !media.paused && !media.muted)) return;
+      player.play(kind);
     }
     function stop() {
       if (!current) return;
@@ -88,6 +63,7 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
       setReading(false);
     }
     function speak(event: Event) {
+      player.stop();
       stop();
       const voice = speech?.getVoices().find(v => v.localService && /^en(-|$)/i.test(v.lang));
       const unavailable = "No English voice available. Check your device’s speech settings.";
@@ -104,30 +80,63 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
       speech.cancel();
       speech.speak(utterance);
     }
+    let dwell: number | undefined;
+    let lastHover = -Infinity;
+    function leave() { window.clearTimeout(dwell); }
+    function hover(event: PointerEvent) {
+      if (narrationOnly || event.pointerType !== "mouse" || event.buttons || !enabled() ||
+          !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const target = event.target instanceof Element && event.target.closest(".studio-lesson .ls-token-row button:enabled");
+      if (!target || (event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) return;
+      leave();
+      dwell = window.setTimeout(() => {
+        if (!target.matches(":enabled:hover") || performance.now() - lastHover < 350) return;
+        lastHover = performance.now();
+        playCue("hover");
+      }, 75);
+    }
+    function interrupt() { leave(); stop(); player.stop(); dismiss(); }
     function interact(event: Event) {
-      if (!(event.target instanceof Element) || !event.target.closest("button, summary")) return;
-      stop();
+      const button = event.target instanceof Element && event.target.closest("button, summary");
+      if (!button || button.matches(":disabled")) return;
+      leave();
+      if (!button.matches(".ls-token-row button")) stop();
       setNotice("");
       dismiss();
       unlock();
-      const button = event.target.closest("button, summary");
-      if (!button?.closest(".studio-lesson") || narrationOnly || button.matches(".station-read, .ls-listen")) return;
-      if (button.matches(".ls-token-row button")) playCue(button.getAttribute("aria-pressed") === "true" ? "remove" : "select");
+      if (!button.closest(".studio-lesson") || narrationOnly || button.matches(".station-read, .ls-listen")) return;
+      const mapped = button.getAttribute("data-station-cue");
+      if (mapped === "silent") return;
+      if (mapped === "check" || mapped === "retry") playCue(mapped);
+      else if (button.matches(".ls-token-row button")) playCue(button.getAttribute("aria-pressed") === "true" ? "remove" : "select");
       else playCue("tap");
     }
     document.addEventListener("click", interact, true);
-    document.addEventListener("visibilitychange", stop);
+    document.addEventListener("pointerdown", unlock, true);
+    document.addEventListener("keydown", unlock, true);
+    document.addEventListener("pointerover", hover);
+    document.addEventListener("pointerout", leave);
+    document.addEventListener("visibilitychange", interrupt);
+    document.addEventListener("play", interrupt, true);
+    window.addEventListener("blur", interrupt);
     window.addEventListener("station-cue", tone);
     window.addEventListener("station-read", speak);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("click", interact, true);
-      document.removeEventListener("visibilitychange", stop);
+      document.removeEventListener("pointerdown", unlock, true);
+      document.removeEventListener("keydown", unlock, true);
+      document.removeEventListener("pointerover", hover);
+      document.removeEventListener("pointerout", leave);
+      document.removeEventListener("visibilitychange", interrupt);
+      document.removeEventListener("play", interrupt, true);
+      window.removeEventListener("blur", interrupt);
+      window.removeEventListener(preferencesChanged, preference);
+      leave();
       window.removeEventListener("station-cue", tone);
       window.removeEventListener("station-read", speak);
       stop();
-      void audio.current?.close().catch(() => {});
-      audio.current = null;
+      player.dispose();
     };
   }, [narrationOnly]);
   function toggle() {
@@ -135,8 +144,6 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
     try { localStorage.setItem(key, memory ? "on" : "off"); } catch { /* Use this tab only. */ }
     window.dispatchEvent(new Event(preferencesChanged));
     if (memory && !window.AudioContext) setNotice("Sound effects are unavailable on this device.");
-    else if (memory) playCue("correct");
-    else { void audio.current?.close().catch(() => {}); audio.current = null; }
   }
   return <div className="station-sound">
     {!narrationOnly && <button type="button" aria-pressed={on} onClick={toggle}>

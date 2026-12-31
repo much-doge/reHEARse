@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useStationCues } from "./station-cue";
 import { SleepingCat } from "./cat";
 import { Feedback, Mark, StationIcon } from "./feedback";
 import { GuidedDog } from "./guided-dog";
@@ -82,7 +83,7 @@ function Explore({ project, next }: { project: boolean; next: () => void }) {
           onClick={() => { setPlaying(false); setStep(step + 1); }}>Next clue</button>}
         {project && step > 0 && <button type="button" className="button button-quiet"
           onClick={() => { window.speechSynthesis?.cancel(); setExpanded(true); setPlaying(false); setStep(0); }}>Hide clues</button>}
-        {step === 3 && <button type="button" className="button button-primary" onClick={next}>Try one together →</button>}
+        {step === 3 && <button type="button" className="button button-primary" data-station-cue="silent" onClick={next}>Try one together →</button>}
       </div>
     </div>
   </article>;
@@ -153,7 +154,9 @@ function GuidedHistory({ revision, before, setBefore }: { revision: number; befo
   </details>;
 }
 
-function Guided({ project, next }: { project: boolean; next: () => void }) {
+function Guided({ project, next, active }: { project: boolean; next: () => void; active: boolean }) {
+  const trial = useRef<HTMLDivElement>(null);
+  const cues = useStationCues(trial, active && !project);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<"clue" | "correct" | "incorrect" | "partial" | "complete" | "revealed">("clue");
@@ -183,7 +186,11 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
   const [revision, setRevision] = useState(0);
   const [before, setBefore] = useState("");
   async function respond() {
-    if (shown) return last ? next() : reset(index + 1);
+    if (shown) {
+      if (last) return next();
+      if (!project) cues.next();
+      return reset(index + 1);
+    }
     if (retry) {
       reset(index);
       setPicked(picked.filter(i => target.includes(i)));
@@ -193,6 +200,7 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
     if (!picked.length) return;
     if (saving) return;
     const requestId = retryId || crypto.randomUUID();
+    const confirm = cues.begin(String(index), Boolean(retryId));
     setSaving(true);
     try {
       const response = await fetch(guidedUrl, {
@@ -212,7 +220,7 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
     const exact = hits === target.length && hits === picked.length;
     const kind = exact ? (last ? "complete" : "correct") : hits ? "partial" : "incorrect";
     setResult(kind);
-    if (firstWord.current?.closest("[hidden]") === null) window.dispatchEvent(new CustomEvent("station-cue", { detail: kind }));
+    confirm(kind === "complete" ? "correct" : kind, last);
   }
 
   const detail = shown ? answer : result === "partial"
@@ -234,7 +242,7 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
       <GuidedDog key={index} compare={last} complete={last && shown} />
       {last && shown && <strong>Our small dog</strong>}
     </div>
-    <div className="studio-trial">
+    <div ref={trial} className="studio-trial">
       <div className="ls-row">
         <span className="eyebrow">Step {index + 1} of {guide.length}</span>
         <button type="button" className="ls-listen" onClick={listen}><StationIcon kind="listen" /> Listen</button>
@@ -259,6 +267,7 @@ function Guided({ project, next }: { project: boolean; next: () => void }) {
       <Feedback kind={result} detail={detail} />
       <div className="ls-actions">
         <button type="button" className="button button-primary" onClick={respond}
+          data-station-cue={project || retryId || shown ? "silent" : retry ? "retry" : "check"}
           disabled={saving || (!project && !picked.length)}>
           <StationIcon kind={shown ? "next" : project ? "revealed" : retry ? "retry" : "correct"} />
           {saving ? "Saving…" : retryId ? "Retry save" : shown ? last ? "Sentence practice" : "Next" : project ? "Reveal" : retry ? "Try again" : "Check"}
@@ -284,6 +293,8 @@ type StudioProps = {
 };
 
 export function StudioLesson({ practice, progress, help, project = false, children, onMove }: StudioProps) {
+  const lesson = useRef<HTMLDivElement>(null);
+  const transitions = useStationCues(lesson, !project);
   const [selected, setSelected] = useState<number | null>(null);
   const stage = selected ?? (progress.started ? 2 : 0);
   const panel = useRef<HTMLDivElement>(null);
@@ -292,11 +303,12 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     if (selected !== null) panel.current?.focus();
   }, [selected]);
 
-  function move(index: number) {
+  function move(index: number, forward = false) {
+    if (forward && !project) transitions.next();
     onMove?.();
     setSelected(index);
   }
-  return <div className="studio-lesson">
+  return <div ref={lesson} className="studio-lesson">
     <div className="ls-row">
       <span className="eyebrow">Sentence foundations · 01.01</span>
       {!project && stage === 2 && progress.total > 0 && <span role="status">
@@ -312,8 +324,8 @@ export function StudioLesson({ practice, progress, help, project = false, childr
       </button>)}
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
-      {stage === 0 && <Explore key={String(project)} project={project} next={() => move(1)} />}
-      <div hidden={stage !== 1}><Guided key={project ? String(stage) : "learner"} project={project} next={() => move(2)} /></div>
+      {stage === 0 && <Explore key={String(project)} project={project} next={() => move(1, true)} />}
+      <div hidden={stage !== 1}><Guided active={stage === 1} key={project ? String(stage) : "learner"} project={project} next={() => move(2, true)} /></div>
       <div className="ls-paper ls-task" hidden={stage !== 2}>{practice}</div>
     </div>
     {!project && <details className="studio-tip">
