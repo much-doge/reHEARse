@@ -86,27 +86,6 @@
 
 .studio-lesson .subject-path { gap: 4px 14px; }
 .studio-lesson .subject-path button { min-height: 46px; flex: 1 1 auto; justify-content: center; }
-.subject-guide .ls-art { position: relative; }
-.guide-neighbour { position: absolute; bottom: 5%; right: 1%; width: 36%; }
-.guide-neighbour svg { height: auto; }
-.guide-example {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: 10px;
-  margin: 20px 0;
-  font: 500 clamp(24px, 2.3vw, 34px)/1.25 var(--font-display);
-  color: var(--ink);
-}
-.guide-example .guide-subject { color: var(--blue-deep); }
-.guide-example small, .guide-grammar strong {
-  display: block;
-  padding-top: 5px;
-  border-top: 2px solid;
-  margin-top: 5px;
-  font: 650 14px/1.4 var(--font-sans);
-}
-.guide-grammar { color: var(--green); width: fit-content; font: 500 24px/1.4 var(--font-display); }
 .guide-finish { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); text-align: right; }
 @media(max-width: 760px) {
   .studio-lesson .subject-path { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
