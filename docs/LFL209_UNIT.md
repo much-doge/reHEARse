@@ -43,3 +43,27 @@ instruction, Ask Miko, checkpoint before and after answering, narrow layout,
 reload and ten more items. Separate journeys reproduced a prior omitted
 modifier and a guided verb error influencing later rounds across visits.
 Live classroom review and production verification remain open.
+
+## Production receipt
+
+Owner authorized live review. Local and verified origin/main release
+a385441e92e66fe303d270ec3fb19ed9a3b4bc77 includes c20d2c4 (receipt only),
+5038385 (Alt lesson) and a385441 (integration). No runtime changes held.
+PCT128 previous lfl208-b7c0cbf matched Git archive by full regular-file
+manifest 327a1093414c62d939d29ae544f191d366fedfe16099e3beb6b9858b18a63241.
+Candidate /opt/rehearse/.releases/lfl209-a385441 matched Git archive
+0c8fdf25e65561c38a6e06a3bd6112cc9c705f51860f5634c017e1cd6789dedf.
+Both Compose configs passed. PostgreSQL dump catalog verified before switch.
+Migration 072 unchanged. Both running SHA-256 image IDs matched the build.
+
+- App fb951a4e0625c83c0c31b38827128ecee0929703de22b3aac47b647097c47a06
+- Scheduler db8da1d4fc777d0b1da97c4c7685fe2dda3073d2b5c12ba796398515ba53020b
+
+Both healthy. Public health and Ask Miko teaser passed. Anonymous lesson
+redirected to login and API returned 401. Public 3978xr3_ifk9g.js matched
+image SHA-256 6c1466b3d84f423c6edaac48c2c4990c3c6c6e4806e8b6596e9163e5ce598962.
+Authenticated journeys were local. Owner live review remains open.
+Rollback using previous release Compose file, project rehearse, existing
+production env and REHEARSE_IMAGE_TAG=lfl208-b7c0cbf with up -d --no-deps
+--no-build --wait app ask-miko-retention-scheduler. Keep data and 072.
+Recheck health, provider, image IDs and access controls.
