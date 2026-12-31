@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-210 | Ready for review | Inline word roles, lesson return and independent checkpoint guidance. Authenticated PG17 Chromium desktop/mobile and teacher denial passed. pnpm check passed lint, types, 481 tests (4 skipped) and build before hosted exclusion 77. Final opening contrast tested with focused lint, 38 tests and browser. No deployment. | docs/LFL210_SUBJECT.md |
 | LFL-209 | Deployed a385441 | [Complete subject unit](LFL209_UNIT.md) | pnpm check passed (478 passed, 3 skipped), authenticated local Chromium and PostgreSQL 18 cross-visit evidence verified. Production probes passed. Owner review open. |
 | LFL-209 | Unit one UI ready for integration | Explore subject → guided labels → saved practice → optional checkpoint. Preserve stage API, projection concealment, confirmed feedback and owner-bound station endpoints. 25 focused tests, scoped lint, TypeScript and synthetic Chromium 390 and 1366 passed including chat retry and checkpoint revisit. Coordinator owns full check and authenticated integration. No deploy. | docs/LFL209_UNIT_ONE.md |
 | LFL-207 / LFL-208 | Deployed b7c0cbf | [Production receipt](LFL208_SOUND.md) | Practice history, guided evidence 072 and Gado-gado. Production probes passed. Authenticated Chromium local. Classroom review open. |

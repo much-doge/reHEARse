@@ -1,12 +1,22 @@
-.subject-map { margin: 1rem 0; line-height: 1.5; }
-.subject-map-line { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem 1rem; }
-.subject-map-group { min-width: 0; border-inline-start: 3px solid var(--green); border-radius: 0 12px 12px 0; background: #edf6ef; padding: .65rem 1rem; }
-.subject-map-group strong { font: 700 .75rem/1.5 var(--font-sans); color: #175943; text-transform: uppercase; letter-spacing: .07em; }
-.subject-map-group + span { padding-bottom: .65rem; }
-.subject-map-line span { font: 1.35rem/1.45 var(--font-display); overflow-wrap: anywhere; }
-.subject-map-line small { display: block; font: 600 .82rem/1.5 var(--font-sans); color: #415653; }
-.subject-map-line u { text-decoration: underline dotted; text-underline-offset: .18em; }
-.subject-map p { margin: .7rem 0 .2rem; }
-.subject-map summary { cursor: pointer; padding: .65rem 0; font-weight: 600; color: var(--blue-deep); }
-.subject-map dt { font-weight: 650; }
-.subject-map dd { margin: .1rem 0 .7rem; }
+.ls-token-row.role-map { align-items: start; gap: 12px; }
+.role-group {
+  min-width: 0; max-width: 100%; padding: 10px; border-radius: 15px;
+  background: #f2f1eb; color: #455754; border-top: 2px solid currentColor;
+}
+.role-group > strong { display: block; font: 650 13px/1.4 var(--font-sans); margin-bottom: 10px; }
+.role-subject { background: #e8f3eb; color: #12563e; }
+.role-action { background: #edf1ff; color: var(--blue-deep); }
+.role-phrase { background: #fff5dd; color: #75501b; border-radius: 9px; }
+.role-tiles { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.ls-token-row .role-tiles button:disabled { opacity: 1; padding: 9px 10px; }
+.ls-token-row button .word-role { display: block; margin-top: 5px; font: 600 12px/1.35 var(--font-sans); color: #405551; }
+.ls-token-row button .word-head { color: #095834; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .role-map .word-role { animation: role-appear .22s ease-out; }
+  @keyframes role-appear { from { opacity: 0; transform: translateY(-4px); } }
+}
+@media (max-width: 540px) {
+  .role-group { padding: 7px; }
+  .role-tiles { gap: 6px; }
+  .ls-token-row .role-tiles button:disabled { font-size: 19px; padding: 8px 6px; }
+}

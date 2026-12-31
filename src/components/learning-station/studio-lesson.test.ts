@@ -50,3 +50,15 @@ it("invites plain questions without opening a drawer", () => {
   expect(html).toContain("<textarea");
   expect(html).not.toContain("<details");
 });
+
+it("names both modes on resume and keeps the checkpoint question mounted", () => {
+  const html = renderToStaticMarkup(createElement(StudioLesson, {
+    practice: "Pinned sentence", help: null, checking: true, finish: "Start",
+    progress: { started: true, done: 1, total: 3 },
+  }));
+  expect(html).toContain("Lesson materials");
+  expect(html).toContain("adaptive rounds");
+  expect(html).toContain("Independent · 3 new sentences");
+  expect(html).toContain("Clues and revisions are available");
+  expect(html.split("Pinned sentence")).toHaveLength(2);
+});

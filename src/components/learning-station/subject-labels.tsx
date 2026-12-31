@@ -1,33 +1,47 @@
+import type { ReactNode } from "react";
 import type { SubjectLabelMap } from "@/domain/learning-station/subject-labels";
 import "./subject-labels.css";
 
-export function SubjectLabels({ labels: l }: { labels: SubjectLabelMap }) {
-  return <section className="subject-map" aria-label="The sentence explained">
-    <div className="subject-map-line">
-      <div className="subject-map-group" role="group" aria-label="Complete subject">
-        <strong>Complete subject</strong>
-        <div className="subject-map-line">
-          <span>{l.determiner}<small>Determiner</small></span>
-          {l.adjectives && <span>{l.adjectives}<small>{l.adjectives.includes(" ") ? "Adjectives" : "Adjective"}</small></span>}
-          <span><b>{l.head}</b><small>Head noun</small></span>
-          {l.modifier && <span><u>{l.preposition}</u>{l.modifier.slice(l.preposition.length)}<small>Modifier</small></span>}
-        </div>
-      </div>
-      <span>{l.verb}<small>{l.verb.includes(" ") ? "Verb group" : "Verb"}</small></span>
-    </div>
-    <p>Our main noun is <b>{l.head}</b>. {l.modifier
-      ? <>Which {l.head}? The words <b>{l.modifier}</b> help us tell, so we keep them with <b>{l.head}</b>.</>
-      : <>We keep <b>{[l.determiner, l.adjectives].filter(Boolean).join(" ")}</b> with it to name the whole group.</>}</p>
-    <details>
-      <summary>Explore this sentence</summary>
-      <dl>
-        {l.opening && <><dt>{l.opening} · Time</dt><dd>When does it happen? We leave this time expression outside the subject.</dd></>}
-        <dt>{l.determiner} · Determiner</dt><dd>{l.determiner === "My" ? "Whose? This word connects the noun to the speaker." : "We mean a particular person, animal or thing."}</dd>
-        {l.adjectives && <><dt>{l.adjectives} · Description</dt><dd>We learn more about {l.head} from {l.adjectives.includes(" ") ? "these adjectives" : "this adjective"}.</dd></>}
-        {l.modifier && <><dt>{l.preposition} · Preposition</dt><dd>It begins the prepositional phrase <b>{l.modifier}</b>. This phrase modifies <b>{l.head}</b>. The noun <b>{l.inside}</b> sits inside that phrase.</dd></>}
-        <dt>{l.verb} · Action</dt><dd>{l.verb.startsWith("is ") ? "We keep both words of the verb group together." : "This verb tells us what happens."} Here the subject ends before <b>{l.verb.split(" ")[0]}</b>.</dd>
-        <dt>{l.rest} · {l.role}</dt><dd>{l.role === "Destination" ? "Where does the movement lead?" : l.role === "How" ? "This adverb tells us how they read." : "This names what or whom the action affects."}</dd>
-      </dl>
-    </details>
-  </section>;
+function size(text: string) { return text ? text.split(" ").length : 0; }
+
+// Only expand server-approved, correctly answered constructions.
+export function wordRoles(l: SubjectLabelMap | null, words: string[]): string[] {
+  if (!l || l.version !== "subject-labels.v1") return [];
+  const sentence = [l.opening && l.opening + ",", l.whole, l.verb, l.rest].filter(Boolean).join(" ") + ".";
+  if (words.join(" ") !== sentence) return [];
+  const roles: string[] = [];
+  if (l.opening) roles.push(l.opening.startsWith("Every ") ? "Determiner" : "Preposition", "Noun");
+  roles.push("Determiner", ...Array<string>(size(l.adjectives)).fill("Adjective"), "Head noun");
+  if (l.modifier) {
+    roles.push("Preposition", l.modifier.split(" ")[1] === "two" ? "Numeral" : "Determiner");
+    if (size(l.modifier) === 4) roles.push("Adjective");
+    roles.push("Noun");
+  }
+  if (size(l.verb) === 2) roles.push("Auxiliary");
+  roles.push("Verb");
+  if (l.role === "Destination") roles.push("Preposition");
+  if (/\b(the|a) /.test(l.rest)) roles.push("Determiner");
+  roles.push(l.role === "How" ? "Adverb" : "Noun");
+  return roles.length === words.length ? roles : [];
+}
+
+export function SubjectLabels({ labels, tiles }: { labels: SubjectLabelMap; tiles: ReactNode[] }) {
+  const start = size(labels.opening);
+  const end = start + size(labels.whole);
+  const phrase = end - size(labels.modifier);
+  const rest = end + size(labels.verb);
+  function group(title: string, children: ReactNode, tone: string) {
+    return <div role="group" aria-label={title} className={"role-group " + tone}>
+      <strong>{title}</strong><div className="role-tiles">{children}</div>
+    </div>;
+  }
+  return <>
+    {start > 0 && group("Time", tiles.slice(0, start), "role-detail")}
+    {group("Complete subject", <>
+      {tiles.slice(start, phrase)}
+      {labels.modifier && group("Prepositional phrase · describes “" + labels.head + "”", tiles.slice(phrase,end), "role-phrase")}
+    </>, "role-subject")}
+    {group(labels.verb.includes(" ") ? "Verb group" : "Verb", tiles.slice(end, rest), "role-action")}
+    {group(labels.role, tiles.slice(rest), "role-detail")}
+  </>;
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { SubjectLabels } from "./subject-labels";
+import { SubjectLabels, wordRoles } from "./subject-labels";
 import { RoundReflection, SubjectFinish } from "./unit-finish";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { Feedback, Mark, StationIcon } from "./feedback";
@@ -93,6 +93,22 @@ function PracticeBlock({ onCheck, onForward, authoredCount, run, viewId, onView,
     : kind === "incorrect" ? "Tap the crossed word to remove it. Who or what is this about?"
     : kind === "unsure" ? "We can keep going. Let’s try another sentence together."
     : kind === "clue" ? question.clue ?? "Who or what is this about?" : "";
+  const labels = question.answeredCorrectly && !question.revealed ? question.labels ?? null : null;
+  const roles = wordRoles(labels, question.tokens.map(token => token.text));
+  const tiles = question.tokens.map((token, index) => {
+    const pressed = selected.includes(token.id);
+    const mark = question.revealed ? question.solution?.tokenIds.includes(token.id) ? "revealed" : undefined
+      : signal?.marked.includes(token.id) ? signal.kind === "incorrect" ? "incorrect" : "correct"
+      : pressed ? "selected" : undefined;
+    const role = roles[index];
+    const label = [token.text, role, mark === "selected" ? undefined : mark].filter(Boolean).join(", ");
+    return <button type="button" key={token.id} data-mark={mark} aria-label={label}
+      disabled={readOnly || question.closed || Boolean(pending)} aria-pressed={question.revealed ? undefined : pressed}
+      onClick={() => toggle(token.id)}>
+      {token.text}{mark && <Mark kind={mark} />}
+      {role && <small className={role === "Head noun" ? "word-role word-head" : "word-role"}>{role}</small>}
+    </button>;
+  });
   const spoken = kind === "correct" ? "That’s right!" : kind === "partial" ? "Partly right."
     : kind === "incorrect" ? "Let’s try again." : kind === "revealed" ? "Answer revealed." : "";
   return <div className="ls-practice-shell">
@@ -121,22 +137,14 @@ function PracticeBlock({ onCheck, onForward, authoredCount, run, viewId, onView,
           <StationIcon kind="listen"/> Listen
         </button>
       </div>
-      <div className="ls-token-row" role="group" aria-label="Sentence words">
-        {question.tokens.map(token => {
-          const pressed = selected.includes(token.id);
-          const mark = question.revealed ? question.solution?.tokenIds.includes(token.id) ? "revealed" : undefined
-            : signal?.marked.includes(token.id) ? signal.kind === "incorrect" ? "incorrect" : "correct"
-            : pressed ? "selected" : undefined;
-          return <button type="button" key={token.id} data-mark={mark} aria-label={mark && mark !== "selected" ? token.text + ", " + mark : undefined}
-            disabled={readOnly || question.closed || Boolean(pending)} aria-pressed={question.revealed ? undefined : pressed}
-            onClick={() => toggle(token.id)}>{token.text}{mark && <Mark kind={mark} />}</button>;
-        })}
+      <div className={roles.length ? "ls-token-row role-map" : "ls-token-row"} role="group" aria-label="Sentence words">
+        {roles.length && labels ? <SubjectLabels labels={labels} tiles={tiles} /> : tiles}
       </div>
       {kind && <div key={question.id + question.events.length} data-response={kind}>
         {kind === "unsure" ? <p role="status">❔ {detail}</p> : <Feedback kind={kind} detail={detail} />}
       </div>}
 
-      {question.labels && <SubjectLabels key={"map-"+question.id} labels={question.labels} />}
+
       {!readOnly && !question.closed && <div className="ls-question-actions">
         <button type="button" className="button button-primary" data-station-cue="check" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}><StationIcon kind={kind === "incorrect" ? "retry" : "correct"} /> {pending?.action === "answer" && !error ? "Checking…" : latestAnswer ? "Save a revision" : "Check this group"}</button>
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}><StationIcon kind="clue" /> Give me a clue</button>
@@ -154,7 +162,7 @@ function PracticeBlock({ onCheck, onForward, authoredCount, run, viewId, onView,
       }}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" :
           active ? "Resume " + setName(active.batch) + " · Sentence " + (run.instances.filter(item => item.batch === active.batch && item.closed).length + 1) : "Return to the last sentence"}</button>}
       {question.closed && group.every(item=>item.closed) && (question.batch===-2 || (run.canAdvance && question.batch === run.instances.at(-1)?.batch)) && <div className="station-finish">
-        <RoundReflection items={group} />
+        <RoundReflection items={group} currentId={question.id} />
         <div className="ls-question-actions">
           {question.batch===-2 && !run.practices.runs.some(r=>r.sets.some(s=>s.batch===-2 && s.saved<s.total)) &&
             <button type="button" className="button button-quiet" disabled={!!pending} onClick={onCheck}>Try a fresh checkpoint</button>}
@@ -363,6 +371,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   return <div className="ls-visit">
     {error && !pending && <p role="alert" className="ls-write-error">{error === "check_exhausted" ? "We’ve tried all the available checkpoint sentences. Let’s review a previous one." : error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
     <StudioLesson key={checking ? "check" : "work"} onMove={leave}
+      position={current ? setName(current.batch) + " · Sentence " + (group.indexOf(current) + 1) : undefined}
       checking={checking} checked={rounds.some(r=>r.batch===-2 && r.saved===r.total)}
       returnPath={back ? <a className="button button-primary" href={"?runId="+back.id+"&instanceId="+back.targetId}>Open saved sentences →</a> :
         <button className="button button-primary" type="button" disabled={loading||!!pending} onClick={()=>void begin()}>Try the starting sentences</button>}

@@ -98,7 +98,7 @@
   font: 500 clamp(24px, 2.3vw, 34px)/1.25 var(--font-display);
   color: var(--ink);
 }
-.guide-example span:first-child { color: var(--blue-deep); }
+.guide-example .guide-subject { color: var(--blue-deep); }
 .guide-example small, .guide-grammar strong {
   display: block;
   padding-top: 5px;
@@ -112,4 +112,16 @@
   .studio-lesson .subject-path { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .studio-lesson .subject-path span { display: inline; padding: 3px; }
   .studio-lesson .subject-path button { font-size: 12px; gap: 5px; text-align: left; justify-content: start; }
+}
+
+.subject-path b { display: grid; text-align: left; gap: 3px; }
+.subject-path b small { font: 500 12px/1.35 var(--font-sans); color: #456158; }
+.studio-lesson .subject-path button { justify-content: start; }
+.lesson-return { margin: 14px 0; }
+.mode-intro { margin: 0 0 18px; padding: 0 0 14px; border-bottom: 1px solid var(--line); color: #405851; font: 450 15px/1.5 var(--font-sans); }
+.mode-intro strong { color: var(--green); margin-right: .5em; }
+@media(max-width: 920px) {
+  .studio-lesson .subject-path { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .studio-lesson .subject-path button { align-items: start; }
+  .subject-path b small { font-size: 11px; }
 }

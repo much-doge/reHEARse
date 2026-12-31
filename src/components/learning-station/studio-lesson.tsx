@@ -255,19 +255,17 @@ function Guided({ project, next, active }: { project: boolean; next: () => void;
             const selected = picked.includes(i);
             const mark = !selected ? undefined : result === "clue" ? "selected" :
               target.includes(i) ? "correct" : "incorrect";
+            const role = shown && (last || selected) ? ["Determiner", "Adjective", "Head noun", "Verb"][i] : undefined;
             return <button key={word} type="button" data-mark={mark}
               ref={i === 0 ? firstWord : undefined}
               aria-pressed={selected} disabled={saving || !!retryId || result !== "clue"}
-              aria-label={selected && result !== "clue" ? `${word}, ${mark}` : undefined}
+              aria-label={role ? word + ", " + role : selected && result !== "clue" ? `${word}, ${mark}` : undefined}
               onClick={() => setPicked(selected ? picked.filter(n => n !== i) : [...picked, i])}>
-              {word}{mark && <Mark kind={mark} />}
+              {word}{mark && <Mark kind={mark} />}{role && <small className="word-role">{role}</small>}
             </button>;
           })}.
         </div>}
-      {shown && !project && <p className="guide-grammar">
-        <strong>{["Verb", "Head noun", "Complete subject"][index]}</strong>
-        {target.map(i => words[i]).join(" ")}
-      </p>}
+
       <Feedback kind={result} detail={detail} />
       <div className="ls-actions">
         <button type="button" className="button button-primary" onClick={respond}
@@ -295,17 +293,20 @@ type StudioProps = {
   onMove?: () => void;
   children?: ReactNode;
   finish?: ReactNode;
+  position?: string;
   checking?: boolean;
   returnPath?: ReactNode;
   checked?: boolean;
 };
 
-export function StudioLesson({ practice, progress, help, project = false, children, onMove, finish, checking, returnPath, checked }: StudioProps) {
+export function StudioLesson({ practice, progress, help, project = false, children, onMove, finish, position, checking, returnPath, checked }: StudioProps) {
   const lesson = useRef<HTMLDivElement>(null);
   const transitions = useStationCues(lesson, !project);
   const [selected, setSelected] = useState<number | null>(null);
   const hasFinish = !project && finish != null && finish !== false;
-  const stages = ["Who sleeps?", "Find the subject", "Sentence practice"];
+  const stages = project ? ["Who sleeps?", "Find the subject", "Sentence practice"] :
+    ["Lesson materials", "Guided example", "Sentence practice"];
+  const descriptions = ["Illustrated steps", "Find the subject", "Support · adaptive rounds", "Independent · 3 new sentences"];
   if (hasFinish) stages.push("Subject checkpoint");
   const stage = Math.min(selected ?? (checking ? 3 : progress.started ? 2 : 0), stages.length - 1);
   const panel = useRef<HTMLDivElement>(null);
@@ -331,22 +332,31 @@ export function StudioLesson({ practice, progress, help, project = false, childr
     <nav className="ls-steps subject-path" aria-label="Lesson steps">
       {stages.map((name, index) => <button type="button" key={name}
         aria-current={stage === index ? "step" : undefined} onClick={() => move(index)}>
-        <span>{index === 3 && checked ? "✓" : "0"+(index+1)}</span>{name}
+        <span>{index === 3 && checked ? "✓" : "0"+(index+1)}</span><b>{name}{!project && <small>{descriptions[index]}</small>}</b>
       </button>)}
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
       {stage === 0 && (project ? <Explore project next={() => move(1)} /> :
         <SubjectInstruction next={() => move(1, true)} />)}
+      {stage === 0 && !project && progress.started && <div className="lesson-return">
+        <button className="button button-quiet" type="button" data-station-cue="silent"
+          onClick={() => move(checking ? 3 : 2)}>Return to {position ?? "your sentence"} →</button>
+      </div>}
       <div hidden={stage !== 1}><Guided active={stage === 1} key={project ? String(stage) : "learner"} project={project} next={() => move(2, true)} /></div>
       <div className="ls-paper ls-task" hidden={stage !== 2}>
+        {!project && <p className="mode-intro"><strong>Supported practice</strong> Use clues and revise your choices. After the starting sentences, each round of ten adapts to your earlier work.</p>}
         {checking ? returnPath : practice}
         {hasFinish && <div className="guide-finish">
           <button type="button" className="button button-primary" data-station-cue="silent"
             onClick={() => move(3, true)}>{checking ? "Return to checkpoint" : "Open subject checkpoint →"}</button>
         </div>}
       </div>
+      {checking && <div className="ls-paper ls-task" hidden={stage !== 3}>
+          <p className="mode-intro"><strong>Independent checkpoint</strong> Try three fresh sentences on your own first. Clues and revisions are available. Finish all three to review your choices.</p>
+          {practice}
+        </div>}
       {stage === 3 && <>
-        {checking ? <div className="ls-paper ls-task">{practice}</div> : finish}
+        {!checking && finish}
         <button type="button" className="button button-quiet" onClick={() => move(2)}>Back to sentence practice</button>
       </>}
     </div>
