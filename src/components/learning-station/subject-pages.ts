@@ -96,7 +96,7 @@ export const subjectPages: SubjectPage[] = [
   { topic: research, title: "Keep the right details", scene: "study", focus: "whole",
     example: ["After rainfall, [the roots of young plants] absorb water.", "Complete subject"],
     why: "“Of” introduces the identifying phrase. Keep it with “roots”. Leave out the opening time, the verb and the object “water”.",
-    demo: ["Check with a pronoun", ["After rainfall, [they] absorb water.", "They replaces the entire subject"], "Replacing the whole group is a useful check. If we leave “of young plants” after “they”, the sentence no longer works here."] },
+    demo: ["Check with a pronoun", ["After rainfall, [they] absorb water.", "We can replace the whole subject with ‘they’."], "Replacing the whole group is a useful check. If we leave “of young plants” after “they”, the sentence no longer works here."] },
   { topic: research, title: "Try one on your own", scene: "study", check: true,
     example: ["In spring, the new leaves on the tree collect sunlight.", ""],
     why: "Before opening the explanation, say the complete subject aloud or write it on paper. Find the action, ask who or what, then check which details belong. This is a private self-check.",

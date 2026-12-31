@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-211 | Revision 2 pending review | AC1–AC6 acknowledged at c692dc1 docs/LFL211_ACCEPTANCE.md and rule 6d3b768. Page 20 corrected. Nine tests and desktop/mobile caption, speech payload and opacity checks passed. | docs/LFL211_LESSON.md |
 | LFL-211 | Ready for independent review | 22 illustrated steps, transfer, self-check and return. Scoped lint, TypeScript and 42 tests passed. Independent authenticated Chromium learner and teacher, reduced motion, draft retention and no new writes passed. Full check and release with coordinator. | docs/LFL211_LESSON.md |
 | LFL-210 | Deployed 836d79c | POS below word buttons. Authenticated Chromium verified nine aligned desktop captions, 2+2 modifier at 390 and 320, mark clearance and reduced motion. Scoped lint, types and 39 tests passed. Independent acceptance and full check passed. Live smoke passed. | docs/LFL210_SUBJECT.md |
 | LFL-210 | Ready for review | Inline word roles, lesson return and independent checkpoint guidance. Authenticated PG17 Chromium desktop/mobile and teacher denial passed. pnpm check passed lint, types, 481 tests (4 skipped) and build before hosted exclusion 77. Final opening contrast tested with focused lint, 38 tests and browser. No deployment. | docs/LFL210_SUBJECT.md |
