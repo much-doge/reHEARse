@@ -17,8 +17,11 @@ function subscribe(refresh: () => void) {
 
 // Short interface sounds. Each pulse has a soft attack and a fast decay.
 const pulses = {
-  correct: [[0, 460, 880, .22]],
-  incorrect: [[0, 320, 170, .18]],
+  select: [[0, 540, 830, .105]],
+  remove: [[0, 520, 345, .095]],
+  tap: [[0, 365, 455, .085]],
+  correct: [[0, 460, 690, .15], [.09, 795, 990, .24]],
+  incorrect: [[0, 360, 220, .19], [.17, 295, 470, .21]],
   partial: [[0, 420, 460, .085], [.12, 420, 530, .12]],
   complete: [[0, 450, 860, .16], [.14, 700, 1120, .28]],
 } as const;
@@ -35,6 +38,7 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
   const on = useSyncExternalStore(subscribe, enabled, () => true);
   const audio = useRef<AudioContext | null>(null);
   const [notice, setNotice] = useState("");
+  const [prompt, setPrompt] = useState("");
   const [reading, setReading] = useState(false);
   useEffect(() => {
     const speech = window.speechSynthesis;
@@ -46,9 +50,20 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
         if (ctx.state === "suspended") void ctx.resume().catch(() => {});
       } catch { /* Outcome symbols remain available. */ }
     }
+    let timer: number | undefined;
+    function dismiss() {
+      window.clearTimeout(timer);
+      setPrompt("");
+    }
     function tone(event: Event) {
       const kind: StationCue = (event as CustomEvent).detail;
-      if (!enabled() || !Object.hasOwn(pulses, kind) || document.hidden) return;
+      if (narrationOnly || document.hidden) return;
+      dismiss();
+      if (kind === "incorrect" || kind === "partial") {
+        setPrompt(kind === "partial" ? "Keep the checked words. You’re close!" : "Use the hint to make your next choice.");
+        timer = window.setTimeout(dismiss, 2600);
+      }
+      if (!enabled() || !Object.hasOwn(pulses, kind)) return;
       unlock();
       const ctx = audio.current;
       if (!ctx || ctx.state === "closed") return;
@@ -90,16 +105,22 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
       speech.speak(utterance);
     }
     function interact(event: Event) {
-      if (!(event.target instanceof Element) || !event.target.closest("button")) return;
+      if (!(event.target instanceof Element) || !event.target.closest("button, summary")) return;
       stop();
       setNotice("");
+      dismiss();
       unlock();
+      const button = event.target.closest("button, summary");
+      if (!button?.closest(".studio-lesson") || narrationOnly || button.matches(".station-read, .ls-listen")) return;
+      if (button.matches(".ls-token-row button")) playCue(button.getAttribute("aria-pressed") === "true" ? "remove" : "select");
+      else playCue("tap");
     }
     document.addEventListener("click", interact, true);
     document.addEventListener("visibilitychange", stop);
     window.addEventListener("station-cue", tone);
     window.addEventListener("station-read", speak);
     return () => {
+      window.clearTimeout(timer);
       document.removeEventListener("click", interact, true);
       document.removeEventListener("visibilitychange", stop);
       window.removeEventListener("station-cue", tone);
@@ -124,6 +145,9 @@ export function StationSound({ narrationOnly = false }: { narrationOnly?: boolea
         <path d={on ? "M16 8q4 4 0 8M19 5q7 7 0 14" : "m16 9 6 6m0-6-6 6"} />
       </svg>Sound {on ? "on" : "off"}
     </button>}
+    {prompt && <dialog open className="station-retry" aria-label="Try again" aria-live="polite">
+      <strong>↻ Try again</strong><span>{prompt}</span>
+    </dialog>}
     {reading && <button type="button" onClick={()=>window.speechSynthesis.cancel()}>■ Stop reading</button>}
     {notice && <span role="status">{notice}</span>}
   </div>;
