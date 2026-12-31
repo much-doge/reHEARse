@@ -17,6 +17,43 @@ and report the exact blocker; do not present the working tree as complete.
 4. Record any durable decision before implementation when the choice changes
    behavior, data, security, publication or acceptance.
 
+### Acceptance criteria
+
+Every Work ID requires readable, written acceptance criteria before any
+implementation or delegation. This includes documentation, tests, operations,
+release receipts, one-word edits and follow-ups. Claiming the ID and writing
+its criteria are the opening planning step. For coordinated work the
+coordinator writes and publishes them before assigning tasks. For solo work
+the implementer does so first. A reviewer cannot supply missing criteria
+retroactively to justify finished work.
+
+Use the ledger row for tiny tasks or link a tracked Markdown checklist from it.
+Publish a shared revision accessible to all participants. Keep private data
+out of the record. Chat, tickets and private paths alone are insufficient.
+Every brief and handoff must identify the Work ID, path and revision.
+Everyone including implementers, reviewers, testers and release operators must
+read, acknowledge and follow that revision before their part. Record the
+acknowledgement in the work record or linked handoff. Solo authors record
+their own review. When scope changes, pause affected work, update the criteria,
+record the reason, notify participants and require a reread before resuming.
+Do not silently lower criteria to match implementation.
+
+Copy this minimum format, adapting detail to risk.
+
+- Work ID, scope and owner. Link the shared revision and name the verifier.
+- AC1. Given the relevant starting state, describe one observable outcome.
+  Name the check, expected result and relevant failure or regression case.
+  Repeat for each outcome, including access and recovery where relevant.
+- Evidence per ID. Record pass, fail or open, who verified it, and the actual
+  result or accessible evidence. Record remaining gaps and the next owner.
+
+For a typo, one line can specify the exact replacement, location and a diff
+check that surrounding text stayed unchanged. For a coordinated feature,
+assign each criterion to a verifier and reference it in the review.
+Missing, unreadable or unmet criteria block the corresponding acceptance,
+merge, release and completion. Post-release checks remain open until observed.
+Keep implementation, deployment and classroom evidence separate.
+
 ## 2. Route each fact to its record
 
 | Fact or change | Required record |

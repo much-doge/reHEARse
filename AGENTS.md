@@ -119,6 +119,17 @@ the use case.
 
 ## Feature acceptance
 
+### Written acceptance criteria are mandatory for every work item
+
+Before implementation or delegation, the coordinator must publish acceptance
+criteria under the Work ID. For direct work the implementer writes them first.
+This applies even to a one-word edit, documentation, tests, configurations,
+follow-ups and releases. No size exceptions. The initial Work ID and criteria
+record are the first planning step. Everyone involved must read, acknowledge
+and follow the same current criteria before acting. If absent, inaccessible
+or stale, resolve the record first. Follow the [mandatory recording contract](docs/RECORDING_CONTRACT.md#acceptance-criteria).
+No acceptance, merge or release with unmet applicable criteria.
+
 - Before editing a feature, trace each user journey across its UI, entry
   routes, affected endpoints and callers, authorization, persistence, and
   downstream views. Record the affected surfaces and acceptance cases in the

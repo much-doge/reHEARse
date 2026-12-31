@@ -7,6 +7,7 @@ system it borrows from.
 
 | Subject | Authority |
 |---|---|
+| Every work item before implementation or delegation | [Written acceptance criteria](RECORDING_CONTRACT.md#acceptance-criteria) and the linked Work ID in CHANGE_LEDGER.md |
 | Mandatory push and release alignment | D075, root AGENTS.md, docs/RECORDING_CONTRACT.md and docs/DEPLOYMENT.md |
 | Agent onboarding, recorded baseline and continuation | `docs/CONTINUATION.md` |
 | Shared Codex/ChatGPT workflow and installed skills | `/home/miko/Documents/playground/AGENTS.md`; `/home/miko/Documents/playground/docs/DEVELOPMENT_WORKFLOW.md`; `/home/miko/Documents/playground/docs/AI_HERO_SKILLS.md`; this repository's root `AGENTS.md` routes worktree sessions to them |

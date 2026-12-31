@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-212 | in_progress | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
+| LFL-212 | Verified | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
 | LFL-211 | in_progress | Teach complete subjects from zero | [Criteria](LFL211_ACCEPTANCE.md) |
 | LFL-210 | Deployed 836d79c | POS below word buttons. Authenticated Chromium verified nine aligned desktop captions, 2+2 modifier at 390 and 320, mark clearance and reduced motion. Scoped lint, types and 39 tests passed. Independent acceptance and full check passed. Live smoke passed. | docs/LFL210_SUBJECT.md |
 | LFL-210 | Ready for review | Inline word roles, lesson return and independent checkpoint guidance. Authenticated PG17 Chromium desktop/mobile and teacher denial passed. pnpm check passed lint, types, 481 tests (4 skipped) and build before hosted exclusion 77. Final opening contrast tested with focused lint, 38 tests and browser. No deployment. | docs/LFL210_SUBJECT.md |

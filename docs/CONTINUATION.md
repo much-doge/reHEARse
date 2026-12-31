@@ -1,5 +1,7 @@
 # Continuing reHEARse work
 
+First locate the Work ID in [the ledger](CHANGE_LEDGER.md). Read, acknowledge and follow its [acceptance criteria](RECORDING_CONTRACT.md#acceptance-criteria) before proceeding. The coordinator or solo implementer must publish missing criteria before delegating or implementing anything.
+
 ## Start here · LFL-210
 
 [Release receipt](LFL210_SUBJECT.md). PCT128 runs lfl210-836d79c with 072. Owner live review open.
