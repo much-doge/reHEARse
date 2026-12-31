@@ -337,8 +337,8 @@ export function StudioLesson({ practice, progress, help, project = false, childr
       </button>)}
     </nav>
     <div ref={panel} tabIndex={-1} role="region" aria-label={stages[stage]}>
-      {stage === 0 && (project ? <Explore project next={() => move(1)} /> :
-        <SubjectInstruction next={() => move(1, true)} />)}
+      {project ? stage === 0 && <Explore project next={() => move(1)} /> :
+        <div hidden={stage !== 0}><SubjectInstruction next={() => move(1, true)} /></div>}
       {stage === 0 && !project && progress.started && <div className="lesson-return">
         <button className="button button-quiet" type="button" data-station-cue="silent"
           onClick={() => move(checking ? 3 : 2)}>Return to {position ?? "your sentence"} →</button>

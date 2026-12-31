@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-211 | Ready for independent review | 22 illustrated steps, transfer, self-check and return. Scoped lint, TypeScript and 42 tests passed. Independent authenticated Chromium learner and teacher, reduced motion, draft retention and no new writes passed. Full check and release with coordinator. | docs/LFL211_LESSON.md |
 | LFL-210 | Deployed 836d79c | POS below word buttons. Authenticated Chromium verified nine aligned desktop captions, 2+2 modifier at 390 and 320, mark clearance and reduced motion. Scoped lint, types and 39 tests passed. Independent acceptance and full check passed. Live smoke passed. | docs/LFL210_SUBJECT.md |
 | LFL-210 | Ready for review | Inline word roles, lesson return and independent checkpoint guidance. Authenticated PG17 Chromium desktop/mobile and teacher denial passed. pnpm check passed lint, types, 481 tests (4 skipped) and build before hosted exclusion 77. Final opening contrast tested with focused lint, 38 tests and browser. No deployment. | docs/LFL210_SUBJECT.md |
 | LFL-209 | Deployed a385441 | [Complete subject unit](LFL209_UNIT.md) | pnpm check passed (478 passed, 3 skipped), authenticated local Chromium and PostgreSQL 18 cross-visit evidence verified. Production probes passed. Owner review open. |
