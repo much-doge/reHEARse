@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-214 | in_progress | Student subject lesson and practice revisions | [Criteria](LFL214_ACCEPTANCE.md) |
+| LFL-214 | Source accepted, release pending | Student subject lesson and practice revisions | [Criteria](LFL214_ACCEPTANCE.md) · [Review and verification](LFL214_REVIEW.md) |
 | LFL-213 | Preliminary review delivered, owner deferred live learner review | Live instructional review only | [Criteria](LFL213_REVIEW.md) |
 | LFL-212 | Verified | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
 | LFL-211 | Deployed 5e4799e | [22 illustrated steps](LFL211_LESSON.md), Luna verified AC1–6, pnpm check passed (486 passed, 3 skipped). Public checks passed. | [Criteria](LFL211_ACCEPTANCE.md) |

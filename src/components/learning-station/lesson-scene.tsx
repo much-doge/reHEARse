@@ -68,7 +68,25 @@ function Plant({ leaves }: { leaves: boolean }) {
 
 export function LessonScene({ page }: { page: SubjectPage }) {
   return <div className="lesson-scene" data-scene={page.scene}>
-    {page.scene === "cat" ? <SleepingCat /> : page.scene === "dog" ? <GuidedDog compare={false} complete={false}/> :
+    {page.scene === "comic" ? <svg viewBox="0 0 390 260" role="img"
+      aria-label={page.predict ? "An open map with a pencil" : "An open comic with illustrated panels"}>
+      <ellipse cx="196" cy="218" rx="166" ry="19" fill="#e6cda4"/>
+      <path d="M32 47h325v169H32Z" fill="#164e48"/>
+      <path d="M40 35q80-20 155 12 75-32 154-12v170q-80-20-154 4-75-24-155-4Z" fill="#fffdf2"/>
+      <path d="M195 47v162" stroke="#e7dabc" strokeWidth="4"/>
+      {page.predict ? <>
+        <path d="M60 78l60 85 86-90 48 98 69-70" stroke="#73b4bf" strokeWidth="22" fill="none"/>
+        <path d="M69 168L99 82l112 75 78-97" stroke="#bc4831" strokeWidth="5" fill="none" strokeDasharray="8 6"/>
+        <path d="M272 200l82-104" stroke="#f0a521" strokeWidth="14"/>
+        <path d="M267 195l10 9-18 9Z" fill="#203f41"/>
+      </> : <>
+        <path fill="#7ec3c5" d="M53 47h124v77H53zM212 60h123v122H212z"/>
+        <path fill="#f2a53b" d="M53 132h124v49H53zM271 69l10 36 39-9-25 27 23 33-39-14-13 32-5-32-39 6 26-29-23-34 34 17Z"/>
+        <ellipse cx="115" cy="82" rx="43" ry="23" fill="white"/>
+        <path d="M108 100l-12 15 25-13" fill="white"/>
+        {[99,115,131].map(x=><circle key={x} cx={x} cy="82" r="4" fill="#26504c"/>)}
+      </>}
+    </svg> : page.scene === "cat" ? <SleepingCat /> : page.scene === "dog" ? <GuidedDog compare={false} complete={false}/> :
       page.scene === "studio" ? <StudioScene focus={page.focus}/> : <Plant leaves={!!page.check}/>}
   </div>;
 }

@@ -48,3 +48,18 @@
 .lesson-outline:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .lesson-scene[data-scene="study"] { background: linear-gradient(#d6ebe6 50%, #854e3c 50%); }
 .lesson-scene[data-scene="study"] svg { clip-path: inset(0 round 15%); }
+
+.prediction, .challenge-invite, .challenge-nav { font: 450 16px/1.5 var(--font-sans); color: #364f49; }
+.prediction-prompt { font-weight: 650; color: var(--ink); }
+.prediction .ls-token-row { margin: 16px 0; gap: 13px 10px; align-items: start; }
+.prediction .ls-token-row button { padding: 9px 10px; min-height: 44px; font-size: clamp(19px, 2vw, 25px); }
+.prediction button[aria-disabled=true] { cursor: default; }
+.prediction-controls, .challenge-nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.prediction-controls { margin: 16px 0 8px; }
+.prediction summary { cursor: pointer; padding: 10px 0; color: var(--blue-deep); font-weight: 650; }
+.prediction li p { margin: 2px 0 10px; }
+.challenge-invite { border-top: 1px solid var(--line); margin-top: 16px; }
+.challenge-nav { padding: 12px 6%; background: #e9f2e8; font-weight: 650; }
+.challenge-picker { max-width: 100%; min-width: 0; font: inherit; color: #144735; min-height: 44px; border: 1px solid #9dbdaf; border-radius: 12px; padding: 4px; background: var(--paper); }
+.challenge-spread { max-width: 840px; margin: auto; }
+.challenge-spread .lesson-reason { max-width: 68ch; }

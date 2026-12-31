@@ -1,5 +1,6 @@
 // Square brackets pair the visible focus with its explanation. They are never spoken.
-export type Scene = "cat" | "dog" | "studio" | "study";
+import type { predictions } from "./subject-predictions";
+export type Scene = "cat" | "dog" | "studio" | "study" | "comic";
 type Example = [sentence: string, caption: string];
 export type SubjectPage = {
   topic: string;
@@ -10,6 +11,7 @@ export type SubjectPage = {
   demo?: [button: string, example: Example, note: string];
   focus?: string;
   check?: boolean;
+  predict?: keyof typeof predictions;
 };
 
 const studio = "At the studio";
@@ -33,11 +35,18 @@ export const subjectPages: SubjectPage[] = [
     demo: ["Compare a command", ["[Listen] to the dog.", "A command"], "We’re asking someone to do something. In commands, the listener understands “you” even when we don’t say it. We’ll work with statements here."] },
   { topic: basics, title: "Find the verb", scene: "dog",
     example: ["The dog [barks].", "Verb · an action"],
-    why: "A verb is a word that can tell us what happens or how things are. Here “barks” names the action. It belongs in the predicate.",
+    why: "A verb is a word that can tell us what happens or how things are. “Barks” is an action verb. In “The dog is small”, “is” is a state verb. Both verbs start the predicate.",
     demo: ["Describe a state", ["The dog [is] small.", "Verb · a state"], "Nothing needs to move. “Is” connects the dog to a description. Ask “What is small?” The answer is still “the dog”."] },
+  { topic: basics, title: "Where does the verb group start?", scene: "comic",
+    example: ["My younger brother [is reading] a comic.", "Verb group · is reading"],
+    why: "Compare “My younger brother reads a comic.” The subject ends after “brother” in both. In “is reading”, “is” helps the main verb “reading”. We call that helper an auxiliary. Stop before the whole verb group, including “is”.",
+    demo: ["Show the shared subject", ["[My younger brother] reads a comic.", "The same complete subject"], "“Reads” is one verb. “Is reading” uses two words to show an action in progress. Neither version puts a verb inside this subject."] },
+  { topic: basics, title: "Try a verb group", scene: "comic", predict: "reading",
+    example: ["My older sister is drawing a map.", ""],
+    why: "Find the action and its helper. Which words name the person doing it?" },
   { topic: names, title: "A noun or a pronoun?", scene: "cat",
     example: ["The [cat] sleeps.", "Noun · names an animal"],
-    why: "A noun names a person, place, thing or idea. Artist, studio, clock and time are nouns too. When we already know which cat we mean, we can use a shorter word.",
+    why: "A noun names a person, place, thing or idea. A pronoun can stand in for a naming group. In “It sleeps”, “it” replaces “the cat”. One pronoun can be the complete subject.",
     demo: ["Use a pronoun", ["[It] sleeps.", "Pronoun · replaces the group “the cat”"], "A pronoun such as it, she or they can stand in for a whole naming group. A complete subject includes every word in the naming group. Sometimes that’s just one word."] },
   { topic: names, title: "A word can change jobs", scene: "studio",
     example: ["The [artist] checks the time.", "Artist · noun in the subject"],
@@ -49,7 +58,7 @@ export const subjectPages: SubjectPage[] = [
     demo: ["See the whole phrase", ["[The little orange cat] sleeps.", "Noun phrase · complete subject"], "All four words work together. Choosing only “cat” finds the head, but leaves part of the subject behind."] },
   { topic: names, title: "Why keep the small words?", scene: "cat",
     example: ["[The] little orange cat sleeps.", "Determiner · which one?"],
-    why: "A determiner introduces a noun and helps us identify it. “The” points to a particular cat. “A” could introduce one we haven’t met. “My” tells us whose cat.",
+    why: "A determiner introduces a noun and helps us identify it. “The” points to a particular cat. Adjectives describe it. “Little” gives its size and “orange” its colour. All three words belong with “cat”.",
     demo: ["Find the describing words", ["The [little orange] cat sleeps.", "Adjectives · size and colour"], "An adjective describes a noun. These words modify “cat”, meaning they add detail. We keep both adjectives and the determiner in the complete subject."] },
   { topic: edges, title: "Details can follow a noun", scene: "cat",
     example: ["The cat [on] the books sleeps.", "Preposition · shows a relationship"],
@@ -57,7 +66,7 @@ export const subjectPages: SubjectPage[] = [
     demo: ["Join the words", ["The cat [on the books] sleeps.", "Prepositional phrase · which cat?"], "The preposition and its naming group make a phrase. Here it identifies the cat. “Books” is a noun inside the phrase. The books aren’t sleeping."] },
   { topic: edges, title: "The same words, a different job", scene: "cat",
     example: ["[The cat on the books] sleeps.", "Which cat? · part of the subject"],
-    why: "Here “on the books” describes the cat. It is a modifier, a detail attached to another word. We keep it with the noun it describes.",
+    why: "Here “on the books” identifies the cat, so it stays in the subject. Compare “The cat sleeps on the books.” Now the same phrase tells us where the sleeping happens. It belongs in the predicate.",
     demo: ["Move the phrase", ["The cat sleeps [on the books].", "Where does it sleep? · part of the predicate"], "Now the phrase tells us where the sleeping happens. The subject is just “The cat”. Always ask what the phrase describes before deciding where it belongs."] },
   { topic: edges, title: "Does the subject always come first?", scene: "cat",
     example: ["[After lunch], the little orange cat sleeps.", "When? · opening time phrase"],
@@ -74,9 +83,9 @@ export const subjectPages: SubjectPage[] = [
     example: ["The artist in the [blue] shirt checks the time.", "Look at the two shirts"],
     why: "“The artist” could mean either person in our picture. The words “in the blue shirt” tell us exactly which one. Leaving them out changes what the reader knows.",
     demo: ["Remove the detail", ["[The artist] checks the time.", "A shorter sentence"], "This is a possible sentence, but we have changed the original. Our job is to find the whole subject as written."] },
-  { topic: studio, title: "Find the head", scene: "studio", focus: "person",
-    example: ["The [artist] in the blue shirt checks the time.", "Head noun · artist"],
-    why: "The head is the word the group is built around. We’re talking about a person. “The” introduces that person, and the clothing detail describes them. The head alone is too short." },
+  { topic: studio, title: "Find the head", scene: "studio", focus: "person", predict: "head",
+    example: ["The artist in the blue shirt checks the time.", ""],
+    why: "Which single noun is the whole naming group built around?" },
   { topic: studio, title: "Attach the clothing detail", scene: "studio", focus: "blue",
     example: ["The artist [in the blue shirt] checks the time.", "Prepositional phrase · describes artist"],
     why: "“In” starts the phrase. “The blue shirt” names the clothing. Together they answer “Which artist?” The entire phrase belongs inside the subject.",
@@ -85,22 +94,20 @@ export const subjectPages: SubjectPage[] = [
     example: ["The artist in the blue [shirt] checks the time.", "Noun inside the phrase"],
     why: "“Shirt” sits closest to “checks”. That makes it tempting. But a shirt can’t check a watch. It names clothing inside a description of the artist.",
     demo: ["Compare the two nouns", ["The [artist] in the blue shirt checks the time.", "Head of the larger group"], "Shirt is the head of the smaller group “the blue shirt”. Artist is the head of the entire subject."] },
-  { topic: studio, title: "Draw the boundary", scene: "studio", focus: "whole",
-    example: ["[The artist in the blue shirt] checks the time.", "Complete subject · all six words"],
-    why: "Start with “The”, keep “artist” and the phrase that identifies the artist, then stop before “checks”. Including the verb would take us into the predicate.",
-    demo: ["See the predicate", ["The artist in the blue shirt [checks the time].", "Predicate · what the artist does"], "The subject names the person. The predicate tells us what that person does. Together they make the statement."] },
+  { topic: studio, title: "Draw the boundary", scene: "studio", focus: "whole", predict: "boundary",
+    example: ["The artist in the blue shirt checks the time.", ""],
+    why: "Keep the words that identify the person. Stop before the action." },
   { topic: research, title: "A science sentence", scene: "study",
-    example: ["After rainfall, the roots of young plants [absorb] water.", "Verb · absorb means take in"],
+    example: ["After rainfall, the roots of one plant [absorb] water.", "Verb · absorb means take in"],
     why: "Science writing can pack many details into a sentence. Roots are the parts of plants under the soil. Start with the action. What takes in water?",
-    demo: ["Trace the action back", ["After rainfall, the [roots] of young plants absorb water.", "Head noun · roots"], "“After rainfall” tells us when. “Plants” is the nearest noun, but “of young plants” tells us which roots. The roots do the absorbing."] },
+    demo: ["Trace the action back", ["After rainfall, the [roots] of one plant absorb water.", "Head noun · roots"], "“After rainfall” tells us when. One plant can absorb water too. But “plant” sits inside “of one plant”. The plural verb “absorb” fits “roots”. The roots do the absorbing."] },
   { topic: research, title: "Keep the right details", scene: "study", focus: "whole",
-    example: ["After rainfall, [the roots of young plants] absorb water.", "Complete subject"],
-    why: "“Of” introduces the identifying phrase. Keep it with “roots”. Leave out the opening time, the verb and the object “water”.",
-    demo: ["Check with a pronoun", ["After rainfall, [they] absorb water.", "We can replace the whole subject with ‘they’."], "Replacing the whole group is a useful check. If we leave “of young plants” after “they”, the sentence no longer works here."] },
-  { topic: research, title: "Try one on your own", scene: "study", check: true,
+    example: ["After rainfall, [the roots of one plant] absorb water.", "Complete subject"],
+    why: "“Of” introduces the identifying phrase. Compare “One root of these plants absorbs water.” Now the head is “root”, so we use “absorbs”. Keep the whole naming group in both sentences.",
+    demo: ["Check with a pronoun", ["After rainfall, [they] absorb water.", "We can replace the whole subject with ‘they’."], "Replacing the whole group is a useful check. If we leave “of one plant” after “they”, the sentence no longer works here."] },
+  { topic: research, title: "Try one on your own", scene: "study", check: true, predict: "leaves",
     example: ["In spring, the new leaves on the tree collect sunlight.", ""],
-    why: "Before opening the explanation, say the complete subject aloud or write it on paper. Find the action, ask who or what, then check which details belong. This is a private self-check.",
-    demo: ["Compare my answer", ["In spring, [the new leaves on the tree] collect sunlight.", "Complete subject · head noun “leaves”"], "What collects sunlight? The leaves. “New” describes them and “on the tree” tells us which leaves. “In spring” tells us when. Stop before “collect”."] },
+    why: "Find the action. Ask who or what. Check which details belong before you compare your choice." },
   { topic: "Finish", title: "Your method for a new sentence", scene: "cat",
     example: ["After lunch, [the cat on the books] sleeps.", "Complete subject"],
     why: "Find the action or state. Ask who or what. Find the head, then include its whole naming group. Check every extra phrase. Does it identify the subject, or describe when or where something happens?",

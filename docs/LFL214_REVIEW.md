@@ -1,0 +1,24 @@
+# LFL-214 · Student lesson review
+
+Alt acknowledges docs/LFL214_ACCEPTANCE.md at 34301bf AC1–6 before work. Both Luna reviewers acknowledged the same criteria.
+
+Assigned learner → Lesson materials → private word predictions and optional challenge → guided practice or exact saved question. Lesson choices and their review live only in this mounted lesson. No endpoint receives them. Keep the existing learner APIs, saved submissions, adaptive ten, checkpoint, assignment checks and projection unchanged. Hand-author all additional examples with separate keys, word roles and feedback. Never feed the extra constructions into the adaptive generator or infer independence from exploration.
+
+Verify the default reading path and predict-before-reveal flow, contrasts and near misses, keyboard, mobile, muted and reduced motion, history, return, teacher concealment, learner access, correct-only disclosure and compatible practice. Video, deployment and live classroom review are outside this source handoff.
+
+## Source review
+
+- AC1 — The 24-step outline teaches state verbs, pronouns, adjectives and attached versus predicate phrases in the primary text. Steps 17, 20 and 23 ask for the head, boundary and independent prediction before feedback. Check a selection, retry with keyboard focus restored, or expand Review my choices. A partial keeps the selected words. A wrong response marks one extra word matching the hint. Choices persist across steps within this lesson and clear on remount or reload. No scores.
+- AC2 — Steps 5–6 contrast reads and is reading with the same subject and a fresh map example. Including is in the subject prompts a helping-verb hint. Optional Listen reads the comparison and the current feedback.
+- AC3 — Finish offers six optional fixed items. Assistants/manager and captain/players distinguish the head from a noun inside an identifying phrase. Musicians, authors and paintings contrast active, passive with an agent, and passive without one. The museum question specifies the main clause with open. Each item pairs a separate worked model with an answerable sentence.
+- AC4 — Four inline and six extension keys have individual word roles shown on success. A one-word head has no nonempty partial answer. Empty selections cannot be checked. The learner can revisit earlier choices without submitting an attempt. These private explorations do not enter saved Guided example, Sentence practice, ten-item adaptive rounds or checkpoint evidence. No generator, API, authorisation, schema, teacher or scoring changes.
+- Independent pedagogy review by Luna found that marking every extra word exposed the key by elimination. Changed to one trap-specific mark and revised three explanations. Luna confirmed all 4,022 nonempty selections across ten items for classification, feedback, role counts and trap marking, including select-all. Six targeted tests passed in subject-pages.test.ts and subject-predictions.test.ts.
+- Browser review by Luna identified two timing issues. Starting a checkpoint now replaces the run and instance URL together. Initial restore shows a status until the saved run resolves, so returning to a checkpoint cannot replace a prediction already in progress.
+
+## AC5 · Accepted locally by Alt after Luna confirmation
+
+Authenticated synthetic learner, local disposable app and database, Chromium 1366 and 390 px, muted and reduced motion. Luna checked all 24 steps at both widths, all ten predictions by keyboard including errors, partial where possible, retry, correct-only labels beneath words, review, no horizontal overflow, no lesson writes and reset on reload. Practice draft, revision, review reload and paired URL passed. Initial checkpoint interruption was reproduced and then resolved. Luna confirmed delayed restore, exact checkpoint URL and two selected words on return, single-error select-all and focus after retry on the final source. A synthetic run advanced via the local API and rendered ten adaptive choices. Alt inspected desktop review and narrow partial screenshots.
+
+Local evidence under ~/.local/share/siwot/evidence/lfl214-alt/ includes candidate2/1366-4.png (AC2), candidate2/390-5-partial.png (AC2), candidate2/1366-16-review.png (AC1), guard/passive-select-all.png and guard/passive-retry.png (AC3–4), practice/review.png, guard/cold-checkpoint-draft.png and guard/adaptive.png (AC5).
+
+Ran pnpm check once. ESLint, tsc --noEmit, Vitest (488 passed, 4 skipped, 104 suites passed, 3 skipped) and Next build succeeded. Local wrapper intentionally exited 77 at the hosted Ask Miko smoke, so the composite command exited 77. Release operator separately reported ask_miko_hosted_teaser_ok via Siwot sequence 8. Targeted verification included ESLint on subject-station.tsx after the restore fix, inventory regeneration and git diff --check. No production changes, live learner acceptance, hearing evaluation or new teacher journey verification. AC6 remains with the coordinator.

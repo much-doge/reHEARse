@@ -205,6 +205,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const [run, setRun] = useState<LearningRunView | null>(null);
   const [viewId, setViewId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [restoring, setRestoring] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [recovery, setRecovery] = useState<"refreshing" | "failed" | "updated" | null>(null);
   const [pending, setPending] = useState<PendingWrite | null>(null);
@@ -242,7 +243,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
         }
       })
       .catch((cause: unknown) => { if (!cancelled) setError(cause instanceof Error ? cause.message : "learning_station_unavailable"); })
-      .finally(() => { if (!cancelled) setLoading(false); });
+      .finally(() => { if (!cancelled) { setLoading(false); setRestoring(false); } });
     return () => { cancelled = true; };
   }, [selectView]);
 
@@ -262,7 +263,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       setRun(created);
 
       const instanceId = created.activeInstanceId ?? created.instances.at(-1)?.id ?? null;
-      selectView(instanceId);
+      selectView(instanceId, created.runId);
       router.replace(`/dashboard/learning-station?runId=${encodeURIComponent(created.runId)}${instanceId ? `&instanceId=${encodeURIComponent(instanceId)}` : ""}`, { scroll: false });
     } catch (cause) {
       if (cause instanceof Error && cause.message === "station_assignment_required") {
@@ -360,6 +361,8 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     <h2>Learning Station access has changed</h2>
     <p>Ask your teacher to assign Learning Station again. Your saved practice is still here.</p>
   </section>;
+
+  if (restoring) return <p role="status">Opening your Learning Station…</p>;
 
   const items = run?.instances ?? [];
   const group = items.filter(item=>item.batch===current?.batch);
