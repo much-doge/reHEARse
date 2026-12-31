@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { blocks, type LessonBlock } from "@/domain/learning-station/subjects";
+import type { LessonBlock } from "@/domain/learning-station/subjects";
 import type { LearningActionReply, LearningEventAction, LearningQuestionView, LearningRunView } from "@/domain/learning-station/contracts";
 import { Feedback, Mark, StationIcon } from "./feedback";
-import { playCue, readStation } from "./station-sound";
+import { playCue, useStationCues } from "./station-cue";
+import { readStation } from "./station-sound";
 import { PracticeHistory, practiceName, setName } from "./practice-path";
 import { SleepingCat } from "./cat";
 import { StudioLesson } from "./studio-lesson";
@@ -37,7 +38,7 @@ function ExampleBlock() {
   </div>;
 }
 
-function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onBegin, onEvent, onAdvance, onRetry, onClearError }: {
+function PracticeBlock({ onForward, authoredCount, run, viewId, onView, error, pending, onBegin, onEvent, onAdvance, onRetry, onClearError }: {
   authoredCount: number;
   run: LearningRunView | null;
   viewId: string | null;
@@ -47,6 +48,7 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
   onBegin: () => void;
   onEvent: (question: LearningQuestionView, action: LearningEventAction, selected: string[]) => void;
   onAdvance: () => void;
+  onForward: (id: string) => void;
   onRetry: () => void;
   onClearError: () => void;
 }) {
@@ -143,7 +145,7 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
       </div>}
 
       {!readOnly && !question.closed && <div className="ls-question-actions">
-        <button type="button" className="button button-primary" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}><StationIcon kind={kind === "incorrect" ? "retry" : "correct"} /> {latestAnswer ? "Save a revision" : "Check this group"}</button>
+        <button type="button" className="button button-primary" data-station-cue="check" disabled={!selected.length || Boolean(pending)} onClick={() => onEvent(question, "answer", selected)}><StationIcon kind={kind === "incorrect" ? "retry" : "correct"} /> {pending?.action === "answer" && !error ? "Checking…" : latestAnswer ? "Save a revision" : "Check this group"}</button>
         <button type="button" className="button button-quiet" disabled={Boolean(pending)} onClick={() => onEvent(question, "clue", selected)}><StationIcon kind="clue" /> Give me a clue</button>
         <details key={question.id} className="ls-more"><summary>More options</summary>
           <div className="ls-question-actions">
@@ -153,7 +155,10 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
           </div>
         </details>
       </div>}
-      {readOnly && <button className="button button-primary" disabled={Boolean(pending)} onClick={() => browse(active?.id ?? run.instances.at(-1)!.id)}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" :
+      {readOnly && <button className="button button-primary" disabled={Boolean(pending)} data-station-cue="silent" onClick={() => {
+        if (active && group[group.indexOf(question)+1]?.id === active.id) onForward(question.id);
+        browse(active?.id ?? run.instances.at(-1)!.id);
+      }}><StationIcon kind="next" /> {active && group[group.indexOf(question)+1]?.id===active.id ? "Next sentence" :
           active ? "Resume " + setName(active.batch) + " · Sentence " + (run.instances.filter(item => item.batch === active.batch && item.closed).length + 1) : "Return to the last sentence"}</button>}
       {question.closed && run.canAdvance && question.batch === run.instances.at(-1)?.batch && <div className="station-finish">
         <Feedback kind="complete" detail="We’ve finished this set. Our progress is saved." />
@@ -163,7 +168,7 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
         </div>
 
       </div>}
-      {error && pending && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" onClick={onRetry}>Retry this same action</button>}</div>}
+      {error && pending && <div className="ls-write-error" role="alert"><span>That change was not confirmed. Your saved question is still available.</span>{pending && <button type="button" className="button button-quiet" data-station-cue="silent" onClick={onRetry}>Retry this same action</button>}</div>}
       {question.events.length > 0 && <details key={question.id} className="ls-response-history">
         <summary>Saved choices for this sentence ({question.events.length})</summary>
         <ol>
@@ -187,6 +192,13 @@ function PracticeBlock({ authoredCount, run, viewId, onView, error, pending, onB
 
 export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const router = useRouter();
+  const practiceRoot = useRef<HTMLDivElement>(null);
+  const cues = useStationCues(practiceRoot);
+  const forwardFrom = useRef<string | null>(null);
+  const leave = () => {
+    cues.cancel();
+    forwardFrom.current = null;
+  };
   const [run, setRun] = useState<LearningRunView | null>(null);
   const [viewId, setViewId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -285,7 +297,10 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   // Opening a completed practice is read-only. Only a confirmed final response
   // can trigger automatic preparation of the first ten.
   const prepareFirstSet = useRef<string | null>(null);
-  const submit = useCallback(async (action: PendingWrite) => {
+  const submit = useCallback(async (action: PendingWrite, replay = false) => {
+    const confirm = action.kind === "event" && action.instanceId
+      ? cues.begin(action.instanceId, replay) : null;
+    if (action.kind === "event") forwardFrom.current = null;
     const key = `learning-station-pending-${action.runId}`;
     setRecovery(null);
     setPending(action);
@@ -300,9 +315,10 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       const saved = next.instances.find(item => item.id === action.instanceId);
       const firstSet = action.kind === "advance" && !run?.instances.some(item=>item.kind==="generated");
       apply(reply, firstSet ? viewId ?? undefined : action.instanceId);
-      if (action.action === "answer" && saved?.signal) {
-        playCue(next.canAdvance && saved.signal.kind === "correct" ? "complete" : saved.signal.kind);
-      } else if (saved && next.canAdvance && saved.kind === "generated") playCue("complete");
+      const result = action.action === "answer" ? saved?.signal?.kind ?? null : null;
+      if (next.runId === action.runId && saved && confirm?.(result, next.canAdvance)) {
+        forwardFrom.current = saved.closed ? saved.id : null;
+      }
     } catch (cause) {
       if (cause instanceof Error && cause.message === "station_assignment_required") {
         try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
@@ -323,7 +339,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
     }
     try { sessionStorage.removeItem(key); } catch { /* storage unavailable */ }
     setPending(null);
-  }, [apply, refreshPractice, run, viewId]);
+  }, [apply, refreshPractice, run, viewId, cues]);
 
   const advance = useCallback(() => {
     if (run) return submit({kind:"advance",runId:run.runId,requestId:crypto.randomUUID()});
@@ -347,7 +363,7 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
       case "illustration": return <div className="ls-illustration"><SleepingCat /><p>{block.summary}</p></div>;
       case "example": return <ExampleBlock />;
       case "materials": return <ul className="ls-materials"><li>One short sentence, read aloud or silently.</li><li>A way to mark the words that belong together.</li><li>Permission to pause, revise or leave the answer open.</li></ul>;
-      case "practice": return <PracticeBlock authoredCount={authoredCount} run={run} viewId={viewId} onView={selectView} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void submit({kind:"event",requestId:crypto.randomUUID(),runId:run!.runId,instanceId:question.id,action,selectedTokenIds})} onAdvance={() => void advance()} onRetry={() => pending && void submit(pending)} onClearError={() => setError(null)} />;
+      case "practice": return <p>Choose Sentence practice above to open our saved sentences.</p>;
       case "transfer": return <p>{block.summary}</p>;
       case "connections": return <div className="ls-copy"><p>{block.summary}</p><p>Subject head, agreement and finite verbs stay separate topics. This visit only asks which words belong to the complete subject.</p></div>;
     }
@@ -357,9 +373,9 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
   const group = items.filter(item=>item.batch===current?.batch);
   return <div className="ls-visit">
     {error && !pending && <p role="alert" className="ls-write-error">{error === "run_unavailable" ? "This saved practice is not available for this account." : "We couldn’t load the practice. Please try again."}</p>}
-    <StudioLesson progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}
+    <StudioLesson onMove={leave} progress={{started:Boolean(run),done:group.filter(item=>item.closed).length,total:group.length,label:setName(group[0]?.batch ?? 0)}}
       help={stage=><StationHelp key={stage+current?.id} stage={stage} context={stage==="practice"&&run&&current?{runId:run.runId,instanceId:current.id}:undefined}/>}
-      practice={<>
+      practice={<div ref={practiceRoot}>
         {recovery === "updated" && <div className="ls-clue ls-sync" role="status">
           <span>We’ve opened the latest saved practice. Your last change in this tab wasn’t saved.</span>
           <button className="button button-quiet" onClick={() => setRecovery(null)}>Got it</button>
@@ -367,10 +383,11 @@ export function SubjectStation({authoredCount}:{authoredCount:number}) {
         {recovery === "failed" && run ? <div className="ls-write-error" role="alert">
           We couldn’t open the latest practice. Your last change wasn’t saved.
           <button className="button button-quiet" onClick={() => void refreshPractice(run.runId)}>Reload practice</button>
-        </div> : loading || recovery === "refreshing" ? <p role="status">Opening our practice…</p> : renderBlock(blocks.find(block=>block.kind==="practice")!)}
+        </div> : loading || recovery === "refreshing" ? <p role="status">Opening our practice…</p> : <PracticeBlock authoredCount={authoredCount} run={run} viewId={viewId} onView={id => { forwardFrom.current = null; selectView(id); }}
+        onForward={id => { if (forwardFrom.current === id) cues.next(); }} error={error} pending={pending} onBegin={() => void begin()} onEvent={(question, action, selectedTokenIds) => void submit({kind:"event",requestId:crypto.randomUUID(),runId:run!.runId,instanceId:question.id,action,selectedTokenIds})} onAdvance={() => void advance()} onRetry={() => pending && void submit(pending, true)} onClearError={() => setError(null)} />}
         {pending?.kind==="advance" && !error && <p role="status">Let’s get ten more sentences ready…</p>}
-      </>}>
-      <StationCanvas renderBlock={block=>block.kind==="practice" ? <p>Choose Sentence practice above to open our saved sentences.</p> : renderBlock(block)}/>
+      </div>}>
+      <StationCanvas renderBlock={renderBlock}/>
     </StudioLesson>
   </div>;
 }
