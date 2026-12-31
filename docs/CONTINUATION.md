@@ -1,6 +1,10 @@
 # Continuing reHEARse work
 
-## Start here · LFL-206 · 31 December 2026
+## Start here · LFL-207 and LFL-208 · 31 December 2026
+
+[Release receipt](LFL208_SOUND.md). PCT128 runs lfl208-b7c0cbf with 072. Teacher assignment remains required. Check live state before releasing.
+
+## Historical · LFL-206 · 31 December 2026
 
 [Production receipt](LFL206_FEEDBACK.md). PCT128 runs lfl206-5ee0d2f with migration 071 and teacher assignments. Recheck runtime before the next release.
 

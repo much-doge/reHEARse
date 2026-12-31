@@ -54,3 +54,45 @@ audible during token selection and discard competing sounds. Hover requires
 a mouse, 75 ms dwell and 350 ms cooldown. Disabled, muted and inaccessible
 audio paths retain the visual lesson. The Guided and Sentence integration
 uses existing LFL-207 APIs. No additional schema changes for sound.
+
+## Production receipt · 31 December 2026
+
+Owner approved Gado-gado implementation and deployment after acceptance.
+Siwot implementation event 12 accepted Alt 25f699b, event 16 completed.
+GitHub main fast-forwarded from e117583 (previous receipt only) to the
+verified local and remote b7c0cbfeab06f102f42a077d812317adc776a4c7.
+Included 07c12c7, 0368f18, 3af1334 and 0142911 for LFL-207 history,
+guided API and 072, 6a2d468 planning, 25f699b interaction mapping and
+b7c0cbf sound integration. No runtime changes held.
+
+PCT128 old app and scheduler matched the LFL-206 receipt, as did all 1,079
+files and 71 migration IDs. Built lfl208-b7c0cbf from the complete Git archive.
+Transport used the previous archive as compression dictionary. Full raw tar
+SHA-256 6c8c70913686e2bf5220c9ec1cad307ec8a2ca847d07d20069898a2a19040660
+verified before extraction. All 1,093 files matched before and after switch.
+Sorted SHA-256 inventory 327a1093414c62d939d29ae544f191d366fedfe16099e3beb6b9858b18a63241.
+
+- pnpm check passed lint, types, 469 tests (three skipped), build and
+  hosted teaser. Local PostgreSQL and authenticated Chromium covered guided
+  and sentence practice, exact sample starts, history and generated sets,
+  teacher denial, reduced motion, mute, hover, mocked narration, silent
+  reload, recovery, partial feedback, neutral closure and forward navigation.
+- Both Compose configurations, app and tools build, validation, isolated
+  health, protected routes, WAV and live provider passed. Waited for activity
+  to clear. Backup /opt/rehearse/.backups/pre-lfl208-20261231-111207.dump
+  (0600, 7035261 bytes) passed checksum, listing and restore decode.
+  Applied only 072. All 72 IDs match. PostgreSQL container unchanged.
+  753 attempts and 86 station events before and after. One active assignment.
+- App sha256:36741882351d15d4414a7de4095bd479ee1911d019c3f38e0d0d231500b1c531
+  and scheduler sha256:3fd95a8d5a3272a2fc01bdb01cb0175585a6ad76ac26d9ace3afba68d62e5676
+  running. Public health 200, station 307, both anonymous APIs 401, live
+  provider and public teaser passed after switch. Public assets matched image
+  SHA-256 7f12adc6e3acefc0a6d77343c3e26ce58933fde369d06b05526216d7debcb65a
+  for gado-gado-v1.wav and 8798c0457bb0f81681212b8363ea1d7db30e7a240ad8b57377cc54afeaa5e8bb
+  for 1yw-s30oeu09-.js. Authenticated browser checks were local. Physical
+  device listening and classroom review remain open.
+- Rollback after checking activity with project rehearse, existing production
+  env, /opt/rehearse/.releases/lfl206-5ee0d2f/compose.production.yaml and
+  REHEARSE_IMAGE_TAG=lfl206-5ee0d2f. Run up -d --no-deps --no-build --wait
+  app ask-miko-retention-scheduler. Retain 072 and all evidence. Recheck
+  health, images, provider and protected routes.
