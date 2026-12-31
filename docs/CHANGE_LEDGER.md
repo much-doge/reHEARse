@@ -1,5 +1,6 @@
 # Change ledger
 
+| LFL-213 | in_progress | Live instructional review only | [Criteria](LFL213_REVIEW.md) |
 | LFL-212 | Verified | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
 | LFL-211 | Deployed 5e4799e | [22 illustrated steps](LFL211_LESSON.md), Luna verified AC1–6, pnpm check passed (486 passed, 3 skipped). Public checks passed. | [Criteria](LFL211_ACCEPTANCE.md) |
 | LFL-210 | Deployed 836d79c | POS below word buttons. Authenticated Chromium verified nine aligned desktop captions, 2+2 modifier at 390 and 320, mark clearance and reduced motion. Scoped lint, types and 39 tests passed. Independent acceptance and full check passed. Live smoke passed. | docs/LFL210_SUBJECT.md |
