@@ -1,5 +1,7 @@
 # Change ledger
 
+| LFL-215 | source_complete · audit only | Ask Miko audit | [Criteria and audit](LFL215_ASK_MIKO_AUDIT.md). Source paths and boundaries reviewed. Synthetic probes confirmed the response deadline gap and oversized homepage input behavior. Local lint, types, tests and build passed. Hosted provider smoke and authenticated journeys remain open. No product changes. |
+
 | LFL-214 | Deployed ca77713 | Fresh subject predictions, distinct review and retry, accessible navigation. Final Vitest 495 passed, four skipped. Local build passed, hosted smoke passed separately before and after deployment. Chromium desktop and narrow checks passed. Physical listening and classroom review open. | [Criteria](LFL214_ACCEPTANCE.md) · [Review and verification](LFL214_REVIEW.md) |
 | LFL-213 | Preliminary review delivered, owner deferred live learner review | Live instructional review only | [Criteria](LFL213_REVIEW.md) |
 | LFL-212 | Verified | Mandatory written acceptance criteria before every task | [Criteria](LFL212_ACCEPTANCE.md) |
