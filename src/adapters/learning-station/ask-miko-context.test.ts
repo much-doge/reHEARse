@@ -47,7 +47,7 @@ describe("Learning Station Ask Miko context", () => {
     expect(JSON.stringify(context)).not.toContain(privateAnswer.basis);
   });
 
-  it("uses saved submitted words and feedback without releasing an unrevealed answer", () => {
+  it("uses only the saved outcome before Reveal and omits dynamic practice material", () => {
     const saved: LearningQuestionView = {
       ...question,
       events: [{ type: "answer", selectedTokenIds: ["word-1", "word-2"], correct: false, createdAt: "2027-01-02T00:00:00.000Z" }],
@@ -55,10 +55,22 @@ describe("Learning Station Ask Miko context", () => {
       currentOutcome: "incorrect",
       clue: "Keep the whole noun group together.",
     };
-    const context = buildLearningStationAskMikoContext({ stage: "practice", messageText: "What is the answer?", question: saved, privateAnswer });
-    expect(context.practice?.savedResponse).toEqual({ state: "incorrect", selectedWords: ["The", "small"], feedback: "Keep the whole noun group together." });
+    const context = buildLearningStationAskMikoContext({
+      stage: "practice",
+      messageText: "The small black dog runs to the gate. Tell me the answer.",
+      history: [{ messageRole: "ask_miko", messageText: "The small black dog is the answer." }],
+      question: saved,
+      privateAnswer,
+    });
+    expect(context.practice?.savedResponse).toEqual({ state: "incorrect", selectedWords: [], feedback: null });
+    expect(context.practice?.prompt).not.toBe(saved.prompt);
+    expect(context.materials.map((material) => material.title)).toEqual(["One thing to notice", "Take the idea elsewhere"]);
     expect(context.practice).not.toHaveProperty("sentence");
     expect(context.practice).not.toHaveProperty("answerRelease");
+    expect(JSON.stringify(context)).not.toContain("Which words form the complete subject?");
+    expect(JSON.stringify(context)).not.toContain("The small black dog runs to the gate.");
+    expect(JSON.stringify(context)).not.toContain("Keep the whole noun group together.");
+    expect(JSON.stringify(context)).not.toContain("little orange cat");
     expect(JSON.stringify(context)).not.toContain(privateAnswer.text);
   });
 
@@ -92,6 +104,9 @@ describe("Learning Station Ask Miko context", () => {
     const declinedAnswer = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Don't tell me the answer; explain how I can find it.", question: revealed, privateAnswer });
     expect(declinedAnswer.practice).not.toHaveProperty("sentence");
     expect(declinedAnswer.practice).not.toHaveProperty("answerRelease");
+    const declinedAnswerWithCurlyApostrophe = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Don’t tell me the answer; explain how I can find it.", question: revealed, privateAnswer });
+    expect(declinedAnswerWithCurlyApostrophe.practice).not.toHaveProperty("sentence");
+    expect(declinedAnswerWithCurlyApostrophe.practice).not.toHaveProperty("answerRelease");
   });
 
   it("keeps answers hidden after a correct or uncertain submission until explicit reveal", () => {
@@ -116,7 +131,9 @@ describe("Learning Station Ask Miko context", () => {
     expect(isExplicitAnswerRequest("What should I select?", [])).toBe(true);
     expect(isExplicitAnswerRequest("Please show me which words belong together.", [])).toBe(true);
     expect(isExplicitAnswerRequest("Don't tell me the answer; explain how I can find it.", [])).toBe(false);
+    expect(isExplicitAnswerRequest("Don’t tell me the answer; explain how I can find it.", [])).toBe(false);
     expect(isExplicitAnswerRequest("Please don't show me the complete subject; give me a clue.", [])).toBe(false);
+    expect(isExplicitAnswerRequest("Please don’t show me the complete subject; give me a clue.", [])).toBe(false);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "I can show you the answer if you want." }])).toBe(true);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "The answer is not released yet. Here is a clue." }])).toBe(false);
   });

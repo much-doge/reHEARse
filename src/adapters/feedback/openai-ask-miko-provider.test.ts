@@ -28,7 +28,7 @@ const testCenterRequest: AskMikoProviderRequest = {
 const learningStationRequest: AskMikoProviderRequest = {
   contractVersion: "ask-miko-learning-station-provider-request.v1",
   contextKind: "learning_station",
-  promptVersion: "ask-miko-learning-station.2027-01-02.v1",
+  promptVersion: "ask-miko-learning-station.2027-01-03.v2",
   messageText: "Can I have a clue?",
   conversationHistory: [{ messageRole: "ask_miko", messageText: "Find the group before the action." }],
   learningContext: {
@@ -57,6 +57,8 @@ describe("OpenAIAskMikoProvider", () => {
     expect(input[0]?.content).toContain("If the learner requests a clue, give a clue");
     expect(input[0]?.content).toContain("If the learner requests an answer and answerRelease is absent, do not reconstruct or guess it");
     expect(input[0]?.content).toContain("Never state or paraphrase a keyed practice answer unless answerRelease is present");
+    expect(input[0]?.content).toContain("Before Reveal, the provider request deliberately contains only the lesson objective, safe general lesson material, saved response state, and a generic clue instruction");
+    expect(input[0]?.content).toContain("do not try to infer the hidden item or keyed answer from general lesson examples");
     expect(input[1]?.content).toContain('"stage":"practice"');
     expect(input[1]?.content).toContain('"state":"incorrect"');
     expect(input[1]?.content).not.toContain("The small black dog runs to the gate.");

@@ -168,12 +168,18 @@ export async function askMikoLearningStationTurn(
       stage: scope.stage, messageText, history,
       ...(practiceSource ? { question: practiceSource.question, privateAnswer: practiceSource.privateAnswer } : {}),
     });
+    const preReleasePractice = scope.stage === "practice" && practiceSource && !practiceSource.question.revealed;
     const request = {
       contractVersion: "ask-miko-learning-station-provider-request.v1" as const,
       contextKind: "learning_station" as const,
-      promptVersion: "ask-miko-learning-station.2027-01-02.v1" as const,
-      messageText,
-      conversationHistory: history,
+      promptVersion: "ask-miko-learning-station.2027-01-03.v2" as const,
+      // Before Reveal, the model gets a general clue task and saved outcome only.
+      // The exact learner turn and previous dialogue remain in the private, visible
+      // transcript but cannot smuggle the hidden item or answer into provider input.
+      messageText: preReleasePractice
+        ? "Give one useful, general clue for the current practice objective using only the saved response state. Do not identify or reconstruct the hidden practice item or keyed answer."
+        : messageText,
+      conversationHistory: preReleasePractice ? [] : history,
       learningContext,
     };
     const activeProvider = typeof provider === "function" ? provider() : provider;
@@ -199,7 +205,7 @@ export async function askMikoLearningStationTurn(
         const sequence = Number((await writer.query("SELECT coalesce(max(sequence_number),0)::int+1 AS sequence FROM learning_station_ask_miko_message WHERE conversation_id=$1", [conversationId])).rows[0].sequence);
         await writer.query(
           `INSERT INTO learning_station_ask_miko_message(conversation_id,sequence_number,message_role,message_text,contract_version,prompt_version,provider_name,model_name)
-           VALUES($1,$2,'ask_miko',$3,'learning-station-ask-miko-message.v1','ask-miko-learning-station.2027-01-02.v1','openai',$4)`,
+           VALUES($1,$2,'ask_miko',$3,'learning-station-ask-miko-message.v1','ask-miko-learning-station.2027-01-03.v2','openai',$4)`,
           [conversationId, sequence, reply.replyText, providerModel],
         );
       }

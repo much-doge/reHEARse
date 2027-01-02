@@ -86,21 +86,27 @@ queue, are validated against `ask-miko-provider-reply.v1`, and persist under
 `learning-station-ask-miko-conversation.v1` and
 `learning-station-ask-miko-message.v1`.
 
-The English prompt version is `ask-miko-learning-station.2027-01-02.v1`.
-Explore and Guided receive only blocks selected for that stage from the
-current authored unit. Practice receives its pinned prompt, the server's saved
-selection/omission and outcome, and released feedback for the same learner,
-  run and question. The route does not read unsaved word selections. Before the
-  existing reveal event, it omits the question sentence and answer release, and
-  an explicit answer request is instructed to get a clue. Saved selections,
-  outcome and released feedback remain available for scaffolding. After reveal,
-  the sentence and answer basis are included only for a direct answer request.
-  A reply containing the withheld exact answer phrase is
-rejected before persistence. Provider history is ordered and bounded; any
-extractive continuity summary is provider-only while the learner's saved
-transcript remains complete. Server-generated learner, ownership, run and
-instance IDs do not enter the provider request; learner-authored message text
-is sent as the current turn.
+The current English prompt version is
+`ask-miko-learning-station.2027-01-03.v2`; migration 074 allows both this and
+the historical v1 on immutable stored replies. Explore and Guided receive only
+blocks selected for that stage, the current message and scoped conversation
+history. Before Practice Reveal, the provider receives the lesson objective,
+only the general `purpose` and `transfer` blocks, a generic unreleased-practice
+prompt, and the server-derived saved response state. The exact item prompt and
+sentence, selected words, feedback, current learner message and prior dialogue
+are withheld. The original learner turn and complete visible thread remain
+saved for the learner; synchronous and queued generation use the same redacted
+provider boundary. This fail-closed state gives a general free-form clue and
+does not claim to reason from item-specific evidence. After Reveal, saved item
+context is eligible. The sentence and answer basis enter provider input only
+when the learner explicitly asks for the answer; an explicit clue request
+continues to omit them. The server also rejects the normalized answer and a
+tested non-contiguous answer restatement before persistence, though this
+lexical check cannot prove detection of every semantic paraphrase. Provider
+history is ordered and bounded when eligible; any extractive continuity
+summary is provider-only while the learner's saved transcript remains
+complete. Server-generated learner, ownership, run and instance IDs do not
+enter provider requests.
 
 Learning Station conversations are append-only, have no automatic expiry, and
 have no teacher/admin projection. All reads and writes require a learner
@@ -111,8 +117,9 @@ report remains separate from model generation. See
 `src/components/learning-station/station-help.tsx`,
 `src/app/api/learning-station/ask-miko/route.ts`,
 `src/adapters/learning-station/ask-miko-context.ts`,
-`src/adapters/learning-station/ask-miko-store.ts`, and migration
-`073_learning_station_ask_miko.sql`.
+`src/adapters/learning-station/ask-miko-store.ts`, and migrations
+`073_learning_station_ask_miko.sql` and
+`074_learning_station_ask_miko_prompt_v2.sql`.
 
 ## What is shared and what is different
 
@@ -120,7 +127,7 @@ report remains separate from model generation. See
 | --- | --- | --- |
 | Provider/runtime | One provider-neutral `AskMikoProvider`, `createAskMikoProvider`, JSON reply validation, and OpenAI Responses adapter. All four handlers are dynamic Node.js routes in the same Next application. There is no separately deployed tutor service. | Each model-generating surface builds a separate context and prompt. The teacher route never calls the provider. |
 | Provider configuration | The provider factory reads the shared `FEEDBACK_PROVIDER`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_API_URL`, timeout and reasoning-effort settings. Responses requests use `store: false`. | The homepage and Test Center use `ask-miko-provider-request.v1` with course profile metadata; Learning Station uses `ask-miko-learning-station-provider-request.v1` without a TOEFL course profile. Prompt versions and answer policies differ. |
-| Generation and UI | Public teaser, Test Center learner review and Learning Station use the shared generation queue and native ordered dialogue. Learning Station and Test Center learner threads now use the same chat timeline and composer. | Homepage keeps its separate Indonesian teaser UI and cookie/retention behavior. Test Center speaks Indonesian and is tied to a submitted assessment question. Learning Station is English-only and grounded in the current lesson stage, with an additional answer-release gate. |
+| Generation and UI | Public teaser, Test Center learner review and Learning Station use the shared generation queue and native ordered dialogue. Learning Station and Test Center learner threads now use the same `AskMikoPanel`, chat timeline and composer. | Homepage keeps its separate Indonesian teaser UI and cookie/retention behavior. Test Center speaks Indonesian and is tied to a submitted assessment question. Learning Station is English-only and grounded in the current lesson stage, with an additional answer-release gate and fail-closed pre-Reveal provider context. |
 | Authorization | Server boundaries validate caller and scope; all route responses are private/no-store. | Homepage uses a hashed HTTP-only cookie and public rate limiting. Test Center learner access is tied to the signed-in learner's completed attempt. Teacher collaboration requires teacher/admin authorization and assignment ownership. Learning Station requires learner role, current assignment and, for Practice, owned run/question checks plus the existing per-learner rate limit. |
 | Conversation visibility and retention | Messages preserve ordered conversation history for continuity; provider output is validated before it is rendered. | Homepage transcripts expire after one year. Test Center threads are attached to assessment evidence and visible to the assigned teacher. Learning Station threads are learner-only, append-only and have no automatic expiry. |
 | Versioning and response contract | Generated replies use the shared `ask-miko-provider-reply.v1`; async jobs persist a pending learner turn and provide a retry path. | Homepage request/view use their teaser contracts. Learning Station request, read, conversation, message and prompt contracts are versioned. The existing Test Center learner HTTP request schema itself has no request `contractVersion`, even though the provider and stored message are versioned. The teacher route is human-message DTOs rather than a model request. Error envelopes and status details remain route-specific. |

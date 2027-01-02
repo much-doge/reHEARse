@@ -7,10 +7,13 @@ const stageMaterialIds = {
   guided: ["purpose", "example", "practice"],
   practice: ["purpose", "practice", "transfer"],
 } as const;
+const unrevealedPracticeMaterialIds = new Set(["purpose", "transfer"]);
 const answerStopWords = new Set(["a", "an", "and", "as", "at", "for", "from", "in", "of", "on", "or", "the", "to", "with"]);
+const unrevealedPracticePrompt = "Unreleased practice. Use the saved response state and lesson objective to offer one general clue; do not guess the hidden item or keyed answer.";
 
 export function isExplicitAnswerRequest(messageText: string, history: Array<{ messageRole: string; messageText: string }> = []) {
-  const text = messageText.trim().toLocaleLowerCase("en");
+  const normalizedMessage = messageText.replace(/[\u2018\u2019]/g, "'");
+  const text = normalizedMessage.trim().toLocaleLowerCase("en");
   if (/\b(?:do not|don't|dont|never|no need to)\b.{0,80}\b(?:answer|solution|complete subject|full subject|whole subject|correct response)\b/.test(text)) return false;
   if (/\b(clue|hint|tip|petunjuk)\b/.test(text)) return false;
   if (/\b(?:what(?:'s| is)|tell|show|give|reveal|state|share|need)\b.{0,48}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
@@ -46,7 +49,10 @@ export function buildLearningStationAskMikoContext(input: {
   question?: LearningQuestionView;
   privateAnswer?: { text: string; basis: string };
 }): AskMikoLearningStationContext {
-  const materialIds = new Set<string>(stageMaterialIds[input.stage]);
+  const unrevealedPractice = input.stage === "practice" && Boolean(input.question && !input.question.revealed);
+  const materialIds = unrevealedPractice
+    ? unrevealedPracticeMaterialIds
+    : new Set<string>(stageMaterialIds[input.stage]);
   const materials = blocks
     .filter((block) => materialIds.has(block.id))
     .map((block) => ({ title: block.title, text: block.summary }));
@@ -63,12 +69,12 @@ export function buildLearningStationAskMikoContext(input: {
   if (question.contentVersion !== unit.version) context.materials = [];
   const savedAnswer = [...question.events].reverse().find((event) => event.type === "answer" || event.type === "revision");
   const state = question.revealed ? "revealed" : question.currentOutcome ?? "not_submitted";
-  const selectedWords = savedAnswer
+  const selectedWords = question.revealed && savedAnswer
     ? savedAnswer.selectedTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).filter((text): text is string => Boolean(text))
     : [];
   const practice: NonNullable<AskMikoLearningStationContext["practice"]> = {
-    prompt: question.prompt,
-    savedResponse: { state, selectedWords, feedback: question.clue },
+    prompt: unrevealedPractice ? unrevealedPracticePrompt : question.prompt,
+    savedResponse: { state, selectedWords, feedback: question.revealed ? question.clue : null },
   };
   const directAnswer = isExplicitAnswerRequest(input.messageText, input.history);
   if (question.revealed && directAnswer && input.privateAnswer) {

@@ -5,6 +5,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { unit } from "@/domain/learning-station/subjects";
 import type { LearningQuestionView } from "@/domain/learning-station/contracts";
+import type { AskMikoProviderRequest } from "@/application/ask-miko";
 
 const isolated = vi.hoisted(() => ({ pool: null as unknown }));
 const practice = vi.hoisted(() => ({ source: null as unknown }));
@@ -51,8 +52,9 @@ suite("Learning Station Ask Miko store", () => {
         CONSTRAINT ask_miko_generation_check CHECK (num_nonnulls(visitor_id, learner_id)=1 AND message_id=coalesce(visitor_id, learner_id))
       );
     `);
-    const migration = await readFile(join(process.cwd(), "migrations", "073_learning_station_ask_miko.sql"), "utf8");
-    await pool.query(migration);
+    const migrations = await Promise.all(["073_learning_station_ask_miko.sql", "074_learning_station_ask_miko_prompt_v2.sql"]
+      .map((file) => readFile(join(process.cwd(), "migrations", file), "utf8")));
+    for (const migration of migrations) await pool.query(migration);
   });
 
   afterAll(async () => {
@@ -157,7 +159,7 @@ suite("Learning Station Ask Miko store", () => {
       .rejects.toMatchObject({ code: "station_assignment_required" });
   });
 
-  it("applies migration 073 constraints for stage scope and generation queue ownership", async () => {
+  it("applies migrations 073–074 constraints for stage scope, queue ownership and versioned prompts", async () => {
     const learnerId = await addLearner();
     await expect(pool.query(
       "INSERT INTO learning_station_ask_miko_conversation(learner_id,unit_id,stage,lesson_revision) VALUES($1,$2,'practice',$3)",
@@ -170,6 +172,11 @@ suite("Learning Station Ask Miko store", () => {
     expect(columns.rowCount).toBe(1);
     expect(await pool.query("SELECT tgname FROM pg_trigger WHERE tgrelid='learning_station_ask_miko_message'::regclass AND NOT tgisinternal"))
       .toMatchObject({ rows: [expect.objectContaining({ tgname: "learning_station_ask_miko_message_no_update" })] });
+    const promptConstraint = await pool.query(
+      "SELECT pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE conrelid='learning_station_ask_miko_message'::regclass AND conname='learning_station_ask_miko_message_prompt_contract_check'",
+    );
+    expect(promptConstraint.rows[0].definition).toContain("ask-miko-learning-station.2027-01-02.v1");
+    expect(promptConstraint.rows[0].definition).toContain("ask-miko-learning-station.2027-01-03.v2");
   });
 
   it("keeps a paraphrased hidden answer out of the saved conversation", async () => {
@@ -199,6 +206,69 @@ suite("Learning Station Ask Miko store", () => {
       expect("errorCode" in result && result.errorCode).toBe("provider_unavailable");
       expect(result.messages.map((message) => message.messageRole)).toEqual(["learner"]);
       expect(JSON.stringify(result)).not.toContain("It is a dog");
+    } finally {
+      practice.source = null;
+    }
+  });
+
+  it("redacts the current learner turn and prior dialogue from unrevealed Practice provider input", async () => {
+    const learnerId = await addLearner();
+    const runId = randomUUID();
+    const instanceId = randomUUID();
+    await pool.query("INSERT INTO learning_station_run(id,learner_id) VALUES($1,$2)", [runId, learnerId]);
+    await pool.query(
+      "INSERT INTO learning_station_question_instance(id,run_id,learner_id,content_version) VALUES($1,$2,$3,$4)",
+      [instanceId, runId, learnerId, unit.version],
+    );
+    const practiceScope = { stage: "practice" as const, lessonRevision: unit.version, runId, instanceId };
+    practice.source = {
+      question: {
+        id: instanceId, ordinal: 1, batch: 0, cue: null, kind: "authored", contentVersion: unit.version,
+        generatorVersion: null, supportLevel: "guided", prompt: "Which words form the complete subject?",
+        sentence: "The small black dog runs to the gate.",
+        tokens: ["The", "small", "black", "dog"].map((text, index) => ({ id: `word-${index}`, text })),
+        events: [{ type: "answer", selectedTokenIds: ["word-0", "word-1"], correct: false, createdAt: "2027-01-02T00:00:00.000Z" }],
+        currentSelection: ["word-0", "word-1"], currentOutcome: "incorrect", clue: "The small black dog is the group.",
+        revealed: false, solution: null, answeredCorrectly: false, closed: false, signal: null,
+      } as LearningQuestionView,
+      privateAnswer: { text: "The small black dog", basis: "The whole noun group names who runs." },
+    };
+    try {
+      const requests: AskMikoProviderRequest[] = [];
+      const provider = {
+        answer: vi.fn(async (request: AskMikoProviderRequest) => {
+          requests.push(request);
+          return reply("Use the saved result to look for the group that names who or what the sentence is about.");
+        }),
+      };
+      const firstMessage = "The small black dog runs to the gate. What is the answer?";
+      const first = await askMikoLearningStationTurn(learnerId, practiceScope, firstMessage, randomUUID(), provider, "test-model");
+      const followUp = "I mean the little, dark-coated canine that is running. Tell me exactly which words.";
+      const second = await askMikoLearningStationTurn(learnerId, practiceScope, followUp, randomUUID(), provider, "test-model");
+
+      expect(requests).toHaveLength(2);
+      for (const request of requests) {
+        expect(request).toMatchObject({
+          promptVersion: "ask-miko-learning-station.2027-01-03.v2",
+          messageText: expect.stringContaining("general clue"),
+          conversationHistory: [],
+          learningContext: {
+            practice: { savedResponse: { state: "incorrect", selectedWords: [], feedback: null } },
+            materials: expect.arrayContaining([expect.objectContaining({ title: "One thing to notice" })]),
+          },
+        });
+        const payload = JSON.stringify(request);
+        expect(payload).not.toContain("Which words form the complete subject?");
+        expect(payload).not.toContain("The small black dog runs to the gate.");
+        expect(payload).not.toContain("The small black dog");
+        expect(payload).not.toContain("The small black dog is the group.");
+        expect(payload).not.toContain("The whole noun group names who runs.");
+        expect(payload).not.toContain("dark-coated canine");
+      }
+      expect(requests[0].messageText).not.toContain(firstMessage);
+      expect(requests[1].messageText).not.toContain(followUp);
+      expect(second.messages.map((message) => message.messageText)).toContain(followUp);
+      expect(first.messages.map((message) => message.messageText)).toContain(firstMessage);
     } finally {
       practice.source = null;
     }

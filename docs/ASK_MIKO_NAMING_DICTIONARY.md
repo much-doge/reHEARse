@@ -82,7 +82,7 @@ contract mappings and intentional legacy aliases.
 | Learning Station read contract | `learning-station-ask-miko-read.v1` | Versioned GET query scope for a stage and, in Practice, one run and question |
 | Learning Station conversation contract | `learning-station-ask-miko-conversation.v1` | Ordered saved learner and Miko turns returned by GET and POST |
 | Learning Station provider request | `ask-miko-learning-station-provider-request.v1` | Provider-neutral variant with authored stage context and native ordered dialogue; excludes learner and run identifiers |
-| Learning Station prompt | `ask-miko-learning-station.2027-01-02.v1` | English-only instructional policy; clue requests stay clues; missing answer release yields a clue, not an inferred key |
+| Learning Station prompt | `ask-miko-learning-station.2027-01-03.v2` | English-only instructional policy; before Reveal the provider gets only safe lesson context, saved response state and a generic clue instruction; explicit answer requests get a clue until release |
 | Legacy station tutor | `subjectTutor` / `subject-tutor.v2` | Retired by LFL-216; the authored-response index picker is not called by a route or UI |
 
 ## Contract names

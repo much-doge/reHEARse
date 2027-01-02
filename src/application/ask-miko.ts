@@ -49,7 +49,7 @@ export type AskMikoProviderRequest = (AskMikoProviderRequestV1Base & ({
 })) | {
   contractVersion: "ask-miko-learning-station-provider-request.v1";
   contextKind: "learning_station";
-  promptVersion: "ask-miko-learning-station.2027-01-02.v1";
+  promptVersion: "ask-miko-learning-station.2027-01-03.v2";
   messageText: string;
   conversationHistory: AskMikoProviderTurn[];
   learningContext: AskMikoLearningStationContext;
