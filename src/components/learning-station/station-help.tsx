@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMikoGeneration } from "@/components/use-miko-generation";
 import { AskMikoComposer } from "@/components/ask-miko-composer";
 import { AskMikoChatTimeline, type AskMikoChatMessage } from "@/components/ask-miko-chat-timeline";
+import { AskMikoPanel } from "@/components/ask-miko-panel";
 import { useRouter } from "next/navigation";
 import "./station-help.css";
 
@@ -167,10 +168,10 @@ export function StationHelp({ stage, context, report = false }: { stage: Stage; 
     </div>
   </div>;
 
-  return <section className="station-miko" aria-label="Ask Miko" aria-busy={busy || loadingConversation}>
-    <div className="station-miko-heading"><div><h2>Ask Miko</h2><p>Ask a question about this lesson or sentence. Your conversation is saved with this lesson stage.</p></div></div>
+  return <AskMikoPanel ariaLabel="Ask Miko" busy={busy || loadingConversation}
+    description="Ask about this lesson or sentence. Your conversation is saved with this lesson stage. Please do not include personal information.">
     {!askAvailable ? <p className="station-miko-locked">Start or open a saved practice question to ask Miko about its result.</p> : <>
-      {loadingConversation && <p className="station-miko-loading" role="status">Loading your saved conversation…</p>}
+      {loadingConversation && <p className="ask-miko-panel-status" role="status">Loading your saved conversation…</p>}
       <AskMikoChatTimeline
         messages={[...(conversation?.messages ?? []), ...(optimisticMessage ? [{ messageId: "optimistic-learner", messageRole: "learner" as const, messageText: optimisticMessage }] : [])]}
         locale="en" labels={authorLabels} draft={message}
@@ -178,19 +179,18 @@ export function StationHelp({ stage, context, report = false }: { stage: Stage; 
         pendingKind={busy || since ? "miko" : undefined} generatingSince={since} busy={busy || Boolean(since)}
         emptyMessage="Ask about this lesson or sentence. Miko will use the material and saved work for this stage."
         retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…"
-        onRetry={() => void send(true)} containerRef={messagesRef} ariaLabel="Ask Miko conversation" className="station-miko-messages"
+        onRetry={() => void send(true)} containerRef={messagesRef} ariaLabel="Ask Miko conversation" className="ask-miko-panel-messages"
         onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }}
       />
       <AskMikoComposer
-        className="station-miko-composer" labelClassName="station-miko-label" buttonClassName="button button-primary"
+        buttonClassName="ask-miko-panel-send"
         draft={message} onDraftChange={(value) => { setMessage(value); setError(""); }} onSend={() => void send()}
         disabled={loadingConversation} lockedDraft={Boolean(clientMessageId)} busy={busy || Boolean(since)} retryPending={Boolean(conversation?.retryMessageId)}
         label="Your question" helpText="Enter for a new line · Shift+Enter to send" placeholder="Ask about this sentence…"
         sendLabel={clientMessageId ? "Retry same message" : "Send"} busyLabel="Miko is thinking…"
         retryGuidance="Miko couldn’t reply. Your message is saved; use the retry button above."
       />
-      <p className="station-miko-privacy">Keep personal details out of your question.</p>
-      {error && <p className="station-miko-notice" role="status">{error}</p>}
+      {error && <p className="ask-miko-panel-notice" role="status">{error}</p>}
     </>}
-  </section>;
+  </AskMikoPanel>;
 }

@@ -123,10 +123,11 @@ contract mappings and intentional legacy aliases.
   that Practice payload rather than mixing revisions.
 - In Practice, an unsaved selection is browser state and is never read by the
   route. An unreleased Practice sentence and answer are omitted from provider
-  context; a direct answer request gets them only after the server has a saved
-  response or the existing reveal event. Replies are checked against the
-  withheld answer phrase before persistence. A clue request never gets the
-  answer field. Provider input stays under the shared 80,000-byte bound; visible
+  context; a direct answer request gets them only after the existing explicit
+  Reveal event. A saved response alone does not release the key. Before
+  persistence, replies without `answerRelease` are checked against the withheld
+  answer phrase and its substantive terms. A clue request never gets the answer
+  field. Provider input stays under the shared 80,000-byte bound; visible
   transcript remains complete while only oversized provider history may be
   extractively compacted. OpenAI Responses storage remains disabled (`store:
   false`).
@@ -280,12 +281,20 @@ remain unchanged. See the LFL-146 section of the Ask Miko plan.
 Use **Ask Miko chat** for the learner/teacher Test Center conversation surface
 and **message composer** for its text-entry/send control. Keep the feature title
 **Ask Miko** in headings and actions, but label the character's message author
-as **Miko**. The current CSS hooks remain surface-scoped:
-`ptd-ask-miko-*` for the learner review surface and
-`ptc-ask-miko-shared-*` for the teacher shared surface. Enter inserts a newline;
+as **Miko**. Learner Ask Miko chat uses the shared panel, timeline, and message
+composer across Learning Station and completed Test Center review. Teacher
+discussion remains a distinct human-reply surface. Enter inserts a newline;
 Shift+Enter submits a message.
 
 ## Shared chat and waiting presentation (LFL-151)
+
+`AskMikoPanel` is the shared learner-facing panel around the conversation
+timeline and message composer. It standardizes the heading, privacy/context
+notice, bordered conversation area, composer layout, send button, narrow-screen
+stacking, and reduced-motion treatment for Learning Station and Test Center
+review. Surface descriptions and visibility rules stay specific to their
+conversation: Learning Station is private to that learner; Test Center review
+is visible to the assigned teacher.
 
 ### Witty turn rotation (LFL-158)
 

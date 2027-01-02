@@ -89,6 +89,9 @@ describe("Learning Station Ask Miko context", () => {
     const revealedClue = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Please give me a clue, not the answer.", question: revealed, privateAnswer });
     expect(revealedClue.practice).not.toHaveProperty("sentence");
     expect(revealedClue.practice).not.toHaveProperty("answerRelease");
+    const declinedAnswer = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Don't tell me the answer; explain how I can find it.", question: revealed, privateAnswer });
+    expect(declinedAnswer.practice).not.toHaveProperty("sentence");
+    expect(declinedAnswer.practice).not.toHaveProperty("answerRelease");
   });
 
   it("keeps answers hidden after a correct or uncertain submission until explicit reveal", () => {
@@ -112,6 +115,8 @@ describe("Learning Station Ask Miko context", () => {
     expect(isExplicitAnswerRequest("Which words form the complete subject?", [])).toBe(true);
     expect(isExplicitAnswerRequest("What should I select?", [])).toBe(true);
     expect(isExplicitAnswerRequest("Please show me which words belong together.", [])).toBe(true);
+    expect(isExplicitAnswerRequest("Don't tell me the answer; explain how I can find it.", [])).toBe(false);
+    expect(isExplicitAnswerRequest("Please don't show me the complete subject; give me a clue.", [])).toBe(false);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "I can show you the answer if you want." }])).toBe(true);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "The answer is not released yet. Here is a clue." }])).toBe(false);
   });
@@ -119,6 +124,7 @@ describe("Learning Station Ask Miko context", () => {
   it("detects an unreleased full answer in output without confusing punctuation", () => {
     expect(containsUnreleasedAnswer("The small, black dog belongs together.", privateAnswer.text)).toBe(true);
     expect(containsUnreleasedAnswer("Small black dog is the complete group.", privateAnswer.text)).toBe(true);
+    expect(containsUnreleasedAnswer("It is a dog, and it is small and black.", privateAnswer.text)).toBe(true);
     expect(containsUnreleasedAnswer("Look for the whole noun group.", privateAnswer.text)).toBe(false);
   });
 });

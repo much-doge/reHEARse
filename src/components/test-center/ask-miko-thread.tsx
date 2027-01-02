@@ -1,6 +1,7 @@
 "use client";
 import { useMikoGeneration } from "@/components/use-miko-generation";
 import { AskMikoComposer } from "@/components/ask-miko-composer";
+import { AskMikoPanel } from "@/components/ask-miko-panel";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -115,20 +116,20 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
   }
 
   const visibleMessages: AskMikoChatMessage[] = [...(conversation?.messages ?? []).map(({ messageId, messageRole, messageText }) => ({ messageId, messageRole, messageText })), ...(optimisticMessage ? [{ messageId: "optimistic-learner", messageRole: "learner" as const, messageText: optimisticMessage }] : [])];
-  return <section className="ptd-ask-miko" aria-label="Ask Miko question tutor" aria-busy={busy || loadingConversation}>
-    {!opened ? <button className="ptd-secondary" type="button" onClick={() => { setNotice(""); setConversation(null); stickToLatestRef.current = true; setOpened(true); }}>Ask Miko</button> : <>
-      <div className="ptd-ask-miko-heading"><div><h3>Ask Miko</h3><p>This conversation is saved with your attempt and visible to your assigned teacher. Please do not include personal information.</p></div><button className="ptd-secondary" type="button" onClick={() => setOpened(false)}>Close</button></div>
-      {loadingConversation && <p className="ptd-ask-miko-loading" role="status">Loading your saved conversation…</p>}
-      <AskMikoChatTimeline draft={draft} onChoice={loadingConversation || clientMessageId ? undefined : choice => { if (!draft) void send(false, choice); }} messages={visibleMessages} labels={authorLabels} locale="en" generatingSince={since} pendingKind={busy ? "miko" : undefined} emptyMessage="Ask your first question about the reasoning or concept. Your teacher can see this conversation." retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…" onRetry={() => void send(true)} busy={busy} containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Conversation messages" className="ptd-ask-miko-messages" />
+  if (!opened) return <button className="ptd-secondary" type="button" onClick={() => { setNotice(""); setConversation(null); stickToLatestRef.current = true; setOpened(true); }}>Ask Miko</button>;
+  return <AskMikoPanel ariaLabel="Ask Miko question tutor" busy={busy || loadingConversation}
+    description="This conversation is saved with your attempt and visible to your assigned teacher. Please do not include personal information."
+    closeLabel="Close" onClose={() => setOpened(false)}>
+      {loadingConversation && <p className="ask-miko-panel-status" role="status">Loading your saved conversation…</p>}
+      <AskMikoChatTimeline draft={draft} onChoice={loadingConversation || clientMessageId ? undefined : choice => { if (!draft) void send(false, choice); }} messages={visibleMessages} labels={authorLabels} locale="en" generatingSince={since} pendingKind={busy ? "miko" : undefined} emptyMessage="Ask your first question about the reasoning or concept. Your teacher can see this conversation." retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…" onRetry={() => void send(true)} busy={busy} containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Conversation messages" className="ask-miko-panel-messages" />
       <AskMikoComposer
-        className="ptd-ask-miko-composer" labelClassName="ptd-ask-miko-label" buttonClassName="ptd-primary"
+        buttonClassName="ask-miko-panel-send"
         draft={draft} onDraftChange={(value) => { setDraft(value); setNotice(""); }} onSend={() => void send()}
         disabled={loadingConversation} lockedDraft={Boolean(clientMessageId)} busy={busy} retryPending={Boolean(conversation?.retryMessageId)}
         label="Ask about the reasoning or concept" helpText="Enter for a new line · Shift+Enter to send"
         sendLabel={clientMessageId ? "Retry same message" : "Send"} busyLabel="Miko is thinking…"
         retryGuidance="Miko couldn’t reply. Your message is saved; use the retry button above."
       />
-      {notice && <p className="ptd-ask-miko-notice" role="status">{notice}</p>}
-    </>}
-  </section>;
+      {notice && <p className="ask-miko-panel-notice" role="status">{notice}</p>}
+    </AskMikoPanel>;
 }

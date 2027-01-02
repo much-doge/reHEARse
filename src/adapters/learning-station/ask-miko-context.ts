@@ -7,9 +7,11 @@ const stageMaterialIds = {
   guided: ["purpose", "example", "practice"],
   practice: ["purpose", "practice", "transfer"],
 } as const;
+const answerStopWords = new Set(["a", "an", "and", "as", "at", "for", "from", "in", "of", "on", "or", "the", "to", "with"]);
 
 export function isExplicitAnswerRequest(messageText: string, history: Array<{ messageRole: string; messageText: string }> = []) {
   const text = messageText.trim().toLocaleLowerCase("en");
+  if (/\b(?:do not|don't|dont|never|no need to)\b.{0,80}\b(?:answer|solution|complete subject|full subject|whole subject|correct response)\b/.test(text)) return false;
   if (/\b(clue|hint|tip|petunjuk)\b/.test(text)) return false;
   if (/\b(?:what(?:'s| is)|tell|show|give|reveal|state|share|need)\b.{0,48}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
   if (/\b(?:can|could|would)\s+i\s+(?:please\s+)?(?:have|get)\b.{0,36}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
@@ -28,8 +30,13 @@ export function containsUnreleasedAnswer(replyText: string, answerText: string) 
   const answer = normalize(answerText);
   if (!answer) return false;
   const answerWithoutArticle = answer.replace(/^(?:the|a|an)\s+/, "");
-  const reply = " " + normalize(replyText) + " ";
-  return [answer, answerWithoutArticle].some((candidate) => candidate && reply.includes(" " + candidate + " "));
+  const replyWords = normalize(replyText).split(/\s+/).filter(Boolean);
+  const reply = " " + replyWords.join(" ") + " ";
+  if ([answer, answerWithoutArticle].some((candidate) => candidate && reply.includes(" " + candidate + " "))) return true;
+
+  const answerWords = answerWithoutArticle.split(/\s+/).filter(Boolean);
+  const contentWords = answerWords.filter((word) => !answerStopWords.has(word));
+  return contentWords.length > 1 && contentWords.every((word) => replyWords.includes(word));
 }
 
 export function buildLearningStationAskMikoContext(input: {

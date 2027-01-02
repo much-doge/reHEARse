@@ -1,10 +1,18 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { unit } from "@/domain/learning-station/subjects";
+import type { LearningQuestionView } from "@/domain/learning-station/contracts";
 
 const isolated = vi.hoisted(() => ({ pool: null as unknown }));
+const practice = vi.hoisted(() => ({ source: null as unknown }));
 vi.mock("@/adapters/db/client", () => ({ getPool: () => isolated.pool }));
+vi.mock("@/adapters/learning-station/postgres-learning-station", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/adapters/learning-station/postgres-learning-station")>();
+  return { ...actual, askMikoPracticeQuestion: async () => practice.source };
+});
 
 import { askMikoLearningStationTurn, readLearningStationAskMikoConversation } from "./ask-miko-store";
 
@@ -16,41 +24,41 @@ suite("Learning Station Ask Miko store", () => {
   let setupPool: Pool;
   let pool: Pool;
   let schema: string;
+  let schemaCreated = false;
 
   beforeAll(async () => {
     if (!database) return;
     setupPool = new Pool({ connectionString: database });
     schema = `lfl216_${randomUUID().replaceAll("-", "")}`;
     await setupPool.query(`CREATE SCHEMA ${schema}`);
-    pool = new Pool({ connectionString: database, options: `-c search_path=${schema}` });
+    schemaCreated = true;
+    pool = new Pool({ connectionString: database, options: `-c search_path=${schema},public` });
     isolated.pool = pool;
     await pool.query(`
+      CREATE TABLE app_user (id uuid PRIMARY KEY);
       CREATE TABLE learning_station_assignment (
-        id uuid PRIMARY KEY DEFAULT gen_random_uuid(), learner_id uuid NOT NULL, revoked_at timestamptz
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(), learner_id uuid NOT NULL UNIQUE REFERENCES app_user(id), revoked_at timestamptz
       );
-      CREATE TABLE learning_station_ask_miko_conversation (
-        id uuid PRIMARY KEY DEFAULT gen_random_uuid(), learner_id uuid NOT NULL, unit_id text NOT NULL,
-        stage text NOT NULL, lesson_revision text NOT NULL, run_id uuid, instance_id uuid,
-        created_at timestamptz NOT NULL DEFAULT now()
+      CREATE TABLE learning_station_run (
+        id uuid NOT NULL, learner_id uuid NOT NULL REFERENCES app_user(id), PRIMARY KEY (id, learner_id)
       );
-      CREATE UNIQUE INDEX ask_miko_lesson_scope ON learning_station_ask_miko_conversation(learner_id,unit_id,stage,lesson_revision)
-        WHERE stage IN ('explore','guided');
-      CREATE UNIQUE INDEX ask_miko_practice_scope ON learning_station_ask_miko_conversation(learner_id,unit_id,lesson_revision,run_id,instance_id)
-        WHERE stage='practice';
-      CREATE TABLE learning_station_ask_miko_message (
-        id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid NOT NULL,
-        sequence_number integer NOT NULL, message_role text NOT NULL, message_text text NOT NULL,
-        contract_version text NOT NULL, prompt_version text, provider_name text, model_name text,
-        client_message_id uuid, created_at timestamptz NOT NULL DEFAULT now(),
-        UNIQUE(conversation_id,sequence_number), UNIQUE(conversation_id,client_message_id)
+      CREATE TABLE learning_station_question_instance (
+        id uuid NOT NULL, run_id uuid NOT NULL, learner_id uuid NOT NULL, content_version text NOT NULL,
+        PRIMARY KEY (id, run_id, learner_id), FOREIGN KEY (run_id, learner_id) REFERENCES learning_station_run(id, learner_id)
+      );
+      CREATE TABLE ask_miko_generation (
+        message_id uuid PRIMARY KEY, visitor_id uuid, learner_id uuid,
+        CONSTRAINT ask_miko_generation_check CHECK (num_nonnulls(visitor_id, learner_id)=1 AND message_id=coalesce(visitor_id, learner_id))
       );
     `);
+    const migration = await readFile(join(process.cwd(), "migrations", "073_learning_station_ask_miko.sql"), "utf8");
+    await pool.query(migration);
   });
 
   afterAll(async () => {
     isolated.pool = null;
     if (pool) await pool.end();
-    if (setupPool && schema) {
+    if (setupPool && schema && schemaCreated) {
       await setupPool.query(`DROP SCHEMA ${schema} CASCADE`);
       await setupPool.end();
     }
@@ -58,6 +66,7 @@ suite("Learning Station Ask Miko store", () => {
 
   async function addLearner() {
     const learnerId = randomUUID();
+    await pool.query("INSERT INTO app_user(id) VALUES($1)", [learnerId]);
     await pool.query("INSERT INTO learning_station_assignment(learner_id) VALUES($1)", [learnerId]);
     return learnerId;
   }
@@ -79,6 +88,12 @@ suite("Learning Station Ask Miko store", () => {
 
     const reloaded = await readLearningStationAskMikoConversation(learnerId, scope);
     expect(reloaded).toEqual(saved);
+    await expect(pool.query("UPDATE learning_station_ask_miko_conversation SET lesson_revision='changed' WHERE id=$1", [saved.conversationId]))
+      .rejects.toThrow(/append-only/);
+    await expect(pool.query("UPDATE learning_station_ask_miko_message SET message_text='changed' WHERE id=$1", [saved.messages[0].messageId]))
+      .rejects.toThrow(/append-only/);
+    await expect(pool.query("DELETE FROM learning_station_ask_miko_message WHERE id=$1", [saved.messages[0].messageId]))
+      .rejects.toThrow(/append-only/);
     const otherConversation = await readLearningStationAskMikoConversation(otherLearnerId, scope);
     expect(otherConversation.conversationId).toBeNull();
     expect(otherConversation.messages).toEqual([]);
@@ -140,5 +155,52 @@ suite("Learning Station Ask Miko store", () => {
       .rejects.toMatchObject({ code: "station_assignment_required" });
     await expect(askMikoLearningStationTurn(learnerId, scope, "Another question", randomUUID(), provider, "test-model"))
       .rejects.toMatchObject({ code: "station_assignment_required" });
+  });
+
+  it("applies migration 073 constraints for stage scope and generation queue ownership", async () => {
+    const learnerId = await addLearner();
+    await expect(pool.query(
+      "INSERT INTO learning_station_ask_miko_conversation(learner_id,unit_id,stage,lesson_revision) VALUES($1,$2,'practice',$3)",
+      [learnerId, unit.id, unit.version],
+    )).rejects.toThrow(/check constraint/);
+    const columns = await pool.query(
+      "SELECT column_name FROM information_schema.columns WHERE table_schema=$1 AND table_name='ask_miko_generation' AND column_name='learning_station_message_id'",
+      [schema],
+    );
+    expect(columns.rowCount).toBe(1);
+    expect(await pool.query("SELECT tgname FROM pg_trigger WHERE tgrelid='learning_station_ask_miko_message'::regclass AND NOT tgisinternal"))
+      .toMatchObject({ rows: [expect.objectContaining({ tgname: "learning_station_ask_miko_message_no_update" })] });
+  });
+
+  it("keeps a paraphrased hidden answer out of the saved conversation", async () => {
+    const learnerId = await addLearner();
+    const runId = randomUUID();
+    const instanceId = randomUUID();
+    await pool.query("INSERT INTO learning_station_run(id,learner_id) VALUES($1,$2)", [runId, learnerId]);
+    await pool.query(
+      "INSERT INTO learning_station_question_instance(id,run_id,learner_id,content_version) VALUES($1,$2,$3,$4)",
+      [instanceId, runId, learnerId, unit.version],
+    );
+    const scope = { stage: "practice" as const, lessonRevision: unit.version, runId, instanceId };
+    practice.source = {
+      question: {
+        id: instanceId, ordinal: 1, batch: 0, cue: null, kind: "authored", contentVersion: unit.version,
+        generatorVersion: null, supportLevel: "guided", prompt: "Which words form the complete subject?",
+        sentence: "The small black dog runs to the gate.",
+        tokens: ["The", "small", "black", "dog"].map((text, index) => ({ id: `word-${index}`, text })),
+        events: [], currentSelection: [], currentOutcome: null, clue: null, revealed: false, solution: null,
+        answeredCorrectly: false, closed: false, signal: null,
+      } as LearningQuestionView,
+      privateAnswer: { text: "The small black dog", basis: "The whole noun group names who runs." },
+    };
+    try {
+      const provider = { answer: vi.fn().mockResolvedValue(reply("It is a dog, and it is small and black.")) };
+      const result = await askMikoLearningStationTurn(learnerId, scope, "Give me a clue.", randomUUID(), provider, "test-model");
+      expect("errorCode" in result && result.errorCode).toBe("provider_unavailable");
+      expect(result.messages.map((message) => message.messageRole)).toEqual(["learner"]);
+      expect(JSON.stringify(result)).not.toContain("It is a dog");
+    } finally {
+      practice.source = null;
+    }
   });
 });

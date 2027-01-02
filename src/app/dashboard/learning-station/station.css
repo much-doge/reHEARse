@@ -160,12 +160,7 @@
 .station-track span{flex:1;height:6px;border-radius:4px;background:var(--line)}
 .station-track [data-saved=true]{background:var(--green)}
 .station-track [aria-current=step]{outline:2px solid var(--blue);outline-offset:2px}
-.station-finish,.station-miko{background:var(--paper-blue);padding:18px;border-radius:16px;margin:16px 0}
-.station-miko summary{cursor:pointer}
-.station-miko strong{color:var(--blue-deep)}
-.station-miko form,.station-miko label{display:grid;gap:8px;margin:12px 0}
-.station-miko textarea{width:100%;resize:vertical;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
-.station-miko form button{justify-self:start}
+.station-finish{background:var(--paper-blue);padding:18px;border-radius:16px;margin:16px 0}
 .ls-practice-shell .ls-response-history{margin-bottom:14px}
 @media(prefers-reduced-motion:no-preference){
 .station-track span{transition:background-color .3s}

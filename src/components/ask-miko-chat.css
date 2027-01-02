@@ -31,6 +31,32 @@ div.ask-miko-chat-timeline { display:flex; flex-direction:column; gap:.65rem; mi
 @media(max-width:560px) { .ask-miko-composer { align-items:stretch; flex-direction:column; } .ask-miko-composer>button { width:100%; } }
 @media(prefers-reduced-motion:reduce) { .ask-miko-chat-timeline { scroll-behavior:auto; } .ask-miko-chat-message,.ask-miko-chat-progress-copy { animation:none; } .ask-miko-chat-dots i { animation:none; opacity:.7; } }
 
+.ask-miko-panel { display:grid; gap:.75rem; min-width:0; overflow-wrap:anywhere; margin:1rem 0; padding:18px; border:1px solid #e4eae3; border-radius:16px; background:#fff; box-shadow:0 16px 40px #253b2810; }
+.ask-miko-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.ask-miko-panel .ask-miko-panel-heading h2 { margin:.1rem 0; color:#182d26; font-family:inherit; font-size:1rem; font-weight:750; line-height:1.3; }
+.ask-miko-panel .ask-miko-panel-heading p,.ask-miko-panel .ask-miko-panel-notice { margin:0; padding:11px 13px; border-left:3px solid #b8cbb4; border-radius:7px; background:#f5f8f3; color:#536758; font-size:.82rem; line-height:1.55; }
+.ask-miko-panel-close { flex:0 0 auto; min-height:36px; padding:7px 12px; border:1px solid #c7d8c8; border-radius:10px; background:#f9fbf6; color:#315d47; font:inherit; font-weight:750; cursor:pointer; }
+.ask-miko-panel-close:focus-visible { outline:3px solid #8dbda0; outline-offset:2px; }
+.ask-miko-panel .ask-miko-chat-timeline { min-height:12rem; max-height:min(60vh,520px); border-color:#e5ece6; background:#f7faf7; }
+.ask-miko-panel .ask-miko-chat-message { width:auto; max-width:92%; padding:13px 15px; border-color:#e5ece6; border-radius:12px; background:#f7faf7; color:#31463a; box-shadow:none; }
+.ask-miko-panel .ask-miko-chat-message.learner { border-color:#d6e6d9; background:#edf5ef; }
+.ask-miko-panel .ask-miko-chat-message.ask_miko { max-width:100%; }
+.ask-miko-panel .ask-miko-chat-message.teacher { border-color:#dfd2b4; background:#fffaf0; }
+.ask-miko-panel .ask-miko-chat-message>strong { color:#315943; font-size:11px; }
+.ask-miko-panel .ask-miko-chat-message p { margin:5px 0 0; color:#31463a; font-size:14px; line-height:1.7; }
+.ask-miko-panel .ask-miko-composer { border-color:#e5ece6; }
+.ask-miko-panel .ask-miko-composer-label { color:#344b51; }
+.ask-miko-panel .ask-miko-composer-label span { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem; }
+.ask-miko-panel .ask-miko-composer-label small { color:#718187; font-size:.75rem; font-weight:500; }
+.ask-miko-panel .ask-miko-composer-label textarea { min-width:0; border-color:#ccd9ce; color:#273c2e; }
+.ask-miko-panel .ask-miko-panel-send { min-height:48px; padding:12px 18px; border:0; border-radius:13px; background:#24644d; color:#fff; font:inherit; font-weight:750; cursor:pointer; box-shadow:0 3px 0 #174a39; }
+.ask-miko-panel .ask-miko-panel-send:disabled { cursor:wait; opacity:.62; }
+.ask-miko-panel .ask-miko-chat-timeline:focus-visible,.ask-miko-panel .ask-miko-composer-label textarea:focus-visible { outline:3px solid #3a9c6c; outline-offset:2px; }
+.ask-miko-panel-status { margin:0; color:#456254; font-size:.82rem; }
+.ask-miko-panel-notice { padding:9px 12px; }
+@media(max-width:560px) { .ask-miko-panel-heading { align-items:stretch; flex-direction:column; } .ask-miko-panel-close { align-self:flex-start; } .ask-miko-panel .ask-miko-chat-message { width:94%; } .ask-miko-panel .ask-miko-composer { align-items:stretch; flex-direction:column; } .ask-miko-panel .ask-miko-panel-send { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .ask-miko-panel .ask-miko-chat-timeline { scroll-behavior:auto; } .ask-miko-panel .ask-miko-chat-dots i { animation:none; opacity:.7; } }
+
 .miko-rich { min-width:0; overflow-wrap:anywhere; line-height:1.6; font-size:1rem; }
 .miko-rich :is(h1,h2,h3,h4,h5,h6) { font-size:1.05em; margin:.85em 0 .3em; color:#174c42; }
 .miko-rich :is(ul,ol) { padding-inline-start:1.35em; margin:.55em 0; }

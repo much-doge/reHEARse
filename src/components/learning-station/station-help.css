@@ -1,19 +1,1 @@
-.station-miko { min-width: 0; overflow-wrap: anywhere; }
-.station-miko-heading h2 { margin: 0; font-size: 1.6rem; }
-.station-miko-heading p { max-width: 64ch; margin: .35rem 0 .75rem; color: var(--muted); line-height: 1.55; }
-.station-miko-messages { min-height: 8rem; max-height: min(42vh, 30rem); }
-.station-miko .ask-miko-chat-message { flex-shrink: 0; }
-.station-miko .ask-miko-composer { border-color: var(--line); }
-.station-miko .ask-miko-composer-label { color: var(--ink); }
-.station-miko .ask-miko-composer-label small,
-.station-miko-privacy,
 .station-miko-locked { color: var(--muted); }
-.station-miko .ask-miko-composer-label textarea { min-width: 0; font-size: 1rem; }
-.station-miko-privacy { margin: .35rem 0 0; font-size: .78rem; line-height: 1.45; }
-.station-miko-notice { margin: .5rem 0 0; color: var(--ink); font-size: .88rem; line-height: 1.5; }
-.station-miko-loading { color: var(--muted); font-size: .86rem; }
-.station-miko .ask-miko-chat-timeline:focus-visible { outline-color: var(--blue-deep); }
-@media (max-width: 540px) {
-  .station-miko .ask-miko-chat-message { width: 96%; }
-  .station-miko .ask-miko-composer > button { width: 100%; }
-}
