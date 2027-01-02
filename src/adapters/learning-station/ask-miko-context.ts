@@ -14,6 +14,10 @@ export function isExplicitAnswerRequest(messageText: string, history: Array<{ me
   if (/\b(?:what(?:'s| is)|tell|show|give|reveal|state|share|need)\b.{0,48}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
   if (/\b(?:can|could|would)\s+i\s+(?:please\s+)?(?:have|get)\b.{0,36}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
   if (/\b(?:answer|solution|jawaban)\b\s*(?:please|now|langsung)?[?.!]*$/.test(text)) return true;
+  if (/\b(?:show|tell|give|reveal|state|share)\s+me\b.{0,48}\b(?:the\s+)?(?:complete|full|whole|correct)\s+(?:subject|noun group|group|answer|solution|response)\b/.test(text)) return true;
+  if (/^(?:so\s+)?(?:what|which)\s+(?:words?|part|group|choice|option)\b.{0,56}\b(?:form|make|is|are|belongs?|goes|should|would|do|choose|select|pick)\b/.test(text)) return true;
+  if (/^(?:so\s+)?what\s+(?:should|would|do)\s+i\s+(?:choose|select|pick|write|put|enter)\b/.test(text)) return true;
+  if (/\b(?:show|tell|give|reveal|state|share)\s+me\b.{0,32}\b(?:which|what)\s+(?:words?|part|group|choice|option)\b/.test(text)) return true;
   const lastMiko = [...history].reverse().find((turn) => turn.messageRole === "ask_miko");
   return Boolean(lastMiko && /\b(?:i can|would you like me to|do you want me to)\b.{0,64}\b(?:show|give|explain|reveal)\b.{0,36}\b(?:answer|solution)\b/i.test(lastMiko.messageText)
     && /^(?:yes|yeah|please|okay|ok|sure|do it)(?:,\s*(?:please|sure))?[!. ]*$/i.test(messageText.trim()));
@@ -51,7 +55,6 @@ export function buildLearningStationAskMikoContext(input: {
   const question = input.question;
   if (question.contentVersion !== unit.version) context.materials = [];
   const savedAnswer = [...question.events].reverse().find((event) => event.type === "answer" || event.type === "revision");
-  const saved = question.revealed || question.currentOutcome !== null;
   const state = question.revealed ? "revealed" : question.currentOutcome ?? "not_submitted";
   const selectedWords = savedAnswer
     ? savedAnswer.selectedTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).filter((text): text is string => Boolean(text))
@@ -61,7 +64,7 @@ export function buildLearningStationAskMikoContext(input: {
     savedResponse: { state, selectedWords, feedback: question.clue },
   };
   const directAnswer = isExplicitAnswerRequest(input.messageText, input.history);
-  if (saved && directAnswer && input.privateAnswer) {
+  if (question.revealed && directAnswer && input.privateAnswer) {
     const answer = question.solution ?? input.privateAnswer;
     practice.sentence = question.sentence;
     practice.answerRelease = { text: answer.text, basis: answer.basis };

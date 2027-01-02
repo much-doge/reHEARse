@@ -215,5 +215,5 @@ export async function askMikoLearningStationTurn(
     console.warn(JSON.stringify({ event: "ask_miko_generation_failed", contextKind: "learning_station", code: safeCode }));
     return { ...(await loadConversation(learnerId, scope, conversationId)), retryMessageId: learnerMessageId, errorCode: "provider_unavailable" };
   }
-  return { ...(await loadConversation(learnerId, scope, conversationId)), learnerMessageId };
+  return loadConversation(learnerId, scope, conversationId);
 }

@@ -77,7 +77,7 @@ contract mappings and intentional legacy aliases.
 | Learning Station saved conversation | `LearningStationAskMikoConversation` / `learning_station_ask_miko_conversation` | Append-only learner-only dialogue; no teacher projection or cross-question history |
 | Learning Station message row | `learning_station_ask_miko_message` | Append-only `learner` or `ask_miko` turn with `learning-station-ask-miko-message.v1` |
 | Learning Station practice context | `AskMikoLearningStationContext` | Current authored lesson material plus only server-saved evidence for the scoped question; no unsaved draft or ownership identifiers |
-| Released practice answer | `answerRelease` | Present in provider input only for an explicit answer request after a saved response or existing reveal; absent for clue requests and unreleased work |
+| Released practice answer | `answerRelease` | Present in provider input only for an explicit answer request after the existing reveal event; a saved response alone does not release the key |
 | Learning Station request contract | `learning-station-ask-miko-request.v1` | Versioned POST request for free-form help; session supplies learner identity |
 | Learning Station read contract | `learning-station-ask-miko-read.v1` | Versioned GET query scope for a stage and, in Practice, one run and question |
 | Learning Station conversation contract | `learning-station-ask-miko-conversation.v1` | Ordered saved learner and Miko turns returned by GET and POST |
@@ -117,7 +117,7 @@ contract mappings and intentional legacy aliases.
   and practice blocks. Practice uses the pinned question prompt, server-saved
   answer/revision/uncertainty outcome, submitted words, and already released
   feedback. Its sentence and answer release are included only for an explicit
-  answer request after a saved response or reveal. The current authored unit
+  answer request after the existing reveal event. The current authored unit
   revision is used for lesson stages; a pinned Practice question carries its
   own content revision. A revision mismatch omits current unit blocks from
   that Practice payload rather than mixing revisions.

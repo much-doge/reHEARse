@@ -68,7 +68,21 @@ describe("OpenAIAskMikoProvider", () => {
     expect(JSON.stringify(input)).not.toContain("runId");
   });
 
-  it("adds only the server-authorized answer release when the saved practice permits it", async () => {
+  it("keeps a submitted but unrevealed answer out of direct-answer provider context", async () => {
+    let body: Record<string, unknown> | undefined;
+    const provider = new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation: vi.fn(async (_url, init) => {
+      body = JSON.parse(String(init?.body));
+      return Response.json({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Look for the whole group naming who runs." }) }] }] });
+    }) });
+    await expect(provider.answer({ ...learningStationRequest, messageText: "Show me the complete subject." }))
+      .resolves.toMatchObject({ replyText: "Look for the whole group naming who runs." });
+    const input = body?.input as Array<{ role: string; content: string }>;
+    expect(input[1]?.content).toContain('"state":"incorrect"');
+    expect(input[1]?.content).not.toContain("answerRelease");
+    expect(input[1]?.content).not.toContain("The small black dog");
+  });
+
+  it("adds the server-authorized answer only after explicit reveal", async () => {
     const withRelease: AskMikoProviderRequest = {
       ...learningStationRequest,
       messageText: "What is the answer?",
@@ -76,6 +90,7 @@ describe("OpenAIAskMikoProvider", () => {
         ...learningStationRequest.learningContext,
         practice: {
           ...learningStationRequest.learningContext.practice!,
+          savedResponse: { state: "revealed", selectedWords: ["The", "small"], feedback: null },
           sentence: "The small black dog runs to the gate.",
           answerRelease: { text: "The small black dog", basis: "The whole noun group names who runs." },
         },

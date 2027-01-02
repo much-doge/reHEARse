@@ -59,10 +59,11 @@ projections.
 clue, or reveal event for one Practice question. Unsaved word selections stay
 in the browser and are not part of Miko's context.
 
-**Answer release**: The answer text and basis that Miko may use after a saved
-Practice response or the existing reveal event when the learner explicitly
-asks for the answer. A clue request stays a clue, and unreleased answers are
-withheld from provider context.
+**Answer release**: The answer text and basis that Miko may use after the
+existing Practice reveal event when the learner explicitly asks for the answer.
+A saved response supplies selection, outcome and released feedback for
+scaffolding; it does not release the keyed answer. A clue request stays a clue,
+and unreleased answers are withheld from provider context.
 
 **Conversation message**: One visitor, learner, teacher, or Ask Miko turn in
 an Ask Miko conversation.

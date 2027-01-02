@@ -90,11 +90,12 @@ The English prompt version is `ask-miko-learning-station.2027-01-02.v1`.
 Explore and Guided receive only blocks selected for that stage from the
 current authored unit. Practice receives its pinned prompt, the server's saved
 selection/omission and outcome, and released feedback for the same learner,
-run and question. The route does not read unsaved word selections. Before a
-saved response or reveal, it omits the question sentence and answer release,
-and an explicit answer request is instructed to get a clue. After a saved
-response/reveal, the sentence and answer basis are included only for a direct
-answer request. A reply containing the withheld exact answer phrase is
+  run and question. The route does not read unsaved word selections. Before the
+  existing reveal event, it omits the question sentence and answer release, and
+  an explicit answer request is instructed to get a clue. Saved selections,
+  outcome and released feedback remain available for scaffolding. After reveal,
+  the sentence and answer basis are included only for a direct answer request.
+  A reply containing the withheld exact answer phrase is
 rejected before persistence. Provider history is ordered and bounded; any
 extractive continuity summary is provider-only while the learner's saved
 transcript remains complete. Server-generated learner, ownership, run and

@@ -47,7 +47,7 @@ describe("Learning Station Ask Miko context", () => {
     expect(JSON.stringify(context)).not.toContain(privateAnswer.basis);
   });
 
-  it("uses only saved submitted words and released feedback for incorrect practice", () => {
+  it("uses saved submitted words and feedback without releasing an unrevealed answer", () => {
     const saved: LearningQuestionView = {
       ...question,
       events: [{ type: "answer", selectedTokenIds: ["word-1", "word-2"], correct: false, createdAt: "2027-01-02T00:00:00.000Z" }],
@@ -57,8 +57,9 @@ describe("Learning Station Ask Miko context", () => {
     };
     const context = buildLearningStationAskMikoContext({ stage: "practice", messageText: "What is the answer?", question: saved, privateAnswer });
     expect(context.practice?.savedResponse).toEqual({ state: "incorrect", selectedWords: ["The", "small"], feedback: "Keep the whole noun group together." });
-    expect(context.practice?.sentence).toBe(question.sentence);
-    expect(context.practice?.answerRelease).toEqual(privateAnswer);
+    expect(context.practice).not.toHaveProperty("sentence");
+    expect(context.practice).not.toHaveProperty("answerRelease");
+    expect(JSON.stringify(context)).not.toContain(privateAnswer.text);
   });
 
   it("keeps an explicit clue request at clue level even after a saved response", () => {
@@ -85,11 +86,32 @@ describe("Learning Station Ask Miko context", () => {
     expect(clueContext.practice).not.toHaveProperty("answerRelease");
     const revealed: LearningQuestionView = { ...question, events: [{ type: "reveal", selectedTokenIds: [], correct: null, createdAt: "2027-01-02T00:00:00.000Z" }], revealed: true, solution: privateAnswer as LearningQuestionView["solution"] };
     expect(buildLearningStationAskMikoContext({ stage: "practice", messageText: "Tell me the answer.", question: revealed, privateAnswer }).practice?.answerRelease).toEqual(privateAnswer);
+    const revealedClue = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Please give me a clue, not the answer.", question: revealed, privateAnswer });
+    expect(revealedClue.practice).not.toHaveProperty("sentence");
+    expect(revealedClue.practice).not.toHaveProperty("answerRelease");
+  });
+
+  it("keeps answers hidden after a correct or uncertain submission until explicit reveal", () => {
+    for (const outcome of ["correct", "uncertain"] as const) {
+      const saved: LearningQuestionView = {
+        ...question,
+        events: [{ type: outcome === "correct" ? "answer" : "uncertainty", selectedTokenIds: ["word-1"], correct: outcome === "correct" ? true : null, createdAt: "2027-01-02T00:00:00.000Z" }],
+        currentSelection: ["word-1"], currentOutcome: outcome, clue: "Look for who or what the sentence is about.",
+      };
+      const context = buildLearningStationAskMikoContext({ stage: "practice", messageText: "Please show me the answer.", question: saved, privateAnswer });
+      expect(context.practice?.savedResponse.state).toBe(outcome);
+      expect(context.practice).not.toHaveProperty("sentence");
+      expect(context.practice).not.toHaveProperty("answerRelease");
+    }
   });
 
   it("recognizes plain-language answer requests and safe continuations of an answer offer", () => {
     expect(isExplicitAnswerRequest("Can I have the answer, please?", [])).toBe(true);
     expect(isExplicitAnswerRequest("I need the solution now.", [])).toBe(true);
+    expect(isExplicitAnswerRequest("Show me the complete subject.", [])).toBe(true);
+    expect(isExplicitAnswerRequest("Which words form the complete subject?", [])).toBe(true);
+    expect(isExplicitAnswerRequest("What should I select?", [])).toBe(true);
+    expect(isExplicitAnswerRequest("Please show me which words belong together.", [])).toBe(true);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "I can show you the answer if you want." }])).toBe(true);
     expect(isExplicitAnswerRequest("Yes, please.", [{ messageRole: "ask_miko", messageText: "The answer is not released yet. Here is a clue." }])).toBe(false);
   });
