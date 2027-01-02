@@ -3,8 +3,9 @@
 Owner: Windi. Coordinator/implementer: Codex Default. Official independent
 reviewer: Codex Alt through the verified Alt-profile thread
 `01a2d38b-dcac-75a0-b7ae-15cbeab88d85`. Criteria revision 1 is identified by
-`e47232bb55c8d3135c1e37e53128f4ac8fa53bf6`. Current source candidate is
-`d401d53f7997533871951ffe55e9d1d9f336634b`.
+`e47232bb55c8d3135c1e37e53128f4ac8fa53bf6`. Current branch candidate is
+the docs-only routing correction `2eaa2d892f37cddbe1528b78e5cc1cea1f8747ba`,
+on top of code commit `d401d53f7997533871951ffe55e9d1d9f336634b`.
 
 **Official cross-account status: 0/6 reviews completed.** The old three reports
 remain preliminary same-account evidence. They do not count as Codex Alt
@@ -18,7 +19,7 @@ receipt, appears under the **default** profile. The actual Alt profile contains
 thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85`, whose workspace is
 `/home/miko/Documents/playground/reHEARse` and whose start time is
 `2027-01-01T23:18:08Z` (2027-01-02 06:18 WIB). The Alt thread was verified in
-Alt discovery; the clean review worktree at `d401d53` shares the repository's
+Alt discovery; the clean review worktree at `2eaa2d8` shares the repository's
 Git common directory, and a cooperative Siwot binding was created for the
 critic role.
 
@@ -34,7 +35,7 @@ any of the three earlier same-account reports as cross-account work.
 
 | Round | Reviewer | Reviewed SHA | Prior findings/regressions considered | Evidence and changed workflow reviewed | Findings/disposition | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Codex Alt, verified thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85` | Not started | Preliminary reviews 1–3 remain context only | Not started | Not started | Not started |
+| 1 | Codex Alt, verified thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85` | Not started (candidate `2eaa2d892f37cddbe1528b78e5cc1cea1f8747ba`) | Preliminary reviews 1–3 remain context only | Not started | Not started | Not started |
 | 2 | Codex Alt, verified thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85` | Not started | Round 1 and any fixes | Not started | Not started | Not started |
 | 3 | Codex Alt, verified thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85` | Not started | Rounds 1–2 and any fixes | Not started | Not started | Not started |
 | 4 | Codex Alt, verified thread `01a2d38b-dcac-75a0-b7ae-15cbeab88d85` | Not started | Rounds 1–3 and any fixes | Not started | Not started | Not started |
@@ -237,6 +238,8 @@ Test Center was performed on the prior UI revision; `d401d53` changed provider
 context and prompt handling, not UI components.
 
 These checks are Default implementation evidence. No official Alt review has
-started, and the official count remains **0/6**. Owner/classroom acceptance and
+started, and the official count remains **0/6**. The current branch candidate is
+`2eaa2d892f37cddbe1528b78e5cc1cea1f8747ba`; code behavior is unchanged from
+`d401d53f7997533871951ffe55e9d1d9f336634b`. Owner/classroom acceptance and
 production deployment remain open; no production request or deployment was
 made.
