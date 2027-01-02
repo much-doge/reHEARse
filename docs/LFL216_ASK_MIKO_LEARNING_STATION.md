@@ -44,7 +44,7 @@ Record `pass`, `fail` or `open`, the verifier, exact source SHA, command/browser
 | Participant | Revision | Acknowledgement |
 | --- | --- | --- |
 | Codex Default | 1 | Acknowledged before implementation; author/coordinator. |
-| Codex Alt | 1 | Pending; Alt must read and acknowledge the shared revision before any review. |
+| Codex Alt | 1 | Acknowledged the criteria and recording contract at `e47232bb55c8d3135c1e37e53128f4ac8fa53bf6` before review in thread `01a2d40f-03c5-7a62-b087-81699447c6b4`; no files or tests were touched during acknowledgement. |
 | Windi | 1 | Scope and implementation directive received; final product/classroom acceptance remains with owner. |
 
 If evidence changes scope or any criterion changes, pause affected work, update this artifact, publish a new shared revision and require both Default and Alt to acknowledge the new revision before resuming. Never lower criteria to fit the implementation. No deployment is authorized by this work item; use the repository release gate and Windi's direction separately.
