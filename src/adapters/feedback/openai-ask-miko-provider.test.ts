@@ -25,7 +25,71 @@ const testCenterRequest: AskMikoProviderRequest = {
   },
 };
 
+const learningStationRequest: AskMikoProviderRequest = {
+  contractVersion: "ask-miko-learning-station-provider-request.v1",
+  contextKind: "learning_station",
+  promptVersion: "ask-miko-learning-station.2027-01-02.v1",
+  messageText: "Can I have a clue?",
+  conversationHistory: [{ messageRole: "ask_miko", messageText: "Find the group before the action." }],
+  learningContext: {
+    stage: "practice",
+    lessonRevision: "sentence-foundations.01.01.v3",
+    unitTitle: "Sentence foundations",
+    objective: "Find the complete subject",
+    materials: [{ title: "One thing to notice", text: "Find the whole group that names who or what the sentence is about." }],
+    practice: {
+      prompt: "Which words form the complete subject?",
+      savedResponse: { state: "incorrect", selectedWords: ["The small"], feedback: "Keep the whole noun group together." },
+    },
+  },
+};
+
 describe("OpenAIAskMikoProvider", () => {
+  it("grounds Learning Station help in the current lesson and saved practice without sending locked answers", async () => {
+    let body: Record<string, unknown> | undefined;
+    const provider = new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation: vi.fn(async (_url, init) => {
+      body = JSON.parse(String(init?.body));
+      return Response.json({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "Keep the phrase ending with the noun together." }) }] }] });
+    }) });
+    await expect(provider.answer(learningStationRequest)).resolves.toMatchObject({ replyText: "Keep the phrase ending with the noun together." });
+    const input = body?.input as Array<{ role: string; content: string }>;
+    expect(body?.store).toBe(false);
+    expect(input[0]?.content).toContain("If the learner requests a clue, give a clue");
+    expect(input[0]?.content).toContain("If the learner requests an answer and answerRelease is absent, do not reconstruct or guess it");
+    expect(input[0]?.content).toContain("Never state or paraphrase a keyed practice answer unless answerRelease is present");
+    expect(input[1]?.content).toContain('"stage":"practice"');
+    expect(input[1]?.content).toContain('"state":"incorrect"');
+    expect(input[1]?.content).not.toContain("The small black dog runs to the gate.");
+    expect(input[1]?.content).not.toContain("The small black dog");
+    expect(input.at(-2)).toEqual({ role: "assistant", content: "Find the group before the action." });
+    expect(input.at(-1)).toEqual({ role: "user", content: "Can I have a clue?" });
+    expect(JSON.stringify(input)).not.toContain("answerText");
+    expect(JSON.stringify(input)).not.toContain("learnerId");
+    expect(JSON.stringify(input)).not.toContain("runId");
+  });
+
+  it("adds only the server-authorized answer release when the saved practice permits it", async () => {
+    const withRelease: AskMikoProviderRequest = {
+      ...learningStationRequest,
+      messageText: "What is the answer?",
+      learningContext: {
+        ...learningStationRequest.learningContext,
+        practice: {
+          ...learningStationRequest.learningContext.practice!,
+          sentence: "The small black dog runs to the gate.",
+          answerRelease: { text: "The small black dog", basis: "The whole noun group names who runs." },
+        },
+      },
+    };
+    const provider = new OpenAIAskMikoProvider({ apiKey: "test-key", model: "test-model", fetchImplementation: vi.fn(async (_url, init) => {
+      const input = JSON.parse(String(init?.body)).input as Array<{ role: string; content: string }>;
+      expect(input[1]?.content).toContain('"answerRelease":{"text":"The small black dog"');
+      expect(input[1]?.content).toContain("The small black dog runs to the gate.");
+      return Response.json({ status: "completed", output: [{ content: [{ type: "output_text", text: JSON.stringify({ contractVersion: "ask-miko-provider-reply.v1", replyText: "The small black dog. The group names who runs." }) }] }] });
+    }) });
+    await expect(provider.answer(withRelease)).resolves.toMatchObject({ replyText: expect.stringContaining("The small black dog") });
+  });
+
   it("sends the exact learner context with underlines and no identity or client retry IDs", async () => {
     let requestBody: Record<string, unknown> | undefined;
     const fetchImplementation = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {

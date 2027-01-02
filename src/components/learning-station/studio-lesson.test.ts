@@ -1,8 +1,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { StudioLesson } from "./studio-lesson";
 import { SavedReflection, StationHelp } from "./station-help";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 function lesson(project: boolean) {
   return renderToStaticMarkup(createElement(StudioLesson, {
@@ -44,9 +46,10 @@ it("offers the checkpoint only when supplied and keeps author tools off the lear
   expect(lesson(false)).not.toContain("Subject checkpoint");
 });
 
-it("invites plain questions without opening a drawer", () => {
+it("uses the shared saved conversation composer without opening a drawer", () => {
   const html = renderToStaticMarkup(createElement(StationHelp, { stage: "guided" }));
-  expect(html).toContain("Which words describe the dog?");
+  expect(html).toContain("Ask about this lesson or sentence");
+  expect(html).toContain("Shift+Enter to send");
   expect(html).toContain("<textarea");
   expect(html).not.toContain("<details");
 });

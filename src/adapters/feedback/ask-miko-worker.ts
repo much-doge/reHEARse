@@ -3,6 +3,7 @@ import { askMikoLearnerTurn } from "@protefl/adapters/postgres-diagnostic";
 import type { AskMikoProvider } from "@/application/ask-miko";
 import { askMikoTeaserTurn } from "./ask-miko-teaser-store";
 import { createAskMikoProvider } from "./ask-miko-provider-factory";
+import { askMikoLearningStationTurn } from "@/adapters/learning-station/ask-miko-store";
 
 // Lease exceeds the maximum provider deadline. No DB transaction across inference.
 export async function processMikoJob(provider: AskMikoProvider | (() => AskMikoProvider) = createAskMikoProvider) {
@@ -25,6 +26,17 @@ export async function processMikoJob(provider: AskMikoProvider | (() => AskMikoP
       const { rows: [turn] } = await db.query(`SELECT c.session_hash,m.message_text FROM ask_miko_teaser_message m
         JOIN ask_miko_teaser_conversation c ON c.id=m.conversation_id WHERE m.id=$1`, [job.message_id]);
       if (turn) failed = !!(await askMikoTeaserTurn(turn.session_hash, turn.message_text, provider, model, job.message_id)).errorCode;
+    } else if (job.learning_station_message_id) {
+      const { rows: [turn] } = await db.query(`SELECT c.learner_id,c.stage,c.lesson_revision,c.run_id,c.instance_id,m.message_text,m.client_message_id
+        FROM learning_station_ask_miko_message m
+        JOIN learning_station_ask_miko_conversation c ON c.id=m.conversation_id
+        WHERE m.id=$1 AND m.message_role='learner'`, [job.learning_station_message_id]);
+      if (turn) {
+        const result = await askMikoLearningStationTurn(turn.learner_id,
+          { stage: turn.stage, lessonRevision: turn.lesson_revision, runId: turn.run_id ?? undefined, instanceId: turn.instance_id ?? undefined },
+          turn.message_text, turn.client_message_id, provider, model, job.learning_station_message_id);
+        failed = "errorCode" in result;
+      }
     } else {
       const { rows: [turn] } = await db.query(`SELECT d.actor_id,c.attempt_id,c.section,c.question_number,m.message_text,m.client_message_id
         FROM ask_miko_conversation_message m JOIN ask_miko_question_conversation c ON c.id=m.conversation_id
@@ -36,7 +48,7 @@ export async function processMikoJob(provider: AskMikoProvider | (() => AskMikoP
       }
     }
   } catch (error) {
-    failed = !(error instanceof Error && ["question_unavailable", "retry_unavailable", "teaser_session_expired", "teaser_limit_reached"].includes(error.message));
+    failed = !(error instanceof Error && ["question_unavailable", "run_unavailable", "conversation_unavailable", "station_assignment_required", "retry_unavailable", "retry_required", "teaser_session_expired", "teaser_limit_reached"].includes(error.message));
   }
   if (failed && job.tries < 2) {
     await db.query(`UPDATE ask_miko_generation SET available_at=now()+interval '2 seconds' WHERE ${guard}`, key);

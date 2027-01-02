@@ -1,4 +1,12 @@
 div.ask-miko-chat-timeline { display:flex; flex-direction:column; gap:.65rem; min-height:12rem; max-height:min(52vh,34rem); margin:0; overflow-y:auto; padding:.8rem; border:1px solid #d7e3e8; border-radius:12px; background:#eef4f4; overscroll-behavior:contain; scroll-behavior:smooth; }
+.ask-miko-composer { display:flex; align-items:flex-end; gap:.65rem; padding-top:.75rem; border-top:1px solid #e5ece6; min-width:0; }
+.ask-miko-composer-label { display:grid; flex:1 1 auto; gap:.4rem; min-width:0; margin:0; color:#344b51; font-size:.9rem; font-weight:700; }
+.ask-miko-composer-label>span { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem; }
+.ask-miko-composer-label small { color:#718187; font-size:.75rem; font-weight:500; }
+.ask-miko-composer-label textarea { width:100%; min-height:2.75rem; max-height:9rem; resize:none; overflow-y:hidden; border:1px solid #ccd9ce; border-radius:9px; padding:.7rem .8rem; color:#273c2e; background:#fff; font:inherit; line-height:1.45; }
+.ask-miko-composer-label textarea:focus-visible { outline:3px solid #3a9c6c; outline-offset:2px; }
+.ask-miko-composer>button { flex:0 0 auto; min-height:2.75rem; }
+.ask-miko-composer-retry-guidance { color:#456254; font-size:.8rem; }
 .ask-miko-chat-message { width:min(88%,44rem); padding:.7rem .85rem; border:1px solid #d4e0e5; border-radius:15px 15px 15px 5px; background:#fff; color:#344b51; box-shadow:0 2px 8px #29464d0a; animation:ask-miko-chat-arrive .24s ease-out both; }
 .ask-miko-chat-message.learner,.ask-miko-chat-message.visitor { align-self:flex-end; border-color:#c6dbc8; border-radius:15px 15px 5px 15px; background:#e8f1e7; color:#2f4a3b; }
 .ask-miko-chat-message.ask_miko { align-self:flex-start; background:#f7fcfa; }
@@ -20,6 +28,7 @@ div.ask-miko-chat-timeline { display:flex; flex-direction:column; gap:.65rem; mi
 @keyframes ask-miko-chat-arrive { from { opacity:0; transform:translateY(5px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes ask-miko-chat-copy-in { from { opacity:.35; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
 @media(max-width:560px) { .ask-miko-chat-message { width:94%; } .ask-miko-chat-progress { width:auto; } }
+@media(max-width:560px) { .ask-miko-composer { align-items:stretch; flex-direction:column; } .ask-miko-composer>button { width:100%; } }
 @media(prefers-reduced-motion:reduce) { .ask-miko-chat-timeline { scroll-behavior:auto; } .ask-miko-chat-message,.ask-miko-chat-progress-copy { animation:none; } .ask-miko-chat-dots i { animation:none; opacity:.7; } }
 
 .miko-rich { min-width:0; overflow-wrap:anywhere; line-height:1.6; font-size:1rem; }

@@ -26,11 +26,11 @@ contract mappings and intentional legacy aliases.
 
 | Concept | Canonical code name | Values or meaning |
 |---|---|---|
-| Tutor context | `AskMikoContextKind` / `contextKind` | `homepage_teaser` or `test_center_question_review` |
+| Tutor context | `AskMikoContextKind` / `contextKind` | `homepage_teaser`, `test_center_question_review`, or `learning_station` |
 | Course profile | `CourseProfileId` / `courseProfileId` | Initial value: `toefl_itp_level_1` |
 | Message author | `AskMikoMessageRole` / `messageRole` | `visitor`, `learner`, `teacher`, or `ask_miko` for visible persisted turns |
 | Provider context role | `AskMikoProviderTurnRole` / `messageRole` | Visible message roles plus `context_summary`, a provider-only server-created continuity summary of older turns |
-| Conversation | `AskMikoConversation` / `conversationId` | One saved homepage session or one completed Test Center question conversation |
+| Conversation | `AskMikoConversation` / `conversationId` | One saved homepage session, completed Test Center question, or scoped Learning Station stage conversation |
 | Message | `AskMikoMessage` / `messageId` | One append-only turn in a conversation |
 | Message text | `messageText` | Exact visible text for a visitor, learner, or teacher turn |
 | AI reply text | `replyText` | Learner-facing text returned by Ask Miko |
@@ -72,6 +72,18 @@ contract mappings and intentional legacy aliases.
 | Provider factory | `createAskMikoProvider` | Reads existing `FEEDBACK_PROVIDER` and `OPENAI_*` configuration; adds no Ask Miko-specific provider settings |
 | Ask Miko failure log event | `ask_miko_generation_failed` | Content-free operational event with only context kind and allowlisted failure category |
 | Effective review source | `reviewAttemptIdForQuestion` | Uses the completed teacher-reset attempt that supplied a displayed effective result; otherwise uses the current attempt |
+| Learning Station stage | `stage` | `explore`, `guided`, or `practice`; server-derived lesson revision is recorded in the scope |
+| Learning Station conversation scope | `LearningStationAskMikoScope` | One learner, unit, stage, lesson revision, and, for Practice, one owned `runId` plus `instanceId` |
+| Learning Station saved conversation | `LearningStationAskMikoConversation` / `learning_station_ask_miko_conversation` | Append-only learner-only dialogue; no teacher projection or cross-question history |
+| Learning Station message row | `learning_station_ask_miko_message` | Append-only `learner` or `ask_miko` turn with `learning-station-ask-miko-message.v1` |
+| Learning Station practice context | `AskMikoLearningStationContext` | Current authored lesson material plus only server-saved evidence for the scoped question; no unsaved draft or ownership identifiers |
+| Released practice answer | `answerRelease` | Present in provider input only for an explicit answer request after a saved response or existing reveal; absent for clue requests and unreleased work |
+| Learning Station request contract | `learning-station-ask-miko-request.v1` | Versioned POST request for free-form help; session supplies learner identity |
+| Learning Station read contract | `learning-station-ask-miko-read.v1` | Versioned GET query scope for a stage and, in Practice, one run and question |
+| Learning Station conversation contract | `learning-station-ask-miko-conversation.v1` | Ordered saved learner and Miko turns returned by GET and POST |
+| Learning Station provider request | `ask-miko-learning-station-provider-request.v1` | Provider-neutral variant with authored stage context and native ordered dialogue; excludes learner and run identifiers |
+| Learning Station prompt | `ask-miko-learning-station.2027-01-02.v1` | English-only instructional policy; clue requests stay clues; missing answer release yields a clue, not an inferred key |
+| Legacy station tutor | `subjectTutor` / `subject-tutor.v2` | Retired by LFL-216; the authored-response index picker is not called by a route or UI |
 
 ## Contract names
 
@@ -84,8 +96,11 @@ contract mappings and intentional legacy aliases.
 - `AskMikoProviderRequest`: provider-neutral request with
   `contractVersion: "ask-miko-provider-request.v1"`, `contextKind`,
   `courseProfileId`, `messageText`, `conversationHistory`, and the applicable
-  question context. It contains no learner, candidate, account, assignment,
-  attempt, resource, conversation, or teaser-session identifiers.
+  question context for homepage and Test Center. Learning Station uses the
+  separate `ask-miko-learning-station-provider-request.v1` variant without a
+  TOEFL course profile. Provider requests contain no learner, candidate,
+  account, assignment, attempt, run, instance, resource, conversation, or
+  teaser-session identifiers.
 - For Structure error-identification questions, `AskMikoQuestionContext`
   includes the exact `questionText` plus `underlinedTextByOption`, a map from
   A-D to each exact underlined English phrase. Other question kinds omit this
@@ -97,6 +112,33 @@ contract mappings and intentional legacy aliases.
   as ordered conversation context; no internal identifiers are included. A
   `context_summary` role is server-created, extractive, provider-only context
   for older turns and is never persisted or shown as a visible author.
+- Learning Station `Explore` uses only the current unit's purpose,
+  illustration, example, and materials blocks. `Guided` uses purpose, example,
+  and practice blocks. Practice uses the pinned question prompt, server-saved
+  answer/revision/uncertainty outcome, submitted words, and already released
+  feedback. Its sentence and answer release are included only for an explicit
+  answer request after a saved response or reveal. The current authored unit
+  revision is used for lesson stages; a pinned Practice question carries its
+  own content revision. A revision mismatch omits current unit blocks from
+  that Practice payload rather than mixing revisions.
+- In Practice, an unsaved selection is browser state and is never read by the
+  route. An unreleased Practice sentence and answer are omitted from provider
+  context; a direct answer request gets them only after the server has a saved
+  response or the existing reveal event. Replies are checked against the
+  withheld answer phrase before persistence. A clue request never gets the
+  answer field. Provider input stays under the shared 80,000-byte bound; visible
+  transcript remains complete while only oversized provider history may be
+  extractively compacted. OpenAI Responses storage remains disabled (`store:
+  false`).
+- Learning Station turns use the same `FEEDBACK_PROVIDER`, `OPENAI_API_KEY`,
+  `OPENAI_MODEL`, `OPENAI_API_URL`, timeout, and reasoning-effort configuration
+  as the other Ask Miko flows. The existing generation queue records this as a
+  third message scope. A generated turn stores the shared provider name/model
+  metadata and versioned message/prompt identifiers. The learner can read only
+  their exact authorized scope; teachers and admins have no chat projection.
+  Messages have no automatic expiry and remain append-only with Learning
+  Station evidence. Provider failure keeps the learner message pending for a
+  same-message retry and creates no Miko reply.
 - Failed Ask Miko generation leaves the last learner message pending. A retry
   supplies its `retryMessageId`; the server retries that same turn and does not
   append a duplicate learner message. A new learner turn is rejected while a

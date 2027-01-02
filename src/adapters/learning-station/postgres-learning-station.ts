@@ -190,6 +190,22 @@ export async function getLearningRun(learnerId: string, runId: string): Promise<
   return transaction((client) => publicRun(client, learnerId, runId));
 }
 
+// This server-only read keeps the immutable answer basis out of public run DTOs.
+// Callers must pass the selected item through the release policy before provider use.
+export async function askMikoPracticeQuestion(learnerId: string, runId: string, instanceId: string) {
+  const run = await getLearningRun(learnerId, runId);
+  const question = run.instances.find((item) => item.id === instanceId);
+  if (!question) throw new LearningStationError("question_unavailable", 404);
+  const result = await getPool().query<{ snapshot: QuestionSnapshot }>(
+    `SELECT q.snapshot FROM learning_station_question_instance q
+       JOIN learning_station_run r ON r.id=q.run_id AND r.learner_id=q.learner_id
+      WHERE r.learner_id=$1 AND r.id=$2 AND q.id=$3`, [learnerId, runId, instanceId],
+  );
+  const snapshot = result.rows[0]?.snapshot;
+  if (!snapshot) throw new LearningStationError("question_unavailable", 404);
+  return { question, privateAnswer: { text: snapshot.answerText, basis: snapshot.answerBasis } };
+}
+
 function validateTokenSelection(question: QuestionSnapshot, ids: string[]) {
   if (ids.length > question.tokens.length || new Set(ids).size !== ids.length || ids.some((id) => !question.tokens.some((token) => token.id === id))) {
     throw new LearningStationError("selection_invalid", 400);

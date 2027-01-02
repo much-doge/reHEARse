@@ -1,6 +1,6 @@
 # Change ledger
 
-| LFL-216 | in_progress · criteria published | Learning Station Ask Miko | [Acceptance criteria](LFL216_ASK_MIKO_LEARNING_STATION.md), revision 1. Implement shared-provider generation, scoped lesson/practice grounding, saved continuity, support-sensitive answer gates and Test Center-consistent UI. Implementation and verification have not started. Six full Siwot reviews and local browser journey required; no production requests or deployment. |
+| LFL-216 | implementation in progress · local checks passed · Siwot pending | Learning Station Ask Miko | [Acceptance criteria](LFL216_ASK_MIKO_LEARNING_STATION.md), [route/surface inventory](LFL216_ASK_MIKO_SURFACES.md), [six-round receipt](LFL216_SIWOT_RECEIPT.md), revision 1. Shared-provider free-form replies, scoped lesson and saved Practice context, answer gate, persistent retry and shared chat UX are implemented. Local lint, types, full Vitest suite, Next build and authenticated synthetic desktop/390px browser journey passed. Test Center side-by-side browser comparison, real-provider use, concurrency race injection and owner/classroom acceptance remain open. No production requests or deployment. |
 
 | LFL-215 | source_complete · audit only | Ask Miko audit | [Criteria and audit](LFL215_ASK_MIKO_AUDIT.md). Source paths and boundaries reviewed. Synthetic probes confirmed the response deadline gap and oversized homepage input behavior. Local lint, types, tests and build passed. Hosted provider smoke and authenticated journeys remain open. No product changes. |
 

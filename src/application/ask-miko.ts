@@ -1,4 +1,4 @@
-export type AskMikoContextKind = "homepage_teaser" | "test_center_question_review";
+export type AskMikoContextKind = "homepage_teaser" | "test_center_question_review" | "learning_station";
 export type CourseProfileId = "toefl_itp_level_1";
 export type AskMikoMessageRole = "visitor" | "learner" | "teacher" | "ask_miko";
 export type AskMikoProviderTurnRole = AskMikoMessageRole | "context_summary";
@@ -16,20 +16,44 @@ export type AskMikoQuestionContext = {
   correctOptionLetter: "A" | "B" | "C" | "D";
   correctOptionText: string;
 };
-type AskMikoProviderRequestBase = {
+type AskMikoProviderRequestV1Base = {
   contractVersion: "ask-miko-provider-request.v1";
   courseProfileId: CourseProfileId;
   messageText: string;
   conversationHistory: AskMikoProviderTurn[];
 };
-export type AskMikoProviderRequest = AskMikoProviderRequestBase & ({
+export type AskMikoLearningStationContext = {
+  stage: "explore" | "guided" | "practice";
+  lessonRevision: string;
+  unitTitle: string;
+  objective: string;
+  materials: Array<{ title: string; text: string }>;
+  practice?: {
+    prompt: string;
+    sentence?: string;
+    savedResponse: {
+      state: "not_submitted" | "correct" | "incorrect" | "uncertain" | "revealed";
+      selectedWords: string[];
+      feedback: string | null;
+    };
+    answerRelease?: { text: string; basis: string };
+  };
+};
+export type AskMikoProviderRequest = (AskMikoProviderRequestV1Base & ({
   contextKind: "test_center_question_review";
   promptVersion: "ask-miko-test-center.2026-12-15.v10";
   questionContext: AskMikoQuestionContext;
 } | {
   contextKind: "homepage_teaser";
   promptVersion: "ask-miko-homepage.2026-12-15.v5";
-});
+})) | {
+  contractVersion: "ask-miko-learning-station-provider-request.v1";
+  contextKind: "learning_station";
+  promptVersion: "ask-miko-learning-station.2027-01-02.v1";
+  messageText: string;
+  conversationHistory: AskMikoProviderTurn[];
+  learningContext: AskMikoLearningStationContext;
+};
 export type AskMikoProviderReply = {
   contractVersion: "ask-miko-provider-reply.v1";
   replyText: string;

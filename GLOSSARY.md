@@ -5,9 +5,10 @@ learning environment and the separately bounded ProTEFL Test Center.
 
 ## Ask Miko
 
-**Ask Miko**: The learner-facing AI tutor for course questions and Test Center
-question review. It speaks directly to the learner and does not score, place,
-or make formal judgments about the learner.
+**Ask Miko**: The learner-facing AI tutor for authored Learning Station
+materials and practice, course questions, and completed Test Center question
+review. It speaks directly to the learner and does not score, place, or make
+formal judgments about the learner.
 _Avoid_: Ask Clippy (the existing teacher-only pilot)
 
 **Course profile**: A named course scope with its supported content and
@@ -48,6 +49,20 @@ _Avoid_: thread
 **Test Center question conversation**: An Ask Miko conversation associated
 with one question in a completed attempt and shared by that learner and their
 assigned teacher.
+
+**Learning Station conversation**: A learner-only Ask Miko conversation scoped
+to one lesson stage and authored revision. In Practice, it is further scoped
+to one learner-owned run and question. It does not appear in teacher or admin
+projections.
+
+**Saved Practice evidence**: A server-recorded answer, revision, uncertainty,
+clue, or reveal event for one Practice question. Unsaved word selections stay
+in the browser and are not part of Miko's context.
+
+**Answer release**: The answer text and basis that Miko may use after a saved
+Practice response or the existing reveal event when the learner explicitly
+asks for the answer. A clue request stays a clue, and unreleased answers are
+withheld from provider context.
 
 **Conversation message**: One visitor, learner, teacher, or Ask Miko turn in
 an Ask Miko conversation.

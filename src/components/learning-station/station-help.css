@@ -1,25 +1,19 @@
 .station-miko { min-width: 0; overflow-wrap: anywhere; }
-.station-miko > h2 { margin: 0; font-size: 1.6rem; }
-.station-help-examples { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: .5rem 0 1rem; }
-.station-help-examples button {
-  background: none;
-  border: 0;
-  color: var(--blue-deep);
-  cursor: pointer;
-  font: inherit;
-  min-height: 44px;
-  padding: .35rem 0;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-.station-help-examples button:disabled { opacity: .65; cursor: wait; }
-.station-miko .ask-miko-chat-timeline { min-height: 0; }
+.station-miko-heading h2 { margin: 0; font-size: 1.6rem; }
+.station-miko-heading p { max-width: 64ch; margin: .35rem 0 .75rem; color: var(--muted); line-height: 1.55; }
+.station-miko-messages { min-height: 8rem; max-height: min(42vh, 30rem); }
 .station-miko .ask-miko-chat-message { flex-shrink: 0; }
-.station-miko form, .station-miko label, .station-miko textarea { min-width: 0; }
-.station-miko form small { color: var(--muted); line-height: 1.5; }
+.station-miko .ask-miko-composer { border-color: var(--line); }
+.station-miko .ask-miko-composer-label { color: var(--ink); }
+.station-miko .ask-miko-composer-label small,
+.station-miko-privacy,
+.station-miko-locked { color: var(--muted); }
+.station-miko .ask-miko-composer-label textarea { min-width: 0; font-size: 1rem; }
+.station-miko-privacy { margin: .35rem 0 0; font-size: .78rem; line-height: 1.45; }
+.station-miko-notice { margin: .5rem 0 0; color: var(--ink); font-size: .88rem; line-height: 1.5; }
+.station-miko-loading { color: var(--muted); font-size: .86rem; }
+.station-miko .ask-miko-chat-timeline:focus-visible { outline-color: var(--blue-deep); }
 @media (max-width: 540px) {
   .station-miko .ask-miko-chat-message { width: 96%; }
-  .station-miko form button { width: 100%; }
-  .station-miko textarea { font-size: 1rem; }
+  .station-miko .ask-miko-composer > button { width: 100%; }
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useMikoGeneration } from "@/components/use-miko-generation";
+import { AskMikoComposer } from "@/components/ask-miko-composer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,20 +11,11 @@ type Conversation = { conversationId: string | null; packageVersion: number; mes
 
 const authorLabels = { learner: "You", visitor: "You", teacher: "Your teacher", ask_miko: "Miko" } as const;
 
-function resizeComposer(element: HTMLTextAreaElement | null) {
-  if (!element) return;
-  element.style.height = "auto";
-  const maxHeight = 144;
-  element.style.height = `${Math.min(element.scrollHeight, maxHeight)}px`;
-  element.style.overflowY = element.scrollHeight > maxHeight ? "auto" : "hidden";
-}
-
 export function AskMikoThread({ attemptId, section, questionNumber }: { attemptId: string; section: "listening" | "structure" | "reading"; questionNumber: number }) {
   const router = useRouter();
   const [opened, setOpened] = useState(true);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const locked = useRef(false);
-  const composing = useRef(false);
   const [draft, setDraft] = useState("");
   const [sending, setBusy] = useState(false);
   const since = conversation?.generatingSince;
@@ -32,7 +24,6 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
   const [clientMessageId, setClientMessageId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const messagesRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
   const stickToLatestRef = useRef(true);
   const loadingConversation = opened && conversation === null && !notice;
 
@@ -77,8 +68,6 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
     const frame = requestAnimationFrame(() => scrollMessagesToLatest(!conversation.messages.length));
     return () => cancelAnimationFrame(frame);
   }, [opened, conversation, optimisticMessage, scrollMessagesToLatest]);
-
-  useEffect(() => { resizeComposer(composerRef.current); }, [draft]);
 
   async function send(retry = false, choice?: string) {
     if (!(choice ?? draft).trim() || busy || locked.current) return;
@@ -125,22 +114,20 @@ export function AskMikoThread({ attemptId, section, questionNumber }: { attemptI
     finally { locked.current = false; setBusy(false); }
   }
 
-  function handleComposerKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.key === "Enter" && event.shiftKey && !event.nativeEvent.isComposing) {
-      event.preventDefault();
-      void send();
-    }
-  }
-
   const visibleMessages: AskMikoChatMessage[] = [...(conversation?.messages ?? []).map(({ messageId, messageRole, messageText }) => ({ messageId, messageRole, messageText })), ...(optimisticMessage ? [{ messageId: "optimistic-learner", messageRole: "learner" as const, messageText: optimisticMessage }] : [])];
   return <section className="ptd-ask-miko" aria-label="Ask Miko question tutor" aria-busy={busy || loadingConversation}>
     {!opened ? <button className="ptd-secondary" type="button" onClick={() => { setNotice(""); setConversation(null); stickToLatestRef.current = true; setOpened(true); }}>Ask Miko</button> : <>
       <div className="ptd-ask-miko-heading"><div><h3>Ask Miko</h3><p>This conversation is saved with your attempt and visible to your assigned teacher. Please do not include personal information.</p></div><button className="ptd-secondary" type="button" onClick={() => setOpened(false)}>Close</button></div>
       {loadingConversation && <p className="ptd-ask-miko-loading" role="status">Loading your saved conversation…</p>}
-      <AskMikoChatTimeline draft={draft} onChoice={loadingConversation || clientMessageId ? undefined : choice => { if (!draft && !composing.current) void send(false, choice); }} messages={visibleMessages} labels={authorLabels} locale="en" generatingSince={since} pendingKind={busy ? "miko" : undefined} emptyMessage="Ask your first question about the reasoning or concept. Your teacher can see this conversation." retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…" onRetry={() => void send(true)} busy={busy} containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Conversation messages" className="ptd-ask-miko-messages" />
-      <div className="ptd-ask-miko-composer"><label className="ptd-ask-miko-label"><span>Ask about the reasoning or concept <small>Enter for a new line · Shift+Enter to send</small></span><textarea onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; }} ref={composerRef} value={draft} onChange={(event) => { setDraft(event.target.value); resizeComposer(event.currentTarget); }} onKeyDown={handleComposerKeyDown} aria-keyshortcuts="Shift+Enter" maxLength={4000} rows={1} disabled={loadingConversation || busy || Boolean(clientMessageId) || !!conversation?.retryMessageId} /></label>
-      {conversation?.retryMessageId ? <span className="ptd-ask-miko-retry-guidance">Use the retry action beneath your saved message.</span> : <button className="ptd-primary" type="button" disabled={loadingConversation || busy || !draft.trim()} onClick={() => void send()}>{busy ? "Miko is thinking…" : clientMessageId ? "Retry same message" : "Send"}</button>}
-      </div>
+      <AskMikoChatTimeline draft={draft} onChoice={loadingConversation || clientMessageId ? undefined : choice => { if (!draft) void send(false, choice); }} messages={visibleMessages} labels={authorLabels} locale="en" generatingSince={since} pendingKind={busy ? "miko" : undefined} emptyMessage="Ask your first question about the reasoning or concept. Your teacher can see this conversation." retryMessageId={conversation?.retryMessageId} retryLabel="Retry Miko’s reply" retryBusyLabel="Miko is thinking…" onRetry={() => void send(true)} busy={busy} containerRef={messagesRef} onScroll={(event) => { const messages = event.currentTarget; stickToLatestRef.current = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80; }} ariaLabel="Conversation messages" className="ptd-ask-miko-messages" />
+      <AskMikoComposer
+        className="ptd-ask-miko-composer" labelClassName="ptd-ask-miko-label" buttonClassName="ptd-primary"
+        draft={draft} onDraftChange={(value) => { setDraft(value); setNotice(""); }} onSend={() => void send()}
+        disabled={loadingConversation} lockedDraft={Boolean(clientMessageId)} busy={busy} retryPending={Boolean(conversation?.retryMessageId)}
+        label="Ask about the reasoning or concept" helpText="Enter for a new line · Shift+Enter to send"
+        sendLabel={clientMessageId ? "Retry same message" : "Send"} busyLabel="Miko is thinking…"
+        retryGuidance="Miko couldn’t reply. Your message is saved; use the retry button above."
+      />
       {notice && <p className="ptd-ask-miko-notice" role="status">{notice}</p>}
     </>}
   </section>;

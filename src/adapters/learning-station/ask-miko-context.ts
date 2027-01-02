@@ -1,0 +1,71 @@
+import type { AskMikoLearningStationContext } from "@/application/ask-miko";
+import type { LearningQuestionView } from "@/domain/learning-station/contracts";
+import { blocks, unit } from "@/domain/learning-station/subjects";
+
+const stageMaterialIds = {
+  explore: ["purpose", "illustration", "example", "materials"],
+  guided: ["purpose", "example", "practice"],
+  practice: ["purpose", "practice", "transfer"],
+} as const;
+
+export function isExplicitAnswerRequest(messageText: string, history: Array<{ messageRole: string; messageText: string }> = []) {
+  const text = messageText.trim().toLocaleLowerCase("en");
+  if (/\b(clue|hint|tip|petunjuk)\b/.test(text)) return false;
+  if (/\b(?:what(?:'s| is)|tell|show|give|reveal|state|share|need)\b.{0,48}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
+  if (/\b(?:can|could|would)\s+i\s+(?:please\s+)?(?:have|get)\b.{0,36}\b(?:answer|solution|jawaban)\b/.test(text)) return true;
+  if (/\b(?:answer|solution|jawaban)\b\s*(?:please|now|langsung)?[?.!]*$/.test(text)) return true;
+  const lastMiko = [...history].reverse().find((turn) => turn.messageRole === "ask_miko");
+  return Boolean(lastMiko && /\b(?:i can|would you like me to|do you want me to)\b.{0,64}\b(?:show|give|explain|reveal)\b.{0,36}\b(?:answer|solution)\b/i.test(lastMiko.messageText)
+    && /^(?:yes|yeah|please|okay|ok|sure|do it)(?:,\s*(?:please|sure))?[!. ]*$/i.test(messageText.trim()));
+}
+
+export function containsUnreleasedAnswer(replyText: string, answerText: string) {
+  const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase("en").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const answer = normalize(answerText);
+  if (!answer) return false;
+  const answerWithoutArticle = answer.replace(/^(?:the|a|an)\s+/, "");
+  const reply = " " + normalize(replyText) + " ";
+  return [answer, answerWithoutArticle].some((candidate) => candidate && reply.includes(" " + candidate + " "));
+}
+
+export function buildLearningStationAskMikoContext(input: {
+  stage: "explore" | "guided" | "practice";
+  messageText: string;
+  history?: Array<{ messageRole: string; messageText: string }>;
+  question?: LearningQuestionView;
+  privateAnswer?: { text: string; basis: string };
+}): AskMikoLearningStationContext {
+  const materialIds = new Set<string>(stageMaterialIds[input.stage]);
+  const materials = blocks
+    .filter((block) => materialIds.has(block.id))
+    .map((block) => ({ title: block.title, text: block.summary }));
+  const context: AskMikoLearningStationContext = {
+    stage: input.stage,
+    lessonRevision: input.stage === "practice" && input.question ? input.question.contentVersion : unit.version,
+    unitTitle: unit.title,
+    objective: unit.target,
+    materials,
+  };
+  if (input.stage !== "practice" || !input.question) return context;
+
+  const question = input.question;
+  if (question.contentVersion !== unit.version) context.materials = [];
+  const savedAnswer = [...question.events].reverse().find((event) => event.type === "answer" || event.type === "revision");
+  const saved = question.revealed || question.currentOutcome !== null;
+  const state = question.revealed ? "revealed" : question.currentOutcome ?? "not_submitted";
+  const selectedWords = savedAnswer
+    ? savedAnswer.selectedTokenIds.map((id) => question.tokens.find((token) => token.id === id)?.text).filter((text): text is string => Boolean(text))
+    : [];
+  const practice: NonNullable<AskMikoLearningStationContext["practice"]> = {
+    prompt: question.prompt,
+    savedResponse: { state, selectedWords, feedback: question.clue },
+  };
+  const directAnswer = isExplicitAnswerRequest(input.messageText, input.history);
+  if (saved && directAnswer && input.privateAnswer) {
+    const answer = question.solution ?? input.privateAnswer;
+    practice.sentence = question.sentence;
+    practice.answerRelease = { text: answer.text, basis: answer.basis };
+  }
+  context.practice = practice;
+  return context;
+}
