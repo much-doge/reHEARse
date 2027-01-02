@@ -117,6 +117,23 @@ the use case.
 - Keep source-complete, container-verified, deployed, and classroom-verified
   states distinct.
 
+## Owner authorization and autonomous execution
+
+The owner grants standing authorization for routine, reversible engineering operations within the assigned reHEARse project scope, including:
+
+- Reading, editing, creating and testing project files.
+- Git fetch, pull, branch creation, commits and pushes to the appropriate project branch.
+- Running local services, containers, database migrations against test databases, and automated or browser-based verification.
+- Coordinating authorized agents through Siwot and completing review–revision cycles.
+
+Do not repeatedly request permission for these operations. Do not invent restrictions or assume that an operation is forbidden without checking the actual environment. If a tool requires approval, use its supported approval mechanism. Respect actual enforced restrictions and report their exact cause; do not attempt to bypass them.
+
+Resolve reversible blockers independently. Inspect available runtimes, tooling, configuration and logs before declaring a task blocked. Continue unaffected work while resolving blockers.
+
+For every review verdict requiring revision, implement the corrections, rerun relevant checks, publish the verified candidate SHA and request another review. Continue until the recorded acceptance criteria and required review rounds are satisfied.
+
+Preserve unrelated work, project-specific safeguards and existing acceptance requirements. Never misrepresent unverified work as complete. Destructive operations, shared-history rewrites and production deployment require explicit authorization.
+
 ## Feature acceptance
 
 ### Written acceptance criteria are mandatory for every work item
