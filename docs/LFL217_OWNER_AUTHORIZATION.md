@@ -40,5 +40,15 @@ Preserve unrelated work, project-specific safeguards and existing acceptance req
 | AC1 · project policy | pass | Root project `AGENTS.md` has exactly one appended section; the diff shows only that addition. |
 | AC2 · active LFL-216 worktree | pass | The active worktree copy has the identical section; byte comparison against project policy and this approved section passed. Existing LFL-216 files remain present and unstaged. |
 | AC3 · durable work record | pass | LFL-217 revision 1 is linked from `docs/CHANGE_LEDGER.md` in project checkout, active LFL-216 worktree, and this clean governance branch. The prior LFL-216 rows were preserved. |
-| AC4 · isolated Git handoff | open | The clean governance branch is `codex/lfl217-owner-authorization`, based on verified remote `d1ebc936c748c6ae8f40a0b9db6734e20a4a1061`. Commit and push are pending; unrelated dirty work is outside this worktree. |
+| AC4 · isolated Git handoff | pass | The clean governance branch `codex/lfl217-owner-authorization` is based on verified `d1ebc936c748c6ae8f40a0b9db6734e20a4a1061`. Commit `e87a4c7ed38b969b95428d101a0dc28c0e83151b` stages only `AGENTS.md`, this criteria record and the LFL-217 ledger addition; it was pushed immediately. `git ls-remote` returned the same SHA for `refs/heads/codex/lfl217-owner-authorization`. |
 | AC5 · no deployment and verification | pass | Documentation-only; no identifier inventory changes or deployment. Exact section comparison and `git diff --check` passed. |
+
+## Commit and push
+
+- Branch: `codex/lfl217-owner-authorization`
+- Base: `d1ebc936c748c6ae8f40a0b9db6734e20a4a1061`
+- Governance commit: `e87a4c7ed38b969b95428d101a0dc28c0e83151b`
+- Remote branch: `origin/codex/lfl217-owner-authorization`
+- Verification: remote ref and local `HEAD` both returned
+  `e87a4c7ed38b969b95428d101a0dc28c0e83151b`.
+- Deployment: none.
